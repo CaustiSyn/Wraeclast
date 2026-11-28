@@ -116,35 +116,6 @@
   ]
  },
  {
-  "slug": "poe2-stormweaver-arc-levelling",
-  "game": "poe2",
-  "title": "Stormweaver Arc Levelling Sorceress",
-  "cls": "Sorceress",
-  "asc": "Stormweaver",
-  "objective": "Levelling plus early maps",
-  "patch": "0.5.5",
-  "verified": "2026-11-26",
-  "summary": "A lightning caster that levels on Spark, switches to Arc in late Act 1 and keeps Frost Bomb and Orb of Storms running alongside it, then carries the same setup into the first Waystones. Written for patch 0.5.5; patch 1.0 arrives on 11 December, so re-check it then.",
-  "ratings": [
-   [
-    "League Start",
-    "A"
-   ],
-   [
-    "Clear Speed",
-    "A"
-   ],
-   [
-    "Bossing",
-    "B"
-   ],
-   [
-    "Survivability",
-    "C"
-   ]
-  ]
- },
- {
   "slug": "poe2-varashta-djinn-levelling",
   "game": "poe2",
   "title": "Varashta Djinn Commander Sorceress",
@@ -170,6 +141,35 @@
    [
     "Survivability",
     "B"
+   ]
+  ]
+ },
+ {
+  "slug": "poe2-stormweaver-arc-levelling",
+  "game": "poe2",
+  "title": "Stormweaver Arc Levelling Sorceress",
+  "cls": "Sorceress",
+  "asc": "Stormweaver",
+  "objective": "Levelling plus early maps",
+  "patch": "0.5.5",
+  "verified": "2026-11-26",
+  "summary": "A lightning caster that levels on Spark, switches to Arc in late Act 1 and keeps Frost Bomb and Orb of Storms running alongside it, then carries the same setup into the first Waystones. Written for patch 0.5.5; patch 1.0 arrives on 11 December, so re-check it then.",
+  "ratings": [
+   [
+    "League Start",
+    "A"
+   ],
+   [
+    "Clear Speed",
+    "A"
+   ],
+   [
+    "Bossing",
+    "B"
+   ],
+   [
+    "Survivability",
+    "C"
    ]
   ]
  }
