@@ -37,9 +37,17 @@ input[type=search]{flex:1 1 200px;min-width:0;background:var(--panel);color:var(
 #status{font-size:13px;color:var(--muted)}
 #install{display:none}
 .empty{color:var(--muted);text-align:center;padding:30px 0}
+.views{display:flex;gap:8px;margin:0 0 14px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.views a{text-decoration:none;color:var(--muted);font:600 14px system-ui,sans-serif;padding:8px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.views a[aria-current=page]{color:var(--accent);background:var(--panel);border:1px solid var(--line)}
+#credits h2{font:700 19px/1.25 Georgia,serif;margin:0 0 8px}#credits h3{font:700 15px system-ui,sans-serif;margin:0 0 6px;color:var(--accent)}
+#credits ul{margin:0;padding-left:20px}#credits li{margin:4px 0}#credits a{color:var(--accent)}#credits p{font-size:14px;margin:0 0 10px}
+[hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style></head><body><main>
 <h1>Wraeclast Architect</h1>
+<nav class="views" aria-label="Sections"><a href="#" id="v-lib" aria-current="page">Builds</a><a href="#credits" id="v-cred">Credits</a></nav>
+<div id="lib-view">
 <p class="sub">Path of Exile league-starter and levelling guides, with a loot filter for each build. Works offline once opened. <span id="status"></span></p>
 <div class="tools">
 <input id="q" type="search" placeholder="Search class, skill or ascendancy" aria-label="Search builds">
@@ -48,6 +56,12 @@ input[type=search]{flex:1 1 200px;min-width:0;background:var(--panel);color:var(
 <div class="tabs" role="group" aria-label="Game"><button class="chip" type="button" data-g="all" aria-pressed="true">All</button><button class="chip" type="button" data-g="poe1" aria-pressed="false">PoE 1</button><button class="chip" type="button" data-g="poe2" aria-pressed="false">PoE 2</button></div>
 <div id="list" aria-live="polite"></div>
 <p class="note">Loot filters: download the .filter file, then copy it into <b>Documents/My Games/Path of Exile</b> (PoE 1) or <b>Documents/My Games/Path of Exile 2</b> (PoE 2) on the PC that runs the game, and pick it in Options &rarr; UI. Grades are the guide's own, and none of these builds has been playtested yet.</p>
+</div>
+<section id="credits" data-mark="wa-credits" hidden>
+<h2>Credits</h2>
+<div class="card"><h3>Created by</h3><ul><li><b>Sylvain Duval</b> &middot; <a href="mailto:syncrosys@gmail.com">syncrosys@gmail.com</a></li><li><b>Kevin Webb</b> &middot; <a href="mailto:kevinpwebb@gmail.com">kevinpwebb@gmail.com</a></li></ul></div>
+<div class="card"><h3>Copyright and legal</h3><p>Copyright &copy; 2026 Sylvain Duval and Kevin Webb. All rights reserved.</p><p>WraeclastArchitect is the original work of Sylvain Duval and Kevin Webb. That work includes the skill instructions, source code and scripts, the guide and app templates, page design and layout, original icons and illustrations, loot filter rules, written build guides and guide text, and documentation. It is protected by copyright law. No part of it may be copied, reproduced, modified, distributed, published, sold or used to make derivative works without the prior written permission of both creators, except that a player may use a guide or loot filter for personal, non-commercial play.</p><p>Path of Exile and Path of Exile 2, and their names, items, skills, artwork and game data, belong to Grinding Gear Games. WraeclastArchitect is an unofficial fan-made tool. It is not affiliated with or endorsed by Grinding Gear Games, and no ownership of Grinding Gear Games material is claimed. Game names and data appear only to identify the content a guide describes.</p><p>Third-party data keeps its own licence: passive tree and item data from Path of Building Community (MIT) and Grinding Gear Games' skill tree export, and item class names from NeverSink's loot filter (MIT).</p><p>To ask for permission, contact either creator at the addresses above.</p></div>
+</section>
 </main>
 <script>
 (function(){
@@ -70,6 +84,9 @@ fetch("library.json").then(function(r){return r.json();}).then(function(d){lib=d
 q.addEventListener("input",draw);
 [].forEach.call(document.querySelectorAll(".tabs .chip"),function(c){c.addEventListener("click",function(){game=c.getAttribute("data-g");try{localStorage.setItem("wa:game",game);}catch(e){}draw();});});
 window.addEventListener("pageshow",draw);
+function view(){var c=location.hash==="#credits";document.getElementById("credits").hidden=!c;document.getElementById("lib-view").hidden=c;
+  document.getElementById("v-cred").setAttribute("aria-current",c?"page":"false");document.getElementById("v-lib").setAttribute("aria-current",c?"false":"page");}
+window.addEventListener("hashchange",view);view();
 var dp=null,ib=document.getElementById("install");
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;ib.style.display="inline-block";});
 ib.addEventListener("click",function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display="none";});});
