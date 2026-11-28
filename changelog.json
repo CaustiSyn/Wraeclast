@@ -2,8 +2,72 @@
  "mark": "wa-changelog",
  "generated": "2026-11-28",
  "repo": "real-caustic/wraeclast",
- "head": "02b28b4aa8d6ec882bc13962b7d1fb9badfe91fa",
+ "head": "d4b0f5d36b36b5cb27a7e38636ed943cd4210a4c",
  "releases": [
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "d4b0f5d36b36b5cb27a7e38636ed943cd4210a4c",
+   "date": "2026-11-28",
+   "title": "Add a Changelog tab to every guide (toolkit v5.4)",
+   "branch": "",
+   "kind": "Added",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "5.4",
+   "commits": [
+    {
+     "sha": "d4b0f5d36b36b5cb27a7e38636ed943cd4210a4c",
+     "date": "2026-11-28",
+     "title": "Add a Changelog tab to every guide (toolkit v5.4)",
+     "body": "Each guide gets a Changelog tab between Sources and Credits, from wa_auditlog.py --guide:\n- This guide: the build's own revisions from meta.changelog (date, who   asked, Claude Code or user, what was added, changed, fixed or removed).   These seven guides predate revision notes, so the tab says so.\n- In the app: every commit that touched the guide or its loot filter,   tagged Claude Code or user commit, with its PR and who merged it.\n- Builder versions: the toolkit CHANGELOG, with the version that built   the guide marked when it is known.\n\nbuild_app.py refreshes the tab on every guide in the app on each run. changelog.json and sw.js are regenerated. No build content changes.",
+     "kind": "Added",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_01Wrr8RHq5Mjs2UC3KjWmkDR",
+     "toolkit": "5.4",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-tornado-shot-reliquarian-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 22
+  },
   {
    "type": "pr",
    "pr": 14,
@@ -1054,6 +1118,32 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "5.5",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "Class emblem in every guide header (scripts/wa_classid.py), right of the title and blurb: original vector artwork drawn by the toolkit, a frame per class (shield, diamond, circle, hexagon, octagon, arch, star) and a glyph per Ascendancy, with the class and its attributes under it. It is never Grinding Gear Games' class art, because the Credits notice claims only the creators' own work. An Ascendancy the toolkit does not know yet gets its initials."
+    },
+    {
+     "kind": "Added",
+     "text": "Header banner colour-coded by the class's main attributes, fading from the left edge into the page, with a thin attribute stripe on top: Strength red, Dexterity green, Intelligence blue, Scion prismatic. The mapping is per game: PoE 1 Marauder, Ranger, Witch, Duelist, Shadow, Templar, Scion; PoE 2 Warrior and Marauder (red), Ranger and Huntress (green), Sorceress and Witch (blue), Mercenary and Duelist (red/green), Monk and Shadow (green/blue), Druid and Templar (red/blue). Ascendancies take their class's colours."
+    },
+    {
+     "kind": "Added",
+     "text": "Tips & Tricks tab in every guide, before Sources: a \"For your class\" section (where the class starts, what its attributes give, the build's Ascendancy picks in order, the build's own tips and its optional tips_tricks.class lines), UI and controls, inventory, vendors and stash, early-game loot (whites, blues, rares, quality items, sell or disenchant), vendor recipes (PoE 1), campaign and progression, and a collapsible Items section. Only the guide's own game is written into the page. Tips were checked on 2026-11-28; ones resting on an older or single source carry a \"Check in game\" tag."
+    },
+    {
+     "kind": "Added",
+     "text": "run_pipeline.py runs wa_classid.py after the Changelog tab; build_app.py adds or refreshes the emblem, colours and tab on every guide in the app, reading the build from the guide when no build.json is given. The Changelog tab (v5.4) stays on every guide and the app's Changelog view is unchanged."
+    },
+    {
+     "kind": "Added",
+     "text": "regress.py check \"classid\": fails a guide without the emblem, with a raster image in it, without its attribute colours, without the tab or with it twice, with a class section that misses the class or an Ascendancy pick, without the collapsible Items section, with a source site named, or with a tip from the other game; also checks the colour map for every class in both games."
+    }
+   ]
+  },
   {
    "version": "5.4",
    "title": "",
