@@ -740,7 +740,7 @@ function box(title,inner){return inner?'<section class="box">'+(title?"<h3>"+esc
 function link(u,t){return /^https:\/\//.test(u||"")?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t||u)+"</a>":"";}
 function isPoe2(){return M.game==="poe2";}
 
-var TABS=[["overview","Overview"],["leveling","Leveling"],["tree","Passive Tree"],["gems","Gems"],["gear","Gear"],["layers","Layers"],["playstyle","Playstyle"],["filter","Loot Filter"],["sources","Sources"]];
+var TABS=[["overview","Overview"],["leveling","Leveling"],["tree","Passive Tree"],["gems","Gems"],["gear","Gear"],["layers","Layers"],["playstyle","Playstyle"],["filter","Loot Filter"],["sources","Sources"],["credits","Credits"]];
 
 /* ---------- hero ---------- */
 (function(){
@@ -1107,6 +1107,7 @@ document.addEventListener("click",function(e){
   }
 });
 
+/* wa-credits */P.credits=function(){return "<h2>Credits</h2><section class=\"box\"><h3>Created by</h3><ul style=\"margin:0;padding-left:20px\"><li><b>Sylvain Duval</b> &middot; <a href=\"mailto:syncrosys@gmail.com\">syncrosys@gmail.com</a></li><li><b>Kevin Webb</b> &middot; <a href=\"mailto:kevinpwebb@gmail.com\">kevinpwebb@gmail.com</a></li></ul></section><section class=\"box\"><h3>Copyright and legal</h3><p>Copyright &copy; 2026 Sylvain Duval and Kevin Webb. All rights reserved.</p><p>WraeclastArchitect is the original work of Sylvain Duval and Kevin Webb. That work includes the skill instructions, source code and scripts, the guide and app templates, page design and layout, original icons and illustrations, loot filter rules, written build guides and guide text, and documentation. It is protected by copyright law. No part of it may be copied, reproduced, modified, distributed, published, sold or used to make derivative works without the prior written permission of both creators, except that a player may use a guide or loot filter for personal, non-commercial play.</p><p>Path of Exile and Path of Exile 2, and their names, items, skills, artwork and game data, belong to Grinding Gear Games. WraeclastArchitect is an unofficial fan-made tool. It is not affiliated with or endorsed by Grinding Gear Games, and no ownership of Grinding Gear Games material is claimed. Game names and data appear only to identify the content a guide describes.</p><p>Third-party data keeps its own licence: passive tree and item data from Path of Building Community (MIT) and Grinding Gear Games' skill tree export, and item class names from NeverSink's loot filter (MIT).</p><p>To ask for permission, contact either creator at the addresses above.</p></section>";};
 /* ---------- routing and events ---------- */
 function tab(){var t=location.hash.replace("#","");return P[t]?t:"overview";}
 function render(){
