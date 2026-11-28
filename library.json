@@ -172,5 +172,38 @@
     "C"
    ]
   ]
+ },
+ {
+  "slug": "poe2-ice-shot-deadeye-league-starter",
+  "game": "poe2",
+  "title": "Ice Shot Deadeye League Starter",
+  "cls": "Ranger",
+  "asc": "Deadeye",
+  "objective": "League Starter",
+  "patch": "0.5.5",
+  "verified": "2026-11-28",
+  "summary": "A Ranger who levels on Lightning Arrow and Lightning Rod, adds Snipe as a boss nuke at level 24, and becomes a freeze-and-shatter archer with Ice Shot and Herald of Ice at level 31. It runs on campaign drops and cheap rare bows, with no required unique. Written for patch 0.5.5; patch 1.0 arrives on 11 December, so re-check it then.",
+  "ratings": [
+   [
+    "League Start",
+    "S"
+   ],
+   [
+    "Clear Speed",
+    "A"
+   ],
+   [
+    "Bossing",
+    "A"
+   ],
+   [
+    "Survivability",
+    "C"
+   ],
+   [
+    "Deep Endgame",
+    "B"
+   ]
+  ]
  }
 ]
