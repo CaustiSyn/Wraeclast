@@ -2,8 +2,72 @@
  "mark": "wa-changelog",
  "generated": "2026-11-28",
  "repo": "real-caustic/wraeclast",
- "head": "0c40bd6a3892244277da2953e785d1ff78895cad",
+ "head": "1a81e2c46087fc8c331d2301c3a4dea566f6e9e2",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 17,
+   "sha": "1a81e2c46087fc8c331d2301c3a4dea566f6e9e2",
+   "date": "2026-11-28",
+   "title": "Rebuild Ice Shot Deadeye on toolkit v5.5 and refresh guide histories",
+   "branch": "feature/v5-5-refresh",
+   "kind": "Added",
+   "merged_by": "Sylvain Duval (Syncrosys)",
+   "source": "claude",
+   "toolkit": "5.5",
+   "commits": [
+    {
+     "sha": "8b348c97d0416b5905081bc119fffdd5a2dc70a6",
+     "date": "2026-11-28",
+     "title": "Rebuild Ice Shot Deadeye on toolkit v5.5 and refresh guide histories",
+     "body": "The Ice Shot Deadeye guide gets its own revision history (3 revisions) and four Deadeye tricks in the Tips & Tricks tab; build content is unchanged. The other six guides' Changelog tabs now include pull requests #15 and #16, and one merge is credited to Sylvain Duval instead of Claude Code. changelog.json and sw.js are regenerated so installed apps update.\n\nRegression suite on the Deadeye build: 21 of 21 checks pass.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_01Wrr8RJKwwgdLtWe7gn8jqG",
+     "toolkit": "5.5",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-tornado-shot-reliquarian-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 24
+  },
   {
    "type": "pr",
    "pr": 16,
@@ -1182,6 +1246,32 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "5.6",
+   "title": "",
+   "items": [
+    {
+     "kind": "Removed",
+     "text": "Removed the Changelog tab from inside every guide, at Syl's request: the app's main page already has the Changelog view, the version audit log, so the tab was a duplicate. Guides now end with Sources and Credits."
+    },
+    {
+     "kind": "Added",
+     "text": "build_app.py strips the tab from guides rendered with v5.4 or v5.5 (wa_auditlog.strip_guide), including every guide already in the app, on each run."
+    },
+    {
+     "kind": "Added",
+     "text": "Every guide delivery still includes CHANGELOG.md (wa_auditlog.py --guide, run by run_pipeline.py) with the build's revisions from meta.changelog and the builder versions. The app's Changelog view is unchanged."
+    },
+    {
+     "kind": "Added",
+     "text": "regress.py check \"guidelog\" now fails a guide that has a Changelog tab or comes without CHANGELOG.md, and checks that build_app.py removes an old tab without breaking the tab list."
+    },
+    {
+     "kind": "Added",
+     "text": "The release zip leaves out backup-pre-v5/, so it holds a single SKILL.md."
+    }
+   ]
+  },
   {
    "version": "5.5",
    "title": "",
