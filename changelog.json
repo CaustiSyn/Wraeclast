@@ -2,17 +2,81 @@
  "mark": "wa-changelog",
  "generated": "2026-11-28",
  "repo": "real-caustic/wraeclast",
- "head": "d4b0f5d36b36b5cb27a7e38636ed943cd4210a4c",
+ "head": "0c40bd6a3892244277da2953e785d1ff78895cad",
  "releases": [
   {
-   "type": "push",
-   "pr": 0,
-   "sha": "d4b0f5d36b36b5cb27a7e38636ed943cd4210a4c",
+   "type": "pr",
+   "pr": 16,
+   "sha": "0c40bd6a3892244277da2953e785d1ff78895cad",
+   "date": "2026-11-28",
+   "title": "Add class emblems, attribute-coloured banners and a Tips & Tricks tab",
+   "branch": "feature/class-portraits-tips",
+   "kind": "Added",
+   "merged_by": "Sylvain Duval (Syncrosys)",
+   "source": "claude",
+   "toolkit": "5.5",
+   "commits": [
+    {
+     "sha": "32e52b3443783e3dec10d01481cbbfca4c338454",
+     "date": "2026-11-28",
+     "title": "Add class emblems, attribute-coloured banners and a Tips & Tricks tab (toolkit v5.5)",
+     "body": "Every guide header now shows an original class emblem (vector art, no game art) right of the title and blurb, and the banner fades from the class's attribute colours: Strength red, Dexterity green, Intelligence blue, Scion prismatic, mapped per game. Every guide gets a Tips & Tricks tab for its own game: a section for the build's class and Ascendancy, UI and controls, inventory and vendors, early-game loot, campaign tips and a collapsible Items section. The per-guide Changelog tab from PR 15 stays on every guide.",
+     "kind": "Added",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_01Wrr8RNAYG5natQp6f3Fba5",
+     "toolkit": "5.5",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-tornado-shot-reliquarian-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 23
+  },
+  {
+   "type": "pr",
+   "pr": 15,
+   "sha": "9bbea0b1e5157de98a59e7c7e693767cf79acdfe",
    "date": "2026-11-28",
    "title": "Add a Changelog tab to every guide (toolkit v5.4)",
-   "branch": "",
+   "branch": "feature/guide-changelog-tab",
    "kind": "Added",
-   "merged_by": "Claude Code",
+   "merged_by": "Sylvain Duval (Syncrosys)",
    "source": "claude",
    "toolkit": "5.4",
    "commits": [
