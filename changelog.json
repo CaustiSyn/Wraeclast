@@ -2,8 +2,60 @@
  "mark": "wa-changelog",
  "generated": "2026-11-30",
  "repo": "real-caustic/wraeclast",
- "head": "8120900ad186ffe8a4ad2e79200dfe22f0d3ba8a",
+ "head": "f14b9bd776bf4ea452b6394ca34d7098385dafbb",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 19,
+   "sha": "f14b9bd776bf4ea452b6394ca34d7098385dafbb",
+   "date": "2026-11-30",
+   "title": "Varashta weapon base fix, resistance check strings and PoE 2 filter changes (toolkit v5.7)",
+   "branch": "feature/v5-resistance-filter-weapon-bases",
+   "kind": "Added",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "5.7",
+   "commits": [
+    {
+     "sha": "91984620ac861bbb1d7856604e1ff0c5344defe9",
+     "date": "2026-11-30",
+     "title": "Varashta weapon base fix, resistance check strings and PoE 2 filter changes (toolkit v5.7)",
+     "body": "Varashta: a chaos build must not use a Voltaic, Ashen or Gelid Staff (their tags block chaos spell mods, so Increased Chaos Damage and plus-levels to chaos spell skills cannot roll). The weapon slots now name a Spriggan Staff or better, with the earlier levels explained. Stormweaver: names the Voltaic Staff explicitly (it blocks the other elements' spell mods, leaving lightning and generic rolls).\n\nVendor search tab, both PoE 2 guides: new \"Resistance check for your gear\" section per gear stage, with an any-resistance-and-life string and strings needing two different resistance types. A phase string only says \"has one of these rolls\", so resistances did not stand out.\n\nLoot filter, both PoE 2 guides: normal and magic gear of unused weapon classes is hidden at every level (rares stay, small); currency is larger with a sound on every tier; quest items have the largest text, their own sound, a beam and the largest map icon.\n\nRebuilt with toolkit v5.7 on top of v5.6 (Credits, navigation, Tips & Tricks and the Changelog view are kept). Regression suite: all fixtures pass, including new checks for the gear strings and the filter rules. Not loaded in the game.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
+     "toolkit": "5.7",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-stormweaver-arc-levelling.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-varashta-djinn-levelling.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 26
+  },
   {
    "type": "pr",
    "pr": 18,
@@ -1310,6 +1362,24 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "5.8",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "PoE 2 passive route levels: `tree_ref2.level_for_points` counted a smooth guess of quest points (one extra point every two levels from level 8, up to 24), so the route ran ahead of the points a player has: at level 10 it said 10 and a player had 9, at level 13 it said 14 and the player had 12, and the gap kept growing. The Path of Building 2 data lists the quest rewards as 12 quests of \"+2 Weapon Set Passive Skill Points\" (the first two in Act 1 at area levels 10 and 12, the next in Act 2 at 25), not as general points. The route now counts only the points from levels (one per level above 1), so a guide never tells a player to spend a point they do not have. Unverified in game: whether weapon set points can be spent on a route with no weapon-set nodes."
+    },
+    {
+     "kind": "Added",
+     "text": "regress.py `tree2`: fails a route step labelled earlier than level n + 1 for point n, and a route of more than 99 points."
+    },
+    {
+     "kind": "Added",
+     "text": "SKILL.md: standing rule for PoE 2 passive points by level; the Varashta and Stormweaver fixtures carry the corrected route."
+    }
+   ]
+  },
   {
    "version": "5.7",
    "title": "",
