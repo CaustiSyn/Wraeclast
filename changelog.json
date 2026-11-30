@@ -2,8 +2,52 @@
  "mark": "wa-changelog",
  "generated": "2026-11-30",
  "repo": "real-caustic/wraeclast",
- "head": "f14b9bd776bf4ea452b6394ca34d7098385dafbb",
+ "head": "38ca4776eec67b82101bdedc349a39c5b253b85d",
  "releases": [
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "38ca4776eec67b82101bdedc349a39c5b253b85d",
+   "date": "2026-11-30",
+   "title": "Passive tree route levels no longer run ahead of real points (toolkit v5.8)",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "5.8",
+   "commits": [
+    {
+     "sha": "38ca4776eec67b82101bdedc349a39c5b253b85d",
+     "date": "2026-11-30",
+     "title": "Passive tree route levels no longer run ahead of real points (toolkit v5.8)",
+     "body": "PoE 2 guides labelled each passive step with a level that assumed quest rewards added spendable points. The quest rewards in PoB2 data are weapon set points, so the route drifted ahead of the real count from about level 13. The route now counts one point per level (level = points + 1), so level 13 shows 12 points. Rebuilt both PoE 2 guides; the regression suite now fails a step labelled earlier than its point count allows, or a route over 99 points.\n\nVarashta level 1 gear line corrected (Voltaic, Ashen and Gelid staves cannot roll chaos mods; Spriggan Staff or later from level 11).\n\nNot verified in game: whether weapon set points can be spent on a route with no weapon set nodes.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
+     "toolkit": "5.8",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 27
+  },
   {
    "type": "pr",
    "pr": 19,
@@ -1368,7 +1412,11 @@
    "items": [
     {
      "kind": "Added",
-     "text": "PoE 2 passive route levels: `tree_ref2.level_for_points` counted a smooth guess of quest points (one extra point every two levels from level 8, up to 24), so the route ran ahead of the points a player has: at level 10 it said 10 and a player had 9, at level 13 it said 14 and the player had 12, and the gap kept growing. The Path of Building 2 data lists the quest rewards as 12 quests of \"+2 Weapon Set Passive Skill Points\" (the first two in Act 1 at area levels 10 and 12, the next in Act 2 at 25), not as general points. The route now counts only the points from levels (one per level above 1), so a guide never tells a player to spend a point they do not have. Unverified in game: whether weapon set points can be spent on a route with no weapon-set nodes."
+     "text": "Quest passive points follow the leveling table: `level_for_points(c, quests)` and `points_at(level, quests)` add +2 points from the level of each side quest the guide recommends (`build.tree.quest_points`). The Stormweaver guide recommends six (Hunting Grounds 10, Ogham Farmlands 12, Keth 25, Deshar 28, Jungle Ruins 34, Aggorat 44), so its route is now ahead of the plain one-point-per-level count only by those points (Secrets of the Orb at level 14 by shortest path, route point 36 at level 29). regress.py `tree2` fails a counted quest with no matching leveling step, and a leveling step that sends the player to a passive-point quest the tree does not count. Varashta recommends none and is unchanged."
+    },
+    {
+     "kind": "Added",
+     "text": "PoE 2 passive route levels: `tree_ref2.level_for_points` counted a smooth guess of quest points (one extra point every two levels from level 8, up to 24), so the route ran ahead of the points a player has: at level 10 it said 10 and a player had 9, at level 13 it said 14 and the player had 12, and the gap kept growing. The Path of Building 2 data lists the quest rewards as 12 quests of \"+2 Weapon Set Passive Skill Points\" (the first two in Act 1 at area levels 10 and 12, the next in Act 2 at 25), not as general points. The route counts the points from levels (one per level above 1) plus only the quests the guide recommends, so a guide never tells a player to spend a point they do not have. Unverified in game: whether weapon set points can be spent on a route with no weapon-set nodes."
     },
     {
      "kind": "Added",
