@@ -1,9 +1,73 @@
 {
  "mark": "wa-changelog",
- "generated": "2026-11-28",
+ "generated": "2026-11-30",
  "repo": "real-caustic/wraeclast",
- "head": "1a81e2c46087fc8c331d2301c3a4dea566f6e9e2",
+ "head": "8120900ad186ffe8a4ad2e79200dfe22f0d3ba8a",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 18,
+   "sha": "8120900ad186ffe8a4ad2e79200dfe22f0d3ba8a",
+   "date": "2026-11-28",
+   "title": "Remove the Changelog tab from inside guides",
+   "branch": "feature/remove-guide-changelog-tab",
+   "kind": "Removed",
+   "merged_by": "Sylvain Duval (Syncrosys)",
+   "source": "claude",
+   "toolkit": "5.6",
+   "commits": [
+    {
+     "sha": "8f469741eeb6fd9835e7dda9187431e4269c937c",
+     "date": "2026-11-28",
+     "title": "Remove the Changelog tab from inside every guide (toolkit v5.6)",
+     "body": "The app's main page already shows the version history in its Changelog view, so the per-guide tab was a duplicate. build_app.py now strips it from every guide; guides end with Sources and Credits. changelog.json and sw.js are regenerated.",
+     "kind": "Removed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_01Wrr8RNAYG5natQp6f3Fba5",
+     "toolkit": "5.6",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-tornado-shot-reliquarian-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 25
+  },
   {
    "type": "pr",
    "pr": 17,
@@ -1246,6 +1310,32 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "5.7",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "Vendor search tab: `vendor_gear` gives every PoE 2 gear stage resistance-first strings: one \"any resistance and life\" string and strings that need two different resistance types on one item (one string per leading type so every pair is covered), shown as \"Resistance check for your gear\" and picked by the level slider. A phase string only says \"has one of these rolls\", so a resistance was no better than a life roll in it. Chaos resistance is refused before its first item level (16)."
+    },
+    {
+     "kind": "Added",
+     "text": "PoE 2 loot filter: normal and magic gear of classes the build does not use is hidden at every level (their rares stay, small, and are hidden in Waystone maps); armour, jewellery and belt classes always count as used. Currency is font size 40 or more with a sound on every tier and a beam or map icon on the higher ones. Quest items get the largest text, a bright background, their own sound, a green beam and the largest map icon."
+    },
+    {
+     "kind": "Added",
+     "text": "regress.py: `filter2` now also checks those filter rules (blocks are read from the filter text), and `vendor` checks the gear strings with sample items (an item with one resistance never matches a two-resistance string, an item with no life never matches the resistance-and-life string). Each rule was checked with a deliberately broken generator."
+    },
+    {
+     "kind": "Added",
+     "text": "SKILL.md: rules for resistance check strings, the PoE 2 filter and \"review and test before any output or merge\"."
+    },
+    {
+     "kind": "Added",
+     "text": "Fixtures sorceress and varashta carry `vendor_gear`."
+    }
+   ]
+  },
   {
    "version": "5.6",
    "title": "",

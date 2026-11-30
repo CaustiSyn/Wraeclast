@@ -157,46 +157,52 @@ Show # top currency
 Show # strong currency
 	Class == "Stackable Currency"
 	BaseType == "Exalted Orb" "Greater Exalted Orb" "Orb of Annulment" "Perfect Chaos Orb" "Greater Chaos Orb" "Perfect Regal Orb" "Greater Regal Orb" "Vaal Orb" "Orb of Extraction" "Fracturing Orb" "Gemcutter's Prism" "Architect's Orb"
-	SetFontSize 42
+	SetFontSize 45
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 255 150 0 255
-	PlayAlertSound 2 300
+	PlayAlertSound 6 300
 	PlayEffect Orange
-	MinimapIcon 0 Orange Circle
+	MinimapIcon 0 Orange Star
 Show # crafting currency
 	Class == "Stackable Currency"
 	BaseType == "Chaos Orb" "Regal Orb" "Orb of Alchemy" "Orb of Chance" "Artificer's Orb" "Perfect Orb of Augmentation" "Perfect Orb of Transmutation" "Greater Orb of Augmentation" "Greater Orb of Transmutation" "Perfect Jeweller's Orb" "Greater Jeweller's Orb"
-	SetFontSize 40
+	SetFontSize 45
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 255 255 120 255
-	PlayAlertSound 3 300
+	PlayAlertSound 2 300
 	PlayEffect Yellow
-	MinimapIcon 1 Yellow Circle
+	MinimapIcon 0 Yellow Circle
 Show # basic currency
 	Class == "Stackable Currency"
 	BaseType == "Orb of Augmentation" "Orb of Transmutation" "Lesser Jeweller's Orb" "Scroll of Wisdom" "Blacksmith's Whetstone" "Armourer's Scrap" "Glassblower's Bauble"
-	SetFontSize 36
+	SetFontSize 42
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 0 0 0 255
+	PlayAlertSound 3 300
+	PlayEffect White
+	MinimapIcon 1 White Circle
 Show # currency families (name part)
 	Class == "Stackable Currency"
 	BaseType "Essence of" "Catalyst" "Splinter" "Shard" "Liquid" "Infuser"
-	SetFontSize 36
+	SetFontSize 42
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 255 200 80 255
 	PlayAlertSound 3 300
-	MinimapIcon 2 Orange Circle
+	PlayEffect Orange
+	MinimapIcon 1 Orange Circle
 Show # any other currency, including new currency
 	Class == "Stackable Currency"
-	SetFontSize 34
+	SetFontSize 40
 	SetTextColor 255 255 255 255
 	SetBorderColor 200 200 200 255
 	SetBackgroundColor 40 40 40 255
-	PlayAlertSound 4 300
+	PlayAlertSound 3 300
+	PlayEffect White
+	MinimapIcon 2 White Circle
 Show # omens
 	Class == "Omen"
 	SetFontSize 38
@@ -212,15 +218,15 @@ Show # runes, soul cores, idols and other augments
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 170 130 80 255
-Show # quest items, keys and logbooks are never hidden
+Show # quest items, keys and logbooks: never hidden, own sound, green beam, largest map icon
 	Class == "Quest Items" "Instance Local Items" "Vault Keys" "Pinnacle Keys" "Expedition Logbook"
-	SetFontSize 40
-	SetTextColor 74 230 58 255
-	SetBorderColor 74 230 58 255
-	SetBackgroundColor 0 0 0 255
-	PlayAlertSound 5 300
+	SetFontSize 45
+	SetTextColor 0 0 0 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 74 230 58 255
+	PlayAlertSound 8 300
 	PlayEffect Green
-	MinimapIcon 0 Green Pentagon
+	MinimapIcon 0 Green Star
 Show # map fragments and tablets
 	Class == "Map Fragments" "Tablet"
 	SetFontSize 40
@@ -306,7 +312,7 @@ Show # build bases (rare, magic or white): the bases the guide names
 Show # top item level rares of the classes the build uses (item level 82+)
 	Rarity Rare
 	ItemLevel >= 82
-	Class == "Amulets" "Body Armours" "Boots" "Bucklers" "Foci" "Gloves" "Helmets" "Quivers" "Rings" "Sceptres" "Shields" "Staves"
+	Class == "Amulets" "Belts" "Body Armours" "Boots" "Bucklers" "Foci" "Gloves" "Helmets" "Quivers" "Rings" "Sceptres" "Shields" "Staves"
 	SetFontSize 42
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
@@ -316,7 +322,7 @@ Show # top item level rares of the classes the build uses (item level 82+)
 	MinimapIcon 1 Yellow Square
 Show # rares of the classes the build uses
 	Rarity Rare
-	Class == "Amulets" "Body Armours" "Boots" "Bucklers" "Foci" "Gloves" "Helmets" "Quivers" "Rings" "Sceptres" "Shields" "Staves"
+	Class == "Amulets" "Belts" "Body Armours" "Boots" "Bucklers" "Foci" "Gloves" "Helmets" "Quivers" "Rings" "Sceptres" "Shields" "Staves"
 	SetFontSize 36
 	SetTextColor 255 255 119 255
 	SetBorderColor 255 255 119 255
@@ -325,14 +331,18 @@ Hide # normal gear after area level 14 (the build's named bases were shown above
 	AreaLevel >= 15
 	Rarity Normal
 	Class == "Amulets" "Belts" "Body Armours" "Boots" "Bows" "Bucklers" "Crossbows" "Foci" "Gloves" "Helmets" "One Hand Maces" "Quarterstaves" "Quivers" "Rings" "Sceptres" "Shields" "Spears" "Staves" "Talismans" "Two Hand Maces" "Wands"
-Hide # magic gear of classes the build does not use, after area level 29
-	AreaLevel >= 30
-	Rarity Magic
-	Class == "Belts" "Bows" "Crossbows" "One Hand Maces" "Quarterstaves" "Spears" "Talismans" "Two Hand Maces" "Wands"
+Hide # normal and magic gear of classes the build does not use: at every level
+	Rarity Normal Magic
+	Class == "Bows" "Crossbows" "One Hand Maces" "Quarterstaves" "Spears" "Talismans" "Two Hand Maces" "Wands"
 Hide # rare gear of classes the build does not use, in Waystone maps
 	AreaLevel >= 65
 	Rarity Rare
-	Class == "Belts" "Bows" "Crossbows" "One Hand Maces" "Quarterstaves" "Spears" "Talismans" "Two Hand Maces" "Wands"
+	Class == "Bows" "Crossbows" "One Hand Maces" "Quarterstaves" "Spears" "Talismans" "Two Hand Maces" "Wands"
+Show # rare gear of classes the build does not use: shown small, nothing else of those classes is shown
+	Rarity Rare
+	Class == "Bows" "Crossbows" "One Hand Maces" "Quarterstaves" "Spears" "Talismans" "Two Hand Maces" "Wands"
+	SetFontSize 28
+	SetTextColor 170 170 170 255
 Hide # magic gear in Waystone maps
 	AreaLevel >= 65
 	Rarity Magic
