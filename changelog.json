@@ -2,17 +2,17 @@
  "mark": "wa-changelog",
  "generated": "2026-11-30",
  "repo": "real-caustic/wraeclast",
- "head": "38ca4776eec67b82101bdedc349a39c5b253b85d",
+ "head": "0c55ff02748780d1e80b01532e886d73330b748b",
  "releases": [
   {
-   "type": "push",
-   "pr": 0,
-   "sha": "38ca4776eec67b82101bdedc349a39c5b253b85d",
+   "type": "pr",
+   "pr": 20,
+   "sha": "0c55ff02748780d1e80b01532e886d73330b748b",
    "date": "2026-11-30",
    "title": "Passive tree route levels no longer run ahead of real points (toolkit v5.8)",
-   "branch": "",
-   "kind": "Changed",
-   "merged_by": "Claude Code",
+   "branch": "fix/passive-route-levels",
+   "kind": "Fixed",
+   "merged_by": "Kevin Webb (RealCaustic)",
    "source": "claude",
    "toolkit": "5.8",
    "commits": [
@@ -38,6 +38,31 @@
       [
        "changed",
        "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    },
+    {
+     "sha": "115d569f480d619bad25cc3297136d10321e40f1",
+     "date": "2026-11-30",
+     "title": "Passive tree counts the side quests the leveling table recommends (toolkit v5.8)",
+     "body": "The Stormweaver leveling table tells the player to do six +2 passive point quests (Hunting Grounds 10, Ogham Farmlands 12, Keth 25, Deshar 28, Jungle Ruins 34, Aggorat 44) but the tree route counted none of them. The quests now come from one list, build.tree.quest_points, that writes the leveling detour lines and sets the route levels (level_for_points(c, quests)), so the two tabs cannot disagree. Secrets of the Orb is reachable at level 14 by shortest path; the route takes it at level 29.\n\nregress.py tree2 fails a counted quest with no leveling step at that level, a leveling step that sends the player to a passive-point quest the tree does not count, and a step labelled earlier than its point count allows.\n\nVarashta recommends no such quests and is unchanged. Still unverified in game: whether weapon set points can be spent on a route with no weapon-set nodes.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
+     "toolkit": "5.8",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
       ],
       [
        "changed",
@@ -1410,6 +1435,10 @@
    "version": "5.8",
    "title": "",
    "items": [
+    {
+     "kind": "Added",
+     "text": "Confirmed in play (30 Nov 2026): the quest passive points are spendable on a route with no weapon-set nodes (level 13, Hunting Grounds and Ogham Farmlands done, 16 points). The \"unverified\" caveat is removed from the Stormweaver guide, `tree_ref2` and SKILL.md; route levels are unchanged."
+    },
     {
      "kind": "Added",
      "text": "Quest passive points follow the leveling table: `level_for_points(c, quests)` and `points_at(level, quests)` add +2 points from the level of each side quest the guide recommends (`build.tree.quest_points`). The Stormweaver guide recommends six (Hunting Grounds 10, Ogham Farmlands 12, Keth 25, Deshar 28, Jungle Ruins 34, Aggorat 44), so its route is now ahead of the plain one-point-per-level count only by those points (Secrets of the Orb at level 14 by shortest path, route point 36 at level 29). regress.py `tree2` fails a counted quest with no matching leveling step, and a leveling step that sends the player to a passive-point quest the tree does not count. Varashta recommends none and is unchanged."
