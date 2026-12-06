@@ -2,8 +2,52 @@
  "mark": "wa-changelog",
  "generated": "2026-12-06",
  "repo": "real-caustic/wraeclast",
- "head": "9980757a605370528b454da6e35d4d063d3c7f3f",
+ "head": "e1727f816e052a87bd09a65bc67ba777f9f18c95",
  "releases": [
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "e1727f816e052a87bd09a65bc67ba777f9f18c95",
+   "date": "2026-12-06",
+   "title": "PoE 2 guides: campaign power-ups in Leveling and a search builder in the Vendor tab (toolkit v5.13)",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "5.13",
+   "commits": [
+    {
+     "sha": "e1727f816e052a87bd09a65bc67ba777f9f18c95",
+     "date": "2026-12-06",
+     "title": "PoE 2 guides: campaign power-ups in Leveling and a search builder in the Vendor tab (toolkit v5.13)",
+     "body": "Power-ups: 29 permanent rewards with a count on zone chips, an act line and Done buttons in the zone card. Vendor search: a builder with presets that follow the level, toggle chips, own terms, terms to leave out and a live 250 count.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
+     "toolkit": "5.13",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 34
+  },
   {
    "type": "push",
    "pr": 0,

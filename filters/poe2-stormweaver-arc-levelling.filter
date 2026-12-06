@@ -129,7 +129,7 @@ Show # any other uncut gem
 # ---- BUILD GEMS (cut skill and support gems the build uses)
 Show # gems this build uses
 	Class == "Skill Gems" "Support Gems"
-	BaseType == "Spark" "Frost Bomb" "Orb of Storms" "Overabundance I" "Unleash" "Arc" "Zenith I" "Rapid Casting I" "Considered Casting" "Mana Remnants" "Blasphemy" "Elemental Weakness" "Siphon Elements" "Clarity I"
+	BaseType == "Spark" "Unleash" "Rapid Casting I" "Controlled Destruction" "Frost Bomb" "Spell Cascade" "Overabundance I" "Orb of Storms" "Arc" "Zenith I" "Considered Casting" "Mana Remnants" "Blasphemy" "Elemental Weakness" "Siphon Elements" "Clarity I"
 	SetFontSize 45
 	SetTextColor 0 0 0 255
 	SetBorderColor 255 255 255 255
