@@ -2,8 +2,52 @@
  "mark": "wa-changelog",
  "generated": "2026-12-06",
  "repo": "real-caustic/wraeclast",
- "head": "03bfb88839627c71aec5f99f5d24445bbc442249",
+ "head": "9980757a605370528b454da6e35d4d063d3c7f3f",
  "releases": [
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "9980757a605370528b454da6e35d4d063d3c7f3f",
+   "date": "2026-12-06",
+   "title": "PoE 2 guides: zone planner in the Leveling tab with gem tooltips (toolkit v5.12)",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "5.12",
+   "commits": [
+    {
+     "sha": "9980757a605370528b454da6e35d4d063d3c7f3f",
+     "date": "2026-12-06",
+     "title": "PoE 2 guides: zone planner in the Leveling tab with gem tooltips (toolkit v5.12)",
+     "body": "Option E from the design review: act buttons, zone chips with XP at your level and Great EXP labels, a planner card with a bar for each character level, and a Do now strip. The XP planner tab now opens Leveling.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
+     "toolkit": "5.12",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 33
+  },
   {
    "type": "push",
    "pr": 0,
@@ -1651,6 +1695,24 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "5.13",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "PoE 2 Leveling tab gets campaign power-ups (`scripts/poe2_powerups.json`, 29 permanent rewards, 24 skill points and 100 Spirit in total, from the Mobalytics 0.5 campaign checklist, not yet checked in game): a power-up count on each zone chip, an act line that sums what the act gives and how many you have collected, a power-up list with a Done button in the zone card (saved in this browser), and a list of power-ups in zones that have no chip (The Khari Crossing, Kingsmarch). A zone with a power-up but no recommended level (eleven of them) gets a chip that uses its area level and says \"Area\"."
+    },
+    {
+     "kind": "Added",
+     "text": "The Vendor search tab is now a search builder (`scripts/wa_vendor.py`, replaces the old list of string boxes): a preset menu (phase bands that follow the level bar, resistance checks, single searches), toggle chips for every poe2.re option, an any/all switch, your own terms, terms to leave out (`\"!term\"`, not tried in game), a live 250 count with a warning, and Copy. A Relics mode is shown as a disabled placeholder until its short fragments are tested in game. The generator, the item level bands and the checks are unchanged; `vendor-data` also carries the option catalogue and the presets."
+    },
+    {
+     "kind": "Added",
+     "text": "`tests/browser_vendor.py` (40 checks, every preset loads to its recorded string) and more power-up checks in `tests/browser_zones.py` (49 checks). regress.py `vendor` also checks the catalogue and that every preset the builder rebuilds equals the generator's string; `xp` checks the power-up data."
+    }
+   ]
+  },
   {
    "version": "5.12",
    "title": "",
