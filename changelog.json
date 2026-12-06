@@ -2,8 +2,60 @@
  "mark": "wa-changelog",
  "generated": "2026-12-06",
  "repo": "real-caustic/wraeclast",
- "head": "015b455eaba201ae1422fd10e94f98d6cca32b02",
+ "head": "1c50e6f68a8fec69e8c2a1cabdf61149a276a32d",
  "releases": [
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "1c50e6f68a8fec69e8c2a1cabdf61149a276a32d",
+   "date": "2026-12-06",
+   "title": "PoE 2 loot filter: build gear bases in six rarity and quality tiers (toolkit v5.11)",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "5.11",
+   "commits": [
+    {
+     "sha": "1c50e6f68a8fec69e8c2a1cabdf61149a276a32d",
+     "date": "2026-12-06",
+     "title": "PoE 2 loot filter: build gear bases in six rarity and quality tiers (toolkit v5.11)",
+     "body": "A rare superior Voltaic Staff is now louder and brighter than a plain white one. Tiers, loudest first: rare with quality, rare, magic with quality, magic, white with quality, white (font 45 down to 32; sound and beam only on the top four). Uses Quality >= 1, not yet tried in the game. Equipment tab shows one line per tier for the selected slot. Rebuilt Stormweaver and Varashta guides and filters.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
+     "toolkit": "5.11",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-stormweaver-arc-levelling.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-varashta-djinn-levelling.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 31
+  },
   {
    "type": "push",
    "pr": 0,
