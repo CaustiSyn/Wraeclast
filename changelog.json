@@ -1,9 +1,317 @@
 {
  "mark": "wa-changelog",
- "generated": "2026-11-30",
+ "generated": "2026-12-06",
  "repo": "real-caustic/wraeclast",
- "head": "0c55ff02748780d1e80b01532e886d73330b748b",
+ "head": "e1727f816e052a87bd09a65bc67ba777f9f18c95",
  "releases": [
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "e1727f816e052a87bd09a65bc67ba777f9f18c95",
+   "date": "2026-12-06",
+   "title": "PoE 2 guides: campaign power-ups in Leveling and a search builder in the Vendor tab (toolkit v5.13)",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "5.13",
+   "commits": [
+    {
+     "sha": "e1727f816e052a87bd09a65bc67ba777f9f18c95",
+     "date": "2026-12-06",
+     "title": "PoE 2 guides: campaign power-ups in Leveling and a search builder in the Vendor tab (toolkit v5.13)",
+     "body": "Power-ups: 29 permanent rewards with a count on zone chips, an act line and Done buttons in the zone card. Vendor search: a builder with presets that follow the level, toggle chips, own terms, terms to leave out and a live 250 count.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
+     "toolkit": "5.13",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 34
+  },
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "9980757a605370528b454da6e35d4d063d3c7f3f",
+   "date": "2026-12-06",
+   "title": "PoE 2 guides: zone planner in the Leveling tab with gem tooltips (toolkit v5.12)",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "5.12",
+   "commits": [
+    {
+     "sha": "9980757a605370528b454da6e35d4d063d3c7f3f",
+     "date": "2026-12-06",
+     "title": "PoE 2 guides: zone planner in the Leveling tab with gem tooltips (toolkit v5.12)",
+     "body": "Option E from the design review: act buttons, zone chips with XP at your level and Great EXP labels, a planner card with a bar for each character level, and a Do now strip. The XP planner tab now opens Leveling.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
+     "toolkit": "5.12",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 33
+  },
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "03bfb88839627c71aec5f99f5d24445bbc442249",
+   "date": "2026-12-06",
+   "title": "Stormweaver: jewellery stats to look for on rings and amulets",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "03bfb88839627c71aec5f99f5d24445bbc442249",
+     "date": "2026-12-06",
+     "title": "Stormweaver: jewellery stats to look for on rings and amulets",
+     "body": "Rings: resistances and increased Lightning Damage (not Added Lightning Damage to Attacks, which only adds to attacks). Amulets: Spirit, increased Spell Damage, plus-levels to all Spell Skills and resistances. The normal amulet pool has no all-skills or lightning-only level mod (0.5.5f table). Rings and amulet now also listed for the Early Maps stage. Tier item levels and sources added.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 32
+  },
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "1c50e6f68a8fec69e8c2a1cabdf61149a276a32d",
+   "date": "2026-12-06",
+   "title": "PoE 2 loot filter: build gear bases in six rarity and quality tiers (toolkit v5.11)",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "5.11",
+   "commits": [
+    {
+     "sha": "1c50e6f68a8fec69e8c2a1cabdf61149a276a32d",
+     "date": "2026-12-06",
+     "title": "PoE 2 loot filter: build gear bases in six rarity and quality tiers (toolkit v5.11)",
+     "body": "A rare superior Voltaic Staff is now louder and brighter than a plain white one. Tiers, loudest first: rare with quality, rare, magic with quality, magic, white with quality, white (font 45 down to 32; sound and beam only on the top four). Uses Quality >= 1, not yet tried in the game. Equipment tab shows one line per tier for the selected slot. Rebuilt Stormweaver and Varashta guides and filters.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
+     "toolkit": "5.11",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-stormweaver-arc-levelling.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-varashta-djinn-levelling.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 31
+  },
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "015b455eaba201ae1422fd10e94f98d6cca32b02",
+   "date": "2026-12-06",
+   "title": "PoE 2 guides: grouped tab bar and Equipment tab (toolkit v5.10)",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "5.10",
+   "commits": [
+    {
+     "sha": "015b455eaba201ae1422fd10e94f98d6cca32b02",
+     "date": "2026-12-06",
+     "title": "PoE 2 guides: grouped tab bar and Equipment tab (toolkit v5.10)",
+     "body": "13 tabs become 7. Equipment merges Gems, Gear and Loot filter: stage buttons, paper doll, slot detail (prefixes, suffixes, best in slot by stage, the filter rule for that base), skills at that stage, and a filter bar with download, copy and install steps. Play merges Layers, Playstyle and Tips; About merges Sources and Credits; the XP planner is a section of Leveling. Old links such as #gear and #filter still work. Rebuilt Stormweaver and Varashta.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
+     "toolkit": "5.10",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 30
+  },
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "a535b28891330f34616a0ae0cc83de50dacf7bfa",
+   "date": "2026-12-06",
+   "title": "PoE 2 guides: zone-aware XP planner tab (toolkit v5.9)",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "5.9",
+   "commits": [
+    {
+     "sha": "a535b28891330f34616a0ae0cc83de50dacf7bfa",
+     "date": "2026-12-06",
+     "title": "PoE 2 guides: zone-aware XP planner tab (toolkit v5.9)",
+     "body": "Adds an \"XP planner\" tab to every PoE 2 guide: pick the zone you are in, see the experience multiplier at your level (poe2wiki formula), the full-XP window, the recommended level, what to do, and the next seven zones. Starts at the guide's level dial and remembers the zone. Rebuilt Stormweaver and Varashta guides, changelog and service worker cache.\n\nZone data from P4wny PoE2 Companion (MIT); guide levels credit GuyThatDies (permission not yet asked).",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
+     "toolkit": "5.9",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 29
+  },
+  {
+   "type": "pr",
+   "pr": 21,
+   "sha": "3a83a6cf45302e696fb6f9b80718b1f212f8c3e2",
+   "date": "2026-11-30",
+   "title": "Stormweaver: quest passive points confirmed in play",
+   "branch": "fix/quest-points-verified",
+   "kind": "Fixed",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "5.8",
+   "commits": [
+    {
+     "sha": "555081c950869c4d6915e403b0913617c461d180",
+     "date": "2026-11-30",
+     "title": "Stormweaver: quest passive points confirmed spendable in play (toolkit v5.8)",
+     "body": "A level 13 character with Hunting Grounds and Ogham Farmlands done had 16 passive points, matching the route. The unverified caveat about weapon set points is removed from the guide text; route levels are unchanged. Toolkit docstring, SKILL.md and CHANGELOG updated to match.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
+     "toolkit": "5.8",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 28
+  },
   {
    "type": "pr",
    "pr": 20,
@@ -1431,6 +1739,104 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "5.13",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "PoE 2 Leveling tab gets campaign power-ups (`scripts/poe2_powerups.json`, 29 permanent rewards, 24 skill points and 100 Spirit in total, from the Mobalytics 0.5 campaign checklist, not yet checked in game): a power-up count on each zone chip, an act line that sums what the act gives and how many you have collected, a power-up list with a Done button in the zone card (saved in this browser), and a list of power-ups in zones that have no chip (The Khari Crossing, Kingsmarch). A zone with a power-up but no recommended level (eleven of them) gets a chip that uses its area level and says \"Area\"."
+    },
+    {
+     "kind": "Added",
+     "text": "The Vendor search tab is now a search builder (`scripts/wa_vendor.py`, replaces the old list of string boxes): a preset menu (phase bands that follow the level bar, resistance checks, single searches), toggle chips for every poe2.re option, an any/all switch, your own terms, terms to leave out (`\"!term\"`, not tried in game), a live 250 count with a warning, and Copy. A Relics mode is shown as a disabled placeholder until its short fragments are tested in game. The generator, the item level bands and the checks are unchanged; `vendor-data` also carries the option catalogue and the presets."
+    },
+    {
+     "kind": "Added",
+     "text": "`tests/browser_vendor.py` (40 checks, every preset loads to its recorded string) and more power-up checks in `tests/browser_zones.py` (49 checks). regress.py `vendor` also checks the catalogue and that every preset the builder rebuilds equals the generator's string; `xp` checks the power-up data."
+    }
+   ]
+  },
+  {
+   "version": "5.12",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "PoE 2 Leveling tab is now the zone planner (`scripts/wa_zones.py`, runs after `wa_xp.py`): act buttons, a chip for each zone with a recommended level (guide level, your XP there, Great EXP as text), a planner card (guide level, area level, XP now, a bar for each character level 1 to 65, the full-XP window), then a \"Do now\" strip for the level on the bar. A button opens the full level-by-level table and campaign roadmap; the milestone checklist stays. The zone follows the level bar until a zone is picked."
+    },
+    {
+     "kind": "Added",
+     "text": "Every gem, skill, item and passive in the Do now strip goes through `fmt()`, so each gets the guide's tooltip card."
+    },
+    {
+     "kind": "Added",
+     "text": "The separate XP planner tab is folded in: `#xp` opens Leveling (`TAB_ALIAS` in `wa_tabs.py`); the Leveling group has no section row. `P.xp` stays in the file."
+    },
+    {
+     "kind": "Added",
+     "text": "`tests/browser_zones.py` replaces `tests/browser_xp.py` (32 checks, desktop and phone, including a tooltip on every reference in the Do now strip at all 20 level steps). regress.py `xp` also checks the planner is present once and its CSS sits in a style element."
+    }
+   ]
+  },
+  {
+   "version": "5.11",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "PoE 2 loot filter: the build's gear bases now come in six tiers by rarity and quality, loudest first: rare with quality (superior), rare, magic with quality, magic, white with quality, white. A rare superior Voltaic Staff gets font 45, a gold background, the loud sound and a yellow beam; a plain white one gets font 32 and nothing else. Uses the filter's `Quality >= 1` condition (not yet tried in the game)."
+    },
+    {
+     "kind": "Added",
+     "text": "Equipment tab: the slot's filter rule shows one line per tier (size, sound, beam)."
+    },
+    {
+     "kind": "Added",
+     "text": "regress.py `filter2`: the six tiers exist in that order, font size drops at every tier, a quieter tier never has a sound where a louder one has none, and the tiers sit above the generic rare rules."
+    }
+   ]
+  },
+  {
+   "version": "5.10",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "Tab bar cut from 13 tabs to 7 (`scripts/wa_tabs.py`, runs last in the pipeline): Equipment merges Gems, Gear and Loot filter; Play merges Layers, Playstyle and Tips & Tricks; About merges Sources and Credits; the XP planner is a section of Leveling. Old links such as #gear, #filter and #tips still work."
+    },
+    {
+     "kind": "Added",
+     "text": "Equipment tab: stage buttons, paper doll, slot detail with prefixes, suffixes, best in slot by stage and the guide's own loot filter rule for that base, skills active at the stage with their supports, and a filter bar with download, copy, install steps and section counts."
+    },
+    {
+     "kind": "Added",
+     "text": "regress.py `tabs` (grouping, aliases, CSS placement) and `browser` (Playwright tests `tests/browser_equipment.py` and `tests/browser_xp.py`, desktop and phone width, WARN when Playwright is missing)."
+    }
+   ]
+  },
+  {
+   "version": "5.9",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "PoE 2 guides get an \"XP planner\" tab (`scripts/wa_xp.py`, zone data `scripts/poe2_zones.json`): pick the zone you are in and see the XP multiplier at your level, the full-XP window, the recommended level, what to do, and the next seven zones. Starts at the guide's level dial, remembers the zone, follows the guide's light and dark themes, works offline."
+    },
+    {
+     "kind": "Added",
+     "text": "regress.py `xp`: the tab and zone data exist once, and the guide's `xpMult` equals the poe2wiki formula for all 10,000 level and area pairs (run in Node)."
+    },
+    {
+     "kind": "Added",
+     "text": "Credits notice, THIRD_PARTY.md and the app's legal card name P4wny PoE2 Companion, ExileXP, GuyThatDies and poe2wiki.net."
+    },
+    {
+     "kind": "Added",
+     "text": "SKILL.md: rule for the XP planner tab."
+    }
+   ]
+  },
   {
    "version": "5.8",
    "title": "",
