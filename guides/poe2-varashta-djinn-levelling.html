@@ -150,6 +150,31 @@ th{font-weight:500;color:var(--dim);font-size:.76rem;text-transform:uppercase;le
 footer{border-top:1px solid var(--line);padding-block:14px;color:var(--dim);font-size:.85rem}
 @media (prefers-reduced-motion:no-preference){.prog i,.node .shape,.edge{transition:all .2s}}
 </style>
+<style>/* wa-tabs */
+.wa-sub{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.wa-sub a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--fg);text-decoration:none}
+.wa-sub a[aria-current=page]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.wa-sub a:focus-visible,.eq-skills button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eq-extra{margin-top:12px}
+.eq-extra .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.eq-extra .chip{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);min-width:140px}
+.eq-extra .chip.on{border-color:var(--accent)}
+.eq-extra .chip .s{display:block;font-size:12px;color:var(--dim)}
+.eq-extra .chip.none{opacity:.6}
+pre.eq-rule{margin:6px 0 0;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;color:var(--dim);white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto;max-width:100%;box-sizing:border-box}
+.eq-skills{margin-top:18px}
+.eq-skills .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.eq-skills button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font:inherit;cursor:pointer}
+.eq-skills button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:700}
+.eqf{margin-top:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 14px}
+.eqf .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.eqf .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.eqf .secs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.eqf .secs span{padding:4px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+details.eq-more summary::before{content:"+";display:inline-block;width:20px;color:var(--accent);font-weight:700}
+details.eq-more[open] summary::before{content:"-"}
+@media print{.wa-sub{display:none}}
+</style>
 <style id="wa-xp">
 .xp-card{display:flex;flex-direction:column;gap:12px}
 .xp-pick{display:flex;gap:8px;align-items:stretch}
@@ -1154,14 +1179,111 @@ document.addEventListener("change",function(e){if(e.target&&e.target.id==="xp-zo
 var xlr=document.getElementById("lv-range");if(xlr)xlr.addEventListener("input",function(){XP_ST.lv=null;XP_ST.zi=null;if(location.hash==="#xp")render();});
 
 /* wa-credits */P.credits=function(){return "<h2>Credits</h2><section class=\"box\"><h3>Created by</h3><ul style=\"margin:0;padding-left:20px\"><li><b>Sylvain Duval</b> &middot; <a href=\"mailto:syncrosys@gmail.com\">syncrosys@gmail.com</a></li><li><b>Kevin Webb</b> &middot; <a href=\"mailto:kevinpwebb@gmail.com\">kevinpwebb@gmail.com</a></li></ul></section><section class=\"box\"><h3>Copyright and legal</h3><p>Copyright &copy; 2026 Sylvain Duval and Kevin Webb. All rights reserved.</p><p>WraeclastArchitect is the original work of Sylvain Duval and Kevin Webb. That work includes the skill instructions, source code and scripts, the guide and app templates, page design and layout, original icons and illustrations, loot filter rules, written build guides and guide text, and documentation. It is protected by copyright law. No part of it may be copied, reproduced, modified, distributed, published, sold or used to make derivative works without the prior written permission of both creators, except that a player may use a guide or loot filter for personal, non-commercial play.</p><p>Path of Exile and Path of Exile 2, and their names, items, skills, artwork and game data, belong to Grinding Gear Games. WraeclastArchitect is an unofficial fan-made tool. It is not affiliated with or endorsed by Grinding Gear Games, and no ownership of Grinding Gear Games material is claimed. Game names and data appear only to identify the content a guide describes.</p><p>Third-party data keeps its own licence: passive tree and item data from Path of Building Community (MIT) and Grinding Gear Games' skill tree export, and item class names from NeverSink's loot filter (MIT). PoE 2 zone area levels in the XP planner are adapted from P4wny PoE2 Companion (MIT, P4wnyhof), whose route data is adapted from ExileXP (MIT, andreins); recommended zone levels come from the Campaign EXP guide by GuyThatDies on Mobalytics, and the experience penalty formula from poe2wiki.net.</p><p>To ask for permission, contact either creator at the addresses above.</p></section>";};
+/* wa-tabs */
+var NAVDEF=[["overview",["overview"]],["leveling",["leveling","xp"]],["tree",["tree"]],["equipment",["equipment"]],["play",["layers","playstyle","tips"]],["vendor",["vendor"]],["about",["sources","credits"]]];
+var NAVLBL={overview:"Overview",leveling:"Leveling",tree:"Passive Tree",equipment:"Equipment",play:"Play",vendor:"Vendor search",about:"About"};
+var TAB_ALIAS={gems:"equipment",gear:"equipment",filter:"equipment"};
+function tabLabel(id){var r=TABS.filter(function(x){return x[0]===id;})[0];return r?r[1]:id;}
+function navGroups(){
+  var used={},gs=NAVDEF.map(function(g){var m=g[1].filter(function(id){return P[id]&&(id==="equipment"||TABS.some(function(x){return x[0]===id;}));});m.forEach(function(id){used[id]=1;});return{id:g[0],members:m};}).filter(function(g){return g.members.length;});
+  TABS.forEach(function(x){if(!used[x[0]]&&!TAB_ALIAS[x[0]]&&P[x[0]])gs.push({id:x[0],members:[x[0]]});});
+  return gs;
+}
+function groupOf(t){var gs=navGroups();for(var i=0;i<gs.length;i++)if(gs[i].members.indexOf(t)>=0)return gs[i];return null;}
+function eqRule(base){
+  if(!base)return null;
+  var ls=lfText().split("\n"),i=0;
+  while(i<ls.length){
+    if(!/^(Show|Hide)\b/.test(ls[i])){i++;continue;}
+    var j=i+1;while(j<ls.length&&/^\s+\S/.test(ls[j]))j++;
+    var blk=ls.slice(i,j),hit=blk.some(function(l){return/^\s*BaseType\b/.test(l)&&l.indexOf('"'+base+'"')>=0;});
+    if(hit)return blk.slice(0,10).map(function(l){
+      var q=l.match(/"[^"]+"/g);
+      if(/^\s*BaseType\b/.test(l)&&q&&q.length>3)return l.match(/^\s*BaseType\s*(==)?/)[0].replace(/\s+$/,"")+' "'+base+'" and '+(q.length-1)+" more bases";
+      return l.replace(/\s+$/,"");}).join("\n");
+    i=j;
+  }
+  return null;
+}
+function eqSections(){
+  var out=[],cur=null;
+  lfText().split("\n").forEach(function(l){
+    var m=/^#\s*(?:-{3,}|\d+\.)\s*([A-Za-z][^(\n]*?)\s*(\(|-{2,}|$)/.exec(l);
+    if(m){cur={n:m[1].toLowerCase().replace(/(^|\s)([a-z])/g,function(a,b,c){return b+c.toUpperCase();}),c:0};out.push(cur);}
+    else if(cur&&/^(Show|Hide)\b/.test(l))cur.c++;
+  });
+  return out;
+}
+function eqCount(){var n=0;lfText().split("\n").forEach(function(l){if(/^(Show|Hide)\b/.test(l))n++;});return n;}
+function eqSkills(cur,st){
+  var a=cur.from_level||1,i=st.indexOf(cur),b=i>=0&&st[i+1]?(st[i+1].from_level||1)-1:MAX;
+  return((B.gems||{}).setups||[]).filter(function(s){return(s.from_level||1)<=b&&(s.to_level||MAX)>=a;});
+}
+P.equipment=function(){
+  var G=B.gear||{},st=stages(),cur=(S.stage&&st.filter(function(s){return s.id===S.stage;})[0])||stageAt(S.level)||{slots:{}},h="<h2>Equipment</h2>";
+  h+='<p class="muted">Pick a stage, then tap a slot for its affixes, best in slot and loot filter rule. Skills and the loot filter are below.</p>';
+  var has2=cur.slots&&(cur.slots.weapon2||cur.slots.offhand2);
+  h+='<div class="tools"><span class="lbl">Stage</span>'+st.map(function(s){return'<button class="btn" data-stage="'+esc(s.id)+'" aria-pressed="'+(s===cur)+'">'+esc(s.name)+' <span class="muted">'+(s.from_level||1)+"+</span></button>";}).join("")+
+    (has2?'<span class="lbl">Weapon set</span><button class="btn" data-wset="1" aria-pressed="'+(S.wset===1)+'">I</button><button class="btn" data-wset="2" aria-pressed="'+(S.wset===2)+'">II</button>':"")+"</div>";
+  function get(k){if(S.wset===2&&has2&&(k==="weapon"||k==="offhand"))return cur.slots[k+"2"];return cur.slots[k];}
+  if(!S.slot||!get(S.slot))S.slot=(SLOTS.filter(function(s){return get(s[0]);})[0]||[null])[0];
+  h+='<div class="gearwrap"><div class="doll">'+SLOTS.map(function(s){var it=get(s[0]);
+    return'<button class="slot'+(it?" r-"+esc(it.rarity||"rare"):" empty")+'" style="grid-area:'+s[0]+'" data-slot="'+s[0]+'" aria-pressed="'+(S.slot===s[0])+'"'+(it?"":" disabled")+">"+ico(s[0])+'<span class="lbl">'+s[1]+'</span><span class="nm">'+esc(it?it.name:"Any")+"</span></button>";}).join("")+"</div>";
+  var it=S.slot&&get(S.slot);
+  if(it){
+    var lab=SLOTS.filter(function(s){return s[0]===S.slot;})[0][1];
+    h+='<div class="item"><header><div class="n r-'+esc(it.rarity||"rare")+'">'+esc(it.name)+'</div><div class="lbl">'+esc(it.base||lab)+"</div></header><div class=\"bd\">"+
+      '<div class="tools">'+(it.mandatory?'<span class="pill must">Build-enabling</span>':"")+(it.rarity==="unique"&&!it.mandatory?'<span class="pill">Optional unique</span>':"")+(it.url?link(it.url,"View item details"):"")+"</div>"+
+      (it.why?"<p>"+fmt(it.why)+"</p>":"")+
+      '<div class="aff">'+(it.prefixes&&it.prefixes.length?'<div><span class="lbl">Prefixes</span>'+list(it.prefixes)+"</div>":"")+(it.suffixes&&it.suffixes.length?'<div><span class="lbl">Suffixes</span>'+list(it.suffixes)+"</div>":"")+(it.mods&&it.mods.length?'<div><span class="lbl">Key modifiers</span>'+list(it.mods)+"</div>":"")+"</div>"+
+      (it.implicits&&it.implicits.length?'<div><span class="lbl">'+(isPoe2()?"Runes and socketables":"Eldritch Implicits")+"</span>"+list(it.implicits)+"</div>":"")+
+      (it.budget_alt?'<p><span class="lbl">Budget stand-in</span> '+fmt(it.budget_alt)+"</p>":"")+
+      '<div class="eq-extra"><span class="lbl">Best in slot by stage</span><div class="chips">'+st.map(function(s){var x=s.slots&&s.slots[S.slot];
+        return'<div class="chip'+(s===cur?" on":"")+(x?"":" none")+'"><span class="s">'+esc(s.name)+"</span>"+esc(x?x.name:"No change")+"</div>";}).join("")+"</div></div>"+
+      '<div class="eq-extra"><span class="lbl">Loot filter rule for this slot</span>'+(function(){var r=eqRule(it.base);return r?'<pre class="eq-rule">'+esc(r)+"</pre>":'<p class="muted" style="margin:6px 0 0">The guide names no base for this slot, so the filter shows every base of its class.</p>';})()+"</div>"+
+      "</div></div>";
+  }
+  h+="</div>";
+  var sk=eqSkills(cur,st);
+  if(sk.length){
+    var sel=sk.filter(function(s){return s.name===S.skill;})[0]||sk[0];
+    h+='<section class="eq-skills"><h3>Skills at this stage</h3><div class="row">'+sk.map(function(s){return'<button data-eq-skill="'+esc(s.name)+'" aria-pressed="'+(s===sel)+'">'+esc(s.name)+"</button>";}).join("")+"</div>"+
+      '<div class="setup"><div class="tools"><h3>'+esc(sel.name)+'</h3><span class="pill">Lv '+(sel.from_level||1)+"\u2013"+(sel.to_level||MAX)+"</span></div>"+
+      '<span class="lbl">'+esc([sel.role,sel.slot].filter(Boolean).join(" \u00b7 "))+"</span>"+
+      '<div class="sockets"><span class="sock main">'+esc(sel.skill)+"</span>"+(sel.supports||[]).map(function(x){return'<span class="link"></span><span class="sock sup" title="'+esc(x.note||"")+'">'+esc(x.name||x)+"</span>";}).join("")+"</div>"+
+      (sel.reservation?'<p><span class="lbl">'+(isPoe2()?"Spirit":"Reservation")+"</span> "+esc(sel.reservation)+"</p>":"")+(sel.note?'<p class="muted">'+fmt(sel.note)+"</p>":"")+"</div></section>";
+  }
+  var secs=eqSections();
+  h+='<section class="eqf" id="eq-filter"><div class="bar"><div><b>Loot filter</b> <span class="muted">'+eqCount()+" rules"+(secs.length?" in "+secs.length+" sections":"")+'</span></div><div class="acts">'+
+    '<a class="dl" href="#equipment" data-dl-filter="1">Download '+esc(lfName())+'.zip</a><button class="btn" data-copy-filter="1">Copy text</button>'+
+    '<button class="btn" data-eq-toggle="1" aria-pressed="'+(!!S.eqf)+'">'+(S.eqf?"Hide install and text":"Install and filter text")+'</button><span class="muted" id="lf-msg"></span></div></div>';
+  if(secs.length)h+='<div class="secs">'+secs.map(function(x){return"<span>"+esc(x.n)+' <span class="muted">'+x.c+"</span></span>";}).join("")+"</div>";
+  if(S.eqf){
+    h+='<ol style="margin:12px 0 0;padding-left:20px"><li>Download the zip above and unzip it (or copy the text into a new text file named <b>'+esc(lfName())+"</b>).</li><li>Put it in <b>Documents/My Games/"+(M.game==="poe2"?"Path of Exile 2":"Path of Exile")+"/</b>.</li><li>In game: Options, UI, Item Filter, then pick it. Use the refresh button after any edit.</li></ol>"+
+      '<textarea class="lf" readonly spellcheck="false" style="margin-top:12px">'+esc(lfText())+"</textarea>";
+  }
+  h+="</section>";
+  function named(a){return list((a||[]).map(function(f){return(f.name||f)+(f.note?": "+f.note:"");}));}
+  var extra=box("Upgrade order, best value first",(G.upgrade_order||[]).length?"<ol style=\"margin:0;padding-left:20px\">"+G.upgrade_order.map(function(x){return"<li>"+fmt(x)+"</li>";}).join("")+"</ol>":"")+box("Flasks",named(G.flasks))+box("Charms",named(G.charms));
+  if(extra)h+='<details class="eq-more" style="margin-top:18px"><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer">Upgrade order, flasks and charms</summary><div class="cols">'+extra+"</div></details>";
+  return h;
+};
+document.addEventListener("click",function(e){
+  var k=e.target.closest("[data-eq-skill],[data-eq-toggle]");if(!k)return;
+  if(k.hasAttribute("data-eq-skill"))S.skill=k.getAttribute("data-eq-skill");else S.eqf=!S.eqf;
+  render();
+});
+/* /wa-tabs */
 /* wa-classid */(function(){var st=document.createElement("style");st.textContent="body .hero{position:relative;background:linear-gradient(100deg, rgba(60,112,204,0.34) 0%, rgba(60,112,204,0.15300000000000002) 40%, transparent 85%),linear-gradient(180deg,var(--panel2),var(--bg))}body .hero::before{content:\"\";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,rgb(60,112,204),transparent)}:root[data-theme=light] body .hero{background:linear-gradient(100deg, rgba(60,112,204,0.2) 0%, rgba(60,112,204,0.09000000000000001) 40%, transparent 85%),linear-gradient(180deg,var(--panel2),var(--bg))}.wa-id{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}.wa-id-text{display:flex;flex-direction:column;gap:10px;min-width:0}.wa-portrait{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;width:156px}.wa-portrait svg{width:132px;height:132px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}.wa-portrait figcaption{font-family:var(--display);color:var(--head);text-align:center;line-height:1.15;font-size:.95rem}.wa-portrait figcaption small{display:block;font-family:var(--body);color:var(--dim);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}@media(max-width:640px){.wa-id{grid-template-columns:minmax(0,1fr) 84px;gap:10px;align-items:start}.wa-portrait{width:84px}.wa-portrait svg{width:76px;height:76px}.wa-portrait figcaption{font-size:.78rem}}.wa-chk{display:inline-block;border:1px solid var(--warn);color:var(--warn);font-size:.72rem;padding:0 6px;margin-left:4px;white-space:nowrap}.wa-tip-class{border-color:var(--accent)}.wa-items summary{cursor:pointer;list-style:none}.wa-items summary::-webkit-details-marker{display:none}.wa-items summary h3{display:inline}.wa-items summary::before{content:\"+ \";color:var(--accent)}.wa-items[open] summary::before{content:\"- \"}.wa-tip-class ul,.wa-items ul,section.box ul{margin:0;padding-left:20px}";document.head.appendChild(st);var h=document.getElementById("hero");if(!h||h.querySelector(".wa-id"))return;var h1=h.querySelector("h1");if(!h1)return;var g=document.createElement("div");g.className="wa-id";var t=document.createElement("div");t.className="wa-id-text";var lbl=h1.previousElementSibling&&h1.previousElementSibling.classList.contains("lbl")?h1.previousElementSibling:null;var p=h1.nextElementSibling&&h1.nextElementSibling.tagName==="P"?h1.nextElementSibling:null;h.insertBefore(g,lbl||h1);[lbl,h1,p].forEach(function(e){if(e)t.appendChild(e);});g.appendChild(t);g.insertAdjacentHTML("beforeend","<figure class=\"wa-portrait\" data-attrs=\"I\" title=\"Original emblem, not game art\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Sorceress Disciple of Varashta emblem\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"wa-em-g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"rgb(60,112,204)\"/><stop offset=\"100%\" stop-color=\"rgb(60,112,204)\"/></linearGradient><radialGradient id=\"wa-em-s\" cx=\"50%\" cy=\"35%\" r=\"65%\"><stop offset=\"0%\" stop-color=\"#fff\" stop-opacity=\".22\"/><stop offset=\"100%\" stop-color=\"#000\" stop-opacity=\".35\"/></radialGradient></defs><path d=\"M50 6 A44 44 0 1 1 49.9 6 Z\" fill=\"url(#wa-em-g)\" stroke=\"#e8d5a8\" stroke-width=\"2.5\"/><path d=\"M50 6 A44 44 0 1 1 49.9 6 Z\" fill=\"url(#wa-em-s)\"/><path d=\"M50 6 A44 44 0 1 1 49.9 6 Z\" fill=\"none\" stroke=\"#1a1206\" stroke-opacity=\".55\" stroke-width=\"1\" transform=\"translate(50 50) scale(.86) translate(-50 -50)\"/><path d=\"M30 58 H62 Q70 58 72 50 Q64 52 60 50 Q58 42 50 42 Q42 42 40 50 Z M50 42 Q46 34 52 28 Q56 34 50 42 M40 64 H60\" fill=\"none\" stroke=\"#f1dfb0\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg><figcaption>Disciple of Varashta<small>Sorceress &middot; Int</small></figcaption></figure>");})();
 P.tips=function(){return "<h2>Tips &amp; Tricks</h2><p class=\"muted\">Small habits that save time in Path of Exile 2. Only tips for this game are shown.</p><section class=\"box wa-tip-class\"><h3>For your class: Sorceress / Disciple of Varashta</h3><ul><li>The Sorceress is built for elemental spells with staves and wands; Intelligence nodes are closest.</li><li>Intelligence adds maximum Mana and lets you wear energy shield bases and Intelligence gems.</li><li><b>Kelari&#x27;s Deception</b> (Points 1 and 2 (first trial, about level 21)): Kelari and his single-target blast, the core of the boss rotation.</li><li><b>Ruzhan&#x27;s Trap</b> (Points 3 and 4 (Act 3 trial)): Ruzhan's rune trap for clearing and for large bosses.</li><li><b>The Fourth Teaching</b> (Points 5 and 6 (first endgame trial, level 60+)): Energy Shield recharges sooner and faster when you are low.</li><li><b>Sacred Rituals</b> (Points 7 and 8 (level 75+ trial)): Turns Energy Shield into physical damage reduction. Other 2-point options at this stage include Varashta's Intuition (100% of elemental damage is taken from mana first), Navira's Fracturing and Instruments of Power (a Focus alongside a Staff).</li><li>Do the quest rewards. They are a large part of your defence.</li><li>Check the level-by-level table in the Leveling tab for each act's gem and support swaps.</li></ul></section><div class=\"cols\"><section class=\"box\"><h3>UI and controls</h3><ul><li><b>Show life bars.</b> In Options &gt; Interface, turn on the mini life bar above you and above allies and monsters, so you see a drop at once in a busy fight.</li><li><b>Highlight loot.</b> In Options &gt; Interface, turn on Always Highlight Loot, or hold <b>Alt</b> to show labels on the ground.</li><li><b>Load a loot filter on day one.</b> This build's filter is in the Loot Filter tab: save it to Documents/My Games/Path of Exile 2 and pick it under Item Filter in the Options menu, or switch with <code>/itemfilter name</code>.</li><li><b>Fresh instance.</b> Ctrl+click a zone transition or waypoint to open the Instance Manager and start a new instance.</li><li><b>Chat commands.</b> <code>/played</code> (time on this character), <code>/age</code> (how long ago you made it), <code>/deaths</code>, <code>/remaining</code> (monsters left in the area), <code>/kills</code>, <code>/itemlevel</code> (item on your cursor), <code>/reset_xp</code>, <code>/hideout</code>.</li><li><b>Dodge roll</b> (space bar by default) is your best defence in the campaign: roll through slams and away from ground effects.</li></ul></section><section class=\"box\"><h3>Inventory, vendors and stash</h3><ul><li><b>Hold Shift</b> while using a currency to apply it to item after item without picking it up again. <b>Shift+click</b> a stack opens a slider to split it.</li><li><b>Ctrl+click</b> moves a full stack between inventory and stash; <b>Ctrl+right-click</b> moves every stack of that currency type to or from the stash at once.</li><li><b>Ctrl+Shift+click</b> a vendor item that stacks (such as Scrolls of Wisdom) to buy a full stack in one go.</li><li><b>Identify everything at once:</b> Ctrl+click The Hooded One (or Doryani later) to identify every item in your inventory. Alt+click The Hooded One opens passive respecs.</li><li><b>Right-click a stash tab</b> to set its affinity, so Ctrl+click sends items of that type straight there.</li><li><b>Check vendors after you level.</b> Vendor stock changes as you progress; look for movement speed boots and weapon bases for your skills. <span class=\"wa-chk\" title=\"From an older or single source: confirm in game\">Check in game</span></li></ul></section><section class=\"box\"><h3>Early game: what to pick up</h3><ul><li><b>Always pick up</b> currency, uncut skill and support gems, runes, and every rare.</li><li><b>Whites (normal):</b> leave them, unless the base is one your build wants and you plan to craft it with Transmutation, Augmentation and Regal Orbs.</li><li><b>Blues (magic):</b> keep upgrades. Disenchant the rest at Una (Ctrl+click her) for Transmutation Shards; ten make an orb. <span class=\"wa-chk\" title=\"From an older or single source: confirm in game\">Check in game</span></li><li><b>Rares:</b> identify, keep upgrades, disenchant the rest for Regal Shards. <span class=\"wa-chk\" title=\"From an older or single source: confirm in game\">Check in game</span></li><li><b>Sell or disenchant?</b> Selling gives gold, which pays for respecs and vendor gear; disenchanting gives currency shards. Early on, disenchant blues and rares and sell what has no shard value. <span class=\"wa-chk\" title=\"From an older or single source: confirm in game\">Check in game</span></li><li><b>Salvage Bench</b> (after the Act 1 forge quest): salvage quality armour for Armourer's Scraps, quality martial weapons for Blacksmith's Whetstones, caster weapons for Arcanist's Etchers, and gear with rune sockets for Artificer's Shards. <span class=\"wa-chk\" title=\"From an older or single source: confirm in game\">Check in game</span></li></ul></section><section class=\"box\"><h3>Campaign and progression</h3><ul><li><b>Do the quests that give permanent rewards.</b> Some side quests give passive points or permanent resistances; check your quest log for any you missed before you leave an act. <span class=\"wa-chk\" title=\"From an older or single source: confirm in game\">Check in game</span></li><li><b>Keep flasks and charms current.</b> Upgrade life and mana flasks as better ones drop; they refill at checkpoints and in town. Equip Charms as you find them: they fire on their own (for example when you are frozen or stunned).</li><li><b>Spirit</b> pays for persistent buffs, auras and minions. Plan your Spirit sources (quest rewards, body armour, amulet, sceptre) before you add another persistent skill.</li><li><b>Weapon swap.</b> You have two weapon sets; passive points can be assigned to one set, and skills can be bound to a set so the game swaps for you.</li><li><b>Reforging Bench:</b> put three items of the same base and rarity in it to get one of that item with new modifiers; three Waystones give a Waystone of a higher tier. <span class=\"wa-chk\" title=\"From an older or single source: confirm in game\">Check in game</span></li></ul></section></div><details class=\"box wa-items\"><summary><h3>Items</h3></summary><ul><li><b>Hold Alt</b> over an item to see its prefixes and suffixes and their tiers.</li><li><b>Upgrade path:</b> Orb of Transmutation makes a normal item magic, Orb of Augmentation adds a mod to a magic item, Regal Orb makes it rare, Exalted Orb adds a mod to a rare.</li><li><b>Uncut gems:</b> an Uncut Skill or Support Gem becomes the gem you choose when you use it, up to its level, so keep higher-level uncut gems for your main skill.</li><li><b>Runes and sockets:</b> gear with sockets takes Runes and Soul Cores; an Artificer's Orb adds a socket. Salvaging socketed gear gives Artificer's Shards.</li><li><b>Quality currency:</b> Blacksmith's Whetstone for martial weapons, Arcanist's Etcher for caster weapons, Armourer's Scrap for armour.</li><li><b>Base matters.</b> A base's tags decide which mods can roll on it; this guide's Gear tab names the bases to look for.</li><li><b>Item level</b> decides which mods can roll: hold an item on the cursor and type <code>/itemlevel</code>.</li></ul></details><p class=\"muted\">Checked 2026-11-28 for patch 0.5. A tip tagged <span class=\"wa-chk\">Check in game</span> rests on an older or single source.</p>";};/* /wa-classid */
 /* ---------- routing and events ---------- */
-function tab(){var t=location.hash.replace("#","");return P[t]?t:"overview";}
+function tab(){var t=location.hash.replace("#","");t=TAB_ALIAS[t]||t;return P[t]?t:"overview";}
 function render(){
   var t=tab();
-  document.getElementById("tabs").innerHTML=TABS.map(function(x){return'<a href="#'+x[0]+'"'+(x[0]===t?' aria-current="page"':"")+">"+x[1]+"</a>";}).join("");
-  document.getElementById("page").innerHTML=P[t]();
+  var gs=navGroups(),g=groupOf(t);
+  document.getElementById("tabs").innerHTML=gs.map(function(x){return'<a href="#'+x.members[0]+'"'+(g&&x.id===g.id?' aria-current="page"':"")+">"+(NAVLBL[x.id]||tabLabel(x.id))+"</a>";}).join("");
+  var sub=g&&g.members.length>1?'<nav class="wa-sub" aria-label="Sections">'+g.members.map(function(id){return'<a href="#'+id+'"'+(id===t?' aria-current="page"':"")+">"+tabLabel(id)+"</a>";}).join("")+"</nav>":"";
+  document.getElementById("page").innerHTML=sub+P[t]();
 }
 window.addEventListener("hashchange",function(){render();
   /* land on the new tab's content, just under the sticky bar, so a tap visibly changes the screen on phones */
