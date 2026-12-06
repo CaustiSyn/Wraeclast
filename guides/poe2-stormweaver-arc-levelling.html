@@ -175,6 +175,36 @@ details.eq-more summary::before{content:"+";display:inline-block;width:20px;colo
 details.eq-more[open] summary::before{content:"-"}
 @media print{.wa-sub{display:none}}
 </style>
+<style id="wa-zones">
+.zp{display:flex;flex-direction:column;gap:14px}
+.zp-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.zp-pill{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font:inherit;cursor:pointer;border-radius:22px}
+.zp-pill[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:700}
+.zp-chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border:1px solid var(--line);background:var(--panel)}
+.zp-chip{text-align:left;min-width:150px;padding:10px 12px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.zp-chip[aria-pressed="true"]{border:2px solid var(--accent);padding:9px 11px}
+.zp-chip.here{border-color:var(--accent)}
+.zp-chip small{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.zp-chip.here small{color:var(--accent)}
+.zp-chip .l3{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.zp-pill:focus-visible,.zp-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.zp-gx{background:var(--accent);color:var(--bg);font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.zp-full{color:var(--ok)}.zp-warn{color:var(--warn)}.zp-bad{color:var(--bad)}
+.zp-detail{border:1px solid var(--line);background:var(--panel);padding:16px;display:flex;flex-direction:column;gap:12px}
+.zp-detail h3{margin:0;font-family:var(--display);color:var(--head)}
+.zp-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.zp-stats div{padding:10px;border:1px solid var(--line);background:var(--panel2)}
+.zp-stats small{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.zp-stats b{font-size:1.5rem;font-family:var(--display)}
+.zp-bars{display:flex;align-items:flex-end;gap:2px;height:110px;padding:6px;border:1px solid var(--line);background:var(--panel2)}
+.zp-bars i{flex:1 1 0;min-width:0;border-radius:2px 2px 0 0;opacity:.8}
+.zp-bars i.f{background:var(--ok)}.zp-bars i.w{background:var(--warn)}.zp-bars i.b{background:var(--bad)}.zp-bars i.now{background:var(--head);opacity:1}
+.zp-axis{display:flex;justify-content:space-between;font-size:.8rem;color:var(--dim)}
+.zp-do{border:1px solid var(--line);background:var(--panel);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.zp-do ul{margin:0;padding-left:1.2em}
+.zp-do .k{color:var(--dim);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+@media (max-width:560px){.zp-stats{grid-template-columns:1fr 1fr}.zp-chip{min-width:130px}}
+</style>
 <style id="wa-xp">
 .xp-card{display:flex;flex-direction:column;gap:12px}
 .xp-pick{display:flex;gap:8px;align-items:stretch}
@@ -1224,11 +1254,73 @@ document.addEventListener("click",function(e){
 document.addEventListener("change",function(e){if(e.target&&e.target.id==="xp-zone")xpSet(+e.target.value,xpData());});
 var xlr=document.getElementById("lv-range");if(xlr)xlr.addEventListener("input",function(){XP_ST.lv=null;XP_ST.zi=null;if(location.hash==="#xp")render();});
 
+
+var ZP={act:null,sel:null,manual:false,lv:0,all:false};
+function zpZones(){return xpData().filter(function(z){return z.guide!==undefined;});}
+function zpActs(Z){var a=[];Z.forEach(function(z){if(a.indexOf(z.act)<0)a.push(z.act);});return a;}
+function zpNearest(Z){var L=S.level,best=Z[0],bd=1e9;Z.forEach(function(z){var d=Math.abs(z.guide-L);if(d<bd){bd=d;best=z;}});return best;}
+function zpCur(Z){
+  var near=zpNearest(Z);
+  if(ZP.manual&&ZP.lv!==S.level)ZP.manual=false;
+  if(!ZP.manual||!ZP.sel){ZP.act=near.act;ZP.sel=near.name;}
+  var z=Z.filter(function(q){return q.name===ZP.sel&&q.act===ZP.act;})[0];
+  return z||near;
+}
+function zpTone(m){return m>=0.999?"full":m>=0.7?"warn":"bad";}
+function zpDo(){
+  var ev=lgEvents(),lv=Object.keys(ev).map(Number).sort(function(a,b){return a-b;}),cur=0,nx=0;
+  lv.forEach(function(l){if(l<=S.level)cur=l;});
+  for(var i=0;i<lv.length;i++){if(lv[i]>S.level){nx=lv[i];break;}}
+  var h='<div class="zp-do"><h3 style="margin:0;font-family:var(--display);color:var(--head)">Do now (level '+S.level+")</h3>";
+  if(!cur){h+='<p class="muted">Nothing to change yet.</p>';}
+  else{
+    var e=ev[cur],any=false;
+    [["Gems","gems"],["Gear","gear"],["Passives","passives"],["Detour","detour"]].forEach(function(k){
+      if(e[k[1]]&&e[k[1]].length){any=true;h+='<div><span class="k">'+k[0]+"</span>"+ul(e[k[1]])+"</div>";}});
+    if(e.respec)h+='<div><span class="k">Respec</span><p>'+fmt(e.respec.when||"Respec at this level.")+" Open all steps for the full list.</p></div>";
+    if(!any&&!e.respec)h+='<p class="muted">Keep what you have.</p>';
+    h+='<p class="muted">Last change at level '+cur+".</p>";
+  }
+  if(nx){var n=ev[nx],t=(n.gems[0]||n.gear[0]||n.passives[0]||n.detour[0]||"");h+='<p><b>Next at level '+nx+":</b> "+fmt(t)+"</p>";}
+  h+='<div class="zp-row"><button type="button" class="zp-pill" data-zp-all="1" aria-expanded="'+(ZP.all?"true":"false")+'">'+(ZP.all?"Hide all steps":"Show every level step and the campaign roadmap")+"</button></div></div>";
+  return h;
+}
+function zpPlanner(){
+  var Z=zpZones();if(!Z.length)return"";
+  var L=S.level,z=zpCur(Z),A=z.area,m=xpMult(L,A),t=zpTone(m),acts=zpActs(Z),near=zpNearest(Z),lo=0,hi=0,c,bars="";
+  for(c=1;c<=65;c++){var q=xpMult(c,A);if(q>=0.999){if(!lo)lo=c;hi=c;}
+    bars+='<i class="'+(c===L?"now":q>=0.999?"f":q>=0.7?"w":"b")+'" title="Level '+c+": "+Math.round(q*100)+'% XP" style="height:'+Math.max(3,Math.round(q*100))+'%"></i>';}
+  var gd=L-z.guide,pace=Math.abs(gd)<=1?"On pace with the guide.":gd>0?gd+" above the guide level.":(-gd)+" below the guide level.";
+  var h='<h2>Leveling</h2><p class="muted">Pick a zone to see your XP in it at the level on the bar above. The zone follows your level until you pick one.</p><div class="zp">';
+  h+='<div class="zp-row" role="group" aria-label="Act"><b class="muted">Act</b>'+acts.map(function(a){return'<button type="button" class="zp-pill" data-zp-act="'+esc(a)+'" aria-pressed="'+(a===z.act?"true":"false")+'">'+esc(a)+"</button>";}).join("")+"</div>";
+  h+='<div class="zp-chips">'+Z.filter(function(q){return q.act===z.act;}).map(function(q){
+    var mm=xpMult(L,q.area),here=q.name===near.name&&Math.abs(q.guide-L)<=1.5;
+    return'<button type="button" class="zp-chip'+(here?" here":"")+'" data-zp-zone="'+esc(q.name)+'" data-zp-zact="'+esc(q.act)+'" aria-pressed="'+(q.name===z.name?"true":"false")+'"><small>'+(here?"You are here":esc(q.label))+"</small><span>"+esc(q.name)+'</span><span class="l3"><b>'+q.guide+'</b><b class="zp-'+zpTone(mm)+'">'+Math.round(mm*100)+'% XP</b>'+(q.great?'<span class="zp-gx">Great EXP</span>':"")+"</span></button>";}).join("")+"</div>";
+  h+='<div class="zp-detail"><small class="muted">'+esc(z.act)+"</small><h3>"+esc(z.name)+(z.great?' <span class="zp-gx">Great EXP</span>':"")+"</h3>"
+    +'<div class="zp-stats"><div><small>Guide level</small><b>'+z.guide+"</b></div><div><small>Area level</small><b>"+esc(z.label)+'</b></div><div><small>XP at '+L+'</small><b class="zp-'+t+'">'+Math.round(m*100)+"%</b></div></div>"
+    +'<small class="muted">XP by character level</small><div class="zp-bars" role="img" aria-label="XP percentage in this zone at each character level from 1 to 65">'+bars+'</div><div class="zp-axis"><span>1</span><span>20</span><span>40</span><span>65</span></div>'
+    +'<p><b class="zp-'+t+'">'+Math.round(m*100)+"% XP</b> at level "+L+". "+(lo?"Full XP from level "+lo+" to "+hi+".":"No full-XP window.")+" "+pace+"</p></div>";
+  h+=zpDo()+"</div>";
+  return h;
+}
+P.leveling1=P.leveling;
+P.leveling=function(){
+  if(!isPoe2()||!zpZones().length)return P.leveling1();
+  return zpPlanner()+(ZP.all?P.levels():"")+"<h2>Milestone checklist</h2>"+P.leveling0().replace("<h2>Leveling Checklist</h2>","");
+};
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-zp-act],[data-zp-zone],[data-zp-all]");if(!b)return;
+  if(b.hasAttribute("data-zp-all")){ZP.all=!ZP.all;render();return;}
+  var Z=zpZones();
+  if(b.hasAttribute("data-zp-act")){var a=b.getAttribute("data-zp-act"),f=Z.filter(function(q){return q.act===a;})[0];if(f){ZP.act=a;ZP.sel=f.name;ZP.manual=true;ZP.lv=S.level;render();}return;}
+  ZP.act=b.getAttribute("data-zp-zact");ZP.sel=b.getAttribute("data-zp-zone");ZP.manual=true;ZP.lv=S.level;render();
+});
+
 /* wa-credits */P.credits=function(){return "<h2>Credits</h2><section class=\"box\"><h3>Created by</h3><ul style=\"margin:0;padding-left:20px\"><li><b>Sylvain Duval</b> &middot; <a href=\"mailto:syncrosys@gmail.com\">syncrosys@gmail.com</a></li><li><b>Kevin Webb</b> &middot; <a href=\"mailto:kevinpwebb@gmail.com\">kevinpwebb@gmail.com</a></li></ul></section><section class=\"box\"><h3>Copyright and legal</h3><p>Copyright &copy; 2026 Sylvain Duval and Kevin Webb. All rights reserved.</p><p>WraeclastArchitect is the original work of Sylvain Duval and Kevin Webb. That work includes the skill instructions, source code and scripts, the guide and app templates, page design and layout, original icons and illustrations, loot filter rules, written build guides and guide text, and documentation. It is protected by copyright law. No part of it may be copied, reproduced, modified, distributed, published, sold or used to make derivative works without the prior written permission of both creators, except that a player may use a guide or loot filter for personal, non-commercial play.</p><p>Path of Exile and Path of Exile 2, and their names, items, skills, artwork and game data, belong to Grinding Gear Games. WraeclastArchitect is an unofficial fan-made tool. It is not affiliated with or endorsed by Grinding Gear Games, and no ownership of Grinding Gear Games material is claimed. Game names and data appear only to identify the content a guide describes.</p><p>Third-party data keeps its own licence: passive tree and item data from Path of Building Community (MIT) and Grinding Gear Games' skill tree export, and item class names from NeverSink's loot filter (MIT). PoE 2 zone area levels in the XP planner are adapted from P4wny PoE2 Companion (MIT, P4wnyhof), whose route data is adapted from ExileXP (MIT, andreins); recommended zone levels come from the Campaign EXP guide by GuyThatDies on Mobalytics, and the experience penalty formula from poe2wiki.net.</p><p>To ask for permission, contact either creator at the addresses above.</p></section>";};
 /* wa-tabs */
-var NAVDEF=[["overview",["overview"]],["leveling",["leveling","xp"]],["tree",["tree"]],["equipment",["equipment"]],["play",["layers","playstyle","tips"]],["vendor",["vendor"]],["about",["sources","credits"]]];
+var NAVDEF=[["overview",["overview"]],["leveling",["leveling"]],["tree",["tree"]],["equipment",["equipment"]],["play",["layers","playstyle","tips"]],["vendor",["vendor"]],["about",["sources","credits"]]];
 var NAVLBL={overview:"Overview",leveling:"Leveling",tree:"Passive Tree",equipment:"Equipment",play:"Play",vendor:"Vendor search",about:"About"};
-var TAB_ALIAS={gems:"equipment",gear:"equipment",filter:"equipment"};
+var TAB_ALIAS={gems:"equipment",gear:"equipment",filter:"equipment",xp:"leveling"};
 function tabLabel(id){var r=TABS.filter(function(x){return x[0]===id;})[0];return r?r[1]:id;}
 function navGroups(){
   var used={},gs=NAVDEF.map(function(g){var m=g[1].filter(function(id){return P[id]&&(id==="equipment"||TABS.some(function(x){return x[0]===id;}));});m.forEach(function(id){used[id]=1;});return{id:g[0],members:m};}).filter(function(g){return g.members.length;});

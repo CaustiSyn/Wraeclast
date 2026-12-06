@@ -2,8 +2,48 @@
  "mark": "wa-changelog",
  "generated": "2026-12-06",
  "repo": "real-caustic/wraeclast",
- "head": "1c50e6f68a8fec69e8c2a1cabdf61149a276a32d",
+ "head": "03bfb88839627c71aec5f99f5d24445bbc442249",
  "releases": [
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "03bfb88839627c71aec5f99f5d24445bbc442249",
+   "date": "2026-12-06",
+   "title": "Stormweaver: jewellery stats to look for on rings and amulets",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "03bfb88839627c71aec5f99f5d24445bbc442249",
+     "date": "2026-12-06",
+     "title": "Stormweaver: jewellery stats to look for on rings and amulets",
+     "body": "Rings: resistances and increased Lightning Damage (not Added Lightning Damage to Attacks, which only adds to attacks). Amulets: Spirit, increased Spell Damage, plus-levels to all Spell Skills and resistances. The normal amulet pool has no all-skills or lightning-only level mod (0.5.5f table). Rings and amulet now also listed for the Early Maps stage. Tier item levels and sources added.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 32
+  },
   {
    "type": "push",
    "pr": 0,
@@ -1611,6 +1651,28 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "5.12",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "PoE 2 Leveling tab is now the zone planner (`scripts/wa_zones.py`, runs after `wa_xp.py`): act buttons, a chip for each zone with a recommended level (guide level, your XP there, Great EXP as text), a planner card (guide level, area level, XP now, a bar for each character level 1 to 65, the full-XP window), then a \"Do now\" strip for the level on the bar. A button opens the full level-by-level table and campaign roadmap; the milestone checklist stays. The zone follows the level bar until a zone is picked."
+    },
+    {
+     "kind": "Added",
+     "text": "Every gem, skill, item and passive in the Do now strip goes through `fmt()`, so each gets the guide's tooltip card."
+    },
+    {
+     "kind": "Added",
+     "text": "The separate XP planner tab is folded in: `#xp` opens Leveling (`TAB_ALIAS` in `wa_tabs.py`); the Leveling group has no section row. `P.xp` stays in the file."
+    },
+    {
+     "kind": "Added",
+     "text": "`tests/browser_zones.py` replaces `tests/browser_xp.py` (32 checks, desktop and phone, including a tooltip on every reference in the Do now strip at all 20 level steps). regress.py `xp` also checks the planner is present once and its CSS sits in a style element."
+    }
+   ]
+  },
   {
    "version": "5.11",
    "title": "",
