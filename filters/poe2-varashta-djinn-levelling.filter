@@ -299,16 +299,62 @@ Show # any unique
 	PlayEffect Brown
 	MinimapIcon 1 Brown Star
 # ---- GEAR
-Show # build bases (rare, magic or white): the bases the guide names
-	Rarity Normal Magic Rare
+Show # build bases, rare with quality (superior): the bases the guide names
+	Rarity Rare
+	Quality >= 1
+	BaseType == "Spriggan Staff" "Iron Crown" "Beaded Circlet" "Feathered Robe" "Silk Robe" "Padded Leggings" "Silk Slippers" "Jewelled Gloves" "Solar Amulet"
+	SetFontSize 45
+	SetTextColor 0 0 0 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 255 215 0 255
+	PlayAlertSound 6 300
+	PlayEffect Yellow
+	MinimapIcon 0 Yellow Star
+Show # build bases, rare: the bases the guide names
+	Rarity Rare
+	BaseType == "Spriggan Staff" "Iron Crown" "Beaded Circlet" "Feathered Robe" "Silk Robe" "Padded Leggings" "Silk Slippers" "Jewelled Gloves" "Solar Amulet"
+	SetFontSize 42
+	SetTextColor 0 0 0 255
+	SetBorderColor 255 200 60 255
+	SetBackgroundColor 255 235 130 255
+	PlayAlertSound 3 300
+	PlayEffect Yellow
+	MinimapIcon 1 Yellow Diamond
+Show # build bases, magic with quality (superior): the bases the guide names
+	Rarity Magic
+	Quality >= 1
 	BaseType == "Spriggan Staff" "Iron Crown" "Beaded Circlet" "Feathered Robe" "Silk Robe" "Padded Leggings" "Silk Slippers" "Jewelled Gloves" "Solar Amulet"
 	SetFontSize 40
 	SetTextColor 255 255 255 255
-	SetBorderColor 255 200 60 255
-	SetBackgroundColor 0 0 0 255
-	PlayAlertSound 3 300
+	SetBorderColor 136 136 255 255
+	SetBackgroundColor 40 40 140 255
+	PlayAlertSound 3 200
 	PlayEffect Blue
 	MinimapIcon 1 Blue Diamond
+Show # build bases, magic: the bases the guide names
+	Rarity Magic
+	BaseType == "Spriggan Staff" "Iron Crown" "Beaded Circlet" "Feathered Robe" "Silk Robe" "Padded Leggings" "Silk Slippers" "Jewelled Gloves" "Solar Amulet"
+	SetFontSize 38
+	SetTextColor 136 136 255 255
+	SetBorderColor 136 136 255 255
+	SetBackgroundColor 0 0 0 255
+	MinimapIcon 2 Blue Circle
+Show # build bases, white with quality (superior): the bases the guide names
+	Rarity Normal
+	Quality >= 1
+	BaseType == "Spriggan Staff" "Iron Crown" "Beaded Circlet" "Feathered Robe" "Silk Robe" "Padded Leggings" "Silk Slippers" "Jewelled Gloves" "Solar Amulet"
+	SetFontSize 36
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 70 70 70 255
+	MinimapIcon 2 White Circle
+Show # build bases, white: the bases the guide names
+	Rarity Normal
+	BaseType == "Spriggan Staff" "Iron Crown" "Beaded Circlet" "Feathered Robe" "Silk Robe" "Padded Leggings" "Silk Slippers" "Jewelled Gloves" "Solar Amulet"
+	SetFontSize 32
+	SetTextColor 200 200 200 255
+	SetBorderColor 130 130 130 255
+	SetBackgroundColor 0 0 0 255
 Show # top item level rares of the classes the build uses (item level 82+)
 	Rarity Rare
 	ItemLevel >= 82

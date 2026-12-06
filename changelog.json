@@ -2,8 +2,52 @@
  "mark": "wa-changelog",
  "generated": "2026-12-06",
  "repo": "real-caustic/wraeclast",
- "head": "a535b28891330f34616a0ae0cc83de50dacf7bfa",
+ "head": "015b455eaba201ae1422fd10e94f98d6cca32b02",
  "releases": [
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "015b455eaba201ae1422fd10e94f98d6cca32b02",
+   "date": "2026-12-06",
+   "title": "PoE 2 guides: grouped tab bar and Equipment tab (toolkit v5.10)",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "5.10",
+   "commits": [
+    {
+     "sha": "015b455eaba201ae1422fd10e94f98d6cca32b02",
+     "date": "2026-12-06",
+     "title": "PoE 2 guides: grouped tab bar and Equipment tab (toolkit v5.10)",
+     "body": "13 tabs become 7. Equipment merges Gems, Gear and Loot filter: stage buttons, paper doll, slot detail (prefixes, suffixes, best in slot by stage, the filter rule for that base), skills at that stage, and a filter bar with download, copy and install steps. Play merges Layers, Playstyle and Tips; About merges Sources and Credits; the XP planner is a section of Leveling. Old links such as #gear and #filter still work. Rebuilt Stormweaver and Varashta.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
+     "toolkit": "5.10",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 30
+  },
   {
    "type": "push",
    "pr": 0,
@@ -1515,6 +1559,24 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "5.11",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "PoE 2 loot filter: the build's gear bases now come in six tiers by rarity and quality, loudest first: rare with quality (superior), rare, magic with quality, magic, white with quality, white. A rare superior Voltaic Staff gets font 45, a gold background, the loud sound and a yellow beam; a plain white one gets font 32 and nothing else. Uses the filter's `Quality >= 1` condition (not yet tried in the game)."
+    },
+    {
+     "kind": "Added",
+     "text": "Equipment tab: the slot's filter rule shows one line per tier (size, sound, beam)."
+    },
+    {
+     "kind": "Added",
+     "text": "regress.py `filter2`: the six tiers exist in that order, font size drops at every tier, a quieter tier never has a sound where a louder one has none, and the tiers sit above the generic rare rules."
+    }
+   ]
+  },
   {
    "version": "5.10",
    "title": "",

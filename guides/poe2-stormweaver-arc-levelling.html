@@ -606,16 +606,62 @@ Show # any unique
 	PlayEffect Brown
 	MinimapIcon 1 Brown Star
 # ---- GEAR
-Show # build bases (rare, magic or white): the bases the guide names
-	Rarity Normal Magic Rare
+Show # build bases, rare with quality (superior): the bases the guide names
+	Rarity Rare
+	Quality >= 1
+	BaseType == "Voltaic Staff" "Iron Crown" "Beaded Circlet" "Feathered Robe" "Silk Robe" "Padded Leggings" "Silk Slippers" "Jewelled Gloves" "Solar Amulet"
+	SetFontSize 45
+	SetTextColor 0 0 0 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 255 215 0 255
+	PlayAlertSound 6 300
+	PlayEffect Yellow
+	MinimapIcon 0 Yellow Star
+Show # build bases, rare: the bases the guide names
+	Rarity Rare
+	BaseType == "Voltaic Staff" "Iron Crown" "Beaded Circlet" "Feathered Robe" "Silk Robe" "Padded Leggings" "Silk Slippers" "Jewelled Gloves" "Solar Amulet"
+	SetFontSize 42
+	SetTextColor 0 0 0 255
+	SetBorderColor 255 200 60 255
+	SetBackgroundColor 255 235 130 255
+	PlayAlertSound 3 300
+	PlayEffect Yellow
+	MinimapIcon 1 Yellow Diamond
+Show # build bases, magic with quality (superior): the bases the guide names
+	Rarity Magic
+	Quality >= 1
 	BaseType == "Voltaic Staff" "Iron Crown" "Beaded Circlet" "Feathered Robe" "Silk Robe" "Padded Leggings" "Silk Slippers" "Jewelled Gloves" "Solar Amulet"
 	SetFontSize 40
 	SetTextColor 255 255 255 255
-	SetBorderColor 255 200 60 255
-	SetBackgroundColor 0 0 0 255
-	PlayAlertSound 3 300
+	SetBorderColor 136 136 255 255
+	SetBackgroundColor 40 40 140 255
+	PlayAlertSound 3 200
 	PlayEffect Blue
 	MinimapIcon 1 Blue Diamond
+Show # build bases, magic: the bases the guide names
+	Rarity Magic
+	BaseType == "Voltaic Staff" "Iron Crown" "Beaded Circlet" "Feathered Robe" "Silk Robe" "Padded Leggings" "Silk Slippers" "Jewelled Gloves" "Solar Amulet"
+	SetFontSize 38
+	SetTextColor 136 136 255 255
+	SetBorderColor 136 136 255 255
+	SetBackgroundColor 0 0 0 255
+	MinimapIcon 2 Blue Circle
+Show # build bases, white with quality (superior): the bases the guide names
+	Rarity Normal
+	Quality >= 1
+	BaseType == "Voltaic Staff" "Iron Crown" "Beaded Circlet" "Feathered Robe" "Silk Robe" "Padded Leggings" "Silk Slippers" "Jewelled Gloves" "Solar Amulet"
+	SetFontSize 36
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 70 70 70 255
+	MinimapIcon 2 White Circle
+Show # build bases, white: the bases the guide names
+	Rarity Normal
+	BaseType == "Voltaic Staff" "Iron Crown" "Beaded Circlet" "Feathered Robe" "Silk Robe" "Padded Leggings" "Silk Slippers" "Jewelled Gloves" "Solar Amulet"
+	SetFontSize 32
+	SetTextColor 200 200 200 255
+	SetBorderColor 130 130 130 255
+	SetBackgroundColor 0 0 0 255
 Show # top item level rares of the classes the build uses (item level 82+)
 	Rarity Rare
 	ItemLevel >= 82
@@ -1192,18 +1238,27 @@ function navGroups(){
 function groupOf(t){var gs=navGroups();for(var i=0;i<gs.length;i++)if(gs[i].members.indexOf(t)>=0)return gs[i];return null;}
 function eqRule(base){
   if(!base)return null;
-  var ls=lfText().split("\n"),i=0;
+  var ls=lfText().split("\n"),i=0,hits=[];
   while(i<ls.length){
     if(!/^(Show|Hide)\b/.test(ls[i])){i++;continue;}
     var j=i+1;while(j<ls.length&&/^\s+\S/.test(ls[j]))j++;
-    var blk=ls.slice(i,j),hit=blk.some(function(l){return/^\s*BaseType\b/.test(l)&&l.indexOf('"'+base+'"')>=0;});
-    if(hit)return blk.slice(0,10).map(function(l){
-      var q=l.match(/"[^"]+"/g);
-      if(/^\s*BaseType\b/.test(l)&&q&&q.length>3)return l.match(/^\s*BaseType\s*(==)?/)[0].replace(/\s+$/,"")+' "'+base+'" and '+(q.length-1)+" more bases";
-      return l.replace(/\s+$/,"");}).join("\n");
+    var blk=ls.slice(i,j);
+    if(blk.some(function(l){return/^\s*BaseType\b/.test(l)&&l.indexOf('"'+base+'"')>=0;}))hits.push(blk);
     i=j;
   }
-  return null;
+  if(!hits.length)return null;
+  if(hits.length>1){
+    /* quality tiers: one short line per tier, loudest first */
+    return'BaseType == "'+base+'"\n'+hits.map(function(b){
+      var g=function(k){var m=b.filter(function(l){return new RegExp("^\\s*"+k+"\\b").test(l);})[0];return m?m.trim().split(/\s+/).slice(1):null;};
+      var lab=(b[0].split("#")[1]||"").replace(/^\s*build bases,\s*/,"").split(":")[0].replace(/\s*\(superior\)/,"");
+      var snd=g("PlayAlertSound"),ef=g("PlayEffect");
+      return lab+": size "+(g("SetFontSize")||["-"])[0]+", "+(snd?"sound "+snd[0]:"silent")+", "+(ef?ef[0]+" beam":"no beam");}).join("\n");
+  }
+  return hits[0].slice(0,10).map(function(l){
+    var q=l.match(/"[^"]+"/g);
+    if(/^\s*BaseType\b/.test(l)&&q&&q.length>3)return l.match(/^\s*BaseType\s*(==)?/)[0].replace(/\s+$/,"")+' "'+base+'" and '+(q.length-1)+" more bases";
+    return l.replace(/\s+$/,"");}).join("\n");
 }
 function eqSections(){
   var out=[],cur=null;
