@@ -2,30 +2,30 @@
  "mark": "wa-changelog",
  "generated": "2026-12-06",
  "repo": "real-caustic/wraeclast",
- "head": "e1727f816e052a87bd09a65bc67ba777f9f18c95",
+ "head": "0548b839f7dee8b633d6200a7ceeef6884e063de",
  "releases": [
   {
-   "type": "push",
-   "pr": 0,
-   "sha": "e1727f816e052a87bd09a65bc67ba777f9f18c95",
+   "type": "pr",
+   "pr": 22,
+   "sha": "0548b839f7dee8b633d6200a7ceeef6884e063de",
    "date": "2026-12-06",
-   "title": "PoE 2 guides: campaign power-ups in Leveling and a search builder in the Vendor tab (toolkit v5.13)",
-   "branch": "",
-   "kind": "Changed",
-   "merged_by": "Claude Code",
+   "title": "PoE 2 guides: XP planner, fewer tabs, gear filter tiers, zone planner, power-ups and search builder (v5.9 to v5.13)",
+   "branch": "feature/xp-planner-tab",
+   "kind": "Added",
+   "merged_by": "Kevin Webb (RealCaustic)",
    "source": "claude",
    "toolkit": "5.13",
    "commits": [
     {
-     "sha": "e1727f816e052a87bd09a65bc67ba777f9f18c95",
+     "sha": "a535b28891330f34616a0ae0cc83de50dacf7bfa",
      "date": "2026-12-06",
-     "title": "PoE 2 guides: campaign power-ups in Leveling and a search builder in the Vendor tab (toolkit v5.13)",
-     "body": "Power-ups: 29 permanent rewards with a count on zone chips, an act line and Done buttons in the zone card. Vendor search: a builder with presets that follow the level, toggle chips, own terms, terms to leave out and a live 250 count.",
+     "title": "PoE 2 guides: zone-aware XP planner tab (toolkit v5.9)",
+     "body": "Adds an \"XP planner\" tab to every PoE 2 guide: pick the zone you are in, see the experience multiplier at your level (poe2wiki formula), the full-XP window, the recommended level, what to do, and the next seven zones. Starts at the guide's level dial and remembers the zone. Rebuilt Stormweaver and Varashta guides, changelog and service worker cache.\n\nZone data from P4wny PoE2 Companion (MIT); guide levels credit GuyThatDies (permission not yet asked).",
      "kind": "Changed",
      "author": "Claude Code",
      "source": "claude",
      "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
-     "toolkit": "5.13",
+     "toolkit": "5.9",
      "files": [
       [
        "changed",
@@ -44,32 +44,17 @@
        "sw.js"
       ]
      ]
-    }
-   ],
-   "release": 34
-  },
-  {
-   "type": "push",
-   "pr": 0,
-   "sha": "9980757a605370528b454da6e35d4d063d3c7f3f",
-   "date": "2026-12-06",
-   "title": "PoE 2 guides: zone planner in the Leveling tab with gem tooltips (toolkit v5.12)",
-   "branch": "",
-   "kind": "Changed",
-   "merged_by": "Claude Code",
-   "source": "claude",
-   "toolkit": "5.12",
-   "commits": [
+    },
     {
-     "sha": "9980757a605370528b454da6e35d4d063d3c7f3f",
+     "sha": "015b455eaba201ae1422fd10e94f98d6cca32b02",
      "date": "2026-12-06",
-     "title": "PoE 2 guides: zone planner in the Leveling tab with gem tooltips (toolkit v5.12)",
-     "body": "Option E from the design review: act buttons, zone chips with XP at your level and Great EXP labels, a planner card with a bar for each character level, and a Do now strip. The XP planner tab now opens Leveling.",
+     "title": "PoE 2 guides: grouped tab bar and Equipment tab (toolkit v5.10)",
+     "body": "13 tabs become 7. Equipment merges Gems, Gear and Loot filter: stage buttons, paper doll, slot detail (prefixes, suffixes, best in slot by stage, the filter rule for that base), skills at that stage, and a filter bar with download, copy and install steps. Play merges Layers, Playstyle and Tips; About merges Sources and Credits; the XP planner is a section of Leveling. Old links such as #gear and #filter still work. Rebuilt Stormweaver and Varashta.",
      "kind": "Changed",
      "author": "Claude Code",
      "source": "claude",
      "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
-     "toolkit": "5.12",
+     "toolkit": "5.10",
      "files": [
       [
        "changed",
@@ -88,62 +73,7 @@
        "sw.js"
       ]
      ]
-    }
-   ],
-   "release": 33
-  },
-  {
-   "type": "push",
-   "pr": 0,
-   "sha": "03bfb88839627c71aec5f99f5d24445bbc442249",
-   "date": "2026-12-06",
-   "title": "Stormweaver: jewellery stats to look for on rings and amulets",
-   "branch": "",
-   "kind": "Changed",
-   "merged_by": "Claude Code",
-   "source": "claude",
-   "toolkit": "",
-   "commits": [
-    {
-     "sha": "03bfb88839627c71aec5f99f5d24445bbc442249",
-     "date": "2026-12-06",
-     "title": "Stormweaver: jewellery stats to look for on rings and amulets",
-     "body": "Rings: resistances and increased Lightning Damage (not Added Lightning Damage to Attacks, which only adds to attacks). Amulets: Spirit, increased Spell Damage, plus-levels to all Spell Skills and resistances. The normal amulet pool has no all-skills or lightning-only level mod (0.5.5f table). Rings and amulet now also listed for the Early Maps stage. Tier item levels and sources added.",
-     "kind": "Changed",
-     "author": "Claude Code",
-     "source": "claude",
-     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
-     "toolkit": "",
-     "files": [
-      [
-       "changed",
-       "changelog.json"
-      ],
-      [
-       "changed",
-       "guides/poe2-stormweaver-arc-levelling.html"
-      ],
-      [
-       "changed",
-       "sw.js"
-      ]
-     ]
-    }
-   ],
-   "release": 32
-  },
-  {
-   "type": "push",
-   "pr": 0,
-   "sha": "1c50e6f68a8fec69e8c2a1cabdf61149a276a32d",
-   "date": "2026-12-06",
-   "title": "PoE 2 loot filter: build gear bases in six rarity and quality tiers (toolkit v5.11)",
-   "branch": "",
-   "kind": "Changed",
-   "merged_by": "Claude Code",
-   "source": "claude",
-   "toolkit": "5.11",
-   "commits": [
+    },
     {
      "sha": "1c50e6f68a8fec69e8c2a1cabdf61149a276a32d",
      "date": "2026-12-06",
@@ -180,32 +110,42 @@
        "sw.js"
       ]
      ]
-    }
-   ],
-   "release": 31
-  },
-  {
-   "type": "push",
-   "pr": 0,
-   "sha": "015b455eaba201ae1422fd10e94f98d6cca32b02",
-   "date": "2026-12-06",
-   "title": "PoE 2 guides: grouped tab bar and Equipment tab (toolkit v5.10)",
-   "branch": "",
-   "kind": "Changed",
-   "merged_by": "Claude Code",
-   "source": "claude",
-   "toolkit": "5.10",
-   "commits": [
+    },
     {
-     "sha": "015b455eaba201ae1422fd10e94f98d6cca32b02",
+     "sha": "03bfb88839627c71aec5f99f5d24445bbc442249",
      "date": "2026-12-06",
-     "title": "PoE 2 guides: grouped tab bar and Equipment tab (toolkit v5.10)",
-     "body": "13 tabs become 7. Equipment merges Gems, Gear and Loot filter: stage buttons, paper doll, slot detail (prefixes, suffixes, best in slot by stage, the filter rule for that base), skills at that stage, and a filter bar with download, copy and install steps. Play merges Layers, Playstyle and Tips; About merges Sources and Credits; the XP planner is a section of Leveling. Old links such as #gear and #filter still work. Rebuilt Stormweaver and Varashta.",
+     "title": "Stormweaver: jewellery stats to look for on rings and amulets",
+     "body": "Rings: resistances and increased Lightning Damage (not Added Lightning Damage to Attacks, which only adds to attacks). Amulets: Spirit, increased Spell Damage, plus-levels to all Spell Skills and resistances. The normal amulet pool has no all-skills or lightning-only level mod (0.5.5f table). Rings and amulet now also listed for the Early Maps stage. Tier item levels and sources added.",
      "kind": "Changed",
      "author": "Claude Code",
      "source": "claude",
      "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
-     "toolkit": "5.10",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    },
+    {
+     "sha": "9980757a605370528b454da6e35d4d063d3c7f3f",
+     "date": "2026-12-06",
+     "title": "PoE 2 guides: zone planner in the Leveling tab with gem tooltips (toolkit v5.12)",
+     "body": "Option E from the design review: act buttons, zone chips with XP at your level and Great EXP labels, a planner card with a bar for each character level, and a Do now strip. The XP planner tab now opens Leveling.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
+     "toolkit": "5.12",
      "files": [
       [
        "changed",
@@ -224,32 +164,17 @@
        "sw.js"
       ]
      ]
-    }
-   ],
-   "release": 30
-  },
-  {
-   "type": "push",
-   "pr": 0,
-   "sha": "a535b28891330f34616a0ae0cc83de50dacf7bfa",
-   "date": "2026-12-06",
-   "title": "PoE 2 guides: zone-aware XP planner tab (toolkit v5.9)",
-   "branch": "",
-   "kind": "Changed",
-   "merged_by": "Claude Code",
-   "source": "claude",
-   "toolkit": "5.9",
-   "commits": [
+    },
     {
-     "sha": "a535b28891330f34616a0ae0cc83de50dacf7bfa",
+     "sha": "e1727f816e052a87bd09a65bc67ba777f9f18c95",
      "date": "2026-12-06",
-     "title": "PoE 2 guides: zone-aware XP planner tab (toolkit v5.9)",
-     "body": "Adds an \"XP planner\" tab to every PoE 2 guide: pick the zone you are in, see the experience multiplier at your level (poe2wiki formula), the full-XP window, the recommended level, what to do, and the next seven zones. Starts at the guide's level dial and remembers the zone. Rebuilt Stormweaver and Varashta guides, changelog and service worker cache.\n\nZone data from P4wny PoE2 Companion (MIT); guide levels credit GuyThatDies (permission not yet asked).",
+     "title": "PoE 2 guides: campaign power-ups in Leveling and a search builder in the Vendor tab (toolkit v5.13)",
+     "body": "Power-ups: 29 permanent rewards with a count on zone chips, an act line and Done buttons in the zone card. Vendor search: a builder with presets that follow the level, toggle chips, own terms, terms to leave out and a live 250 count.",
      "kind": "Changed",
      "author": "Claude Code",
      "source": "claude",
      "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
-     "toolkit": "5.9",
+     "toolkit": "5.13",
      "files": [
       [
        "changed",
@@ -262,6 +187,35 @@
       [
        "changed",
        "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    },
+    {
+     "sha": "06852565787aeb45284bf21c130269761083eed6",
+     "date": "2026-12-06",
+     "title": "Stormweaver: support gems for Spark and Frost Bomb",
+     "body": "Spark: Unleash, Rapid Casting I, Controlled Destruction (third socket). Frost Bomb: Spell Cascade and Overabundance I. Leveling steps, gem setups, Path of Building skill sets and confidence notes updated. Only the Stormweaver guide changes.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-stormweaver-arc-levelling.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
       ],
       [
        "changed",
@@ -1739,6 +1693,16 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "5.14",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "Every button in the guides is rounded. `scripts/wa_tabs.py` adds one rule set: buttons and `.btn`, `.step` and `.zp-chip` get a 22px radius, paper doll slots 12px; buttons that already set their own radius keep it. `tests/browser_equipment.py` fails any visible button with a square corner on every tab. Labels (`.chip`, `.pill` spans) and `summary` rows are not buttons and are unchanged."
+    }
+   ]
+  },
   {
    "version": "5.13",
    "title": "",

@@ -173,6 +173,10 @@ pre.eq-rule{margin:6px 0 0;padding:10px 12px;background:var(--bg);border:1px sol
 .eqf .secs span{padding:4px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px}
 details.eq-more summary::before{content:"+";display:inline-block;width:20px;color:var(--accent);font-weight:700}
 details.eq-more[open] summary::before{content:"-"}
+/* v5.14: every button is rounded; tiles (paper doll slots) get a smaller radius. Buttons that set their own radius elsewhere keep it. */
+button,a.dl{border-radius:22px}
+.btn,.tmzoom .btn,.step,.zp-chip,button.btn{border-radius:22px!important}
+button.slot{border-radius:12px!important}
 @media print{.wa-sub{display:none}}
 </style>
 <style id="wa-zones">
