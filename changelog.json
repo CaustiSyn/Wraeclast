@@ -1,9 +1,49 @@
 {
  "mark": "wa-changelog",
- "generated": "2026-11-30",
+ "generated": "2026-12-06",
  "repo": "real-caustic/wraeclast",
- "head": "0c55ff02748780d1e80b01532e886d73330b748b",
+ "head": "3a83a6cf45302e696fb6f9b80718b1f212f8c3e2",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 21,
+   "sha": "3a83a6cf45302e696fb6f9b80718b1f212f8c3e2",
+   "date": "2026-11-30",
+   "title": "Stormweaver: quest passive points confirmed in play",
+   "branch": "fix/quest-points-verified",
+   "kind": "Fixed",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "5.8",
+   "commits": [
+    {
+     "sha": "555081c950869c4d6915e403b0913617c461d180",
+     "date": "2026-11-30",
+     "title": "Stormweaver: quest passive points confirmed spendable in play (toolkit v5.8)",
+     "body": "A level 13 character with Hunting Grounds and Ogham Farmlands done had 16 passive points, matching the route. The unverified caveat about weapon set points is removed from the guide text; route levels are unchanged. Toolkit docstring, SKILL.md and CHANGELOG updated to match.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
+     "toolkit": "5.8",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 28
+  },
   {
    "type": "pr",
    "pr": 20,
@@ -1431,6 +1471,28 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "5.9",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "PoE 2 guides get an \"XP planner\" tab (`scripts/wa_xp.py`, zone data `scripts/poe2_zones.json`): pick the zone you are in and see the XP multiplier at your level, the full-XP window, the recommended level, what to do, and the next seven zones. Starts at the guide's level dial, remembers the zone, follows the guide's light and dark themes, works offline."
+    },
+    {
+     "kind": "Added",
+     "text": "regress.py `xp`: the tab and zone data exist once, and the guide's `xpMult` equals the poe2wiki formula for all 10,000 level and area pairs (run in Node)."
+    },
+    {
+     "kind": "Added",
+     "text": "Credits notice, THIRD_PARTY.md and the app's legal card name P4wny PoE2 Companion, ExileXP, GuyThatDies and poe2wiki.net."
+    },
+    {
+     "kind": "Added",
+     "text": "SKILL.md: rule for the XP planner tab."
+    }
+   ]
+  },
   {
    "version": "5.8",
    "title": "",
