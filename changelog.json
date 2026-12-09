@@ -2,8 +2,56 @@
  "mark": "wa-changelog",
  "generated": "2026-12-09",
  "repo": "CaustiSyn/wraeclast",
- "head": "6d5882e74d8ba03e33eb6dab3e812c5d9ff4c7ef",
+ "head": "aac1b8fd3e472292a5b798cd6564af33435bbc33",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 26,
+   "sha": "aac1b8fd3e472292a5b798cd6564af33435bbc33",
+   "date": "2026-12-09",
+   "title": "Add Viper Strike Poison Infiltrator guide (PoE 2 1.0 league start)",
+   "branch": "guide/poe2-viper-strike-infiltrator",
+   "kind": "Added",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "5.14",
+   "commits": [
+    {
+     "sha": "9765aa3817f2baeb9a47f215e0aa61481805395b",
+     "date": "2026-12-09",
+     "title": "Add Viper Strike Poison Infiltrator guide (PoE 2 1.0 league start)",
+     "body": "New Shadow (Infiltrator) melee league starter built on poison chaos damage: Shroud, Whispers of the Damned, Viper Strike, Herald of Plague. Updated for the official 1.0.0 patch notes (removed Blindside, Inexorable Critical and Poison I-III; poison 4 seconds; Herald of Plague and Plague Bearer changes). Built with toolkit v5.14.\n\nThe passive route, tooltips, Path of Building code and dagger filter rules wait for the 1.0 game data on 11 December.",
+     "kind": "Added",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kjvLAcnFcB5aVZHeHB",
+     "toolkit": "5.14",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "added",
+       "filters/poe2-viper-strike-poison-infiltrator-1-0.filter"
+      ],
+      [
+       "added",
+       "guides/poe2-viper-strike-poison-infiltrator-1-0.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 33
+  },
   {
    "type": "pr",
    "pr": 25,
@@ -1869,6 +1917,16 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "5.14.1",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "App: an update banner. When a newer version of the app has downloaded in the background, the home page shows \"New guides available.\" with a Reload button and a dismiss button, instead of quietly showing the old offline copy until a hard reload. The app also checks for updates each time it comes back into view. In app_template/index.html; `build_app.py --refresh-template` or a new app picks it up."
+    }
+   ]
+  },
   {
    "version": "5.14",
    "title": "",
