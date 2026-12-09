@@ -2,8 +2,56 @@
  "mark": "wa-changelog",
  "generated": "2026-12-09",
  "repo": "CaustiSyn/wraeclast",
- "head": "56390a2b76a1345852c6220a6c8fd10a437bc958",
+ "head": "1405039fd9db87824818a5800f890c4cdb33d088",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 24,
+   "sha": "1405039fd9db87824818a5800f890c4cdb33d088",
+   "date": "2026-12-09",
+   "title": "Add Ancestral Totems Shaman Druid guide (PoE 2 1.0 league start)",
+   "branch": "guide/druid-shaman-totems",
+   "kind": "Added",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "8cba21d0b7608c5e060402fba9416b4eb6f78300",
+     "date": "2026-12-09",
+     "title": "Add Ancestral Totems Shaman Druid guide (PoE 2 1.0 league start)",
+     "body": "Druid Shaman totem league starter: plants to level 27, Spell Totem with Entangle from the Act 2 trial (Sacred Flow + Ancestral Bond), Ancestral Warrior Totem with Sunder from level 52. Guide, loot filter, library entry and service worker cache. Route uses the 0.5 tree data; re-check after the 1.0 launch on 11 December.",
+     "kind": "Added",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kk2ymoB5FShXk7e6fX",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "added",
+       "filters/poe2-druid-shaman-totems.filter"
+      ],
+      [
+       "added",
+       "guides/poe2-druid-shaman-totems.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 31
+  },
   {
    "type": "pr",
    "pr": 23,
