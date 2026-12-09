@@ -1,9 +1,73 @@
 {
  "mark": "wa-changelog",
- "generated": "2026-12-06",
- "repo": "real-caustic/wraeclast",
- "head": "0548b839f7dee8b633d6200a7ceeef6884e063de",
+ "generated": "2026-12-09",
+ "repo": "CaustiSyn/wraeclast",
+ "head": "56390a2b76a1345852c6220a6c8fd10a437bc958",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 23,
+   "sha": "56390a2b76a1345852c6220a6c8fd10a437bc958",
+   "date": "2026-12-06",
+   "title": "rounded buttons everywhere, a new rule in wa_tabs.py, wa_round.py for the older guides, and the new regression check. Once it's merged, reload the app so the new cache loads.",
+   "branch": "feature/rounded-buttons",
+   "kind": "Added",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "5.14",
+   "commits": [
+    {
+     "sha": "5fb1613ca6723bdd04873494b380de6173b4086e",
+     "date": "2026-12-06",
+     "title": "All guides: every button is rounded (toolkit v5.14)",
+     "body": "wa_tabs.py carries one rule set for new guides; wa_round.py adds it to the four PoE 1 guides and the Ice Shot guide. Stormweaver and Varashta rebuilt. A regression check fails any visible square button on any tab.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
+     "toolkit": "5.14",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-tornado-shot-reliquarian-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 30
+  },
   {
    "type": "pr",
    "pr": 22,
@@ -1699,7 +1763,49 @@
    "items": [
     {
      "kind": "Added",
-     "text": "Every button in the guides is rounded. `scripts/wa_tabs.py` adds one rule set: buttons and `.btn`, `.step` and `.zp-chip` get a 22px radius, paper doll slots 12px; buttons that already set their own radius keep it. `tests/browser_equipment.py` fails any visible button with a square corner on every tab. Labels (`.chip`, `.pill` spans) and `summary` rows are not buttons and are unchanged."
+     "text": "Path of Exile 2 1.0: rules from GGG's official 1.0.0 patch notes (7 December 2026) in SKILL.md: six-act campaign with no Interludes, poison 4 seconds, poison and bleed chance and most critical hit chance removed from the tree and jewels, Herald of Plague, Contagion and Plague Bearer changes, 6 Charm slots, the Embrace the Night keystone."
+    },
+    {
+     "kind": "Added",
+     "text": "scripts/poe2_patch_changes.json: every gem, support and Ascendancy passive that 1.0.0 removed or renamed, with the source link."
+    },
+    {
+     "kind": "Added",
+     "text": "poe2_data.load() applies poe2_patch_changes.json to the 0.5 snapshot: removed gems are dropped, renamed gems and Ascendancy passives take their 1.0 names, and tier changes (Ice Shot, Orb of Storms, Remnant Resonance now Tier 5) are applied. Stats stay 0.5."
+    },
+    {
+     "kind": "Added",
+     "text": "tests/regress.py `pob2`: a Path of Building code may still carry a gem's pre-1.0 name (Path of Building 2 data lags the patch) as long as its ids match."
+    },
+    {
+     "kind": "Changed",
+     "text": "Fixtures: Stormweaver, Varashta and a new Ice Shot Deadeye fixture updated to 1.0 (removed Blindside, Ruzhan's Gambit, Projected Mirage, Orb of Storms at Tier 5, Interlude steps rewritten); the Deadeye route was recomputed with the quest-point arithmetic."
+    },
+    {
+     "kind": "Added",
+     "text": "tests/regress.py: new check `patch10` fails a PoE 2 build whose gem setups, Ascendancy picks or level steps name a removed or renamed gem or passive."
+    },
+    {
+     "kind": "Added",
+     "text": "Still waiting for launch-day data (11 December): the 1.0 passive tree, the 1.0 gem and item data snapshot (Shadow and Duelist skills, Dagger, Sword and Trap item classes for the loot filter), and the Act 5 and 6 zones for the zone planner."
+    }
+   ]
+  },
+  {
+   "version": "5.13.1",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "One skill: the toolkit and the original skill (intake, research rules, build schema, sample, template and render_guide.py) are now a single skill named `wraeclast-architect`. Older copies (`wraeclast-architect-v3`, the toolkit's own `wraeclast-architect-v5` name) are retired; the newest saved version always takes precedence."
+    },
+    {
+     "kind": "Added",
+     "text": "`run_pipeline.py` uses the bundled `scripts/render_guide.py` by default (`WA_RENDER` still overrides it)."
+    },
+    {
+     "kind": "Added",
+     "text": "SKILL.md: versioning rule (one skill name, a new CHANGELOG entry and package for every change) and paths relative to the skill folder."
     }
    ]
   },

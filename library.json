@@ -205,5 +205,34 @@
     "B"
    ]
   ]
+ },
+ {
+  "slug": "poe2-druid-shaman-totems",
+  "game": "poe2",
+  "title": "Ancestral Totems Shaman Druid",
+  "cls": "Druid",
+  "asc": "Shaman",
+  "objective": "League Starter",
+  "patch": "1.0.0",
+  "verified": "2026-12-09",
+  "summary": "A Druid who levels on plant spells (Entangle with Thunderstorm), puts Entangle into Spell Totem at the first Ascendancy trial, and moves to Ancestral Warrior Totem with Sunder at level 52. Sacred Flow turns empty Charm slots into Spirit and Ancestral Bond turns Spirit into totems.",
+  "ratings": [
+   [
+    "League Start",
+    "B"
+   ],
+   [
+    "Clear Speed",
+    "B"
+   ],
+   [
+    "Bossing",
+    "A"
+   ],
+   [
+    "Survivability",
+    "B"
+   ]
+  ]
  }
 ]
