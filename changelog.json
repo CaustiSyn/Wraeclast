@@ -2,8 +2,72 @@
  "mark": "wa-changelog",
  "generated": "2026-12-09",
  "repo": "CaustiSyn/wraeclast",
- "head": "1405039fd9db87824818a5800f890c4cdb33d088",
+ "head": "6d5882e74d8ba03e33eb6dab3e812c5d9ff4c7ef",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 25,
+   "sha": "6d5882e74d8ba03e33eb6dab3e812c5d9ff4c7ef",
+   "date": "2026-12-09",
+   "title": "Rework the three pre-1.0 PoE 2 guides for 1.0",
+   "branch": "guide/poe2-1.0-rework",
+   "kind": "Changed",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "bab8634eb556a42bf0a4e6397e46ef350acfa113",
+     "date": "2026-12-09",
+     "title": "Rework Varashta, Stormweaver and Ice Shot Deadeye guides for PoE 2 1.0",
+     "body": "- All three: league Conquerors of Wraeclast, Spirit plan without the   Interlude +40 (Lythara), summary and notes rewritten for 1.0.\n- Stormweaver: passive route rebuilt with no critical hit chance nodes   (1.0 removes them); Shocking Limit and Secrets of the Orb earlier; PoB   stages rebuilt; crit suffixes dropped from the staff.\n- Deadeye: Kriar Village step removed; Projected Mirage Spirit from gear;   Serrated Edges dropped from the route end.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kk2ymoB5FShXk7e6fX",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-ice-shot-deadeye-league-starter.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-stormweaver-arc-levelling.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-varashta-djinn-levelling.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 32
+  },
   {
    "type": "pr",
    "pr": 24,
