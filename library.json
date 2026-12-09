@@ -116,15 +116,44 @@
   ]
  },
  {
+  "slug": "poe2-druid-shaman-totems",
+  "game": "poe2",
+  "title": "Ancestral Totems Shaman Druid",
+  "cls": "Druid",
+  "asc": "Shaman",
+  "objective": "League Starter",
+  "patch": "1.0.0",
+  "verified": "2026-12-09",
+  "summary": "A Druid who levels on plant spells (Entangle with Thunderstorm), puts Entangle into Spell Totem at the first Ascendancy trial, and moves to Ancestral Warrior Totem with Sunder at level 52. Sacred Flow turns empty Charm slots into Spirit and Ancestral Bond turns Spirit into totems.",
+  "ratings": [
+   [
+    "League Start",
+    "B"
+   ],
+   [
+    "Clear Speed",
+    "B"
+   ],
+   [
+    "Bossing",
+    "A"
+   ],
+   [
+    "Survivability",
+    "B"
+   ]
+  ]
+ },
+ {
   "slug": "poe2-varashta-djinn-levelling",
   "game": "poe2",
   "title": "Varashta Djinn Commander Sorceress",
   "cls": "Sorceress",
   "asc": "Disciple of Varashta",
   "objective": "Levelling plus early maps",
-  "patch": "0.5.5",
-  "verified": "2026-11-26",
-  "summary": "A Sorceress who levels on chaos damage over time (Contagion and Essence Drain), switches to Bonestorm at level 14, and from the first Ascendancy trial commands Djinn: Kelari's Brutality and Kelari's Deception for single targets, Ruzhan's Trap for clearing. Written for patch 0.5.5; patch 1.0 arrives on 11 December, so re-check it then.",
+  "patch": "1.0.0",
+  "verified": "2026-12-09",
+  "summary": "A Sorceress who levels on chaos damage over time (Contagion and Essence Drain), switches to Bonestorm at level 14, and from the first Ascendancy trial commands Djinn: Kelari's Brutality and Kelari's Deception for single targets, Ruzhan's Gambit for clearing. Reworked for 1.0 from the patch notes; re-check on launch day.",
   "ratings": [
    [
     "League Start",
@@ -151,9 +180,9 @@
   "cls": "Sorceress",
   "asc": "Stormweaver",
   "objective": "Levelling plus early maps",
-  "patch": "0.5.5",
-  "verified": "2026-11-26",
-  "summary": "A lightning caster that levels on Spark, switches to Arc in late Act 1 and keeps Frost Bomb and Orb of Storms running alongside it, then carries the same setup into the first Waystones. Written for patch 0.5.5; patch 1.0 arrives on 11 December, so re-check it then.",
+  "patch": "1.0.0",
+  "verified": "2026-12-09",
+  "summary": "A lightning caster that levels on Spark, switches to Arc in late Act 1 and keeps Frost Bomb and Orb of Storms running alongside it, then carries the same setup into the first Waystones. Reworked for 1.0 from the patch notes; re-check on launch day.",
   "ratings": [
    [
     "League Start",
@@ -180,9 +209,9 @@
   "cls": "Ranger",
   "asc": "Deadeye",
   "objective": "League Starter",
-  "patch": "0.5.5",
-  "verified": "2026-11-28",
-  "summary": "A Ranger who levels on Lightning Arrow and Lightning Rod, adds Snipe as a boss nuke at level 24, and becomes a freeze-and-shatter archer with Ice Shot and Herald of Ice at level 31. It runs on campaign drops and cheap rare bows, with no required unique. Written for patch 0.5.5; patch 1.0 arrives on 11 December, so re-check it then.",
+  "patch": "1.0.0",
+  "verified": "2026-12-09",
+  "summary": "A Ranger who levels on Lightning Arrow and Lightning Rod, adds Snipe as a boss nuke at level 24, and becomes a freeze-and-shatter archer with Ice Shot and Herald of Ice at level 31. It runs on campaign drops and cheap rare bows, with no required unique. Reworked for 1.0 from the patch notes; re-check on launch day.",
   "ratings": [
    [
     "League Start",
@@ -199,39 +228,6 @@
    [
     "Survivability",
     "C"
-   ],
-   [
-    "Deep Endgame",
-    "B"
-   ]
-  ]
- },
- {
-  "slug": "poe2-druid-shaman-totems",
-  "game": "poe2",
-  "title": "Ancestral Totems Shaman Druid",
-  "cls": "Druid",
-  "asc": "Shaman",
-  "objective": "League Starter",
-  "patch": "1.0.0",
-  "verified": "2026-12-09",
-  "summary": "A Druid who levels on plant spells (Entangle with Thunderstorm), puts Entangle into Spell Totem at the first Ascendancy trial, and moves to Ancestral Warrior Totem with Sunder at level 52. Sacred Flow turns empty Charm slots into Spirit and Ancestral Bond turns Spirit into totems.",
-  "ratings": [
-   [
-    "League Start",
-    "B"
-   ],
-   [
-    "Clear Speed",
-    "B"
-   ],
-   [
-    "Bossing",
-    "A"
-   ],
-   [
-    "Survivability",
-    "B"
    ]
   ]
  }
