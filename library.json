@@ -116,6 +116,35 @@
   ]
  },
  {
+  "slug": "poe2-viper-strike-poison-infiltrator-1-0",
+  "game": "poe2",
+  "title": "Viper Strike Poison Infiltrator",
+  "cls": "Shadow",
+  "asc": "Infiltrator",
+  "objective": "League Starter",
+  "patch": "1.0.0",
+  "verified": "2026-12-11",
+  "summary": "A dual-dagger Shadow who stacks heavy chaos damage through Poison. You open every fight from Stealth with Shroud, cry Whispers of the Damned so your next attacks add chaos damage and linked enemies share the pain, then stab with Viper Strike for three poisoned explosions. Herald of Plague spreads the poison when things die.",
+  "ratings": [
+   [
+    "League Start",
+    "B"
+   ],
+   [
+    "Clear Speed",
+    "B"
+   ],
+   [
+    "Bossing",
+    "A"
+   ],
+   [
+    "Survivability",
+    "C"
+   ]
+  ]
+ },
+ {
   "slug": "poe2-druid-shaman-totems",
   "game": "poe2",
   "title": "Ancestral Totems Shaman Druid",
@@ -123,7 +152,7 @@
   "asc": "Shaman",
   "objective": "League Starter",
   "patch": "1.0.0",
-  "verified": "2026-12-09",
+  "verified": "2026-12-11",
   "summary": "A Druid who levels on plant spells (Entangle with Thunderstorm), puts Entangle into Spell Totem at the first Ascendancy trial, and moves to Ancestral Warrior Totem with Sunder at level 52. Sacred Flow turns empty Charm slots into Spirit and Ancestral Bond turns Spirit into totems.",
   "ratings": [
    [
@@ -152,7 +181,7 @@
   "asc": "Disciple of Varashta",
   "objective": "Levelling plus early maps",
   "patch": "1.0.0",
-  "verified": "2026-12-09",
+  "verified": "2026-12-11",
   "summary": "A Sorceress who levels on chaos damage over time (Contagion and Essence Drain), switches to Bonestorm at level 14, and from the first Ascendancy trial commands Djinn: Kelari's Brutality and Kelari's Deception for single targets, Ruzhan's Gambit for clearing. Reworked for 1.0 from the patch notes; re-check on launch day.",
   "ratings": [
    [
@@ -181,7 +210,7 @@
   "asc": "Stormweaver",
   "objective": "Levelling plus early maps",
   "patch": "1.0.0",
-  "verified": "2026-12-09",
+  "verified": "2026-12-11",
   "summary": "A lightning caster that levels on Spark, switches to Arc in late Act 1 and keeps Frost Bomb and Orb of Storms running alongside it, then carries the same setup into the first Waystones. Reworked for 1.0 from the patch notes; re-check on launch day.",
   "ratings": [
    [
@@ -210,7 +239,7 @@
   "asc": "Deadeye",
   "objective": "League Starter",
   "patch": "1.0.0",
-  "verified": "2026-12-09",
+  "verified": "2026-12-11",
   "summary": "A Ranger who levels on Lightning Arrow and Lightning Rod, adds Snipe as a boss nuke at level 24, and becomes a freeze-and-shatter archer with Ice Shot and Herald of Ice at level 31. It runs on campaign drops and cheap rare bows, with no required unique. Reworked for 1.0 from the patch notes; re-check on launch day.",
   "ratings": [
    [
@@ -220,35 +249,6 @@
    [
     "Clear Speed",
     "A"
-   ],
-   [
-    "Bossing",
-    "A"
-   ],
-   [
-    "Survivability",
-    "C"
-   ]
-  ]
- },
- {
-  "slug": "poe2-viper-strike-poison-infiltrator-1-0",
-  "game": "poe2",
-  "title": "Viper Strike Poison Infiltrator (1.0 draft)",
-  "cls": "Shadow",
-  "asc": "Infiltrator",
-  "objective": "League Starter",
-  "patch": "1.0.0",
-  "verified": "2026-12-07",
-  "summary": "A dual-dagger Shadow who stacks heavy chaos damage through Poison. You open every fight from Stealth with Shroud, cry Whispers of the Damned so your next attacks add chaos damage and linked enemies share the pain, then stab with Viper Strike for three poisoned explosions. Herald of Plague spreads the poison when things die.",
-  "ratings": [
-   [
-    "League Start",
-    "B"
-   ],
-   [
-    "Clear Speed",
-    "B"
    ],
    [
     "Bossing",
