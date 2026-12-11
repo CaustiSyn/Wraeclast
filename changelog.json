@@ -1,9 +1,49 @@
 {
  "mark": "wa-changelog",
- "generated": "2026-12-09",
+ "generated": "2026-12-11",
  "repo": "CaustiSyn/wraeclast",
- "head": "aac1b8fd3e472292a5b798cd6564af33435bbc33",
+ "head": "6141e3c96b5fc577e759b3cbec180920d19942fb",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 27,
+   "sha": "6141e3c96b5fc577e759b3cbec180920d19942fb",
+   "date": "2026-12-09",
+   "title": "App: update banner when new guides are available (toolkit v5.14.1)",
+   "branch": "feature/update-banner",
+   "kind": "Added",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "5.14.1",
+   "commits": [
+    {
+     "sha": "b0d1044bbfc7999d600f1f54c30e20a551a57a14",
+     "date": "2026-12-09",
+     "title": "App: show an update banner when new guides are available (toolkit v5.14.1)",
+     "body": "The app works offline and opens from its saved copy, so after a merge the open page kept showing the old guide list until a hard reload. Now, when the new version finishes downloading, the home page shows \"New guides available.\" with a Reload button and a dismiss button. The app also checks for an update each time it comes back into view.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kjvLAcnFcB5aVZHeHB",
+     "toolkit": "5.14.1",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "index.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 34
+  },
   {
    "type": "pr",
    "pr": 26,
@@ -1917,6 +1957,40 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "5.15",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "Path of Exile 2 1.0 launch-day data: `poe2_snapshot.json` rebuilt from Path of Building 2's 1.0 data (dev branch, 11 December 2026): 1.0 passive tree (5422 nodes, Shadow and Duelist starts, Infiltrator and Assassin), 1228 gems, 1841 item bases including Daggers, Traps and Swords."
+    },
+    {
+     "kind": "Added",
+     "text": "New `scripts/pob2_tree_lua2json.py`: Path of Building 2 ships the 1.0 tree as tree.lua only; this converts it to the tree.json layout (checked identical on 0.5)."
+    },
+    {
+     "kind": "Added",
+     "text": "`poe2_data.py`: item bases keyed by name again (the 1.0 files key them by metadata path)."
+    },
+    {
+     "kind": "Added",
+     "text": "Loot filter: `poe2_filter_vocab.json` from NeverSink's 1.0 filter plus the 1.0 base names; `wa_filter2.py` knows Daggers, Traps, One and Two Hand Swords, and the four shield classes that replaced Shields."
+    },
+    {
+     "kind": "Added",
+     "text": "`poe2_patch_changes.json`: Durability I, Mark of Siphoning I and Living Lightning I (renamed in the 1.0 game data)."
+    },
+    {
+     "kind": "Added",
+     "text": "Fixtures: Stormweaver, Varashta, Ice Shot Deadeye, Shaman Druid and Viper Strike Infiltrator at their 1.0 versions (routes re-planned on the 1.0 tree, Path of Building codes rebuilt)."
+    },
+    {
+     "kind": "Added",
+     "text": "Still 0.5: the zone planner and power-up data (no Act 5 and 6 zones yet)."
+    }
+   ]
+  },
   {
    "version": "5.14.1",
    "title": "",
