@@ -2,8 +2,56 @@
  "mark": "wa-changelog",
  "generated": "2026-12-12",
  "repo": "CaustiSyn/wraeclast",
- "head": "7a37f1862512b1a224a05d745d2b59de98d24e10",
+ "head": "f45ecae76485bdc97157c4e6f03b92ef2f6da487",
  "releases": [
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "f45ecae76485bdc97157c4e6f03b92ef2f6da487",
+   "date": "2026-12-12",
+   "title": "Viper Strike Infiltrator: mobility pass (Blink, Viper's Bite, movement route)",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "f45ecae76485bdc97157c4e6f03b92ef2f6da487",
+     "date": "2026-12-12",
+     "title": "Viper Strike Infiltrator: mobility pass (Blink, Viper's Bite, movement route)",
+     "body": "- Blink (60 Spirit) replaces Grim Bargain at level 58: a teleport in place   of the dodge roll, two uses with Expert Planning, does not break Stealth.   Grim Bargain's Darkness comes from critical hits, which 1.0 cut.\n- Viper's Bite at level 31 as a boss finisher: turns stacked poisons into   Necrotic Poison and refreshes them.\n- Route adds Escape Velocity, Freedom of Movement, Blur, Acceleration and   Silent Steps (14% movement speed, 11% more in Stealth); Distant Dreamer   dropped to pay for them. No respec at any point.\n- Spirit plan, playstyle, tips, gear and Path of Building code updated.\n\nPasses tests/regress.py (26 checks).",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kjvLAcnFcB5aVZHeHB",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-viper-strike-poison-infiltrator-1-0.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-viper-strike-poison-infiltrator-1-0.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 37
+  },
   {
    "type": "push",
    "pr": 0,

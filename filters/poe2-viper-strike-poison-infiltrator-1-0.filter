@@ -129,7 +129,7 @@ Show # any other uncut gem
 # ---- BUILD GEMS (cut skill and support gems the build uses)
 Show # gems this build uses
 	Class == "Skill Gems" "Support Gems"
-	BaseType == "Viper Strike" "Escalating Poison" "Deadly Poison I" "Swift Affliction I" "Blade of Night" "Magnified Area I" "Viper's Bite" "Shroud" "Conceal" "Whispers of the Damned" "Plague Bearer" "Herald of Plague" "Blink"
+	BaseType == "Viper Strike" "Escalating Poison" "Deadly Poison I" "Swift Affliction I" "Blade of Night" "Magnified Area I" "Contagion" "Pestilent Volley" "Viper's Bite" "Shroud" "Conceal" "Whispers of the Damned" "Plague Bearer" "Herald of Plague" "Blink"
 	SetFontSize 45
 	SetTextColor 0 0 0 255
 	SetBorderColor 255 255 255 255
