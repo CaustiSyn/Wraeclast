@@ -2,8 +2,88 @@
  "mark": "wa-changelog",
  "generated": "2026-12-12",
  "repo": "CaustiSyn/wraeclast",
- "head": "bea394527c88cd0697050752f6c371c8762e00f9",
+ "head": "22603740d3614290cca79e319148ae6e5eeff9d7",
  "releases": [
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "22603740d3614290cca79e319148ae6e5eeff9d7",
+   "date": "2026-12-12",
+   "title": "App library: show + and - grades in colour; Credits name the 1.0 zone sources",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "22603740d3614290cca79e319148ae6e5eeff9d7",
+     "date": "2026-12-12",
+     "title": "App library: show + and - grades in colour; Credits name the 1.0 zone sources",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kjvLAcnFcB5aVZHeHB",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "index.html"
+      ]
+     ]
+    }
+   ],
+   "release": 40
+  },
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "880e7ee4fb15cfda3402c1f623f576f20b014dd7",
+   "date": "2026-12-12",
+   "title": "Viper Strike Infiltrator: Cobra Lash pack clear; +/- grade badges",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "5.17",
+   "commits": [
+    {
+     "sha": "880e7ee4fb15cfda3402c1f623f576f20b014dd7",
+     "date": "2026-12-12",
+     "title": "Viper Strike Infiltrator: Cobra Lash pack clear; +/- grade badges",
+     "body": "- Cobra Lash with Chain I at level 14 as the pack skill: chains 4 more   times when thrown from Stealth, usable while moving. Poison I cannot be   obtained in 1.0, so it relies on poisons from Contagion's target, Viper   Strike and Pestilent Volley.\n- Clear Speed B+ to A-.\n- Grade badges and the library cards show + and - (toolkit v5.17).\n\nPasses tests/regress.py (26 checks).",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kjvLAcnFcB5aVZHeHB",
+     "toolkit": "5.17",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-viper-strike-poison-infiltrator-1-0.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-viper-strike-poison-infiltrator-1-0.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 39
+  },
   {
    "type": "push",
    "pr": 0,
@@ -2200,6 +2280,10 @@
     {
      "kind": "Added",
      "text": "Grades can carry a + or - (for example `A-`, `B+`): the guide badges, the Overview table and the app's library cards show it, colour still follows the letter. `render_guide.py` accepts S, A, B or C with an optional + or -."
+    },
+    {
+     "kind": "Added",
+     "text": "App template: the Credits card names the 1.0 zone sources (it still named the 0.5 ones)."
     },
     {
      "kind": "Added",
