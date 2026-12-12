@@ -2,8 +2,68 @@
  "mark": "wa-changelog",
  "generated": "2026-12-12",
  "repo": "CaustiSyn/wraeclast",
- "head": "9f603dfbeea6c58208163af294ccf51da8b6cc2e",
+ "head": "7a37f1862512b1a224a05d745d2b59de98d24e10",
  "releases": [
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "7a37f1862512b1a224a05d745d2b59de98d24e10",
+   "date": "2026-12-12",
+   "title": "PoE 2 guides: 1.0 campaign levels, Acts 5 and 6 rewards (toolkit v5.16)",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "5.16",
+   "commits": [
+    {
+     "sha": "7a37f1862512b1a224a05d745d2b59de98d24e10",
+     "date": "2026-12-12",
+     "title": "PoE 2 guides: 1.0 campaign levels, Acts 5 and 6 rewards (toolkit v5.16)",
+     "body": "- Zone planner: all 96 1.0 zones at their 1.0 area levels (Acts 1 to 4   were raised in 1.0; Acts 5 and 6 added; Interludes removed), with the   Act 5 and 6 rewards.\n- Trial of the Sekhemas at area level 22 and the Trial of Chaos (Temple of   Chaos) at 38 in all five PoE 2 guides.\n- Passive point quests at their 1.0 levels, including the six new +2   rewards (Journey's End, Trial of the Ancestors, Grand Arena, Den of   Pleasure, Oriana's Dream, Nexus of Nightmare); routes rebuilt, so route   steps come earlier, and Path of Building codes rebuilt.\n- Spirit: +40 from the Gemcrust Skull in the Blighted Crypt (58) brings   quest Spirit to 100; +5% life from The Cisterns (55); +5% Chaos   resistance at the Estate of the High Templar (58).\n- Ice Shot: new Act 5 and 6 campaign card; level plan route lines now   match the 1.0 route.\n- Removed leftover notes that still described 0.5 data or the Interludes.\n\nAll 9 builds pass tests/regress.py, including the new campaign10 check.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kjvLAcnFcB5aVZHeHB",
+     "toolkit": "5.16",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe2-druid-shaman-totems.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-viper-strike-poison-infiltrator-1-0.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 36
+  },
   {
    "type": "pr",
    "pr": 28,
