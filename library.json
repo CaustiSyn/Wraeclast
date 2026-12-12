@@ -116,35 +116,6 @@
   ]
  },
  {
-  "slug": "poe2-viper-strike-poison-infiltrator-1-0",
-  "game": "poe2",
-  "title": "Viper Strike Poison Infiltrator",
-  "cls": "Shadow",
-  "asc": "Infiltrator",
-  "objective": "League Starter",
-  "patch": "1.0.0",
-  "verified": "2026-12-11",
-  "summary": "A dual-dagger Shadow who stacks heavy chaos damage through Poison. You open every fight from Stealth with Shroud, cry Whispers of the Damned so your next attacks add chaos damage and linked enemies share the pain, then stab with Viper Strike for three poisoned explosions. Herald of Plague spreads the poison when things die.",
-  "ratings": [
-   [
-    "League Start",
-    "B"
-   ],
-   [
-    "Clear Speed",
-    "B"
-   ],
-   [
-    "Bossing",
-    "A"
-   ],
-   [
-    "Survivability",
-    "C"
-   ]
-  ]
- },
- {
   "slug": "poe2-druid-shaman-totems",
   "game": "poe2",
   "title": "Ancestral Totems Shaman Druid",
@@ -249,6 +220,35 @@
    [
     "Clear Speed",
     "A"
+   ],
+   [
+    "Bossing",
+    "A"
+   ],
+   [
+    "Survivability",
+    "C"
+   ]
+  ]
+ },
+ {
+  "slug": "poe2-viper-strike-poison-infiltrator-1-0",
+  "game": "poe2",
+  "title": "Viper Strike Poison Infiltrator",
+  "cls": "Shadow",
+  "asc": "Infiltrator",
+  "objective": "League Starter",
+  "patch": "1.0.0",
+  "verified": "2026-12-12",
+  "summary": "A dual-dagger Shadow who stacks heavy chaos damage through Poison. You open every fight from Stealth with Shroud, cry Whispers of the Damned so your next attacks add chaos damage and linked enemies share the pain, then stab with Viper Strike for three poisoned explosions. Herald of Plague spreads the poison when things die. Blink and two uses of Shroud keep you moving, and Viper's Bite cashes in your poisons on bosses.",
+  "ratings": [
+   [
+    "League Start",
+    "B"
+   ],
+   [
+    "Clear Speed",
+    "B"
    ],
    [
     "Bossing",
