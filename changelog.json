@@ -2,8 +2,56 @@
  "mark": "wa-changelog",
  "generated": "2026-12-12",
  "repo": "CaustiSyn/wraeclast",
- "head": "f45ecae76485bdc97157c4e6f03b92ef2f6da487",
+ "head": "bea394527c88cd0697050752f6c371c8762e00f9",
  "releases": [
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "bea394527c88cd0697050752f6c371c8762e00f9",
+   "date": "2026-12-12",
+   "title": "Viper Strike Infiltrator: league start, clear and survival pass",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "bea394527c88cd0697050752f6c371c8762e00f9",
+     "date": "2026-12-12",
+     "title": "Viper Strike Infiltrator: league start, clear and survival pass",
+     "body": "- Contagion (level 3) and Pestilent Volley (level 8) added: two more poison   spreaders, and a jump back out of melee.\n- Route adds Low Tolerance, Vigorous Remnants, Loose Flesh, The Wild Cat   and Life from Death; drops Silent Steps, Madness in the Bones and   Disorientation (116 points to about level 93). Still no respec.\n- Grades: League Start A, Clear Speed B+, Survivability B, Bossing A.\n\nPasses tests/regress.py (26 checks).",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kjvLAcnFcB5aVZHeHB",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-viper-strike-poison-infiltrator-1-0.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-viper-strike-poison-infiltrator-1-0.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 38
+  },
   {
    "type": "push",
    "pr": 0,
@@ -2145,6 +2193,20 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "5.17",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "Grades can carry a + or - (for example `A-`, `B+`): the guide badges, the Overview table and the app's library cards show it, colour still follows the letter. `render_guide.py` accepts S, A, B or C with an optional + or -."
+    },
+    {
+     "kind": "Added",
+     "text": "Fixture: Viper Strike Infiltrator version 7 (Blink, Viper's Bite, Contagion, Pestilent Volley and Cobra Lash; survival and movement route)."
+    }
+   ]
+  },
   {
    "version": "5.16",
    "title": "",
