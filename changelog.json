@@ -1,9 +1,89 @@
 {
  "mark": "wa-changelog",
- "generated": "2026-12-11",
+ "generated": "2026-12-12",
  "repo": "CaustiSyn/wraeclast",
- "head": "6141e3c96b5fc577e759b3cbec180920d19942fb",
+ "head": "9f603dfbeea6c58208163af294ccf51da8b6cc2e",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 28,
+   "sha": "9f603dfbeea6c58208163af294ccf51da8b6cc2e",
+   "date": "2026-12-11",
+   "title": "PoE 2 1.0 launch day: all five PoE 2 guides on the 1.0 data (toolkit v5.15)",
+   "branch": "launch/poe2-1-0-data",
+   "kind": "Changed",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "5.15",
+   "commits": [
+    {
+     "sha": "74bc2bde9fc1536a6069610e659a683bc7de0440",
+     "date": "2026-12-11",
+     "title": "PoE 2 1.0 launch day: rebuild the five PoE 2 guides on the 1.0 data (toolkit v5.15)",
+     "body": "- Passive routes re-planned on the 1.0 tree (jewel sockets moved off the   highways) and Path of Building codes rebuilt for Shaman Druid, Varashta,   Stormweaver and Ice Shot Deadeye; Druid totem notables renamed and   reworked in 1.0 (Tasalio's Torrent, Valako's Tempest and others).\n- Viper Strike Infiltrator: new 1.0 route (105 points), Ascendancy picks   settled (Expert Planning, Stolen Sight, Perfect Crime, Target: Cadigan's   Forge), Path of Building code, tooltips, Daggers in the loot filter;   Golem Hunger removed (not in the 1.0 data).\n- Spriggan Staff is gone in 1.0: Druidic Staff (Druid) and Chiming Staff   (Varashta) replace it.\n- 1.0 gem names: Living Lightning I, Mark of Siphoning I, Durability I.\n- Filters use NeverSink's 1.0 item classes (Daggers, Traps, Swords, the   four shield classes).\n\nAll 9 builds pass tests/regress.py on the 1.0 data.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kjvLAcnFcB5aVZHeHB",
+     "toolkit": "5.15",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-druid-shaman-totems.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-ice-shot-deadeye-league-starter.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-stormweaver-arc-levelling.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-varashta-djinn-levelling.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-viper-strike-poison-infiltrator-1-0.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-druid-shaman-totems.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-viper-strike-poison-infiltrator-1-0.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 35
+  },
   {
    "type": "pr",
    "pr": 27,
@@ -1957,6 +2037,36 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "5.16",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "1.0 campaign: `poe2_zones.json` now holds all 96 zones at their 1.0 area levels (Acts 1 to 4 were raised in 1.0; Acts 5 and 6 added; Interludes removed), from metabot.gg's 1.0 route cross-checked with outputlag.com. The 0.5 recommended levels and great-EXP flags are dropped because they no longer match."
+    },
+    {
+     "kind": "Added",
+     "text": "`poe2_powerups.json`: Interlude rewards removed; Act 5 and 6 rewards added (The Cisterns +5% life, Blighted Crypt +40 Spirit, Estate of the High Templar +5% Chaos resistance, four Books of Specialisation). Totals stay 24 skill points and 100 Spirit."
+    },
+    {
+     "kind": "Added",
+     "text": "Zone planner: with no recommended levels in the data, every zone of the act gets a chip at its area level. Credits name the new zone sources."
+    },
+    {
+     "kind": "Added",
+     "text": "New regression check `campaign10`: zone area levels named in the text, `tree.quest_points` and the Act 2 and 3 trial detours must match the 1.0 zone list, and no step may mention the Interludes. `browser_zones.py` expects Acts I to VI."
+    },
+    {
+     "kind": "Added",
+     "text": "SKILL.md: 1.0 campaign rules (trial levels, the twelve +2 rewards, Spirit and life rewards)."
+    },
+    {
+     "kind": "Added",
+     "text": "Fixtures: the five PoE 2 builds at their 1.0 campaign versions."
+    }
+   ]
+  },
   {
    "version": "5.15",
    "title": "",
