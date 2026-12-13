@@ -2,20 +2,69 @@
  "mark": "wa-changelog",
  "generated": "2026-12-13",
  "repo": "caustisyn/wraeclast",
- "head": "654f51dd80ffa2ac31de98d9cbd15ad01c22220d",
+ "head": "4360618efc029e01d0350c41b6d5a9b93aac47b1",
  "releases": [
   {
-   "type": "push",
+   "type": "pr",
    "pr": 0,
-   "sha": "654f51dd80ffa2ac31de98d9cbd15ad01c22220d",
+   "sha": "4360618efc029e01d0350c41b6d5a9b93aac47b1",
    "date": "2026-12-13",
-   "title": "Toolkit v5.18: build browser on the app home page (version, changelog, SKILL.md, schema, screenshots)",
+   "title": "Build browser on the app home page: card grid, chip filters by class, Ascendancy, type, source, author, tier; wildcard search (toolkit v5.18)",
    "branch": "",
    "kind": "Changed",
-   "merged_by": "Claude Code",
+   "merged_by": "Sylvain Duval (Syncrosys)",
    "source": "claude",
    "toolkit": "5.18",
    "commits": [
+    {
+     "sha": "5a14a98b1e4d19dd62b74c47f01be7ef525b45c6",
+     "date": "2026-12-13",
+     "title": "Home page build browser: filter and sort by class, Ascendancy, source and tier; wildcard and typo-tolerant search",
+     "body": "library.json entries now carry tier, guide sources, class emblem and attribute stripe (wa_library.py), refreshed for every guide on every build_app.py run. New regress check \"library\" and tests/browser_home.py.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_01Wrr8RMRB3iHSX23ohxoCUg",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "index.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/app_template/index.html"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/build_app.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/wa_library.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/tests/browser_home.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    },
     {
      "sha": "654f51dd80ffa2ac31de98d9cbd15ad01c22220d",
      "date": "2026-12-13",
@@ -72,27 +121,12 @@
        "toolkit/wraeclast-architect/references/build-schema.md"
       ]
      ]
-    }
-   ],
-   "release": 43
-  },
-  {
-   "type": "push",
-   "pr": 0,
-   "sha": "5a14a98b1e4d19dd62b74c47f01be7ef525b45c6",
-   "date": "2026-12-13",
-   "title": "Home page build browser: filter and sort by class, Ascendancy, source and tier; wildcard and typo-tolerant search",
-   "branch": "",
-   "kind": "Changed",
-   "merged_by": "Claude Code",
-   "source": "claude",
-   "toolkit": "",
-   "commits": [
+    },
     {
-     "sha": "5a14a98b1e4d19dd62b74c47f01be7ef525b45c6",
+     "sha": "0950dae979c3f9767b770da9f3c460e8580ef29a",
      "date": "2026-12-13",
-     "title": "Home page build browser: filter and sort by class, Ascendancy, source and tier; wildcard and typo-tolerant search",
-     "body": "library.json entries now carry tier, guide sources, class emblem and attribute stripe (wa_library.py), refreshed for every guide on every build_app.py run. New regress check \"library\" and tests/browser_home.py.",
+     "title": "Home page build browser: card grid and chip filter rows like the Sanctuary Architect home page",
+     "body": "Class, Ascendancy, type, source, author and tier chip rows with counts, guide-site and grade menus, Current league only, Recommended sort, large class-banner cards with a tier box and grade row. library.json gains grade, focus, by, updated_by, colors and banner (wa_library.py).",
      "kind": "Changed",
      "author": "Claude Code",
      "source": "claude",
@@ -116,19 +150,55 @@
        "sw.js"
       ],
       [
+       "added",
+       "toolkit/screens/v5.18/home-class-filter.jpg"
+      ],
+      [
+       "changed",
+       "toolkit/screens/v5.18/home-desktop.jpg"
+      ],
+      [
+       "removed",
+       "toolkit/screens/v5.18/home-filtered.jpg"
+      ],
+      [
+       "changed",
+       "toolkit/screens/v5.18/home-light.jpg"
+      ],
+      [
+       "changed",
+       "toolkit/screens/v5.18/home-phone.jpg"
+      ],
+      [
+       "removed",
+       "toolkit/screens/v5.18/home-search-wildcard.jpg"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
        "changed",
        "toolkit/wraeclast-architect/app_template/index.html"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/references/build-schema.md"
       ],
       [
        "changed",
        "toolkit/wraeclast-architect/scripts/build_app.py"
       ],
       [
-       "added",
+       "changed",
        "toolkit/wraeclast-architect/scripts/wa_library.py"
       ],
       [
-       "added",
+       "changed",
        "toolkit/wraeclast-architect/tests/browser_home.py"
       ],
       [
@@ -2800,6 +2870,28 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "5.19",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "App home page: a **Get the app** button in the header and a new **Apps** view (in the tab row and the navigation bar's tab order) listing every way to install: the web app (an Install button where the browser offers one, \"Installed\" when already running as the app, and step-by-step install for iPhone/iPad Safari, Android, Chrome or Edge on a computer, Mac Safari and Firefox, with the visitor's own opened), the PoE 2 Companion desktop overlay (Windows installer, Linux AppImage, .deb and .rpm, with the visitor's system highlighted) and the builder skill zip for claude.ai."
+    },
+    {
+     "kind": "Added",
+     "text": "Download links come from one config block in `app_template/index.html` (`wa-get-cfg`: `companion_repo`, `skill_repo`, `skill_tag`). When the repository is public the page reads its latest release from the GitHub API and links each file directly; when it is private, offline or has no release yet, it links the releases page and says why. The Companion repository is private today, so its link works only for people with access; the skill zip appears once a `toolkit-v*` release with a zip is published."
+    },
+    {
+     "kind": "Added",
+     "text": "`build_app.py` replaces an app `index.html` that has no Apps view (as it already does for Credits and Changelog). The old small \"Install app\" chip moved into the Apps view."
+    },
+    {
+     "kind": "Added",
+     "text": "Regression: `library` checks the template for the Apps view, valid config and no GitHub token; `tests/browser_home.py` opens it from the header button and checks the private fallback, direct downloads with the right system highlighted (Windows, Linux), a published skill zip, iPhone steps opened, and no sideways scroll on a phone."
+    }
+   ]
+  },
   {
    "version": "5.18",
    "title": "",

@@ -26,6 +26,7 @@ import wa_library
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(HERE, "..", "app_template")
 TOOLKIT_CHANGELOG = os.path.join(HERE, "..", "CHANGELOG.md")
+GET_MARK = 'data-mark="wa-get"'  # the home page's Get the app view (web app install, PoE2 Companion, skill zip)
 STATIC = ["index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"]
 HEAD = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
         '<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#14110d"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);'
@@ -102,9 +103,9 @@ def main(argv):
     for f in STATIC:  # create missing static files only; never overwrite the app's own copies
         dst = os.path.join(app, f)
         if refresh or not os.path.exists(dst) or (f == "index.html" and not all(
-                m in open(dst, encoding="utf-8").read() for m in (wa_credits.MARK, 'data-mark="%s"' % wa_auditlog.MARK))):
-            # an index.html without the Credits or Changelog view is replaced by the template, so the creators, the notice
-            # and the version audit log are always shown
+                m in open(dst, encoding="utf-8").read() for m in (wa_credits.MARK, 'data-mark="%s"' % wa_auditlog.MARK, GET_MARK))):
+            # an index.html without the Credits, Changelog or Get the app view is replaced by the template, so the creators, the notice,
+            # the version audit log and every install option are always shown
             shutil.copy(os.path.join(TEMPLATE, f), dst)
     ip = os.path.join(app, "index.html")
     page = open(ip, encoding="utf-8").read()  # read before opening for write, which empties the file
