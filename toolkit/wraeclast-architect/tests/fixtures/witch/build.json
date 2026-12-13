@@ -1,0 +1,3586 @@
+{
+ "meta": {
+  "game": "poe1",
+  "title": "Poison Summon Raging Spirits Necromancer",
+  "class": "Witch",
+  "ascendancy": "Necromancer",
+  "objective": "League Starter",
+  "league": "Covens of Umbra",
+  "patch": "3.30.0",
+  "verified_on": "2026-11-16",
+  "max_level": 100,
+  "planner_url": "https://pobb.in/7_6IS6EVRZfT",
+  "slug": "poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra",
+  "summary": "You summon a cloud of flaming spirits that chase enemies down and, once you add poison, stack chaos damage on everything they touch. You run, cast and curse while the minions do the work, and the {k:Necromancer} makes them tougher and hit harder.",
+  "assumptions": [
+   "Softcore trade league start, modest budget for the first week, played on PC with a controller",
+   "League launched 13 Nov 2026, so every source is a few days old",
+   "Round 4 pick: a minion build chosen from your tastes so far (fast, fluid, fun, a single main skill, little aiming), after three Templar rounds",
+   "The leveling build runs without poison to keep costs low; poison comes with the {g:Chance to Poison} support and Ghastly Eye jewels once currency flows"
+  ]
+ },
+ "ratings": [
+  {
+   "vector": "League Start",
+   "grade": "A",
+   "why": "The author says it is usable from level 8 and easy to gear, and the first stages cost little because poison is added later."
+  },
+  {
+   "vector": "Clear Speed",
+   "grade": "A",
+   "why": "Spirits fly to enemies on their own and {g:Melee Splash Support} spreads damage across packs. Nobody has a timed clear of this exact setup, so it is graded on how the skill works."
+  },
+  {
+   "vector": "Bossing",
+   "grade": "B",
+   "why": "The author calls minion damage strong on bosses, but spirits must be re-summoned and poison needs a few seconds to stack, so the first seconds are slow."
+  },
+  {
+   "vector": "Survivability",
+   "grade": "B",
+   "why": "The author claims over 200,000 effective health with proper gear. That is his own figure, and on a low budget heavy area attacks can wipe your minions, which is the build's main weakness."
+  }
+ ],
+ "overview": {
+  "why": [
+   "{g:Summon Raging Spirit} is a quest reward in Act 1, so your main skill is there from level 4 and you level with it.",
+   "You do not melee or aim: spirits seek enemies, which suits a controller.",
+   "The {k:Necromancer} ascendancy buffs your minions' life and damage, and its Unholy Might makes them deal extra chaos damage that poison can use.",
+   "Poison is a late add-on: you start cheap and hybrid, and add {g:Chance to Poison} and Ghastly Eye jewels when you have currency."
+  ],
+  "strengths": [
+   "Usable from level 8 on cheap gear",
+   "Strong minion damage on bosses once the spirits are out",
+   "Fewer buttons than most summoner builds; you can keep moving",
+   "Works in softcore and hardcore, per the author"
+  ],
+  "weaknesses": [
+   "Ramp-up: spirits must be re-summoned and poison stacks take a few seconds to build",
+   "No leech until {k:Bone Barrier} (level 75): minions do the damage, so avoid fighting packs or bosses up close",
+   "Heavy area bosses and nasty map modifiers can wipe minions on a low budget",
+   "The passive route in this guide is my reconstruction, not the author's tree"
+  ]
+ },
+ "progression": [
+  {
+   "level": 4,
+   "type": "gem",
+   "title": "Take {g:Summon Raging Spirit}",
+   "detail": "Reward for Breaking Some Eggs in Act 1. Level with it from now on."
+  },
+  {
+   "level": 8,
+   "type": "quest",
+   "title": "Collect the Normal trials as you pass them",
+   "detail": "Act 1: Trial of Ascendancy in the Lower Prison. You need all six before the Normal Labyrinth opens."
+  },
+  {
+   "level": 8,
+   "type": "gem",
+   "title": "Take {g:Melee Splash Support} and {g:Minion Damage Support}",
+   "detail": "Both come from The Caged Brute in Act 1 at level 8. Link them to {g:Summon Raging Spirit}."
+  },
+  {
+   "level": 16,
+   "type": "gem",
+   "title": "Take {g:Summon Skitterbots} and {g:Desecrate}",
+   "detail": "Skitterbots from Yeena in Act 2, Desecrate from Intruders in Black."
+  },
+  {
+   "level": 22,
+   "type": "quest",
+   "title": "Kill all three bandits",
+   "detail": "Oak, Kraityn and Alira give 2 passive points. The author kills all of them."
+  },
+  {
+   "level": 33,
+   "type": "ascendancy",
+   "title": "Take {k:Commander of Darkness}",
+   "detail": "Normal Labyrinth at level 33: auras and 30% increased damage for you and allies."
+  },
+  {
+   "level": 55,
+   "type": "ascendancy",
+   "title": "Take {k:Mindless Aggression}",
+   "detail": "Cruel Labyrinth at level 55: 20% more minion life and 10% more minion damage."
+  },
+  {
+   "level": 68,
+   "type": "ascendancy",
+   "title": "Take {k:Unnatural Strength}",
+   "detail": "Merciless Labyrinth at level 68: minions gain Unholy Might."
+  },
+  {
+   "level": 70,
+   "type": "pantheon",
+   "title": "Pantheon",
+   "detail": "Major {k:Soul of the Brine King} (the author upgrades it to stop freezes) and minor {k:Soul of Shakari} against chaos damage."
+  },
+  {
+   "level": 75,
+   "type": "ascendancy",
+   "title": "Take {k:Bone Barrier}",
+   "detail": "Eternal Labyrinth, after the campaign. Needs an Offering to the Goddess."
+  },
+  {
+   "level": 85,
+   "type": "gem",
+   "title": "Add poison",
+   "detail": "Socket {g:Chance to Poison Support} in the 6-link and collect Ghastly Eye jewels with 'chance for Minions to Poison on hit'."
+  }
+ ],
+ "tree": {
+  "nodes": [
+   {
+    "id": "s",
+    "name": "Witch",
+    "kind": "start",
+    "x": 63.6,
+    "y": 29.4,
+    "level": 1
+   },
+   {
+    "id": "n11420",
+    "name": "Arcanist's Dominion",
+    "kind": "notable",
+    "x": 63.6,
+    "y": 20.8,
+    "level": 6,
+    "points": 5,
+    "note": "20% increased Spell Damage / 5% increased Cast Speed / +20 to Intelligence"
+   },
+   {
+    "id": "n27611",
+    "name": "Lord of the Dead",
+    "kind": "notable",
+    "x": 63.6,
+    "y": 20.8,
+    "level": 8,
+    "points": 7,
+    "note": "Minions have 15% increased maximum Life / Minions deal 20% increased Damage / +1 to Maximum number of Raised Zombies / +1 to Maximum number of Skeletons"
+   },
+   {
+    "id": "n7688",
+    "name": "Enduring Bond",
+    "kind": "notable",
+    "x": 50.1,
+    "y": 19.0,
+    "level": 12,
+    "points": 11,
+    "note": "20% increased Skill Effect Duration / Minions deal 30% increased Damage if you've used a Minion Skill Recently / 20% increased Minion Duration"
+   },
+   {
+    "id": "n49254",
+    "name": "Retribution",
+    "kind": "notable",
+    "x": 31.5,
+    "y": 30.5,
+    "level": 15,
+    "points": 15,
+    "note": "15% increased Damage / Minions deal 15% increased Damage / 5% increased Attack and Cast Speed / +10 to Strength and Intelligence"
+   },
+   {
+    "id": "n36915",
+    "name": "Sacrifice",
+    "kind": "notable",
+    "x": 32.1,
+    "y": 23.5,
+    "level": 17,
+    "points": 18,
+    "note": "Minions have 20% increased maximum Life / Regenerate 1% of Life per second / Minions Regenerate 1% of Life per second"
+   },
+   {
+    "id": "n43689",
+    "name": "Spiritual Command",
+    "kind": "notable",
+    "x": 28.2,
+    "y": 23.5,
+    "level": 18,
+    "points": 20,
+    "note": "Minions have 8% increased Attack Speed / Minions have 8% increased Cast Speed / Increases and Reductions to Minion Attack Speed also affect you"
+   },
+   {
+    "id": "n21958",
+    "name": "Cruel Preparation",
+    "kind": "notable",
+    "x": 53.8,
+    "y": 6.0,
+    "level": 21,
+    "points": 24,
+    "note": "10% increased maximum Life / +5% to all Elemental Resistances"
+   },
+   {
+    "id": "n25409",
+    "name": "Indomitable Army",
+    "kind": "notable",
+    "x": 79.4,
+    "y": 11.3,
+    "level": 25,
+    "points": 30,
+    "note": "Minions have 15% additional Physical Damage Reduction / Minions have +15% to all Elemental Resistances / Moving while Bleeding doesn't cause Minions to take extra Damage"
+   },
+   {
+    "id": "n21973",
+    "name": "Decay Ward",
+    "kind": "notable",
+    "x": 57.6,
+    "y": 37.1,
+    "level": 30,
+    "points": 36,
+    "note": "Minions have +18% Chance to Block Attack Damage / Minions have +18% Chance to Block Spell Damage / Minions Recover 2% of their Life when they Block"
+   },
+   {
+    "id": "n1006",
+    "name": "Potency of Will",
+    "kind": "notable",
+    "x": 58.1,
+    "y": 42.0,
+    "level": 33,
+    "points": 40,
+    "note": "25% increased Skill Effect Duration"
+   },
+   {
+    "id": "n58218",
+    "name": "Purity of Flesh",
+    "kind": "notable",
+    "x": 18.8,
+    "y": 18.4,
+    "level": 37,
+    "points": 46,
+    "note": "8% increased maximum Energy Shield / 10% increased maximum Life / +8% to Chaos Resistance"
+   },
+   {
+    "id": "n19103",
+    "name": "Righteous Army",
+    "kind": "notable",
+    "x": 6.0,
+    "y": 24.9,
+    "level": 40,
+    "points": 51,
+    "note": "Regenerate 1% of Life per second / Minions deal 20% increased Damage / Minions Regenerate 1% of Life per second"
+   },
+   {
+    "id": "n36634",
+    "name": "Basic Jewel Socket",
+    "kind": "jewel",
+    "x": 48.7,
+    "y": 26.5,
+    "level": 41,
+    "points": 52,
+    "note": ""
+   },
+   {
+    "id": "n24362",
+    "name": "Deep Thoughts",
+    "kind": "notable",
+    "x": 57.7,
+    "y": 6.0,
+    "level": 43,
+    "points": 54,
+    "note": "20% increased maximum Mana / 20% increased Mana Regeneration Rate / +20 to Intelligence"
+   },
+   {
+    "id": "n27203",
+    "name": "Heart and Soul",
+    "kind": "notable",
+    "x": 63.6,
+    "y": 20.8,
+    "level": 44,
+    "points": 56,
+    "note": "8% increased maximum Life / 12% increased maximum Mana"
+   },
+   {
+    "id": "n15046",
+    "name": "Redemption",
+    "kind": "notable",
+    "x": 6.0,
+    "y": 24.9,
+    "level": 46,
+    "points": 59,
+    "note": "Minions deal 20% increased Damage / Minions have 10% increased Attack Speed / Minions have 10% increased Cast Speed"
+   },
+   {
+    "id": "n35958",
+    "name": "Faith and Steel",
+    "kind": "notable",
+    "x": 14.2,
+    "y": 28.8,
+    "level": 48,
+    "points": 61,
+    "note": "15% increased Armour / 10% increased maximum Energy Shield / +8% to all Elemental Resistances"
+   },
+   {
+    "id": "n3452",
+    "name": "Foresight",
+    "kind": "notable",
+    "x": 63.7,
+    "y": 39.4,
+    "level": 49,
+    "points": 63,
+    "note": "+20 to maximum Energy Shield / 14% increased maximum Energy Shield / 10% increased Energy Shield Recharge Rate"
+   },
+   {
+    "id": "n10835",
+    "name": "Dreamer",
+    "kind": "notable",
+    "x": 52.8,
+    "y": 38.3,
+    "level": 51,
+    "points": 66,
+    "note": "30% increased Mana Regeneration Rate / 15% increased Mana Cost Efficiency"
+   },
+   {
+    "id": "n21330",
+    "name": "Quick Recovery",
+    "kind": "notable",
+    "x": 44.6,
+    "y": 25.8,
+    "level": 53,
+    "points": 69,
+    "note": "7% increased maximum Life / 20% increased Mana Regeneration Rate / Regenerate 0.8% of Life per second"
+   },
+   {
+    "id": "n8135",
+    "name": "Practical Application",
+    "kind": "notable",
+    "x": 63.6,
+    "y": 20.8,
+    "level": 55,
+    "points": 71,
+    "note": "+10% to all Elemental Resistances / 25% chance to Ignore Stuns while Casting / +20 to Strength and Dexterity"
+   },
+   {
+    "id": "n42795",
+    "name": "Arcane Focus",
+    "kind": "notable",
+    "x": 71.3,
+    "y": 15.2,
+    "level": 57,
+    "points": 74,
+    "note": "20% increased maximum Energy Shield / 10% faster start of Energy Shield Recharge / +10 to Intelligence"
+   },
+   {
+    "id": "n6237",
+    "name": "Precision",
+    "kind": "notable",
+    "x": 31.5,
+    "y": 34.3,
+    "level": 58,
+    "points": 76,
+    "note": "6% increased Attack and Cast Speed / +20 to Dexterity / 10% increased Accuracy Rating"
+   },
+   {
+    "id": "n56029",
+    "name": "Agility",
+    "kind": "notable",
+    "x": 36.7,
+    "y": 11.1,
+    "level": 60,
+    "points": 79,
+    "note": "+30 to Dexterity"
+   },
+   {
+    "id": "n32345",
+    "name": "Alacrity",
+    "kind": "notable",
+    "x": 88.0,
+    "y": 10.0,
+    "level": 63,
+    "points": 83,
+    "note": "+30 to Dexterity"
+   },
+   {
+    "id": "n5456",
+    "name": "Might",
+    "kind": "notable",
+    "x": 38.8,
+    "y": 10.0,
+    "level": 64,
+    "points": 84,
+    "note": "+30 to Strength"
+   },
+   {
+    "id": "a1",
+    "name": "Commander of Darkness",
+    "kind": "ascendancy",
+    "x": 14,
+    "y": 56,
+    "level": 33,
+    "points": 2
+   },
+   {
+    "id": "a2",
+    "name": "Mindless Aggression",
+    "kind": "ascendancy",
+    "x": 34,
+    "y": 56,
+    "level": 55,
+    "points": 2
+   },
+   {
+    "id": "a3",
+    "name": "Unnatural Strength",
+    "kind": "ascendancy",
+    "x": 54,
+    "y": 56,
+    "level": 68,
+    "points": 2
+   },
+   {
+    "id": "a4",
+    "name": "Bone Barrier",
+    "kind": "ascendancy",
+    "x": 74,
+    "y": 56,
+    "level": 75,
+    "points": 2
+   }
+  ],
+  "edges": [
+   [
+    "s",
+    "n11420"
+   ],
+   [
+    "n11420",
+    "n27611"
+   ],
+   [
+    "s",
+    "n7688"
+   ],
+   [
+    "s",
+    "n49254"
+   ],
+   [
+    "s",
+    "n36915"
+   ],
+   [
+    "s",
+    "n43689"
+   ],
+   [
+    "s",
+    "n21958"
+   ],
+   [
+    "s",
+    "n25409"
+   ],
+   [
+    "s",
+    "n21973"
+   ],
+   [
+    "s",
+    "n1006"
+   ],
+   [
+    "s",
+    "n58218"
+   ],
+   [
+    "s",
+    "n19103"
+   ],
+   [
+    "s",
+    "n36634"
+   ],
+   [
+    "s",
+    "n24362"
+   ],
+   [
+    "n11420",
+    "n27203"
+   ],
+   [
+    "s",
+    "n15046"
+   ],
+   [
+    "s",
+    "n35958"
+   ],
+   [
+    "s",
+    "n3452"
+   ],
+   [
+    "s",
+    "n10835"
+   ],
+   [
+    "s",
+    "n21330"
+   ],
+   [
+    "n11420",
+    "n8135"
+   ],
+   [
+    "s",
+    "n42795"
+   ],
+   [
+    "n49254",
+    "n6237"
+   ],
+   [
+    "s",
+    "n56029"
+   ],
+   [
+    "s",
+    "n32345"
+   ],
+   [
+    "s",
+    "n5456"
+   ],
+   [
+    "a1",
+    "a2"
+   ],
+   [
+    "a2",
+    "a3"
+   ],
+   [
+    "a3",
+    "a4"
+   ],
+   [
+    "s",
+    "a1"
+   ]
+  ],
+  "ascendancy": [
+   {
+    "name": "Commander of Darkness",
+    "when": "Normal lab, level 33",
+    "why": "Auras from your skills give you and allies 3% increased Attack and Cast Speed, 30% increased Damage within 6 metres, and +30% Elemental Resistances. It is the author's first pick."
+   },
+   {
+    "name": "Mindless Aggression",
+    "when": "Cruel lab, level 55",
+    "why": "Minions have 20% more maximum Life and deal 10% more Damage."
+   },
+   {
+    "name": "Unnatural Strength",
+    "when": "Merciless lab, level 68",
+    "why": "Minions have Unholy Might: extra chaos damage from physical, which also feeds poison."
+   },
+   {
+    "name": "Bone Barrier",
+    "when": "Eternal lab, level 75",
+    "why": "1% additional physical damage reduction per Minion (up to 10%), minions leech 1% of their damage to you as Life, and minions gain 40% of maximum Life as extra Energy Shield."
+   }
+  ],
+  "keystones": [],
+  "jewels": [
+   {
+    "name": "Ghastly Eye Jewels",
+    "why": "The author's priority list: chance for Minions to poison, then Life, Minion accuracy, flat chaos damage to Minions, then Minion damage after using a Minion skill, attack speed, and resistances. Put the best ones in Darkness Enthroned."
+   },
+   {
+    "name": "Large Cluster Jewel",
+    "why": "Any item level; aim for the Call to the Slaughter notable once the tree is full."
+   }
+  ],
+  "masteries": [
+   {
+    "name": "Minion Defence mastery",
+    "why": "Minions recover 5% Life on Minion death."
+   },
+   {
+    "name": "Minion Offence mastery",
+    "why": "+30% Minion area of effect."
+   },
+   {
+    "name": "Reservation and Mana masteries",
+    "why": "+30% aura area of effect and +12% mana reservation efficiency."
+   }
+  ],
+  "route_note": "I built this route from the 3.30 tree data because the author's tree sits in a Path of Building file I could not open. Node names and stats are real; the picks, order and levels are mine, so treat it as a sound starting point. This version is Life first, duration second, then mana and Energy Shield: 84 points by about level 64. Spirits last only 5 seconds by default, so Enduring Bond and Potency of Will carry uptime. Cruel Preparation, Purity of Flesh, Heart and Soul and Righteous Army carry Life; Deep Thoughts and Dreamer carry the mana problem; Foresight, Faith and Steel and Arcane Focus feed your Energy Shield chest. The jewel socket on the way is for a Ghastly Eye jewel. Grave Intentions and Ravenous Horde were left out.",
+  "notes": [
+   "Levels assume one point per level plus about 24 quest points by Act 10.",
+   "Small nodes on each path are taken as you walk; only notables are listed. The route uses 84 points; spend the rest on Life, resistances, Intelligence and jewel sockets.",
+   "Anoint {k:Death Attunement} on the amulet (1 Clear Oil, 1 Crimson Oil, 1 Silver Oil), or {k:Testudo} first for cheap block on The Jinxed Juju."
+  ],
+  "walk": {
+   "start": [
+    -4,
+    -3180
+   ],
+   "bounds": [
+    -10086,
+    -9535,
+    10098,
+    9636
+   ],
+   "bg": {
+    "e": "M-9772 -116L-10086 -116M-9448 -116L-9772 -116M-9134 -116L-8966 174M-9134 -116L-8966 -406M-9134 -116L-9448 -116M-9285 -959L-9123 -678M-9285 -959L-9442 -1231M-9442 998L-9285 726M-9285 726L-9123 446M-8966 -406L-9123 -678M-9123 446L-8966 174M-8972 -1280L-8971 -971M-8729 -811L-8971 -971M-8729 -811L-8713 -548M-8703 -90L-8869 -275M-8703 -90L-8443 -253M-8464 -116L-8966 174M-8464 -116L-8966 -406M-8464 -116L-8032 -116M-8032 -116L-8443 -253M-8483 -445L-8713 -548M-8273 -314L-8032 -116M-8273 -314L-8483 -445M-8314 -881L-8291 -554M-8012 -2587L-8592 -2587M-8012 -2587L-7967 -2419M-7967 -2419L-7672 -2419M-7967 -2419L-8012 -2252M-7967 -2419L-8140 -2419M-8012 -2252L-8592 -2252M-8637 -2419L-8592 -2587M-8637 -2419L-8592 -2252M-8302 -2581L-8140 -2419M-8302 -2257L-8140 -2419M-8302 -2257L-8464 -2419M-8464 -2419L-8302 -2581M-8123 -397L-8032 -116M-8123 -397L-8291 -554M-8775 3590L-8430 3586M-8775 3419L-8430 3424M-7954 3505L-8149 3586M-8149 3424L-7954 3505M-8149 3424L-8430 3424M-7672 3505L-7671 3839M-7672 3505L-7954 3505M-7672 3505L-7672 2424M-7672 3505L-8042 3216M-7672 3505L-7426 2977M-7672 3505L-6846 3505M-7672 3505L-7123 3229M-7672 3505L-7064 3683M-8149 3586L-8430 3586M-8453 2134L-8286 2089M-8118 2134L-8286 2089M-8118 2134L-8145 2343M-8145 2343L-7950 2424M-7950 2424L-7672 2424M-7950 2424L-8145 2505M-8286 2759L-8118 2714M-8286 2759L-8453 2714M-8145 2505L-8118 2714M-8274 -1516L-8134 -1597M-8274 -1516L-8301 -1725M-8424 -1603L-8301 -1725M-8134 -1273L-7993 -1354M-8134 -1273L-8274 -1354M-7672 -1435L-7993 -1516M-7672 -1435L-7672 -735M-7672 -1435L-7993 -1354M-7672 -1435L-7672 -2419M-8274 -1354L-8301 -1145M-8469 -1435L-8424 -1603M-8424 -1268L-8469 -1435M-8424 -1268L-8301 -1145M-7993 -1516L-8134 -1597M-8114 974L-7952 812M-7672 650L-7952 812M-8276 812L-8114 974M-8598 1257L-8598 1428M-8598 1257L-8403 1175M-8194 1202L-8032 1202M-8194 1202L-8403 1175M-8194 1482L-8403 1510M-8194 1482L-8032 1482M-7951 1342L-7672 1342M-7951 1342L-8032 1202M-7951 1342L-8032 1482M-7672 1342L-7672 2424M-7672 1342L-7672 650M-8403 1510L-8598 1428M-7672 -735L-8038 -735M-8103 7L-7961 7M-8103 7L-8032 -116M-7672 7L-7672 -735M-7672 7L-6748 7M-7672 7L-7672 650M-7672 7L-7961 7M-7993 -3226L-7672 -3404M-7672 -3404L-7403 -3173M-7672 -3404L-7663 -3702M-7672 -3404L-6902 -3405M-7672 -3404L-6747 -5005M-7672 -3404L-7672 -2419M-8042 2936L-8124 3076M-8042 3216L-8124 3076M-8200 -4297L-7707 -4297M-8200 -4297L-8446 -3870M-7786 -4160L-7618 -3870M-7786 -4160L-7707 -4297M-8288 -3870L-8121 -3579M-8288 -3870L-8446 -3870M-7618 -3870L-7663 -3702M-7953 -3535L-8121 -3579M-7953 -3535L-7672 -3404M-7952 488L-7672 650M-7304 -3606L-7082 -3546M-7304 -3606L-7672 -3404M-7304 -3606L-7244 -3827M-7237 -2419L-7672 -2419M-7403 -1673L-7263 -1754M-7403 -1673L-7672 -1435M-6902 -1435L-7672 -1435M-6902 -1435L-6902 -1716M-7467 -959L-7672 -735M-7467 -959L-7212 -993M-6991 -735L-7672 -735M-6991 -735L-6910 -875M-6748 7L-6748 308M-7428 -197L-7672 7M-7428 -197L-7314 -150M-7428 -197L-7476 -312M-7391 488L-7672 650M-7391 488L-7162 488M-7391 488L-7417 292M-7391 812L-7672 650M-7391 812L-7111 812M-7426 1871L-7672 1342M-7208 1346L-7672 1342M-7208 1346L-7046 1184M-7078 1795L-7672 1342M-7078 1795L-6916 1957M-7056 2341L-7672 2424M-7056 2503L-7672 2424M-6469 4905L-7672 3505M-6469 4905L-5461 6072M-6469 4905L-6160 4663M-6469 4905L-7001 4905M-6469 4905L-6469 5238M-6469 4905L-5971 4905M-6469 4905L-6470 4563M-6469 4905L-6722 5118M-7671 3839L-7833 4001M-7671 3839L-7509 4001M-7064 3683L-6902 3683M-6846 3505L-6591 3538M-7671 4163L-7833 4001M-7671 4163L-7509 4001M-7263 -3092L-7403 -3173M-7263 -2930L-7263 -3092M-7263 -1754L-7263 -1916M-7467 -5226L-7527 -5447M-7467 -5226L-7246 -5285M-7219 -5656L-7386 -5701M-7219 -5656L-7096 -5534M-7051 -5366L-7096 -5534M-7051 -5366L-7096 -5199M-7096 -5199L-6747 -5005M-7096 -5199L-7246 -5285M-7212 -993L-7238 -1188M-7434 -1214L-7467 -959M-7434 -1214L-7238 -1188M-7507 2011L-7426 1871M-7183 2011L-7426 1871M-7183 2011L-7426 2152M-7426 2152L-7507 2011M-7507 2836L-7426 2696M-7507 2836L-7426 2977M-7046 5072L-7001 4905M-7046 5072L-7168 5195M-7168 5195L-7336 5067M-7336 5067L-7503 5195M-7046 4737L-7001 4905M-7503 4615L-7336 4743M-7168 4615L-7046 4737M-7168 4615L-7336 4743M-7671 4905L-7503 4615M-7671 4905L-7503 5195M-7476 -312L-7314 -474M-7314 -150L-7152 -312M-7277 211L-7136 292M-7277 211L-7417 292M-7136 292L-7162 488M-7391 974L-7391 812M-7391 974L-7251 1055M-7111 974L-7111 812M-7111 974L-7251 1055M-7116 -4724L-7278 -4724M-7116 -4724L-7035 -4865M-7116 -5005L-6747 -5005M-7116 -5005L-7278 -5005M-7116 -5005L-7035 -4865M-7278 -5005L-7359 -4865M-7359 -4865L-7278 -4724M-7082 -3546L-7023 -3768M-7023 -3768L-7244 -3827M-6884 1346L-7046 1184M-7064 3008L-6842 3067M-7064 3008L-7123 3229M-6152 3067L-6842 3067M-6152 3067L-6345 2890M-6983 3986L-6902 3683M-6754 1795L-6152 1795M-6754 1795L-6916 1957M-6916 2260L-6775 2341M-6916 2260L-7056 2341M-6152 2424L-6152 1795M-6152 2424L-6775 2503M-6152 2424L-6775 2341M-6152 2424L-6152 3067M-6916 2584L-6775 2503M-6916 2584L-7056 2503M-7069 -2129L-7237 -2419M-7069 -2129L-6734 -2129M-6567 -2419L-6734 -2129M-6734 -2709L-6567 -2419M-6144 -2419L-6567 -2419M-6902 -2419L-7237 -2419M-6902 -2419L-6567 -2419M-7069 -2709L-7237 -2419M-7069 -2709L-6734 -2709M-6748 -594L-6748 7M-6748 -594L-6667 -735M-6748 -875L-6910 -875M-6748 -875L-6667 -735M-6902 -3125L-6902 -3405M-6902 -3125L-6659 -3265M-6144 -2950L-5651 -3443M-6144 -2950L-6659 -3265M-6144 -2950L-5536 -2586M-6144 -2950L-6144 -2419M-6659 -1576L-6152 -1898M-6659 -1576L-6902 -1716M-6152 -1898L-5659 -1405M-6152 -1898L-6144 -2419M-6608 389L-6608 551M-6608 389L-6748 308M-6888 389L-6748 308M-6748 632L-6608 551M-6888 551L-6888 389M-6888 551L-6748 632M-5659 7L-6748 7M-5659 7L-4436 7M-6486 302L-6358 470M-6486 302L-6748 7M-6747 -5354L-6747 -5005M-6748 -4615L-6586 -4615M-6748 -4615L-6747 -5005M-6748 -4615L-6829 -4474M-6327 -4783L-6267 -5004M-6327 -4783L-6747 -5005M-6327 -4783L-6105 -4724M-6151 -6038L-6404 -6279M-6151 -6038L-5851 -5862M-6151 -6038L-4247 -7238M-6151 -6038L-5570 -6038M-6151 -6038L-6070 -6504M-6151 -6038L-6232 -6504M-6151 -6038L-6747 -5005M-6566 3343L-6152 3067M-6566 3343L-6591 3538M-6705 -6200L-6867 -6038M-6543 -6038L-6705 -5876M-6543 -6038L-6705 -6200M-6543 -6038L-6151 -6038M-6705 -5876L-6867 -6038M-6586 -4615L-6526 -4393M-6748 -4334L-6526 -4393M-6748 -4334L-6829 -4474M-6498 1508L-6152 1795M-6358 1427L-6498 1508M-6660 1346L-6498 1184M-6660 1346L-6498 1508M-6358 1265L-6498 1184M-6358 1265L-6358 1427M-6470 4239L-6632 4401M-6470 4563L-6632 4401M-5461 6072L-4260 7475M-5461 6072L-5880 6072M-5461 6072L-5461 5689M-5461 6072L-5461 6453M-5461 6072L-5695 6299M-5461 6072L-5004 6266M-5461 6072L-5026 5908M-5461 6072L-4923 5507M-6160 4663L-6160 4501M-6469 5238L-6307 5400M-6307 5400L-6469 5562M-6345 2890L-6345 2661M-6574 2890L-6345 2890M-6574 2661L-6345 2661M-6574 2661L-6574 2890M-6225 8386L-5911 8386M-6154 -3443L-6316 -3443M-6154 -3443L-5651 -3443M-6073 -3583L-6154 -3443M-6073 -3583L-6154 -3724M-5651 -3443L-5465 -3139M-6397 -3583L-6316 -3443M-6397 -3583L-6316 -3724M-6316 -3724L-6154 -3724M-6505 6240L-6505 5905M-6505 6240L-6383 6362M-6383 5782L-6048 5782M-6383 5782L-6505 5905M-5925 5905L-6048 5782M-5925 5905L-5880 6072M-5925 6240L-6048 6362M-5925 6240L-5880 6072M-6048 6362L-6383 6362M-5906 302L-6034 470M-5906 302L-5659 7M-6196 963L-6196 805M-5659 1302L-6152 1795M-5659 1302L-4436 1302M-5659 1302L-5659 687M-5659 1302L-6196 963M-6358 470L-6196 632M-6196 632L-6196 805M-6196 632L-6034 470M-6267 -5004L-6046 -4945M-5255 -4615L-5651 -3443M-5255 -4615L-6046 -4945M-5255 -4615L-5016 -4956M-5255 -4615L-5671 -4615M-5255 -4615L-5049 -4619M-5255 -4615L-4968 -4226M-5983 -6934L-5861 -6812M-5989 -6644L-5861 -6812M-5989 -6644L-6070 -6504M-6318 -6934L-5983 -6934M-6318 -6934L-6441 -6812M-6313 -6644L-6232 -6504M-6313 -6644L-6441 -6812M-4247 -7238L-3587 -7625M-4247 -7238L-3396 -5762M-4247 -7238L-4763 -7238M-5935 -381L-6157 -440M-5935 -381L-5659 -381M-5659 -381L-5659 7M-6216 -219L-6157 -440M-6216 -219L-5995 -160M-6155 3654L-5934 3714M-6155 3654L-6215 3876M-5659 3560L-6152 3067M-5659 3560L-4436 3560M-5659 3560L-4713 4485M-5659 3560L-5934 3714M-5681 -8281L-5995 -8281M-5681 -8281L-5357 -8281M-6019 4744L-6160 4663M-6019 4744L-5879 4663M-5879 4663L-5879 4501M-6019 4420L-5879 4501M-6019 4420L-6160 4501M-5833 -1100L-6076 -1241M-5833 -1100L-5914 -960M-6076 -1241L-6076 -960M-6076 -960L-5914 -960M-5659 -813L-5914 -666M-5659 -813L-5659 -381M-5659 -813L-5405 -666M-5659 -813L-5914 -960M-5659 -813L-5659 -1405M-5659 -813L-5405 -960M-5659 687L-5928 849M-5659 687L-5404 547M-5659 687L-5659 7M-5659 687L-5323 884M-5659 687L-5323 687M-5711 -5781L-5932 -5560M-5711 -5781L-5851 -5862M-5844 -3755L-5651 -3443M-5830 5148L-5971 4905M-5830 5148L-5690 4905M-5671 -4615L-5590 -4474M-5671 -4615L-5833 -4615M-5590 -4474L-5671 -4334M-5892 -4393L-5671 -4334M-5892 -4393L-5833 -4615M-5587 8386L-5911 8386M-5273 8386L-5587 8386M-5659 -1405L-4436 -1405M-5659 -1405L-5465 -1676M-5536 -2251L-6152 -1898M-5536 -2251L-5246 -2419M-5536 -2251L-5246 -2084M-5405 -960L-5405 -1122M-5371 173L-5659 7M-5371 -160L-5659 7M-5323 884L-5323 1164M-4436 1302L-4436 687M-4436 1302L-4436 1795M-5697 1795L-6152 1795M-5697 1795L-5652 1963M-5697 1795L-5362 1795M-5697 1795L-5652 1628M-5697 3067L-6152 3067M-4713 4485L-4713 4800M-5659 3901L-5497 4063M-5659 3901L-5659 3560M-5659 3901L-5821 4063M-5267 3727L-5046 3667M-5267 3727L-5659 3560M-5659 4225L-5497 4063M-5659 4225L-5821 4063M-5536 -2586L-5246 -2419M-5536 -2586L-5246 -2754M-5465 -3139L-4955 -3139M-4436 -3443L-4436 -3946M-4436 -3443L-5651 -3443M-4436 -3443L-4436 -2999M-4436 -3443L-3498 -3443M-5582 9501L-5425 9229M-5425 9229L-5263 8948M-5043 -8281L-5357 -8281M-5043 -8281L-4541 -7991M-5043 -8281L-4876 -8571M-5596 -5237L-5375 -5177M-5596 -5237L-5655 -5015M-5434 -4956L-5375 -5177M-5434 -4956L-5655 -5015M-5434 -4956L-5016 -4956M-5016 -4956L-3396 -5762M-5016 -4956L-4436 -4956M-5240 8769L-5492 8589M-5357 8291L-5492 8589M-5357 8291L-4996 8152M-4955 -1676L-4955 -1956M-4955 -1676L-5465 -1676M-5623 5527L-5461 5689M-5299 5527L-5461 5689M-5299 5527L-5461 5365M-5461 5365L-5623 5527M-5461 6453L-5321 6534M-4923 5507L-4702 5567M-4260 7475L-3892 7642M-4260 7475L-4413 7722M-4260 7475L-3832 7228M-5623 6615L-5461 6777M-5623 6615L-5461 6453M-5321 6534L-5321 6696M-5461 6777L-5321 6696M-5510 -6259L-5570 -6038M-5510 -6259L-5289 -6200M-5429 -5957L-5570 -6038M-5315 -6004L-5289 -6200M-5315 -6004L-5429 -5957M-5195 -9124L-5352 -9396M-5195 -9124L-5033 -8843M-5362 1460L-5652 1628M-5072 1628L-5027 1795M-5072 1628L-5362 1795M-5072 1628L-5362 1460M-5072 1963L-5027 1795M-5072 1963L-5362 1795M-5072 1963L-5362 2130M-5362 2130L-5652 1963M-5027 1795L-4436 1795M-5027 3067L-5362 3067M-5027 3067L-5072 2899M-5027 3067L-5072 3234M-5027 3067L-4436 3067M-4436 3067L-4517 2564M-4436 3067L-4436 3560M-4436 3067L-3978 3067M-5652 2899L-5697 3067M-5652 2899L-5362 3067M-5362 2732L-5652 2899M-5362 2732L-5072 2899M-5362 3402L-5652 3234M-5362 3402L-5072 3234M-5652 3234L-5697 3067M-5652 3234L-5362 3067M-5106 8676L-5263 8948M-5106 8676L-5273 8386M-5264 -1203L-5405 -1122M-5124 -1122L-5264 -1203M-5124 -960L-5124 -1122M-5124 -960L-5405 -960M-5405 -504L-5124 -504M-5405 -504L-5405 -666M-5124 -666L-5405 -666M-5124 -504L-5124 -666M-5246 -2084L-4955 -2251M-5246 -2419L-4955 -2251M-5246 -2419L-4955 -2586M-4955 -2586L-5246 -2754M-4955 -2859L-4955 -3139M-4955 -2859L-4955 -2586M-4771 -2419L-4603 -2129M-4771 -2419L-4955 -2251M-4771 -2419L-4955 -2586M-4955 -1956L-4955 -2251M-5161 687L-5323 687M-5101 466L-5323 406M-5101 466L-5161 687M-5323 406L-5404 547M-5323 1164L-5161 1164M-5161 884L-5323 884M-5161 884L-5161 1164M-5064 9075L-5240 8769M-5064 9075L-5151 9446M-5237 -5601L-5237 -5320M-5016 -5380L-5016 -4956M-5016 -5380L-5237 -5320M-5151 9446L-4815 9337M-4987 3889L-5046 3667M-5125 4326L-4963 4488M-5287 4488L-5125 4326M-4963 4488L-4713 4485M-5033 -8843L-4876 -8571M-4707 7476L-4260 7475M-4707 7476L-4874 7766M-4707 7476L-4874 7186M-5042 7811L-4874 7766M-5042 7141L-5209 7186M-5042 7141L-4874 7186M-5209 7766L-5332 7643M-5209 7766L-5042 7811M-5332 7308L-5209 7186M-5332 7308L-5332 7643M-4660 8074L-4996 8152M-4771 8676L-4771 8096M-4771 8676L-4614 8948M-4771 8676L-5106 8676M-4771 8096L-5273 8386M-4555 7722L-4484 7845M-4555 7722L-4771 8096M-4555 7722L-4660 8074M-4925 -7400L-5087 -7238M-4925 -7400L-4763 -7238M-4925 -7076L-5087 -7238M-4887 -4457L-4725 -4619M-4887 -4457L-5049 -4619M-4806 -3945L-4968 -3945M-5049 -4086L-4968 -4226M-5049 -4086L-4968 -3945M-4968 -4226L-4725 -4086M-4725 -4086L-4806 -3945M-4517 -4087L-4436 -3946M-4517 -4087L-4274 -4227M-4517 -4087L-4725 -4086M-4712 -2999L-4955 -3139M-4712 -2999L-4436 -2999M-4712 -2999L-4955 -2859M-4436 -2999L-3883 -2664M-4712 -1816L-4955 -1676M-4712 -1816L-4955 -1956M-4436 -1816L-4712 -1816M-4436 -1816L-4436 -1405M-4436 -1816L-3942 -1895M-4436 -1816L-4603 -2129M-4870 -9199L-4579 -9323M-4870 -9199L-4863 -8899M-4945 5768L-4783 5768M-4945 5768L-5026 5908M-4702 5908L-4783 6049M-4702 5908L-4783 5768M-4945 6049L-4783 6049M-4945 6049L-5026 5908M-5004 6428L-4702 6347M-5004 6428L-5004 6266M-4564 -8784L-4863 -8899M-4772 5021L-4934 5021M-4772 5021L-4713 4800M-5015 4881L-4934 5021M-5015 4881L-4853 4719M-4713 4800L-4853 4719M-4508 9542L-4815 9337M-4864 5286L-4923 5507M-4642 5345L-4702 5567M-4252 4940L-3326 5868M-4252 4940L-3935 4943M-4252 4940L-4642 5345M-4252 4940L-4252 5249M-4252 4940L-3915 4600M-4252 4940L-4713 4485M-4252 4940L-4260 4671M-4940 -871L-4778 -709M-4436 -709L-4778 -709M-4436 -709L-4436 -1405M-4436 -709L-4436 7M-4436 -709L-4260 -865M-4436 -709L-4202 -576M-4778 -1033L-4616 -871M-4778 -1033L-4940 -871M-3396 -5762L-2957 -5002M-3396 -5762L-3161 -6214M-3396 -5762L-3719 -5991M-4436 -4956L-4517 -4816M-4776 -5380L-4776 -5542M-4776 -5380L-5016 -4956M-4669 687L-4831 687M-4669 687L-4610 466M-4669 687L-4436 687M-4436 687L-4436 7M-4831 406L-4610 466M-4912 547L-4831 687M-4912 547L-4831 406M-4656 -470L-4818 -470M-4656 -189L-4818 -189M-4656 -189L-4436 7M-4656 -189L-4656 -470M-4818 -189L-4818 -470M-4713 3845L-4551 4007M-4713 4169L-4551 4007M-4713 4169L-4713 4485M-4541 -8571L-4384 -8843M-4541 -8571L-4541 -7991M-4541 -8571L-4876 -8571M-4324 -7616L-4301 -8018M-4324 -7616L-4541 -7991M-4324 -7616L-4466 -7616M-4474 -5461L-4776 -5542M-4474 -5461L-4776 -5380M-4595 -8189L-4398 -8396M-4595 -8189L-4301 -8018M-4398 -8396L-4564 -8784M-4398 -8396L-4108 -8679M-4496 -9535L-4579 -9323M-4452 9229L-4295 9501M-4452 9229L-4614 8948M-4135 9396L-4037 8996M-4135 9396L-4508 9542M-4484 7845L-4413 7722M-3446 -3777L-2452 -4127M-3446 -3777L-4436 -3443M-4436 -3946L-4274 -3946M-4436 -2581L-4436 -2999M-4603 -2709L-4771 -2419M-4603 -2709L-4436 -2999M-3964 -2523L-3883 -2383M-3964 -2523L-4436 -2999M-4436 -2257L-4436 -1816M-4274 -2419L-4436 -2581M-4274 -2419L-4436 -2257M-3942 -1733L-4436 -1816M-3942 -1733L-3802 -1652M-3942 -1895L-3802 -1976M-3705 -1405L-3458 -1471M-3705 -1405L-4436 -1405M-3936 7L-3655 7M-3936 7L-4436 7M-3936 7L-3876 -214M-4174 271L-4436 7M-4517 2284L-4436 1795M-4355 2284L-4436 1795M-4355 2284L-4274 2424M-3978 1795L-4436 1795M-4598 2424L-4517 2284M-4598 2424L-4517 2564M-4355 2564L-4274 2424M-4355 2564L-4436 3067M-3145 3968L-3313 4094M-3145 3968L-4436 3560M-3145 3968L-2375 4211M-4295 3804L-4354 4025M-4295 3804L-4436 3560M-3485 3560L-4436 3560M-3729 1302L-4436 1302M-4395 -7493L-4247 -7238M-4395 -7493L-4466 -7616M-4250 -6721L-4471 -6781M-4250 -6721L-4250 -6559M-4250 -6721L-4247 -7238M-4390 -6478L-4250 -6559M-4531 -6559L-4471 -6781M-4531 -6559L-4390 -6478M-4274 -4675L-4517 -4816M-4274 -4956L-4436 -4956M-4274 -4956L-4274 -4675M-4193 -4087L-4274 -3946M-4193 -4087L-4274 -4227M-4422 6783L-4422 7064M-4422 6783L-4260 6783M-4260 7064L-4260 7475M-4422 7064L-4260 7064M-4222 -9124L-4384 -8843M-4222 -9124L-4065 -9396M-4260 4671L-4422 4509M-4422 4509L-4260 4347M-2784 7475L-4260 7475M-2784 7475L-2775 7016M-2784 7475L-1920 7475M-3326 5868L-4260 7475M-3326 5868L-3743 5868M-3326 5868L-3326 5524M-3326 5868L-3038 5691M-3326 5868L-2799 4940M-3326 5868L-3842 6131M-3892 7642L-3611 7642M-3892 7642L-3892 7804M-4177 7789L-4260 7475M-4252 5249L-4090 5411M-3935 4943L-3773 5105M-4252 5573L-4090 5411M-3587 -7625L-2566 -7490M-3587 -7625L-3455 -7853M-4354 4025L-4133 4085M-4133 3804L-4052 3944M-4133 3804L-4295 3804M-4052 3944L-4133 4085M-4159 8702L-4037 8996M-4286 -1061L-4031 -1095M-4286 -1061L-4260 -865M-4065 -840L-4031 -1095M-4065 -840L-4260 -865M-4259 -5924L-4259 -5762M-4119 -5681L-4259 -5762M-4119 -5681L-3979 -5762M-3979 -5762L-3396 -5762M-3804 -8699L-4108 -8679M-3921 -414L-4062 -333M-4202 -414L-4202 -576M-4202 -414L-4062 -333M-4085 6271L-4004 6412M-4085 6271L-4004 6131M-3842 6131L-3842 6412M-3842 6131L-4004 6131M-4004 6412L-3842 6412M-3909 -8966L-3705 -9145M-3909 -8966L-3804 -8699M-3883 5949L-3743 5868M-4023 5868L-3964 5647M-4023 5868L-3883 5949M-3743 5868L-3802 5647M-3802 5647L-3964 5647M-3798 -7828L-3587 -7625M-3798 -7828L-4041 -7968M-3798 -8108L-4041 -7968M-3816 1957L-3654 1795M-3816 1957L-3978 1795M-3654 1795L-3453 1795M-3816 1633L-3654 1795M-3816 1633L-3978 1795M-3654 3067L-3816 3229M-3654 3067L-3303 2466M-3654 3067L-3816 2905M-3303 2466L-2992 1933M-3816 2905L-3978 3067M-3816 3229L-3978 3067M-3721 -2383L-3465 -2322M-3721 -2383L-3883 -2383M-3465 -2322L-3005 -1919M-3640 -2523L-3465 -2322M-3640 -2523L-3721 -2664M-3721 -2664L-3883 -2664M-3662 -1733L-3802 -1652M-3465 -1816L-3662 -1895M-3465 -1816L-3172 -1629M-3465 -1816L-3662 -1733M-3662 -1895L-3802 -1976M-3655 7L-2031 7M-2031 7L-1693 651M-2031 7L-1713 190M-3773 5105L-3611 4943M-3611 7804L-3611 7642M-3751 7885L-3611 7804M-3892 7804L-3751 7885M-3482 1368L-3729 1302M-3482 1368L-3159 1642M-3159 1642L-3453 1795M-3159 1642L-2824 1642M-3172 -1629L-3458 -1471M-3172 -1629L-2837 -1629M-3691 6985L-3832 7228M-3691 6985L-3551 7228M-3587 -6977L-3506 -7117M-3587 -6977L-3749 -6977M-3587 -7258L-3506 -7117M-3587 -7258L-3587 -7625M-3587 -7258L-3830 -7117M-3830 -7117L-3749 -6977M-3613 -3904L-3446 -3777M-3613 -3904L-3473 -4147M-3613 -3904L-3753 -4147M-3613 -3904L-3780 -3776M-3473 -4147L-3613 -4401M-3753 -4147L-3613 -4401M-3613 -4401L-3780 -3776M-3396 -5415L-3396 -5762M-3396 -5415L-3676 -5415M-3676 -5253L-3396 -5253M-3676 -5253L-3676 -5415M-3005 -2950L-3498 -3443M-3005 -2950L-3005 -1919M-2992 3067L-2992 1933M-2992 3067L-3485 3560M-2452 -4127L-2452 -4399M-3429 -6158L-3396 -5762M-3529 -5003L-3248 -5003M-3388 -4760L-3529 -5003M-2957 -5002L-3248 -5003M-2957 -5002L-2452 -4127M-2957 -5002L-2957 -5319M-3293 -8134L-3455 -8134M-3455 -8134L-3536 -7993M-3212 -7993L-3293 -8134M-3212 -7993L-3293 -7853M-3536 -7993L-3455 -7853M-3293 -7853L-3455 -7853M-3326 6153L-3326 5868M-3326 6153L-3326 6434M-2799 4940L-2375 4211M-2462 5868L-1546 5868M-2462 5868L-3326 5868M-2462 5868L-2784 6054M-2462 5868L-2462 6094M-2462 5868L-2122 5672M-2462 5868L-2462 5642M-3172 4337L-3313 4094M-3172 4337L-3313 4591M-3480 3966L-3313 4094M-3480 3966L-3313 4591M-3453 4337L-3313 4094M-3453 4337L-3313 4591M-3155 7804L-3295 7885M-3155 7804L-3155 7642M-3155 7642L-2784 7475M-3155 7642L-3435 7642M-3435 7804L-3295 7885M-3435 7804L-3435 7642M-3083 6294L-3326 6434M-3063 4940L-3225 5102M-3063 4940L-2799 4940M-3387 4940L-3225 5102M-1082 -7490L-1492 -7187M-1082 -7490L-910 -7793M-1082 -7490L-2566 -7490M-1082 -7490L-1263 -7804M-3021 -7490L-3161 -7571M-3021 -7490L-2566 -7490M-2233 -7653L-2071 -7653M-2233 -7653L-2566 -7490M-2563 -7059L-2566 -7490M-2568 -7794L-2487 -7988M-2568 -7794L-2649 -7988M-2568 -7794L-2566 -7490M-2233 -7327L-2566 -7490M-3301 -7490L-3301 -7328M-3301 -7490L-3161 -7571M-3021 -7328L-3021 -7490M-3021 -7328L-3161 -7247M-3161 -7247L-3301 -7328M-2999 -6685L-3161 -6523M-3161 -6847L-2999 -6685M-3161 -6523L-3161 -6214M-3244 7196L-3104 6953M-2964 7196L-3244 7196M-2964 7196L-2784 7475M-2957 -4684L-3038 -4382M-2957 -4684L-2957 -5002M-3038 -4382L-3119 -4684M-2978 -5897L-3161 -6214M-2568 -5002L-2957 -5002M-2375 4211L-2608 3920M-2375 4211L-2125 3778M-2957 -5599L-2957 -5319M-2957 -5599L-2714 -5459M-2837 -1629L-3005 -1919M-2824 1642L-2992 1933M-2804 -4229L-2452 -4127M-2325 4942L-2325 5104M-2325 4942L-2799 4940M-2784 7884L-2784 7475M-2784 7884L-3074 8052M-2784 7884L-2494 8052M-2775 7016L-2495 7016M-2775 7016L-2716 6795M-3074 8387L-3119 8219M-2449 8219L-2494 8052M-2449 8219L-2494 8387M-3074 8052L-3119 8219M-2735 4321L-2375 4211M-2703 -7140L-2563 -7059M-2703 -7140L-2865 -6978M-2563 -6897L-2563 -7059M-2563 -6897L-2703 -6816M-2563 -6897L-2563 -6462M-2703 -6816L-2865 -6978M-2563 -6462L-3161 -6214M-2563 -6462L-2563 -6190M-2527 3780L-2608 3920M-2527 3780L-2689 3618M-2829 3699L-2689 3618M-2829 3699L-2829 3861M-2829 3861L-2608 3920M-2554 6795L-2495 7016M-2554 6795L-2716 6795M-2791 -3732L-2548 -3873M-2791 -3732L-2548 -3592M-2548 -3873L-2452 -4127M-2487 -8269L-2487 -7988M-2487 -8269L-2400 -8419M-2649 -8269L-2649 -7988M-2735 -8419L-2649 -8269M-2401 -6028L-2563 -6190M-2725 -6028L-2563 -6190M-2563 -5866L-2725 -6028M-2563 -5866L-2401 -6028M-1830 -6039L-2563 -6462M-1830 -6039L-1718 -6202M-1830 -6039L-1985 -5815M-1072 -6041L-1830 -6039M-1072 -6041L-812 -6605M-1072 -6041L-4 -6040M-1072 -6041L-1073 -5696M-1072 -6041L-1352 -6605M-1718 -6202L-1497 -6262M-1378 -4501L-1830 -6039M-1378 -4501L-1780 -4359M-1378 -4501L-850 -4501M-1378 -4501L-1278 -4150M-2283 -6535L-2563 -6462M-2283 -6535L-2121 -6535M-2462 5318L-2321 5399M-2602 5399L-2462 5318M-2602 5561L-2602 5399M-2602 5561L-2462 5642M-2321 5561L-2321 5399M-2321 5561L-2462 5642M-2462 6094L-2602 6175M-1546 5868L-647 5870M-1546 5868L-1729 6080M-1546 5868L-1810 5649M-2321 6175L-2321 6337M-2321 6175L-2462 6094M-2602 6337L-2602 6175M-2462 6418L-2321 6337M-2462 6418L-2602 6337M-2202 -3694L-1981 -3754M-2202 -3694L-2062 -3451M-2202 -3694L-2452 -4127M-1780 -4359L-2452 -4127M-2288 -5002L-2428 -5245M-2288 -5002L-2568 -5002M-1834 4378L-2375 4211M-1834 4378L-1834 4755M-1992 4098L-1852 3855M-1992 4098L-2375 4211M-2290 -4399L-2452 -4399M-2290 -4399L-2371 -4702M-2172 -162L-2031 7M-2172 -162L-2172 -324M-2172 -324L-2474 -243M-2474 257L-2172 338M-2474 257L-2172 176M-2172 176L-2172 338M-2172 176L-2031 7M-2221 7038L-2362 7281M-2221 7038L-2081 7281M-2081 7281L-1920 7475M-2202 -6837L-2121 -6535M-2044 4509L-1834 4378M-2044 4671L-2044 4509M-2346 4590L-2044 4671M-2022 5023L-2325 5104M-2024 7791L-2164 7710M-2024 7791L-1920 7475M-2305 7791L-2164 7710M-2164 8034L-2305 7791M-1990 -7793L-2071 -7653M-2071 -7934L-1990 -7793M-2233 -7046L-2071 -7046M-2233 -7046L-2233 -7327M-2071 -7327L-2071 -7046M-2071 -7327L-2233 -7327M-2287 3616L-2125 3778M-1985 3535L-1018 1859M-1985 3535L-2125 3778M-1018 1859L-798 1867M-2147 -5815L-2228 -5675M-2147 -5815L-1985 -5815M-2228 -5675L-2147 -5534M-1985 -5534L-1985 -5815M-1985 -5534L-2147 -5534M-1117 -1815L-829 -1588M-1117 -1815L-1117 -1322M-1117 -1815L-287 -1815M-1117 -1815L-1337 -1815M-1117 -1815L-2062 -3451M-1117 -1815L-997 -1999M-1604 -240L-1359 -780M-1604 -240L-1415 -130M-1604 -240L-2031 7M-1604 -240L-1763 -554M-1763 -554L-1903 -473M-1920 7014L-1920 7475M-2082 6852L-1920 6690M-2082 6852L-1920 7014M-1758 6852L-1920 6690M-1758 6852L-1920 7014M-2044 -554L-1903 -473M-1763 -716L-1903 -797M-1763 -716L-1763 -554M-1780 -4631L-1780 -4359M-1942 -4631L-1780 -4631M-1861 -4933L-1942 -4631M-1852 3855L-1690 4017M-1235 4563L-1546 5868M-1235 4563L-1834 4378M-1235 4563L-647 4732M-1235 4563L-1029 3725M-1670 5568L-1810 5649M-1670 5568L-1670 5406M-1810 5325L-1670 5406M-1810 5325L-1972 5487M-1972 5487L-1810 5649M-1729 6080L-1891 6080M-1729 6360L-1729 6080M-1972 6220L-1891 6080M-1972 6220L-1891 6360M-1891 6360L-1729 6360M-1694 4998L-1834 4755M-1554 4755L-1834 4755M-1554 4755L-1694 4998M-1492 -7187L-1735 -7327M-1573 -7046L-1492 -7187M-1735 -7046L-1573 -7046M-1735 -7046L-1816 -7187M-1816 -7187L-1735 -7327M-1733 7732L-1920 7475M-1814 7872L-1733 7732M-1571 7732L-1733 7732M-1571 7732L-1490 7872M-1652 8034L-1490 7872M-1652 8034L-1814 7872M-1556 -6483L-1497 -6262M-647 5870L3 5870M-647 5870L-646 5532M-647 5870L-649 6560M-1401 6102L-1546 5868M-1401 6102L-1482 6243M-1401 6102L-1180 6162M-997 -1999L-835 -2161M-1117 -1322L-1336 -1322M-1117 -1322L-1359 -780M-898 -1322L-617 -1322M-898 -1322L-1117 -1322M-1336 -1322L-1616 -1322M-1581 7341L-1920 7475M-1419 7341L-1581 7341M-1662 7200L-1581 7341M-1500 7038L-1338 7200M-1500 7038L-1662 7200M-1338 7200L-1419 7341M-1418 -1955L-1580 -1955M-1418 -1955L-1337 -1815M-1418 -1675L-1337 -1815M-1580 -1675L-1418 -1675M-1476 -1079L-1616 -1322M-967 7475L-1920 7475M-967 7475L-978 6842M-967 7475L-1287 7660M-967 7475L-828 7715M-1403 1154L-1018 1859M-1403 1154L-1693 986M-1403 1154L-1235 1109M-1693 986L-1693 651M-1113 986L-1235 1109M-1113 651L-1403 484M-1113 651L-1113 986M-1113 651L-689 406M-1570 529L-1693 651M-1403 484L-1570 529M-689 406L-618 283M-689 406L-546 406M-1278 -4150L-906 -3707M-850 -4501L-144 -4582M-850 -4501L-173 -4965M-850 -4501L-821 -4282M-850 -4501L-643 -4330M-1238 1859L-1018 1859M-1518 1859L-1238 1859M-1378 2102L-1518 1859M-932 -437L-1359 -780M-932 -437L-851 -297M-851 -577L-1359 -780M-851 -577L-689 -577M-1514 -6767L-1352 -6605M-1352 -6929L-1082 -7490M-1352 -6929L-1514 -6767M-1180 6162L-1239 6383M-1401 6383L-1239 6383M-1401 6383L-1482 6243M-1415 32L-1274 113M-1415 32L-1415 -130M-1274 -211L-1134 -130M-1274 -211L-1415 -130M-1134 32L-1134 -130M-1134 32L-1274 113M-647 4732L-394 4221M-647 4732L-646 5251M-647 4732L-138 4651M-1029 3725L-602 3479M-812 -6929L-1082 -7490M-4 -7490L77 -6907M-4 -7490L1064 -7490M-4 -7490L-4 -7787M-4 -7490L-1082 -7490M-4 -7490L-388 -7291M-4 -7490L444 -7279M-4 -7490L-85 -6907M-4 -7490L309 -7671M-905 -5651L-738 -5361M-1073 -5696L-1073 -5523M-1073 -5696L-905 -5651M-1073 -5696L-1240 -5651M-1073 -5026L-1073 -5361M-1073 -5026L-738 -5361M-1073 -5026L-850 -4501M-1073 -5026L-1408 -5361M-1408 -5361L-1240 -5651M-1073 -5361L-1073 -5523M-4 -6040L388 -6264M-4 -6040L-279 -6264M-4 -6040L-362 -5268M-4 -6040L353 -5268M-4 -6040L-4 -5347M-4 -6040L77 -6627M-1221 6702L-978 6562M-1221 6702L-978 6842M-978 6562L-647 5870M-1018 1492L-1018 1859M-649 6840L-967 7475M-649 6840L-406 6700M-655 7295L-967 7475M-655 7295L-515 7052M3 7475L86 8155M3 7475L-76 8155M3 7475L-967 7475M3 7475L6 6705M-673 -1999L-835 -2161M-650 -6767L-812 -6605M-650 -6767L-812 -6929M-770 -772L-603 -727M-480 -604L-603 -727M-164 -283L-480 -604M-164 -283L-68 -669M-164 -283L-608 -437M-164 -283L3 7M-770 -437L-851 -297M-770 -437L-689 -577M-689 -297L-851 -297M-689 -297L-332 7M-332 7L3 7M-608 -437L-689 -577M-758 -1079L-617 -1322M-661 -8223L-580 -8083M-661 -8223L-883 -8164M-661 -7943L-580 -8083M-661 -7943L-823 -7943M-1032 -7915L-1077 -8083M-1032 -7915L-910 -7793M-823 -7943L-910 -7793M-823 -7943L-883 -8164M-1032 -8250L-1077 -8083M-1032 -8250L-910 -8373M-889 5392L-646 5251M-889 5392L-808 5532M-808 5532L-646 5532M-565 5392L-646 5251M-565 5392L-646 5532M-493 7715L-371 7838M-493 7715L-828 7715M-996 8005L-828 7715M-326 8005L-371 7838M-951 8173L-996 8005M-951 8173L-828 8295M-517 1867L-798 1867M-657 2110L-517 1867M-657 2110L-798 1867M-394 4221L-68 4158M-138 4651L2 4570M-138 4813L-647 4732M-138 4813L2 4894M-365 5073L-647 4732M-365 5073L-446 5214M-365 5073L-122 5214M-365 5354L-446 5214M-365 5354L-647 5870M-164 297L3 7M-164 297L-546 406M-618 283L-332 7M-602 3479L-165 3479M-165 3479L3 3188M-754 1261L-592 1423M-754 1261L-592 1099M-592 1423L-591 1612M-591 1612L-1018 1859M3 1612L-591 1612M3 1612L84 1040M3 1612L-78 1040M-406 6700L-649 6560M-515 7052L-374 7295M-906 -3707L-172 -3470M-637 4081L-556 4221M-556 4221L-394 4221M-394 3941L3 4035M-394 3941L-637 4081M-394 3941L-165 3479M3 4035L74 4158M3 4035L-68 4158M-550 -7291L-631 -7150M-550 -7291L-388 -7291M-279 -6264L-500 -6205M-279 -6264L-338 -6485M-560 -6426L-500 -6205M-560 -6426L-338 -6485M-203 5354L-122 5214M-203 5354L-365 5354M-4 -7787L-172 -7831M-4 -7787L163 -7831M163 -7831L286 -7954M-172 -7831L-294 -7954M-339 -8122L-294 -7954M-339 -8122L-294 -8289M331 -8122L286 -7954M286 -8289L331 -8122M77 -6907L158 -6767M77 -6627L158 -6767M-166 -6767L-85 -6907M-85 -6627L-166 -6767M-85 -6627L-4 -6040M1064 -7490L606 -7279M1064 -7490L1064 -7211M444 -7279L363 -7139M1064 -6040L1797 -6040M1064 -6040L1065 -6264M1064 -6040L1065 -5696M1064 -6040L-4 -6040M1064 -6040L669 -6264M353 -5268L540 -5149M-4 -5347L165 -4965M-4 -5347L-173 -4965M376 -5044L540 -5149M376 -5044L353 -5268M842 -4501L540 -5149M842 -4501L165 -4965M842 -4501L635 -4330M842 -4501L813 -4282M569 -4832L376 -5044M-472 -4033L-427 -3769M-577 -4170L-643 -4330M-577 -4170L-472 -4033M-427 -3769L-172 -3470M-427 -3769L-602 -3903M-384 -5044L-362 -5268M-384 -5044L-577 -4832M136 -4582L842 -4501M136 -4582L-4 -4663M1370 -4501L1797 -6040M1370 -4501L842 -4501M1370 -4501L1275 -4150M1370 -4501L1752 -4352M1065 -5026L842 -4501M1065 -5026L897 -5071M165 -4965L-173 -4965M136 -4420L842 -4501M594 -3903L419 -3769M594 -3903L729 -4078M464 -4033L419 -3769M163 -3470L419 -3769M569 -4170L635 -4330M569 -4170L464 -4033M-4 -4663L-144 -4582M729 -4078L813 -4282M-548 -5149L-362 -5268M-548 -5149L-850 -4501M-548 -5149L-384 -5044M-144 -4420L-850 -4501M-737 -4078L-602 -3903M-737 -4078L-821 -4282M-4 -4339L-144 -4420M-4 -4339L136 -4420M903 -3707L1275 -4150M903 -3707L163 -3470M-4 -3180L-172 -3470M-4 -3180L163 -3470M143 4813L2 4894M143 4813L653 4732M143 4651L2 4570M143 4651L653 4732M170 3479L550 3479M170 3479L3 3188M401 3966L3 4035M401 3966L644 4106M401 3966L170 3479M401 4246L74 4158M401 4246L563 4246M401 4246L653 4732M650 5870L949 6388M650 5870L3 5870M650 5870L647 6563M650 5870L367 5354M650 5870L649 5532M650 5870L1480 5870M6 6035L3 5870M6 6035L173 6080M6 6035L6 6370M902 7475L3 7475M902 7475L630 7319M902 7475L1222 7660M902 7475L763 7715M902 7475L647 6843M902 7475L1848 7475M902 7475L1046 7226M6 6705L-162 6660M6 6705L341 6370M6 6705L6 6370M338 -1648L294 -1815M338 -1648L294 -1480M1083 -1815L2015 -3427M1083 -1815L769 -1635M1083 -1815L294 -1815M3 -1983L-287 -1815M3 -1983L294 -1815M-332 -1648L-287 -1815M-332 -1648L-287 -1480M3 -1313L-287 -1480M294 -1480L3 -1313M3 -792L-68 -669M3 -792L74 -669M3 -792L3 -1313M171 -283L614 -439M171 -283L3 7M171 -283L74 -669M338 7L3 7M338 7L624 283M3 7L171 297M776 -104L338 7M776 -104L943 -149M695 -299L338 7M695 -299L857 -299M-287 732L-164 297M-78 760L-159 900M-78 760L-164 297M84 760L165 900M84 760L171 297M553 406L171 297M-287 1067L-332 900M-332 900L-287 732M-78 1040L-159 900M3 900L-159 900M3 900L165 900M84 1040L165 900M597 1612L3 1612M597 1612L516 1401M-157 8295L-76 8155M-286 8463L-163 8585M-286 8463L-157 8295M167 8295L86 8155M295 8463L172 8585M295 8463L167 8295M341 6370L173 6080M-329 6370L-162 6660M-329 6370L6 6035M205 5354L124 5214M205 5354L367 5354M367 5073L124 5214M367 5073L653 4732M448 5214L367 5073M448 5214L367 5354M644 4106L563 4246M630 7319L490 7076M490 7076L350 7319M606 -6999L687 -7139M606 -7279L687 -7139M606 -7279L444 -7279M444 -6999L363 -7139M529 -6183L669 -6264M529 -6183L388 -6264M388 -6426L388 -6264M669 -6426L669 -6264M977 3725L550 3479M1173 4529L1480 5870M1173 4529L1734 4299M1173 4529L977 3725M1173 4529L653 4732M404 6703L647 6843M404 6703L647 6563M306 7838L428 7715M306 7838L261 8005M886 8173L763 8295M886 8173L931 8005M763 7715L931 8005M428 7715L763 7715M678 1120L759 1261M678 1401L759 1261M678 1401L597 1612M435 1261L516 1401M435 1261L516 1120M1024 1859L1244 1859M1024 1859L597 1612M1024 1859L804 1859M1024 1859L1024 1497M1024 1859L1416 1158M1416 1158L1707 990M1896 3400L2036 3643M1896 3400L1024 1859M695 406L1126 655M695 406L624 283M695 406L553 406M1126 655L1126 990M649 5532L811 5532M649 5532L568 5392M949 6388L1170 6447M1480 5870L2390 5870M1480 5870L1335 6120M1480 5870L1628 5611M649 5251L892 5392M649 5251L568 5392M649 5251L653 4732M664 2102L804 1859M524 1859L664 2102M524 1859L804 1859M641 -7943L560 -8083M803 -7943L641 -7943M863 -8164L803 -7943M863 -8164L641 -8223M890 -7793L803 -7943M890 -7793L1012 -7915M890 -7793L1064 -7490M1057 -8083L1012 -8250M1057 -8083L1012 -7915M890 -8373L1012 -8250M641 -8223L560 -8083M584 -1322L724 -1079M584 -1322L864 -1322M1083 -1322L1303 -1322M1083 -1322L1363 -778M1083 -1322L1083 -1815M1083 -1322L864 -1322M811 5532L892 5392M905 -1944L603 -2025M905 -1944L1083 -1815M905 -2106L603 -2025M905 -2106L905 -1944M1066 -272L943 -149M857 -299L776 -439M938 -439L1363 -778M938 -439L857 -299M1363 -778L857 -579M695 -579L776 -439M695 -579L614 -439M695 -579L857 -579M1848 7475L1849 7884M1848 7475L1848 7099M1111 6668L1170 6447M1245 -7804L1064 -7490M1064 -7211L1226 -7049M1362 -7310L1362 -7148M1362 -7310L1064 -7490M2537 -7490L2530 -7861M2537 -7490L2230 -7310M2537 -7490L1064 -7490M2537 -7490L2530 -6463M2537 -7490L2258 -7792M2537 -7490L3383 -7490M923 -7130L1064 -7211M923 -7130L923 -6968M1064 -6887L1226 -7049M1064 -6887L923 -6968M1065 -5696L897 -5651M1065 -6264L1227 -6264M1797 -6040L2530 -6463M1232 -5651L1065 -5696M1232 -5651L1400 -5361M1232 -5071L1400 -5361M1232 -5071L1065 -5026M730 -5361L897 -5651M730 -5361L897 -5071M986 7005L1046 7226M1208 6946L986 7005M1146 -6566L1227 -6264M1734 4299L1734 4605M1254 6261L1335 6120M1033 6201L1254 6261M1176 -130L1317 113M1176 -130L1457 -130M1648 -240L1363 -778M1648 -240L2074 7M1648 -240L1457 -130M1648 -240L1790 -463M1752 -4352L1752 -4642M1752 -4352L2406 -4102M1525 1859L1385 2102M1525 1859L1244 1859M1249 1113L1416 1158M1249 1113L1126 990M1416 488L1126 655M1584 532L1416 488M1584 532L1707 655M1707 655L2074 7M1707 655L1707 990M1584 -1322L1303 -1322M1584 -1322L1444 -1079M1302 -1815L1464 -1653M1302 -1815L1083 -1815M1302 -1815L1464 -1977M1626 -1815L1464 -1653M1626 -1815L1464 -1977M2390 5870L2612 6124M2390 5870L2389 5689M2390 5870L3340 5870M1628 6117L1790 6117M1628 6117L1628 6397M1628 6117L1480 5870M1362 -7148L1664 -7229M1597 -6341L1797 -6040M1572 4605L1734 4605M1491 4746L1572 4605M1491 4746L1653 4908M1568 5390L1628 5611M1568 5390L1541 5181M1876 5181L2044 5471M1876 5181L1541 5181M1849 5552L2044 5471M1849 5552L1628 5611M1790 6117L1790 6397M1628 6397L1790 6397M2273 4084L1734 4299M2273 4084L3307 3672M2273 4084L2036 3643M2273 4084L2802 4937M2273 4084L2628 4192M2273 4084L2183 4351M2406 -4102L2643 -3796M2406 -4102L2155 -3670M1752 -4062L1914 -4062M1752 -4062L1752 -4352M1761 188L2074 7M1914 -4642L1752 -4642M1914 -4642L1833 -4944M1914 -4062L1833 -3760M1848 7099L1989 7018M1708 7018L1708 6856M1708 7018L1848 7099M1989 6856L1989 7018M2808 7475L3023 7226M2808 7475L2605 7627M2808 7475L1848 7475M2808 7475L2544 7167M2808 7475L3023 7627M1681 8509L2016 8509M1681 8509L1558 8387M2016 8509L2139 8387M1514 8219L1558 8387M1514 8219L1558 8052M1558 8052L1849 7884M2139 8052L1849 7884M2184 8219L2139 8052M2184 8219L2139 8387M1871 -765L1952 -463M1952 -463L1790 -463M2054 -6533L1973 -6392M2054 -6533L2530 -6463M1973 -6392L1778 -6647M2036 3643L1815 3703M1927 -5643L1797 -6040M1927 -5643L1927 -5362M1927 -5643L2089 -5643M2089 -5362L1927 -5362M2089 -5362L2089 -5643M2217 -158L2074 7M2217 174L2074 7M3521 7L2074 7M3521 7L3801 7M2230 -7148L2230 -7310M2230 -7148L1928 -7229M2021 4351L2021 4632M2183 4351L2021 4351M2264 4492L2183 4351M2264 4492L2021 4632M2258 -7792L2118 -7711M1977 -7792L2118 -7711M1977 -7792L1977 -7954M2155 -3670L2015 -3427M2317 -3508L2155 -3670M2174 6198L2390 5870M2036 -6040L1797 -6040M2036 -6040L2036 -5878M2036 -6040L2316 -6040M2316 -5878L2036 -5878M2316 -5878L2316 -6040M2365 3814L2273 4084M2365 3814L2284 3673M2365 3814L2527 3814M2414 -6916L2111 -6835M2414 -6754L2530 -6463M2414 -6754L2414 -6916M2406 -4377L2406 -4102M2244 -4377L2325 -4680M2244 -4377L2406 -4377M2263 4797L2182 4937M2263 4797L2425 4797M2506 4937L2425 4797M2506 4937L2802 4937M2344 5099L2182 4937M2344 5099L2506 4937M2217 -320L2217 -158M2519 -239L2217 -320M2217 336L2217 174M2217 336L2519 255M2551 5527L2389 5689M2551 5527L2470 5387M2389 5689L2227 5527M2308 5387L2227 5527M3340 5870L2774 6124M3340 5870L3054 5707M3340 5870L2802 4937M3340 5870L3340 6262M2263 7167L2544 7167M2403 6924L2263 7167M2643 -3796L2864 -3737M3415 -3704L3582 -3833M3415 -3704L2406 -4102M2757 -4226L2406 -4102M2983 -5106L3363 -5764M2983 -5106L2406 -4102M2983 -5106L2983 -4722M2983 -5106L2983 -5468M2983 -5106L3187 -5099M2573 -4944L2271 -5025M2573 -5106L2573 -4944M2573 -5106L2983 -5106M2527 3533L2365 3533M2527 3533L2608 3673M2284 3673L2365 3533M2527 3814L2608 3673M2524 7929L2362 7767M2443 7627L2362 7767M2443 7627L2605 7627M2530 -6131L2530 -6463M2530 -5629L2390 -5386M2670 -5548L2530 -5629M2670 -5386L2670 -5548M2670 -5386L2390 -5386M2670 -5386L2983 -5106M3363 -5764L3128 -6215M3363 -5764L4216 -7242M3363 -5764L3363 -5492M3363 -5764L3825 -5764M3702 -5960L3363 -5764M3363 -6155L3363 -5764M5535 -4755L3363 -5764M5535 -4755L5535 -5161M5535 -4755L5027 -4755M5535 -4755L5782 -4328M3128 -6215L2530 -6463M3128 -6215L3027 -6041M4216 -7242L4637 -7268M4216 -7242L5486 -6504M2780 -6694L2530 -6463M2780 -6694L2942 -6694M3264 -6451L3128 -6215M3264 -6451L3205 -6672M3027 -6041L3108 -5900M2530 -7861L2530 -8141M2530 -8141L2773 -8001M2612 6404L2531 6264M2531 6264L2612 6124M2774 6124L2612 6124M2855 6264L2774 6124M2855 6264L2774 6404M2989 8391L2706 8628M2805 -3515L2864 -3737M2584 -3575L2805 -3515M3048 4937L2802 4937M2802 5329L2802 4937M3023 7627L3185 7627M4260 7475L4632 7475M4260 7475L4405 7726M4260 7475L3934 7287M4260 7475L4260 7098M4260 7475L3340 5870M4260 7475L5191 6394M4260 7475L2808 7475M4260 7475L4054 7688M2844 -1628L3135 -1604M3053 -1856L2844 -1628M3053 -1856L3449 -2393M3179 1642L3375 1305M3179 1642L2844 1642M3375 1305L3802 1059M3426 1647L3738 1562M3426 1647L3738 1724M3426 1647L3179 1642M3012 1933L2842 2281M3012 1933L2844 1642M3415 2612L3739 2531M3415 2612L3012 1933M2942 -6694L3023 -6835M2780 -6975L3023 -6835M2780 -6975L2780 -6694M2809 -7415L3030 -7356M3383 -7490L3376 -7958M3383 -7490L4216 -7242M3383 -7490L3461 -7322M3383 -7490L3955 -7625M3383 -7490L3030 -7356M2750 -7194L2809 -7415M3027 -5760L3108 -5900M3027 -5760L2865 -5760M2784 -5900L2865 -5760M2865 -6041L2784 -5900M2865 -6041L3027 -6041M3299 -7322L3218 -7182M3299 -7322L3383 -7490M3376 -7958L3543 -8003M3376 -7958L3208 -8003M2821 -4560L2983 -4398M2821 -4560L2983 -4722M3123 -4478L2983 -4398M3123 -4640L2983 -4722M3123 -4640L3123 -4478M3406 8416L2989 8391M3406 8416L3452 8725M3406 8416L3174 8680M3406 8416L3674 8275M3053 -2516L3053 -1856M3053 -2516L3899 -3362M3449 -2393L3795 -2499M2963 7005L3244 7005M3185 7226L3244 7005M3185 7226L3023 7226M3266 7767L3185 7627M3104 7929L3266 7767M3174 8680L3143 9047M3166 3917L3306 3998M3166 3917L3307 3672M3026 3998L3026 4160M3026 3998L3166 3917M3166 4241L3026 4160M3166 4241L3306 4160M3306 4160L3306 3998M3328 4937L3048 4937M3328 4937L3188 4694M3349 -5099L3430 -4958M3349 -5099L3187 -5099M3187 -4818L3187 -5099M3349 -4818L3187 -4818M3349 -4818L3430 -4958M3654 3753L3513 3996M3654 3753L3794 3996M3654 3753L3307 3672M3654 3753L3821 3625M4299 3274L3307 3672M3340 6262L3178 6424M3627 5870L3340 5870M3342 5540L3340 5870M4038 5108L4353 5388M4038 5108L4884 4207M4038 5108L3792 5108M4038 5108L4910 5108M4038 5108L3340 5870M4038 5108L4038 4817M4038 5108L4038 6232M3340 6586L3178 6424M3205 -6672L3426 -6731M3086 -8461L3208 -8583M3041 -8293L3086 -8461M3666 -8461L3711 -8293M3666 -8461L3543 -8583M3711 -8293L3666 -8126M3543 -8583L3376 -8628M3376 -8628L3208 -8583M3543 -8003L3666 -8126M3086 -8126L3041 -8293M3086 -8126L3208 -8003M3542 -7182L3461 -7042M3542 -7182L3461 -7322M3299 -7042L3218 -7182M3452 8725L3763 8982M3674 8275L3903 8365M3415 3274L2842 2281M3415 3274L4299 3274M3739 2693L3879 2774M3739 2693L3415 2612M4301 -3362L4301 -3697M4301 -3362L3415 -3704M4301 -3362L4558 -2869M3582 -3833L3442 -4076M3738 1562L3879 1481M3763 8982L3974 8757M3503 -5249L3363 -5492M3503 -5249L3644 -5492M3722 -4076L3582 -3833M3749 -3705L3582 -3833M3582 -4330L3442 -4076M3582 -4330L3722 -4076M3582 -4330L3749 -3705M4302 -1111L4301 -488M4302 -1111L5914 -1111M4302 -1111L3628 -1111M4302 -1111L4560 -1604M3311 -1227L3135 -1604M3311 -1227L3628 -1111M3449 -1604L3135 -1604M3449 -1604L3802 -1685M3449 -1604L3802 -1523M3571 5167L3792 5108M3571 4887L3571 5167M3654 4250L3794 3996M3654 4250L3513 3996M3821 3625L3654 4250M3801 7L4301 7M3742 228L3801 7M3767 5627L3908 5870M3767 5627L3627 5870M3793 7044L3653 7287M3793 7044L3934 7287M4299 1060L4299 1639M4299 1060L3802 1059M4299 2612L4019 2693M4299 2612L4299 3274M4299 2270L4218 2130M4299 2270L4299 2612M4461 2270L4542 2130M4461 2270L4299 2612M4972 2704L4299 2612M4972 2542L4299 2612M4019 2531L3879 2450M4019 2531L4299 2612M3865 766L4005 523M4299 523L4005 523M4299 523L4301 7M4299 523L4507 702M4299 523L4299 1060M3725 523L3865 766M3714 -2640L3449 -2393M3957 -2499L4038 -2640M3957 -2499L3795 -2499M4558 -2869L4038 -2640M3795 -2780L3714 -2640M3957 -2780L4558 -2869M3957 -2780L3795 -2780M4019 1724L4299 1639M4299 1639L4299 1989M3879 1805L4019 1724M3879 1805L3738 1724M4019 1562L3879 1481M4019 1562L4299 1639M3879 2450L3739 2531M3879 2774L4019 2693M3899 -3362L4301 -3362M4117 8173L4334 7849M4117 8173L3903 8365M3914 7931L3774 7688M3914 7931L4054 7688M4560 -1604L4408 -1878M4560 -1604L4082 -1685M4560 -1604L5061 -1437M4560 -1604L4710 -1878M4560 -1604L4082 -1523M4560 -1604L5061 -1772M3942 -1442L3802 -1523M3942 -1442L4082 -1523M3802 -1685L3942 -1766M4082 -1685L3942 -1766M4301 -488L4089 -661M4301 -488L4301 7M4301 -488L4485 -793M3867 -602L4089 -661M3867 -602L3808 -823M4091 -170L4301 7M4032 -392L4091 -170M3811 -332L4032 -392M3817 4757L3817 4595M3817 4595L4038 4536M4038 4817L3817 4757M4119 4676L4038 4817M4119 4676L4038 4536M4294 8742L3974 8757M3987 -5602L4149 -5764M3987 -5602L3825 -5764M4910 5108L5131 5049M4043 261L4301 7M4227 9362L4069 9636M4227 9362L4389 9082M4401 -9002L4243 -9275M4401 -9002L4563 -8722M4097 6454L4038 6232M4097 6454L4319 6394M4259 6173L4038 6232M5191 6394L4949 6128M5191 6394L4319 6394M4361 -7493L4216 -7242M4216 -6886L4216 -7242M4637 -7268L4718 -7408M4378 -6724L4216 -6562M4378 -6724L4216 -6886M4219 -2223L4408 -1878M4408 -2583L4219 -2223M4408 -2583L4558 -2869M4301 -3697L4139 -3697M4220 -3999L4139 -3697M4120 6855L4400 6855M4260 7098L4400 6855M4764 1639L4926 1639M4764 1639L4299 1639M4461 1989L4542 2130M4461 1989L4299 1639M4507 702L4507 864M4507 702L4647 621M5916 1060L5916 513M5916 1060L6371 1071M5916 1060L6402 1639M5916 1060L4299 1060M5740 3274L4884 4207M5740 3274L4299 3274M4299 3964L4159 4207M4299 3964L4299 3274M4573 3699L4854 3699M4573 3699L4299 3274M4440 4207L4159 4207M4440 4207L4884 4207M4511 184L4511 413M4511 184L4301 7M4511 -169L4301 7M5110 7L5452 270M5110 7L5914 7M5110 7L4301 7M5110 7L5252 -246M5110 7L5111 219M5914 -1111L6143 -1604M5914 -1111L5914 -488M4389 9082L4548 8808M4218 2130L4299 1989M4476 7849L4334 7849M4476 7849L4405 7726M4548 8227L4334 7849M4548 8227L4548 8808M4432 -7616L4503 -7493M4432 -7616L4361 -7493M4609 -7865L4503 -7493M4830 -7611L4503 -7493M4830 -7611L5073 -7800M4720 -7869L4503 -7493M4720 -7869L4720 -8449M4563 -8722L4720 -8449M5914 -3362L4301 -3362M5914 -3362L6407 -2869M5914 -3362L6143 -2869M5914 -3362L5782 -4328M5914 -3362L6082 -3547M4602 -3606L4301 -3362M4602 -3606L4602 -3768M4602 -3606L4742 -3525M5061 -2701L5351 -2534M5061 -2701L4558 -2869M4704 -2583L4893 -2223M4704 -2583L4558 -2869M5061 -3036L4558 -2869M5061 -1772L5351 -1939M5061 -1772L5189 -1604M5061 -1437L5351 -1269M5061 -1437L5189 -1604M4710 -1878L4893 -2223M4829 -8035L4609 -7865M4829 -8035L4878 -8283M4511 413L4740 413M4566 -934L4809 -793M4566 -934L4485 -793M4566 -653L4809 -793M4566 -653L4485 -793M4647 621L4788 864M4788 864L4507 864M4570 -391L4511 -169M4570 -391L4792 -331M4713 3942L4854 3699M4713 3942L4884 4207M5050 8517L4882 8808M5050 8517L5366 8517M5050 8517L4548 8227M5366 8517L5690 8517M4882 8808L4548 8808M4882 8808L5040 9081M4602 -3768L4883 -3768M4742 -3525L4883 -3768M4718 -7408L4939 -7187M4881 4549L4884 4207M4719 4549L4800 4851M4719 4549L4881 4549M4889 -6504L5486 -6504M4727 -6504L4889 -6504M4970 -6364L4889 -6504M4646 -6364L4727 -6223M4646 -6364L4727 -6504M4889 -6223L4727 -6223M4889 -6223L4970 -6364M4808 5885L4668 6128M4949 6128L4808 5885M4878 -8283L4857 -8567M5073 -7800L5376 -7736M4857 -8567L5116 -8634M5027 -4755L4784 -4895M4784 -4895L4703 -4755M4784 -4614L4703 -4755M4784 -4614L5027 -4755M5195 4544L4884 4207M5267 4207L4884 4207M5055 -8449L4720 -8449M5223 -8159L5055 -8449M5223 -8159L5538 -8159M5223 -8159L4720 -7869M5213 -8722L5055 -8449M5213 -8722L5375 -9002M5538 -8159L5862 -8159M5007 1498L4926 1639M5007 1498L5217 1471M6000 1639L5217 1471M5217 1806L5007 1779M5217 1806L6000 1639M5007 1779L4926 1639M4949 219L5030 522M4949 219L5111 219M5034 -8921L5116 -8634M5191 5270L5131 5049M5191 5270L4969 5329M5191 5270L5191 6394M5452 270L5311 351M5914 7L5625 173M5112 2460L4972 2542M5252 2542L6000 2612M5252 2542L5112 2460M6000 2612L6402 2612M6000 2612L5793 2270M5112 2784L5252 2704M5112 2784L4972 2704M5252 2704L6000 2612M5202 9362L5040 9081M5202 9362L5360 9635M5970 5494L6693 4667M5970 5494L5667 5494M5970 5494L5191 6394M5753 6394L5974 6335M5753 6394L5753 6556M5753 6394L5191 6394M5191 6745L5050 6826M5191 6745L5353 6907M5191 6745L5191 6394M5544 6826L5191 6394M5353 6907L5191 7069M5050 6988L5050 6826M5050 6988L5191 7069M5320 -6217L5486 -6504M5077 -6076L5320 -6217M5320 -5936L5077 -6076M5392 -489L5252 -570M5392 -489L5914 -488M5112 -489L5252 -570M5112 -327L5252 -246M5112 -327L5112 -489M5914 -488L5914 7M5782 -4328L6000 -4551M5782 -4328L6000 -4160M5782 -4328L5535 -4319M5535 -4319L5373 -4481M6000 -4160L6162 -4322M6086 -4755L6307 -4814M6086 -4755L5535 -4755M5375 -9002L5532 -9275M5195 4773L5195 4544M5450 4740L5195 4773M5351 -2869L5513 -2869M5189 -2869L5061 -3036M5189 -2869L5351 -2869M5189 -2869L5061 -2701M5351 -3204L5061 -3036M5642 -3036L5351 -3204M5642 -3036L6143 -2869M5642 -3036L5513 -2869M6143 -2869L5642 -2701M5642 -2701L5513 -2869M5642 -2701L5351 -2534M5189 -1604L5351 -1604M5642 -1437L6143 -1604M5642 -1437L5351 -1269M5642 -1437L5513 -1604M6143 -1604L6259 -1878M6143 -1604L5642 -1772M5513 -1604L5351 -1604M5513 -1604L5642 -1772M5351 -1939L5642 -1772M5211 -4319L5373 -4481M5373 -4157L5211 -4319M5373 -4157L5535 -4319M5431 -8000L5376 -7736M5255 -5161L5395 -5404M5255 -5161L5535 -5161M5417 -8351L5431 -8000M5576 -8552L5417 -8351M5544 4093L5267 4207M5544 4093L5510 4348M5311 351L5311 513M5452 594L5311 513M5452 594L5592 513M5592 513L5916 513M5916 513L6153 522M5916 513L5914 7M5614 -3709L5474 -3790M5614 -3547L5614 -3709M5614 -3547L5334 -3547M5614 -3547L5914 -3362M5334 -3547L5474 -3790M5567 -7021L5648 -7161M5486 -6826L5196 -6993M5486 -6826L5486 -6504M5486 -6826L5567 -7021M5776 -7328L5776 -6993M5776 -7328L5486 -7496M5196 -7328L5486 -7496M5196 -7328L5196 -6993M5486 -7323L5648 -7161M5486 -7323L5486 -7496M5776 -6993L5486 -6826M5405 -7021L5324 -7161M5405 -7021L5486 -6826M5324 -7161L5486 -7323M5787 -6678L5486 -6504M5660 -6202L5486 -6504M5660 -6202L5579 -6061M5660 -6202L5903 -6061M6711 -5797L6389 -5797M6711 -5797L7202 -4559M6711 -5797L6248 -5035M6711 -5797L6711 -5205M6711 -5797L5486 -6504M5526 5251L5667 5494M5526 5251L5386 5494M5667 5494L5386 5494M6006 8517L5690 8517M5378 -793L5540 -955M5702 -793L5914 -488M5702 -793L5540 -955M5625 -160L5914 7M5648 763L5916 513M5766 7047L5604 7047M5604 7047L5544 6826M5846 6907L5766 7047M6177 -8159L5862 -8159M5793 1989L5793 2270M5793 1989L6000 1639M5793 1989L5550 2130M5550 2130L5793 2270M6402 2612L6402 2130M6402 2612L5740 3274M6697 2613L6402 2612M6697 2613L6977 2613M6697 2613L6837 2856M6342 3271L6423 3131M6342 3271L5740 3274M5740 3623L5578 3785M5740 3623L5740 3274M6693 4667L7058 4667M6693 4667L6873 4959M6693 4667L6693 4145M6693 4667L5740 3274M6693 4667L6256 4667M5740 3947L5578 3785M5740 3947L5902 3785M5902 3785L5740 3623M5903 -6061L5822 -5921M5660 -5921L5822 -5921M5660 -5921L5579 -6061M5808 5227L5970 5227M5808 5227L5727 5087M5727 5087L5889 4925M5970 5227L5970 5494M5970 5227L6051 5087M6051 5087L5889 4925M5893 6637L5753 6556M6055 6475L5974 6335M6082 -3547L6337 -3513M6407 -2223L6590 -2223M6407 -2223L6407 -2869M6407 -2223L6407 -1604M6264 -2583L6143 -2869M6264 -2583L6407 -2869M6264 -2583L6072 -2223M6873 -3261L6792 -3563M6873 -3261L6407 -2869M6785 -2869L6407 -2869M6152 -697L5914 -488M6152 -697L6292 -940M7684 7L7398 187M7684 7L7684 -508M7684 7L7967 7M7684 7L7942 -247M7684 7L5914 7M7684 7L7394 -163M7684 7L7684 939M6153 164L6153 326M6153 164L5914 7M6130 -278L5914 7M6407 -1604L6259 -1878M6407 -1604L6785 -1604M6407 -1604L5914 -1111M6873 -1170L6407 -1604M6402 1639L6402 2130M6402 1639L6000 1639M6402 1639L6697 1639M5970 5807L5970 5494M5970 5807L5889 5947M6268 5494L5970 5494M6268 5494L6268 5656M6132 5807L5970 5807M6051 6109L6132 5807M6051 6109L5889 5947M6072 -2223L6259 -1878M6256 4667L6116 4424M5976 4667L6256 4667M5976 4667L6116 4424M6081 -4019L6000 -4160M6243 -4019L6324 -4160M6243 -4019L6081 -4019M6324 -4160L6162 -4322M6027 -4976L6248 -5035M6307 -4814L6248 -5035M6337 -3513L6303 -3768M6108 -5797L6249 -5554M6108 -5797L6389 -5797M6292 -940L6432 -697M6292 -440L6130 -278M6211 -138L6130 -278M6211 -138L6373 -138M6454 -278L6292 -440M6454 -278L6373 -138M6456 245L6153 326M6456 603L6153 684M6153 684L6153 522M6694 2050L6402 2130M6694 2050L6834 1969M6694 2212L6402 2130M6694 2212L6834 2293M6590 -2223L6925 -2223M6490 5434L6268 5494M6490 5434L6571 5575M6571 5575L6268 5656M6423 3412L6585 3412M6423 3412L6342 3271M6585 3131L6423 3131M6512 1152L6674 990M6512 1152L6371 1071M6431 850L6371 1071M6593 850L6431 850M6674 990L6593 850M6750 -6144L6609 -6062M6872 -6076L6711 -5797M6872 -6076L6750 -6144M6469 -6144L6609 -6062M6469 -6144L6469 -6306M6553 4064L6693 4145M6553 3902L6553 4064M6693 3821L6553 3902M6834 4064L6834 3902M6834 4064L6693 4145M6834 3902L6693 3821M7684 3505L7286 3505M7684 3505L7684 4073M7684 3505L7684 2136M7684 3505L6693 4667M7684 3505L7956 3505M7684 3505L6977 2613M6630 -4903L6549 -5043M6630 -4903L6792 -4903M6852 -5124L6711 -5205M6852 -5124L6792 -4903M6549 -5043L6711 -5205M6887 -4559L6968 -4419M6887 -4559L6725 -4559M6887 -4559L7202 -4559M6968 -4419L6887 -4279M6644 -4419L6887 -4279M6644 -4419L6725 -4559M6975 2050L6834 1969M6975 2050L7684 2136M7684 2136L7922 2441M7684 2136L8198 2149M7684 2136L7407 1873M7684 2136L7407 2393M7684 2136L7684 939M6975 2212L6834 2293M6975 2212L7684 2136M6837 1396L6697 1639M6837 1396L6977 1639M7684 939L7922 668M7684 939L6977 1639M7684 939L7522 784M7684 939L7342 1009M6993 -6004L6872 -6076M6792 -3563L7013 -3342M7684 -3342L7013 -3342M7684 -3342L7684 -2223M7684 -3342L7202 -4559M7684 -3342L7907 -3469M7684 -3342L7863 -2860M7684 -3342L7365 -3542M7684 -3342L7066 -3031M7013 -1089L7684 -1089M7684 -1089L7684 -2223M7684 -1089L7684 -508M7684 -1089L7408 -1563M6792 -868L7013 -1089M6792 -868L6873 -1170M7006 -2810L6785 -2869M7006 -2810L7066 -3031M6925 -1888L6590 -2223M6635 -2390L6925 -2558M6635 -2390L6590 -2223M7216 -2055L7260 -2223M7216 -2055L6925 -1888M7260 -2223L6925 -2223M7260 -2223L7684 -2223M6925 -2558L7260 -2223M7006 -1664L6785 -1604M7066 -1442L7006 -1664M7066 -1442L7684 -1089M7121 -3844L7040 -4147M7202 -4147L7202 -4559M7202 -4147L7040 -4147M6993 -5842L7133 -5761M6993 -5842L6993 -6004M7133 -5761L7273 -5842M7227 3283L7286 3505M7146 3586L7286 3505M7005 3343L7227 3283M7005 3343L7005 3505M7005 3505L7146 3586M7261 1149L7342 1009M7099 1149L7018 1009M7099 1149L7261 1149M7967 7L8109 7M7463 -4559L7202 -4559M7463 -4559L7636 -4559M7463 -4559L7508 -4392M7202 -5124L7202 -4559M7202 -5124L7364 -5286M7202 -5124L7040 -5286M7470 -4880L7202 -4559M7202 -5448L7364 -5286M7202 -5448L7040 -5286M7220 4505L7058 4667M7220 4829L7382 4667M7220 4829L7058 4667M7382 4667L7220 4505M7334 -384L7113 -325M7334 -384L7394 -163M7339 408L7398 187M7339 408L7118 349M7258 106L7398 187M7258 106L7118 187M7118 187L7118 349M7407 1711L7407 1873M7407 1711L7267 1630M7407 2555L7407 2393M7407 2555L7267 2636M7427 -689L7684 -508M7287 -932L7427 -689M7146 -689L7287 -932M7522 555L7292 555M7292 555L7292 784M7522 784L7292 784M7408 -3034L7267 -2953M7408 -3034L7684 -3342M7267 -2953L7267 -2791M7267 -1644L7408 -1563M7267 -1644L7267 -1806M7907 -3469L7862 -3636M7907 -3469L8057 -3555M7863 -1580L7986 -1457M7863 -1580L7819 -1747M7863 -1580L7684 -1089M7989 -1089L8151 -927M7989 -1089L7684 -1089M8032 -508L8032 -670M8032 -508L8172 -427M8032 -508L7684 -508M8198 939L8366 1229M8198 939L8366 649M8198 939L8371 939M8198 939L7684 939M7922 1827L8003 1525M7922 1827L8084 1827M7922 1827L7684 2136M8198 2149L8243 1982M7684 4397L7824 4316M7684 4397L7544 4316M7824 4154L7824 4316M7824 4154L7684 4073M7544 4154L7544 4316M7544 4154L7684 4073M8088 -4392L8133 -4559M8088 -4727L8133 -4559M8088 -4727L7798 -4721M7965 -4269L7798 -4224M7965 -4269L8088 -4392M7630 -4269L7798 -4224M7630 -4269L7508 -4392M7636 -4559L7798 -4721M8003 1525L8084 1827M8084 2441L7922 2441M8084 2441L8165 2582M8003 2744L8165 2582M7841 2582L8003 2744M7841 2582L7922 2441M8038 130L8472 130M8038 130L8347 403M8038 130L8483 -26M8038 130L8557 248M8109 7L8038 130M8588 52L8896 -207M8588 52L8038 130M8557 248L8946 148M8313 -1089L8151 -927M7819 -2692L7863 -2860M7986 -2982L8154 -3027M7986 -2982L7863 -2860M8321 -2982L8154 -3027M8489 -2692L8321 -2982M7863 -2525L7819 -2692M7986 -2402L7863 -2525M8154 -2357L7986 -2402M7986 -1457L8154 -1412M8321 -1457L8154 -1412M8489 -1747L8321 -1457M7819 -1747L7863 -1915M7986 -2037L7863 -1915M7986 -2037L8154 -2082M8172 -427L8334 -589M8172 -751L8032 -670M8172 -751L8334 -589M7907 -3804L7862 -3636M7907 -3804L8030 -3926M8057 -3555L8278 -3496M8197 -3971L8030 -3926M8197 -3971L8365 -3926M8487 -3804L8365 -3926M8532 -3636L8278 -3496M8532 -3636L8487 -3804M8291 3170L8581 3337M8124 3215L8001 3337M8124 3215L8291 3170M8001 3337L7956 3505M8001 3672L7956 3505M8124 3795L8001 3672M8124 3795L8291 3840M8581 3672L8291 3840M8724 423L8953 627M8724 423L8347 403M8679 -282L8902 -563M8679 -282L8483 -26M8366 1229L8533 1274M8695 939L8533 1101M8695 939L8533 777M8533 777L8371 939M8371 939L8533 1101M8533 604L8366 649M8243 2317L8366 2439M8243 2317L8198 2149M8533 2484L8366 2439M8533 2484L8823 2317M8533 1814L8823 1982M8366 1859L8533 1814M8366 1859L8243 1982M8896 -207L9335 -164M8975 -160L8472 130M8975 -160L9142 130M8975 -160L9133 -434M8975 420L9133 694M8975 420L9142 130M8975 420L8472 130M9458 130L9142 130M9372 345L8946 148M9295 -715L9453 -988M9295 -715L9133 -434M9295 974L9133 694M9295 974L9453 1248M9782 130L9458 130M10098 130L9782 130",
+    "s": "M-10086 -116h0M-9448 -116h0M-9442 -1231h0M-9442 998h0M-9123 -678h0M-9123 446h0M-8971 -971h0M-8464 -116h0M-8729 -811h0M-8713 -548h0M-8703 -90h0M-8443 -253h0M-8012 -2587h0M-8012 -2252h0M-8637 -2419h0M-7967 -2419h0M-8140 -2419h0M-8302 -2581h0M-8302 -2257h0M-8291 -554h0M-7954 3505h0M-8430 3424h0M-8149 3424h0M-8430 3586h0M-8149 3586h0M-8286 2089h0M-8145 2343h0M-8118 2134h0M-8286 2759h0M-7950 2424h0M-8145 2505h0M-8118 2714h0M-8273 -314h0M-7993 -1354h0M-8134 -1273h0M-8274 -1354h0M-8424 -1603h0M-8424 -1268h0M-8274 -1516h0M-7993 -1516h0M-8134 -1597h0M-8123 -397h0M-7952 812h0M-8114 974h0M-8032 1482h0M-7951 1342h0M-8194 1482h0M-8032 1202h0M-8194 1202h0M-8598 1428h0M-8598 1257h0M-8103 7h0M-7961 7h0M-8124 3076h0M-8042 3216h0M-7707 -4297h0M-8446 -3870h0M-7618 -3870h0M-7663 -3702h0M-8121 -3579h0M-7953 -3535h0M-7672 -3404h0M-7672 -2419h0M-7672 -1435h0M-7672 -735h0M-7672 7h0M-7672 650h0M-7672 1342h0M-7672 2424h0M-7672 3505h0M-7833 4001h0M-7509 4001h0M-7671 3839h0M-7403 -3173h0M-7263 -3092h0M-7263 -1754h0M-7403 -1673h0M-7096 -5534h0M-7051 -5366h0M-7219 -5656h0M-7467 -5226h0M-7246 -5285h0M-7096 -5199h0M-7212 -993h0M-7434 -1214h0M-7467 -959h0M-7426 1871h0M-7507 2011h0M-7183 2011h0M-7507 2836h0M-7426 2977h0M-7046 5072h0M-7168 5195h0M-7001 4905h0M-7503 5195h0M-7503 4615h0M-7168 4615h0M-7046 4737h0M-7476 -312h0M-7428 -197h0M-7314 -150h0M-7391 488h0M-7417 292h0M-7162 488h0M-7136 292h0M-7111 812h0M-7111 974h0M-7391 812h0M-7391 974h0M-7035 -4865h0M-7116 -4724h0M-7116 -5005h0M-7359 -4865h0M-7278 -5005h0M-7304 -3606h0M-7244 -3827h0M-7082 -3546h0M-7208 1346h0M-7046 1184h0M-6842 3067h0M-7123 3229h0M-7064 3683h0M-6902 3683h0M-6754 1795h0M-7078 1795h0M-6775 2341h0M-7056 2341h0M-7056 2503h0M-6775 2503h0M-6734 -2129h0M-6567 -2419h0M-7069 -2709h0M-7237 -2419h0M-6667 -735h0M-6991 -735h0M-6910 -875h0M-6748 -594h0M-6659 -3265h0M-6902 -3405h0M-6902 -1435h0M-6659 -1576h0M-6748 308h0M-6608 389h0M-6608 551h0M-6888 389h0M-6888 551h0M-6748 7h0M-6747 -5005h0M-6566 3343h0M-6846 3505h0M-6705 -6200h0M-6543 -6038h0M-6705 -5876h0M-6748 -4615h0M-6586 -4615h0M-6748 -4334h0M-6829 -4474h0M-6498 1508h0M-6660 1346h0M-6358 1427h0M-6358 1265h0M-6632 4401h0M-6470 4563h0M-6469 4905h0M-6307 5400h0M-6469 5238h0M-6345 2890h0M-6345 2661h0M-6574 2890h0M-6225 8386h0M-6154 -3443h0M-6316 -3443h0M-6397 -3583h0M-6073 -3583h0M-6154 -3724h0M-6505 6240h0M-6505 5905h0M-5880 6072h0M-5925 6240h0M-6048 6362h0M-5925 5905h0M-6048 5782h0M-5906 302h0M-6196 963h0M-6486 302h0M-6196 805h0M-6034 470h0M-6358 470h0M-6327 -4783h0M-6267 -5004h0M-6046 -4945h0M-6152 2424h0M-6318 -6934h0M-5983 -6934h0M-6070 -6504h0M-5989 -6644h0M-6313 -6644h0M-6232 -6504h0M-6151 -6038h0M-6144 -2419h0M-5935 -381h0M-6216 -219h0M-6157 -440h0M-6155 3654h0M-5934 3714h0M-5995 -8281h0M-6160 4663h0M-6019 4744h0M-5879 4663h0M-6160 4501h0M-6019 4420h0M-5833 -1100h0M-5914 -960h0M-6076 -960h0M-5851 -5862h0M-5711 -5781h0M-5971 4905h0M-5830 5148h0M-5671 -4615h0M-5590 -4474h0M-5671 -4334h0M-5833 -4615h0M-5587 8386h0M-5659 -1405h0M-6152 -1898h0M-5659 -813h0M-5659 7h0M-5659 -381h0M-5659 687h0M-5659 1302h0M-6152 1795h0M-6152 3067h0M-5659 3560h0M-5821 4063h0M-5497 4063h0M-5659 3901h0M-6144 -2950h0M-5651 -3443h0M-5582 9501h0M-5357 -8281h0M-5655 -5015h0M-5434 -4956h0M-5375 -5177h0M-5492 8589h0M-5465 -3139h0M-5465 -1676h0M-5461 5689h0M-5299 5527h0M-5623 5527h0M-5461 6072h0M-5461 6453h0M-5623 6615h0M-5321 6534h0M-5321 6696h0M-5570 -6038h0M-5510 -6259h0M-5429 -5957h0M-5315 -6004h0M-5352 -9396h0M-5697 1795h0M-5072 1963h0M-5652 1963h0M-5652 1628h0M-5072 1628h0M-5027 1795h0M-5027 3067h0M-5652 2899h0M-5072 2899h0M-5697 3067h0M-5652 3234h0M-5072 3234h0M-5357 8291h0M-5263 8948h0M-5264 -1203h0M-5405 -960h0M-5405 -1122h0M-5124 -960h0M-5405 -666h0M-5124 -666h0M-5405 -504h0M-4955 -2586h0M-4955 -2251h0M-5536 -2586h0M-5536 -2251h0M-5323 687h0M-5101 466h0M-5404 547h0M-5323 1164h0M-5323 884h0M-5161 884h0M-5237 -5320h0M-5016 -5380h0M-5151 9446h0M-5267 3727h0M-5046 3667h0M-5125 4326h0M-4963 4488h0M-5033 -8843h0M-5064 9075h0M-4707 7476h0M-4874 7766h0M-4874 7186h0M-5042 7811h0M-5332 7643h0M-5042 7141h0M-5332 7308h0M-4771 8096h0M-4763 -7238h0M-4925 -7400h0M-5087 -7238h0M-5049 -4619h0M-4887 -4457h0M-4968 -3945h0M-4968 -4226h0M-5049 -4086h0M-4725 -4086h0M-4955 -2859h0M-4712 -2999h0M-4955 -1956h0M-4712 -1816h0M-4870 -9199h0M-4945 5768h0M-4783 5768h0M-4783 6049h0M-4945 6049h0M-5026 5908h0M-5004 6428h0M-5004 6266h0M-4863 -8899h0M-4934 5021h0M-4713 4800h0M-4772 5021h0M-4853 4719h0M-4815 9337h0M-4923 5507h0M-4642 5345h0M-4702 5567h0M-4778 -709h0M-4940 -871h0M-4778 -1033h0M-5255 -4615h0M-5016 -4956h0M-4669 687h0M-4610 466h0M-4912 547h0M-4831 687h0M-4656 -470h0M-4818 -189h0M-4656 -189h0M-4713 4169h0M-4551 4007h0M-4541 -7991h0M-4660 8074h0M-4776 -5380h0M-4776 -5542h0M-4595 -8189h0M-4579 -9323h0M-4614 8948h0M-4484 7845h0M-4413 7722h0M-4436 -3443h0M-4436 -2257h0M-4436 -2581h0M-4603 -2129h0M-4603 -2709h0M-4436 -1405h0M-4436 -709h0M-4436 7h0M-4517 2284h0M-4517 2564h0M-4355 2284h0M-4355 2564h0M-4436 3560h0M-4436 687h0M-4436 1302h0M-4398 -8396h0M-4466 -7616h0M-4395 -7493h0M-4250 -6721h0M-4250 -6559h0M-4390 -6478h0M-4471 -6781h0M-4517 -4816h0M-4436 -4956h0M-4274 -4956h0M-4436 -3946h0M-4517 -4087h0M-4274 -3946h0M-4193 -4087h0M-4260 7064h0M-4422 7064h0M-4422 6783h0M-4384 -8843h0M-4301 -8018h0M-4260 4671h0M-4422 4509h0M-4260 7475h0M-4252 4940h0M-4252 5249h0M-4090 5411h0M-4247 -7238h0M-4295 9501h0M-4713 4485h0M-4354 4025h0M-4295 3804h0M-4133 3804h0M-4052 3944h0M-4286 -1061h0M-4260 -865h0M-4065 -840h0M-4135 9396h0M-4259 -5762h0M-3979 -5762h0M-4119 -5681h0M-4065 -9396h0M-4202 -576h0M-4202 -414h0M-4062 -333h0M-4037 8996h0M-4004 6131h0M-3842 6131h0M-3842 6412h0M-4004 6412h0M-3909 -8966h0M-3883 5949h0M-3743 5868h0M-3802 5647h0M-3964 5647h0M-3798 -7828h0M-4041 -7968h0M-3816 1957h0M-3978 1795h0M-3816 1633h0M-3654 1795h0M-3654 3067h0M-3816 2905h0M-3978 3067h0M-3816 3229h0M-3804 -8699h0M-3721 -2383h0M-3964 -2523h0M-3883 -2383h0M-3640 -2523h0M-3721 -2664h0M-3883 -2664h0M-3662 -1733h0M-3802 -1652h0M-3942 -1733h0M-3942 -1895h0M-3802 -1976h0M-3662 -1895h0M-3655 7h0M-3936 7h0M-3935 4943h0M-3773 5105h0M-3611 7804h0M-3611 7642h0M-3892 7642h0M-3892 7804h0M-3729 1302h0M-3482 1368h0M-3705 -1405h0M-3458 -1471h0M-3691 6985h0M-3832 7228h0M-3506 -7117h0M-3587 -7258h0M-3830 -7117h0M-3587 -6977h0M-3613 -3904h0M-3473 -4147h0M-3780 -3776h0M-3753 -4147h0M-3396 -5415h0M-3676 -5415h0M-3676 -5253h0M-3005 -2950h0M-3498 -3443h0M-2992 3067h0M-3485 3560h0M-3465 -2322h0M-3465 -1816h0M-3453 1795h0M-3446 -3777h0M-3529 -5003h0M-3248 -5003h0M-3536 -7993h0M-3455 -8134h0M-3455 -7853h0M-3212 -7993h0M-3293 -7853h0M-3326 5868h0M-3172 4337h0M-3480 3966h0M-3313 4094h0M-3453 4337h0M-3303 2466h0M-3155 7804h0M-3155 7642h0M-3435 7642h0M-3435 7804h0M-3326 6153h0M-3326 6434h0M-3225 5102h0M-3063 4940h0M-2566 -7490h0M-3587 -7625h0M-3301 -7490h0M-3161 -7571h0M-3021 -7490h0M-3161 -7247h0M-3021 -7328h0M-2999 -6685h0M-3161 -6523h0M-3244 7196h0M-2964 7196h0M-2957 -4684h0M-3038 -4382h0M-2957 -5002h0M-3145 3968h0M-2957 -5599h0M-2957 -5319h0M-3005 -1919h0M-3172 -1629h0M-2837 -1629h0M-2992 1933h0M-2824 1642h0M-3159 1642h0M-2799 4940h0M-2784 7475h0M-2449 8219h0M-2784 7884h0M-3074 8052h0M-3119 8219h0M-2494 8052h0M-2703 -7140h0M-2563 -6897h0M-2563 -7059h0M-2703 -6816h0M-2608 3920h0M-2829 3699h0M-2829 3861h0M-2527 3780h0M-2775 7016h0M-2716 6795h0M-2495 7016h0M-2548 -3873h0M-2791 -3732h0M-2649 -7988h0M-2568 -7794h0M-2487 -7988h0M-2487 -8269h0M-2649 -8269h0M-2563 -6190h0M-2401 -6028h0M-2725 -6028h0M-3396 -5762h0M-1830 -6039h0M-3161 -6214h0M-2563 -6462h0M-2602 5399h0M-2602 5561h0M-2462 5642h0M-2321 5399h0M-2321 5561h0M-2462 5868h0M-2321 6175h0M-2602 6175h0M-2462 6094h0M-2321 6337h0M-2602 6337h0M-2452 -4127h0M-2288 -5002h0M-2568 -5002h0M-2375 4211h0M-2452 -4399h0M-2290 -4399h0M-2172 -162h0M-2172 -324h0M-2172 176h0M-2172 338h0M-2221 7038h0M-2081 7281h0M-2283 -6535h0M-2121 -6535h0M-2044 4509h0M-2044 4671h0M-2325 5104h0M-2325 4942h0M-2024 7791h0M-2305 7791h0M-2164 7710h0M-2233 -7653h0M-2071 -7653h0M-1990 -7793h0M-2233 -7046h0M-2233 -7327h0M-2071 -7327h0M-1985 3535h0M-2125 3778h0M-2147 -5815h0M-1985 -5815h0M-2147 -5534h0M-1985 -5534h0M-2062 -3451h0M-2202 -3694h0M-1604 -240h0M-2031 7h0M-1920 7014h0M-2082 6852h0M-1758 6852h0M-1903 -473h0M-1763 -554h0M-1763 -716h0M-1780 -4631h0M-1942 -4631h0M-1852 3855h0M-1992 4098h0M-1834 4378h0M-1670 5568h0M-1670 5406h0M-1972 5487h0M-1810 5649h0M-1729 6080h0M-1891 6080h0M-1729 6360h0M-1891 6360h0M-1780 -4359h0M-1834 4755h0M-1554 4755h0M-1492 -7187h0M-1573 -7046h0M-1735 -7046h0M-1735 -7327h0M-1733 7732h0M-1490 7872h0M-1571 7732h0M-1814 7872h0M-1497 -6262h0M-1718 -6202h0M-1546 5868h0M-1117 -1815h0M-1117 -1322h0M-1581 7341h0M-1500 7038h0M-1662 7200h0M-1419 7341h0M-1418 -1955h0M-1337 -1815h0M-1418 -1675h0M-1336 -1322h0M-1616 -1322h0M-1920 7475h0M-1403 1154h0M-1113 986h0M-1570 529h0M-1693 651h0M-1235 1109h0M-1403 484h0M-1378 -4501h0M-1238 1859h0M-1518 1859h0M-1352 -6605h0M-1352 -6929h0M-1401 6102h0M-1180 6162h0M-1482 6243h0M-1401 6383h0M-1415 -130h0M-1134 -130h0M-1274 -211h0M-1274 113h0M-1415 32h0M-1235 4563h0M-1082 -7490h0M-905 -5651h0M-1073 -5696h0M-1073 -5026h0M-1240 -5651h0M-1073 -5523h0M-1072 -6041h0M-978 6562h0M-978 6842h0M-967 7475h0M-997 -1999h0M-835 -2161h0M-812 -6929h0M-812 -6605h0M-770 -772h0M-480 -604h0M-603 -727h0M-932 -437h0M-689 -297h0M-851 -297h0M-608 -437h0M-689 -577h0M-851 -577h0M-617 -1322h0M-898 -1322h0M-580 -8083h0M-910 -7793h0M-1032 -7915h0M-1077 -8083h0M-883 -8164h0M-1032 -8250h0M-823 -7943h0M-661 -7943h0M-646 5532h0M-565 5392h0M-808 5532h0M-646 5251h0M-828 7715h0M-371 7838h0M-493 7715h0M-996 8005h0M-951 8173h0M-798 1867h0M-517 1867h0M-647 5870h0M-546 406h0M-618 283h0M-689 406h0M-1029 3725h0M-602 3479h0M-754 1261h0M-592 1423h0M-1018 1859h0M-591 1612h0M-649 6560h0M-649 6840h0M-655 7295h0M-515 7052h0M-1278 -4150h0M-906 -3707h0M-637 4081h0M-394 4221h0M-556 4221h0M-394 3941h0M-550 -7291h0M-388 -7291h0M-279 -6264h0M-338 -6485h0M-500 -6205h0M-203 5354h0M-365 5073h0M-446 5214h0M-365 5354h0M-4 -7787h0M163 -7831h0M-172 -7831h0M-339 -8122h0M-294 -7954h0M286 -7954h0M331 -8122h0M77 -6907h0M77 -6627h0M-85 -6627h0M-85 -6907h0M-4 -7490h0M-4 -6040h0M540 -5149h0M353 -5268h0M376 -5044h0M-472 -4033h0M-577 -4170h0M-643 -4330h0M419 -3769h0M569 -4170h0M464 -4033h0M635 -4330h0M136 -4582h0M-144 -4582h0M813 -4282h0M594 -3903h0M-173 -4965h0M165 -4965h0M729 -4078h0M-362 -5268h0M-548 -5149h0M-384 -5044h0M-821 -4282h0M-602 -3903h0M-737 -4078h0M-427 -3769h0M136 -4420h0M-144 -4420h0M163 -3470h0M-172 -3470h0M-4 -3180h0M-138 4813h0M143 4813h0M-138 4651h0M143 4651h0M170 3479h0M3 3188h0M-165 3479h0M3 4035h0M-68 4158h0M74 4158h0M3 5870h0M3 7475h0M294 -1815h0M-332 -1648h0M-287 -1480h0M-287 -1815h0M294 -1480h0M338 -1648h0M-68 -669h0M3 -792h0M74 -669h0M338 7h0M-332 7h0M-164 -283h0M-164 297h0M171 297h0M3 7h0M171 -283h0M-287 1067h0M-332 900h0M-287 732h0M-159 900h0M-78 760h0M-78 1040h0M165 900h0M84 760h0M84 1040h0M-157 8295h0M-76 8155h0M-286 8463h0M167 8295h0M86 8155h0M295 8463h0M6 6705h0M-162 6660h0M173 6080h0M6 6035h0M448 5214h0M367 5073h0M367 5354h0M205 5354h0M1275 -4150h0M903 -3707h0M563 4246h0M401 4246h0M401 3966h0M644 4106h0M630 7319h0M490 7076h0M444 -7279h0M363 -7139h0M687 -7139h0M606 -7279h0M388 -6264h0M669 -6264h0M529 -6183h0M977 3725h0M550 3479h0M647 6563h0M647 6843h0M931 8005h0M886 8173h0M306 7838h0M428 7715h0M763 7715h0M759 1261h0M678 1401h0M435 1261h0M516 1401h0M597 1612h0M1024 1859h0M624 283h0M553 406h0M695 406h0M650 5870h0M804 1859h0M524 1859h0M641 -7943h0M803 -7943h0M1012 -8250h0M863 -8164h0M1057 -8083h0M890 -7793h0M1012 -7915h0M560 -8083h0M864 -1322h0M584 -1322h0M811 5532h0M649 5532h0M568 5392h0M649 5251h0M905 -1944h0M905 -2106h0M776 -104h0M943 -149h0M1066 -272h0M695 -299h0M857 -299h0M938 -439h0M857 -579h0M614 -439h0M695 -579h0M902 7475h0M949 6388h0M1170 6447h0M1064 -7490h0M923 -6968h0M1064 -7211h0M1226 -7049h0M923 -7130h0M1064 -6040h0M1232 -5651h0M1065 -5026h0M1232 -5071h0M897 -5071h0M897 -5651h0M1065 -5696h0M1046 7226h0M986 7005h0M1227 -6264h0M1065 -6264h0M1173 4529h0M1254 6261h0M1335 6120h0M1176 -130h0M1457 -130h0M1370 -4501h0M1525 1859h0M1244 1859h0M1126 990h0M1249 1113h0M1416 488h0M1584 532h0M1707 655h0M1416 1158h0M1303 -1322h0M1584 -1322h0M1302 -1815h0M1464 -1977h0M1464 -1653h0M1480 5870h0M1362 -7310h0M1362 -7148h0M1083 -1815h0M1083 -1322h0M1734 4605h0M1572 4605h0M1491 4746h0M1876 5181h0M1849 5552h0M1568 5390h0M1628 5611h0M1790 6117h0M1628 6397h0M1628 6117h0M1734 4299h0M1752 -4352h0M1914 -4642h0M1752 -4642h0M1914 -4062h0M1752 -4062h0M1848 7099h0M1989 7018h0M1708 7018h0M1848 7475h0M1681 8509h0M2016 8509h0M1514 8219h0M1558 8052h0M1849 7884h0M2184 8219h0M2139 8052h0M1952 -463h0M1790 -463h0M2054 -6533h0M1973 -6392h0M1896 3400h0M2036 3643h0M1927 -5643h0M1927 -5362h0M2089 -5643h0M2074 7h0M1648 -240h0M2230 -7148h0M2230 -7310h0M2021 4351h0M2264 4492h0M2183 4351h0M2258 -7792h0M2118 -7711h0M1977 -7792h0M2155 -3670h0M2015 -3427h0M2036 -6040h0M2036 -5878h0M2316 -6040h0M2273 4084h0M2414 -6916h0M2414 -6754h0M2406 -4377h0M2244 -4377h0M2425 4797h0M2506 4937h0M2263 4797h0M2344 5099h0M2217 -158h0M2217 -320h0M2217 336h0M2217 174h0M2551 5527h0M2389 5689h0M2227 5527h0M2390 5870h0M2544 7167h0M2263 7167h0M2406 -4102h0M2573 -4944h0M2573 -5106h0M2365 3533h0M2284 3673h0M2365 3814h0M2608 3673h0M2527 3814h0M2362 7767h0M2605 7627h0M2443 7627h0M2670 -5386h0M2670 -5548h0M2390 -5386h0M3363 -5764h0M1797 -6040h0M2530 -6463h0M3128 -6215h0M2530 -7861h0M2530 -8141h0M2612 6124h0M2774 6124h0M2855 6264h0M2531 6264h0M2805 -3515h0M2864 -3737h0M2643 -3796h0M2802 4937h0M2808 7475h0M2844 -1628h0M3179 1642h0M3012 1933h0M2844 1642h0M2780 -6694h0M2942 -6694h0M2780 -6975h0M3030 -7356h0M2809 -7415h0M3108 -5900h0M2784 -5900h0M3027 -6041h0M2865 -6041h0M3027 -5760h0M2537 -7490h0M3383 -7490h0M2983 -5106h0M2983 -4398h0M2983 -4722h0M2821 -4560h0M3123 -4640h0M2989 8391h0M3053 -1856h0M3244 7005h0M3185 7226h0M3023 7226h0M3266 7767h0M3185 7627h0M3023 7627h0M3166 3917h0M3026 4160h0M3026 3998h0M3306 4160h0M3306 3998h0M3174 8680h0M3048 4937h0M3328 4937h0M3187 -5099h0M3187 -4818h0M3349 -4818h0M3349 -5099h0M3307 3672h0M3340 5870h0M3178 6424h0M3340 6262h0M3264 -6451h0M3205 -6672h0M3208 -8583h0M3543 -8583h0M3376 -7958h0M3041 -8293h0M3208 -8003h0M3086 -8126h0M3711 -8293h0M3666 -8126h0M3543 -8003h0M3461 -7322h0M3542 -7182h0M3299 -7322h0M3218 -7182h0M3415 3274h0M2842 2281h0M3415 2612h0M3415 -3704h0M3426 1647h0M3452 8725h0M3363 -5492h0M3503 -5249h0M3582 -3833h0M3749 -3705h0M3722 -4076h0M3442 -4076h0M3628 -1111h0M3311 -1227h0M3135 -1604h0M3571 5167h0M3792 5108h0M3513 3996h0M3794 3996h0M3821 3625h0M3654 3753h0M3521 7h0M3801 7h0M3674 8275h0M3763 8982h0M3767 5627h0M3627 5870h0M3934 7287h0M3793 7044h0M3375 1305h0M3802 1059h0M4005 523h0M3865 766h0M3449 -2393h0M3795 -2499h0M3957 -2499h0M4038 -2640h0M3714 -2640h0M3795 -2780h0M3957 -2780h0M4019 1724h0M3738 1724h0M3879 1805h0M4019 1562h0M3738 1562h0M3879 1481h0M3879 2450h0M3739 2531h0M4019 2531h0M3879 2774h0M4019 2693h0M3739 2693h0M3053 -2516h0M3899 -3362h0M3903 8365h0M3914 7931h0M4054 7688h0M4082 -1523h0M3942 -1442h0M3802 -1523h0M3449 -1604h0M4082 -1685h0M3942 -1766h0M3802 -1685h0M4089 -661h0M3867 -602h0M4091 -170h0M4032 -392h0M3817 4757h0M3817 4595h0M4119 4676h0M4038 4817h0M3974 8757h0M3825 -5764h0M3987 -5602h0M4038 5108h0M4069 9636h0M4117 8173h0M4243 -9275h0M4038 6232h0M4097 6454h0M4319 6394h0M4216 -7242h0M4216 -6886h0M4378 -6724h0M4301 -3697h0M4139 -3697h0M4400 6855h0M4260 7098h0M4260 7475h0M4299 523h0M4299 1060h0M4299 3274h0M4299 3964h0M4440 4207h0M4301 -488h0M4301 7h0M4302 -1111h0M4389 9082h0M4299 1989h0M4299 2270h0M4461 2270h0M4461 1989h0M4476 7849h0M4405 7726h0M4408 -2583h0M4408 -1878h0M4361 -7493h0M4432 -7616h0M4563 -8722h0M4301 -3362h0M4609 -7865h0M4511 184h0M4511 413h0M4485 -793h0M4566 -653h0M4566 -934h0M4507 702h0M4647 621h0M4507 864h0M4570 -391h0M4511 -169h0M4704 -2583h0M4710 -1878h0M4713 3942h0M4573 3699h0M4548 8227h0M4602 -3606h0M4742 -3525h0M4602 -3768h0M4637 -7268h0M4718 -7408h0M4881 4549h0M4719 4549h0M4889 -6504h0M4646 -6364h0M4727 -6504h0M4889 -6223h0M4970 -6364h0M4808 5885h0M4949 6128h0M4829 -8035h0M4830 -7611h0M4857 -8567h0M5027 -4755h0M4784 -4614h0M4784 -4895h0M4884 4207h0M4720 -7869h0M5007 1498h0M5217 1471h0M5217 1806h0M5007 1779h0M4764 1639h0M5111 219h0M4949 219h0M5191 5270h0M5131 5049h0M4910 5108h0M5073 -7800h0M5110 7h0M4972 2542h0M5252 2542h0M4972 2704h0M5252 2704h0M5116 -8634h0M5040 9081h0M5191 6394h0M5191 6745h0M5050 6826h0M5050 6988h0M5353 6907h0M5320 -6217h0M5077 -6076h0M5252 -570h0M5252 -246h0M5392 -489h0M5112 -327h0M5782 -4328h0M5535 -4755h0M5213 -8722h0M5195 4773h0M5195 4544h0M5061 -3036h0M5642 -3036h0M5061 -2701h0M5642 -2701h0M5513 -2869h0M5189 -2869h0M5061 -1437h0M5642 -1437h0M5189 -1604h0M5513 -1604h0M5061 -1772h0M5642 -1772h0M5373 -4481h0M5373 -4157h0M5535 -4319h0M5255 -5161h0M5535 -5161h0M5417 -8351h0M5267 4207h0M5544 4093h0M5431 -8000h0M5360 9635h0M5311 351h0M5452 270h0M5452 594h0M5592 513h0M5614 -3709h0M5334 -3547h0M5614 -3547h0M5567 -7021h0M5486 -7496h0M5776 -6993h0M5776 -7328h0M5405 -7021h0M5324 -7161h0M5196 -7328h0M5196 -6993h0M5486 -6826h0M5648 -7161h0M5486 -6504h0M5526 5251h0M5667 5494h0M5366 8517h0M5532 -9275h0M5540 -955h0M5702 -793h0M5766 7047h0M5604 7047h0M5544 6826h0M5538 -8159h0M5793 1989h0M5793 2270h0M6402 2612h0M5740 3274h0M5578 3785h0M5740 3623h0M5902 3785h0M5660 -6202h0M5579 -6061h0M5660 -5921h0M5903 -6061h0M5808 5227h0M5727 5087h0M6051 5087h0M5970 5227h0M5753 6394h0M5753 6556h0M5974 6335h0M5914 -3362h0M6407 -2869h0M5914 -488h0M5914 7h0M6407 -1604h0M5914 -1111h0M5916 513h0M6402 1639h0M5916 1060h0M5970 5494h0M5970 5807h0M6132 5807h0M5889 5947h0M6006 8517h0M6256 4667h0M5976 4667h0M6000 -4160h0M6243 -4019h0M6081 -4019h0M6162 -4322h0M6248 -5035h0M6307 -4814h0M6086 -4755h0M6082 -3547h0M6337 -3513h0M6177 -8159h0M6389 -5797h0M6108 -5797h0M6259 -1878h0M6264 -2583h0M6152 -697h0M6292 -940h0M6130 -278h0M6292 -440h0M6211 -138h0M6373 -138h0M6153 164h0M6153 326h0M6153 522h0M6153 684h0M6402 2130h0M6407 -2223h0M6268 5494h0M6268 5656h0M6490 5434h0M6342 3271h0M6423 3412h0M6423 3131h0M6371 1071h0M6431 850h0M6593 850h0M6512 1152h0M6750 -6144h0M6469 -6144h0M6609 -6062h0M6553 4064h0M6553 3902h0M6693 4145h0M6834 4064h0M6834 3902h0M6693 4667h0M6711 -5797h0M6711 -5205h0M6852 -5124h0M6630 -4903h0M6549 -5043h0M6887 -4559h0M6725 -4559h0M6968 -4419h0M6887 -4279h0M6975 2050h0M6694 2050h0M6975 2212h0M6694 2212h0M6697 1639h0M6977 1639h0M6977 2613h0M6697 2613h0M6872 -6076h0M7013 -3342h0M6873 -3261h0M7013 -1089h0M6873 -1170h0M7066 -3031h0M6785 -2869h0M6590 -2223h0M7216 -2055h0M7260 -2223h0M6635 -2390h0M6785 -1604h0M7066 -1442h0M7202 -4147h0M7040 -4147h0M6993 -6004h0M6993 -5842h0M7133 -5761h0M7286 3505h0M7227 3283h0M7146 3586h0M7005 3505h0M7261 1149h0M7342 1009h0M7099 1149h0M7684 7h0M7202 -4559h0M7040 -5286h0M7364 -5286h0M7202 -5124h0M7058 4667h0M7220 4505h0M7220 4829h0M7334 -384h0M7394 -163h0M7339 408h0M7398 187h0M7118 187h0M7258 106h0M7407 1711h0M7407 1873h0M7407 2393h0M7407 2555h0M7427 -689h0M7287 -932h0M7292 784h0M7522 784h0M7292 555h0M7408 -3034h0M7267 -2953h0M7267 -1644h0M7408 -1563h0M7684 -3342h0M7684 -2223h0M7684 -1089h0M7684 -508h0M7684 939h0M7684 2136h0M7684 3505h0M7824 4316h0M7824 4154h0M7544 4154h0M7544 4316h0M7684 4073h0M8133 -4559h0M7965 -4269h0M7630 -4269h0M7636 -4559h0M7463 -4559h0M7798 -4721h0M7508 -4392h0M7922 1827h0M8084 1827h0M8084 2441h0M8165 2582h0M7922 2441h0M7841 2582h0M8109 7h0M7967 7h0M7989 -1089h0M8151 -927h0M7863 -2860h0M7986 -2982h0M8154 -3027h0M8321 -2982h0M7819 -2692h0M7863 -2525h0M7986 -2402h0M7986 -1457h0M8321 -1457h0M8154 -1412h0M7819 -1747h0M7986 -2037h0M7863 -1580h0M7863 -1915h0M8172 -427h0M8172 -751h0M8032 -508h0M8032 -670h0M7907 -3804h0M7862 -3636h0M7907 -3469h0M8057 -3555h0M8197 -3971h0M8487 -3804h0M8278 -3496h0M8124 3215h0M8001 3672h0M8124 3795h0M7956 3505h0M8291 3840h0M8291 3170h0M8001 3337h0M8347 403h0M8483 -26h0M8198 939h0M8371 939h0M8366 649h0M8366 1229h0M8533 1101h0M8533 777h0M8366 2439h0M8198 2149h0M8533 1814h0M8243 1982h0M8243 2317h0M8533 2484h0M8366 1859h0M8557 248h0M8588 52h0M8679 -282h0M8724 423h0M8472 130h0M8896 -207h0M8946 148h0M9133 -434h0M9133 694h0M9453 -988h0M9453 1248h0M9458 130h0M10098 130h0",
+    "n": "M-8972 -1280h0M-8948 -2419h0M-8869 -275h0M-8840 2424h0M-8483 -445h0M-8314 -881h0M-8464 -2419h0M-8592 -2252h0M-8592 -2587h0M-8775 3590h0M-8775 3419h0M-8453 2134h0M-8453 2714h0M-8301 -1725h0M-8469 -1435h0M-8301 -1145h0M-8276 812h0M-8403 1175h0M-8403 1510h0M-8042 2936h0M-7786 -4160h0M-8288 -3870h0M-8200 -4297h0M-7879 -1050h0M-7671 4163h0M-7263 -2930h0M-7263 -1916h0M-7527 -5447h0M-7386 -5701h0M-7238 -1188h0M-7426 2152h0M-7426 2696h0M-7336 4743h0M-7336 5067h0M-7671 4905h0M-7314 -474h0M-7152 -312h0M-7277 211h0M-7251 1055h0M-7278 -4724h0M-7023 -3768h0M-6884 1346h0M-7064 3008h0M-6983 3986h0M-6916 1957h0M-6916 2260h0M-7069 -2129h0M-6734 -2709h0M-6748 -875h0M-6902 -3125h0M-6902 -1716h0M-6748 632h0M-6591 3538h0M-6867 -6038h0M-6526 -4393h0M-6498 1184h0M-6470 4239h0M-6469 5562h0M-6574 2661h0M-6316 -3724h0M-6383 5782h0M-6383 6362h0M-6196 632h0M-6105 -4724h0M-5861 -6812h0M-6441 -6812h0M-5995 -160h0M-6215 3876h0M-5879 4501h0M-6076 -1241h0M-5932 -5560h0M-5690 4905h0M-5892 -4393h0M-5659 4225h0M-5596 -5237h0M-5461 5365h0M-5461 6777h0M-5289 -6200h0M-5371 -160h0M-5371 173h0M-5362 1460h0M-5362 2130h0M-5362 1795h0M-5362 2732h0M-5362 3402h0M-5362 3067h0M-5124 -1122h0M-5124 -504h0M-5246 -2084h0M-5246 -2419h0M-5246 -2754h0M-5161 687h0M-5323 406h0M-5161 1164h0M-5240 8769h0M-5237 -5601h0M-4987 3889h0M-5287 4488h0M-5209 7186h0M-5209 7766h0M-4996 8152h0M-4925 -7076h0M-4725 -4619h0M-4806 -3945h0M-4955 -3139h0M-4955 -1676h0M-4702 5908h0M-4702 6347h0M-5015 4881h0M-4864 5286h0M-4616 -871h0M-4831 406h0M-4818 -470h0M-4713 3845h0M-4474 -5461h0M-4564 -8784h0M-4508 9542h0M-4496 -9535h0M-4436 -2999h0M-4771 -2419h0M-4274 -2419h0M-4436 -1816h0M-4436 1795h0M-4274 2424h0M-4598 2424h0M-4436 3067h0M-4531 -6559h0M-4274 -4675h0M-4274 -4227h0M-4260 6783h0M-4260 4347h0M-4252 5573h0M-4133 4085h0M-4161 -1540h0M-4159 8702h0M-4031 -1095h0M-4259 -5924h0M-4108 -8679h0M-4077 1474h0M-3921 -414h0M-4085 6271h0M-3883 -2131h0M-4023 5868h0M-3798 -8108h0M-3823 2424h0M-3611 4943h0M-3751 7885h0M-3719 -5991h0M-3705 -9145h0M-3693 -3115h0M-3551 7228h0M-3749 -6977h0M-3613 -4401h0M-3396 -5253h0M-3508 2135h0M-3429 -6158h0M-3388 -4760h0M-3293 -8134h0M-3326 5524h0M-3313 4591h0M-3295 7885h0M-3083 6294h0M-3387 4940h0M-3215 2952h0M-3301 -7328h0M-3161 -6847h0M-3104 6953h0M-3119 -4684h0M-3038 5691h0M-2714 -5459h0M-3074 8387h0M-2494 8387h0M-2865 -6978h0M-2689 3618h0M-2554 6795h0M-2548 -3592h0M-2400 -8419h0M-2735 -8419h0M-2563 -5866h0M-2462 5318h0M-2462 6418h0M-2428 -5245h0M-2371 -4702h0M-2474 -243h0M-2474 257h0M-2362 7281h0M-2202 -6837h0M-2346 4590h0M-2022 5023h0M-2164 8034h0M-2071 -7934h0M-2071 -7046h0M-2228 -5675h0M-1920 6690h0M-1903 -797h0M-2044 -554h0M-1861 -4933h0M-1690 4017h0M-1810 5325h0M-1972 6220h0M-1694 4998h0M-1816 -7187h0M-1652 8034h0M-1556 -6483h0M-1338 7200h0M-1580 -1955h0M-1580 -1675h0M-1476 -1079h0M-1693 986h0M-1113 651h0M-1378 2102h0M-1359 -780h0M-1514 -6767h0M-1239 6383h0M-1134 32h0M-1408 -5361h0M-738 -5361h0M-1073 -5361h0M-1221 6702h0M-1042 -4099h0M-673 -1999h0M-650 -6767h0M-758 -1079h0M-661 -8223h0M-910 -8373h0M-889 5392h0M-664 3776h0M-326 8005h0M-828 8295h0M-657 2110h0M-647 4732h0M-592 1099h0M-406 6700h0M-374 7295h0M-631 -7150h0M-560 -6426h0M-122 5214h0M286 -8289h0M-294 -8289h0M-166 -6767h0M-4 -8806h0M569 -4832h0M-577 -4832h0M842 -4501h0M-4 -4663h0M-4 -5347h0M-850 -4501h0M-4 -4339h0M-2 -4029h0M-1 -3709h0M2 4894h0M2 4570h0M3 -1983h0M3 -1313h0M3 1612h0M5 3613h0M-163 8585h0M172 8585h0M-329 6370h0M341 6370h0M124 5214h0M350 7319h0M606 -6999h0M444 -6999h0M388 -6426h0M669 -6426h0M404 6703h0M261 8005h0M763 8295h0M678 1120h0M516 1120h0M653 4732h0M660 3774h0M664 2102h0M641 -8223h0M890 -8373h0M724 -1079h0M892 5392h0M603 -2025h0M1111 6668h0M1038 -4096h0M1064 -6887h0M1400 -5361h0M730 -5361h0M1208 6946h0M1146 -6566h0M1033 6201h0M1317 113h0M1363 -778h0M1385 2102h0M1126 655h0M1707 990h0M1444 -1079h0M1626 -1815h0M1664 -7229h0M1653 4908h0M1541 5181h0M2044 5471h0M1790 6397h0M1719 2174h0M1833 -4944h0M1833 -3760h0M1708 6856h0M1989 6856h0M1558 8387h0M2139 8387h0M1871 -765h0M1778 -6647h0M2089 -5362h0M1928 -7229h0M2021 4632h0M1977 -7954h0M2316 -5878h0M2111 -6835h0M2325 -4680h0M2182 4937h0M2519 -239h0M2519 255h0M2470 5387h0M2308 5387h0M2403 6924h0M2271 -5025h0M2527 3533h0M2524 7929h0M2530 -5629h0M2773 -8001h0M2612 6404h0M2774 6404h0M2706 8628h0M2584 -3575h0M2810 -8385h0M3023 -6835h0M2750 -7194h0M2865 -5760h0M3123 -4478h0M3054 5707h0M2963 7005h0M3104 7929h0M3120 2790h0M3143 9047h0M3166 4241h0M3188 4694h0M3430 -4958h0M3312 2132h0M3340 6586h0M3342 5540h0M3426 -6731h0M3363 -6155h0M3086 -8461h0M3666 -8461h0M3376 -8628h0M3461 -7042h0M3299 -7042h0M3406 8416h0M3644 -5492h0M3582 -4330h0M3597 -1314h0M3571 4887h0M3654 4250h0M3687 -3112h0M3702 -5960h0M3908 5870h0M3653 7287h0M3794 1307h0M4299 2612h0M3725 523h0M3865 2134h0M3884 -2123h0M3774 7688h0M3808 -823h0M3811 -332h0M4038 4536h0M4149 -5764h0M4259 6173h0M4216 -6562h0M4219 -2223h0M4220 -3999h0M4120 6855h0M4294 8742h0M4299 1639h0M4159 4207h0M4542 2130h0M4218 2130h0M4558 -2869h0M4560 -1604h0M4740 413h0M4809 -793h0M4788 864h0M4792 -331h0M4854 3699h0M4883 -3768h0M4939 -7187h0M4800 4851h0M4727 -6223h0M4668 6128h0M4703 -4755h0M4878 -8283h0M4893 -2223h0M4926 1639h0M5030 522h0M5034 -8921h0M4969 5329h0M5072 7475h0M5112 2460h0M5112 2784h0M5191 7069h0M5320 -5936h0M5112 -489h0M5450 4740h0M5351 -2869h0M5351 -3204h0M5351 -2534h0M5351 -1269h0M5351 -1939h0M5351 -1604h0M5211 -4319h0M5376 -7736h0M5395 -5404h0M5510 4348h0M5311 513h0M5474 -3790h0M5486 -7323h0M5386 5494h0M5378 -793h0M5576 -8552h0M5625 -160h0M5625 173h0M5846 6907h0M5550 2130h0M5740 3947h0M5822 -5921h0M5889 4925h0M5893 6637h0M6055 6475h0M6000 1639h0M6000 2612h0M6051 6109h0M6072 -2223h0M6116 4424h0M6143 -2869h0M6143 -1604h0M6324 -4160h0M6027 -4976h0M6303 -3768h0M6249 -5554h0M6432 -697h0M6454 -278h0M6456 245h0M6456 603h0M6571 5575h0M6585 3412h0M6585 3131h0M6674 990h0M6469 -6306h0M6693 3821h0M6792 -4903h0M6644 -4419h0M6834 2293h0M6837 1396h0M6837 2856h0M6792 -3563h0M6792 -868h0M7006 -2810h0M6925 -1888h0M6925 -2558h0M7006 -1664h0M7121 -3844h0M7273 -5842h0M7005 3343h0M7018 1009h0M7202 -5448h0M7382 4667h0M7113 -325h0M7118 349h0M7267 1630h0M7267 2636h0M7146 -689h0M7522 555h0M7267 -2791h0M7267 -1806h0M7684 4397h0M8088 -4392h0M8088 -4727h0M7798 -4224h0M8003 1525h0M8003 2744h0M8313 -1089h0M8154 -2357h0M8489 -2692h0M8489 -1747h0M8154 -2082h0M8334 -589h0M8030 -3926h0M8365 -3926h0M8532 -3636h0M8581 3337h0M8581 3672h0M8532 1594h0M8533 1274h0M8695 939h0M8533 604h0M8823 2317h0M8823 1982h0M8902 -563h0M8953 627h0M9335 -164h0M9372 345h0",
+    "k": "M-8038 -735h0M-7993 -3226h0M-7952 488h0M-6747 -5354h0M-6722 5118h0M-6404 -6279h0M-5928 849h0M-5914 -666h0M-5844 -3755h0M-5695 6299h0M-4177 7789h0M-4174 271h0M-3915 4600h0M-2978 -5897h0M-2804 -4229h0M-2784 6054h0M-2735 4321h0M-2122 5672h0M-1713 190h0M-1287 7660h0M-1263 -7804h0M-1018 1492h0M-829 -1588h0M0 -2625h0M309 -7671h0M769 -1635h0M1024 1497h0M1222 7660h0M1245 -7804h0M1597 -6341h0M1761 188h0M2174 6198h0M2530 -6131h0M2628 4192h0M2757 -4226h0M2802 5329h0M2983 -5468h0M3955 -7625h0M4043 261h0M4353 5388h0M4632 7475h0M5648 763h0M5787 -6678h0M6000 -4551h0M6873 4959h0M7365 -3542h0M7470 -4880h0M7922 668h0M7942 -247h0",
+    "j": "M-9772 -116h0M-9285 -959h0M-9285 726h0M-8966 174h0M-9134 -116h0M-8966 -406h0M-8032 -116h0M-6916 2584h0M-6902 -2419h0M-5911 8386h0M-5681 -8281h0M-5425 9229h0M-5195 -9124h0M-4771 8676h0M-5106 8676h0M-5273 8386h0M-5043 -8281h0M-4876 -8571h0M-4541 -8571h0M-4452 9229h0M-4555 7722h0M-4324 -7616h0M-4222 -9124h0M-3876 -214h0M-2287 3616h0M-1981 -3754h0M-770 -437h0M158 -6767h0M3 900h0M6 6370h0M776 -439h0M1815 3703h0M2317 -3508h0M3742 228h0M4227 9362h0M4334 7849h0M4503 -7493h0M4401 -9002h0M5050 8517h0M4882 8808h0M4548 8808h0M4720 -8449h0M5055 -8449h0M5223 -8159h0M5202 9362h0M5375 -9002h0M5690 8517h0M5862 -8159h0M6834 1969h0M6925 -2223h0M8038 130h0M8975 -160h0M9142 130h0M8975 420h0M9295 -715h0M9295 974h0M9782 130h0"
+   },
+   "steps": [
+    {
+     "n": 1,
+     "id": 57264,
+     "name": "Spell Damage and Mana",
+     "kind": "small",
+     "x": -172,
+     "y": -3470,
+     "stats": [
+      "16% increased Spell Damage",
+      "+16 to maximum Mana"
+     ],
+     "level": 2,
+     "from": 0,
+     "leg": 1
+    },
+    {
+     "n": 2,
+     "id": 37569,
+     "name": "Intelligence",
+     "kind": "small",
+     "x": -906,
+     "y": -3707,
+     "stats": [
+      "+10 to Intelligence"
+     ],
+     "level": 3,
+     "from": 1,
+     "leg": 1
+    },
+    {
+     "n": 3,
+     "id": 36542,
+     "name": "Intelligence",
+     "kind": "small",
+     "x": -1278,
+     "y": -4150,
+     "stats": [
+      "+10 to Intelligence"
+     ],
+     "level": 4,
+     "from": 2,
+     "leg": 1
+    },
+    {
+     "n": 4,
+     "id": 4397,
+     "name": "Intelligence",
+     "kind": "small",
+     "x": -1378,
+     "y": -4501,
+     "stats": [
+      "+10 to Intelligence"
+     ],
+     "level": 5,
+     "from": 3,
+     "leg": 1
+    },
+    {
+     "n": 5,
+     "id": 11420,
+     "name": "Arcanist's Dominion",
+     "kind": "notable",
+     "x": -850,
+     "y": -4501,
+     "stats": [
+      "20% increased Spell Damage",
+      "5% increased Cast Speed",
+      "+20 to Intelligence"
+     ],
+     "level": 6,
+     "from": 4,
+     "leg": 1
+    },
+    {
+     "n": 6,
+     "id": 60554,
+     "name": "Minion Damage",
+     "kind": "small",
+     "x": -173,
+     "y": -4965,
+     "stats": [
+      "Minions deal 15% increased Damage"
+     ],
+     "level": 7,
+     "from": 5,
+     "leg": 1
+    },
+    {
+     "n": 7,
+     "id": 27611,
+     "name": "Lord of the Dead",
+     "kind": "notable",
+     "x": -4,
+     "y": -5347,
+     "stats": [
+      "Minions have 15% increased maximum Life",
+      "Minions deal 20% increased Damage",
+      "+1 to Maximum number of Raised Zombies",
+      "+1 to Maximum number of Skeletons"
+     ],
+     "level": 8,
+     "from": 6,
+     "leg": 1
+    },
+    {
+     "n": 8,
+     "id": 31875,
+     "name": "Strength",
+     "kind": "small",
+     "x": -1780,
+     "y": -4359,
+     "stats": [
+      "+10 to Strength"
+     ],
+     "level": 9,
+     "from": 4,
+     "leg": 2
+    },
+    {
+     "n": 9,
+     "id": 22062,
+     "name": "Minion Damage and Duration",
+     "kind": "small",
+     "x": -1780,
+     "y": -4631,
+     "stats": [
+      "Minions deal 12% increased Damage",
+      "12% increased Minion Duration"
+     ],
+     "level": 10,
+     "from": 8,
+     "leg": 2
+    },
+    {
+     "n": 10,
+     "id": 15081,
+     "name": "Minion Damage and Duration",
+     "kind": "small",
+     "x": -1942,
+     "y": -4631,
+     "stats": [
+      "Minions deal 12% increased Damage",
+      "12% increased Minion Duration"
+     ],
+     "level": 11,
+     "from": 9,
+     "leg": 2
+    },
+    {
+     "n": 11,
+     "id": 7688,
+     "name": "Enduring Bond",
+     "kind": "notable",
+     "x": -1861,
+     "y": -4933,
+     "stats": [
+      "20% increased Skill Effect Duration",
+      "Minions deal 30% increased Damage if you've used a Minion Skill Recently",
+      "20% increased Minion Duration"
+     ],
+     "level": 12,
+     "from": 10,
+     "leg": 2
+    },
+    {
+     "n": 12,
+     "id": 60398,
+     "name": "Intelligence",
+     "kind": "small",
+     "x": -2452,
+     "y": -4127,
+     "stats": [
+      "+10 to Intelligence"
+     ],
+     "level": 13,
+     "from": 8,
+     "leg": 3
+    },
+    {
+     "n": 13,
+     "id": 13009,
+     "name": "Dexterity",
+     "kind": "small",
+     "x": -3446,
+     "y": -3777,
+     "stats": [
+      "+10 to Dexterity"
+     ],
+     "level": 13,
+     "from": 12,
+     "leg": 3
+    },
+    {
+     "n": 14,
+     "id": 17735,
+     "name": "Intelligence",
+     "kind": "small",
+     "x": -4436,
+     "y": -3443,
+     "stats": [
+      "+10 to Intelligence"
+     ],
+     "level": 14,
+     "from": 13,
+     "leg": 3
+    },
+    {
+     "n": 15,
+     "id": 49254,
+     "name": "Retribution",
+     "kind": "notable",
+     "x": -4436,
+     "y": -2999,
+     "stats": [
+      "15% increased Damage",
+      "Minions deal 15% increased Damage",
+      "5% increased Attack and Cast Speed",
+      "+10 to Strength and Intelligence"
+     ],
+     "level": 15,
+     "from": 14,
+     "leg": 3
+    },
+    {
+     "n": 16,
+     "id": 34880,
+     "name": "Minion Life",
+     "kind": "small",
+     "x": -4436,
+     "y": -3946,
+     "stats": [
+      "Minions have 12% increased maximum Life"
+     ],
+     "level": 15,
+     "from": 14,
+     "leg": 4
+    },
+    {
+     "n": 17,
+     "id": 10904,
+     "name": "Minion Life",
+     "kind": "small",
+     "x": -4517,
+     "y": -4087,
+     "stats": [
+      "Minions have 12% increased maximum Life"
+     ],
+     "level": 16,
+     "from": 16,
+     "leg": 4
+    },
+    {
+     "n": 18,
+     "id": 36915,
+     "name": "Sacrifice",
+     "kind": "notable",
+     "x": -4274,
+     "y": -4227,
+     "stats": [
+      "Minions have 20% increased maximum Life",
+      "Regenerate 1% of Life per second",
+      "Minions Regenerate 1% of Life per second"
+     ],
+     "level": 17,
+     "from": 17,
+     "leg": 4
+    },
+    {
+     "n": 19,
+     "id": 42668,
+     "name": "Minion Attack and Cast Speed",
+     "kind": "small",
+     "x": -4725,
+     "y": -4086,
+     "stats": [
+      "Minions have 4% increased Attack Speed",
+      "Minions have 4% increased Cast Speed"
+     ],
+     "level": 18,
+     "from": 17,
+     "leg": 5
+    },
+    {
+     "n": 20,
+     "id": 43689,
+     "name": "Spiritual Command",
+     "kind": "notable",
+     "x": -4806,
+     "y": -3945,
+     "stats": [
+      "Minions have 8% increased Attack Speed",
+      "Minions have 8% increased Cast Speed",
+      "Increases and Reductions to Minion Attack Speed also affect you"
+     ],
+     "level": 18,
+     "from": 19,
+     "leg": 5
+    },
+    {
+     "n": 21,
+     "id": 7938,
+     "name": "Intelligence",
+     "kind": "small",
+     "x": -1830,
+     "y": -6039,
+     "stats": [
+      "+10 to Intelligence"
+     ],
+     "level": 19,
+     "from": 4,
+     "leg": 6
+    },
+    {
+     "n": 22,
+     "id": 1031,
+     "name": "Intelligence",
+     "kind": "small",
+     "x": -1072,
+     "y": -6041,
+     "stats": [
+      "+10 to Intelligence"
+     ],
+     "level": 20,
+     "from": 21,
+     "leg": 6
+    },
+    {
+     "n": 23,
+     "id": 33755,
+     "name": "Life",
+     "kind": "small",
+     "x": -1352,
+     "y": -6605,
+     "stats": [
+      "6% increased maximum Life"
+     ],
+     "level": 20,
+     "from": 22,
+     "leg": 6
+    },
+    {
+     "n": 24,
+     "id": 21958,
+     "name": "Cruel Preparation",
+     "kind": "notable",
+     "x": -1514,
+     "y": -6767,
+     "stats": [
+      "10% increased maximum Life",
+      "+5% to all Elemental Resistances"
+     ],
+     "level": 21,
+     "from": 23,
+     "leg": 6
+    },
+    {
+     "n": 25,
+     "id": 19635,
+     "name": "Intelligence",
+     "kind": "small",
+     "x": -4,
+     "y": -6040,
+     "stats": [
+      "+10 to Intelligence"
+     ],
+     "level": 22,
+     "from": 22,
+     "leg": 7
+    },
+    {
+     "n": 26,
+     "id": 11551,
+     "name": "Intelligence",
+     "kind": "small",
+     "x": 1064,
+     "y": -6040,
+     "stats": [
+      "+10 to Intelligence"
+     ],
+     "level": 23,
+     "from": 25,
+     "leg": 7
+    },
+    {
+     "n": 27,
+     "id": 38176,
+     "name": "Intelligence",
+     "kind": "small",
+     "x": 1797,
+     "y": -6040,
+     "stats": [
+      "+10 to Intelligence"
+     ],
+     "level": 23,
+     "from": 26,
+     "leg": 7
+    },
+    {
+     "n": 28,
+     "id": 29171,
+     "name": "Minion Life",
+     "kind": "small",
+     "x": 2036,
+     "y": -6040,
+     "stats": [
+      "Minions have 12% increased maximum Life"
+     ],
+     "level": 24,
+     "from": 27,
+     "leg": 7
+    },
+    {
+     "n": 29,
+     "id": 30658,
+     "name": "Minion Life and Elemental Resistances",
+     "kind": "small",
+     "x": 2036,
+     "y": -5878,
+     "stats": [
+      "Minions have 8% increased maximum Life",
+      "Minions have +8% to all Elemental Resistances"
+     ],
+     "level": 25,
+     "from": 28,
+     "leg": 7
+    },
+    {
+     "n": 30,
+     "id": 25409,
+     "name": "Indomitable Army",
+     "kind": "notable",
+     "x": 2316,
+     "y": -5878,
+     "stats": [
+      "Minions have 15% additional Physical Damage Reduction",
+      "Minions have +15% to all Elemental Resistances",
+      "Moving while Bleeding doesn't cause Minions to take extra Damage"
+     ],
+     "level": 25,
+     "from": 29,
+     "leg": 7
+    },
+    {
+     "n": 31,
+     "id": 7388,
+     "name": "Intelligence",
+     "kind": "small",
+     "x": -2202,
+     "y": -3694,
+     "stats": [
+      "+10 to Intelligence"
+     ],
+     "level": 26,
+     "from": 12,
+     "leg": 8
+    },
+    {
+     "n": 32,
+     "id": 47251,
+     "name": "Intelligence",
+     "kind": "small",
+     "x": -2062,
+     "y": -3451,
+     "stats": [
+      "+10 to Intelligence"
+     ],
+     "level": 27,
+     "from": 31,
+     "leg": 8
+    },
+    {
+     "n": 33,
+     "id": 10490,
+     "name": "Intelligence",
+     "kind": "small",
+     "x": -1117,
+     "y": -1815,
+     "stats": [
+      "+10 to Intelligence"
+     ],
+     "level": 28,
+     "from": 32,
+     "leg": 8
+    },
+    {
+     "n": 34,
+     "id": 18359,
+     "name": "Minion Block",
+     "kind": "small",
+     "x": -997,
+     "y": -1999,
+     "stats": [
+      "Minions have +12% Chance to Block Attack Damage"
+     ],
+     "level": 28,
+     "from": 33,
+     "leg": 8
+    },
+    {
+     "n": 35,
+     "id": 34306,
+     "name": "Minion Spell Block",
+     "kind": "small",
+     "x": -835,
+     "y": -2161,
+     "stats": [
+      "Minions have +12% Chance to Block Spell Damage"
+     ],
+     "level": 29,
+     "from": 34,
+     "leg": 8
+    },
+    {
+     "n": 36,
+     "id": 21973,
+     "name": "Decay Ward",
+     "kind": "notable",
+     "x": -673,
+     "y": -1999,
+     "stats": [
+      "Minions have +18% Chance to Block Attack Damage",
+      "Minions have +18% Chance to Block Spell Damage",
+      "Minions Recover 2% of their Life when they Block"
+     ],
+     "level": 30,
+     "from": 35,
+     "leg": 8
+    },
+    {
+     "n": 37,
+     "id": 33479,
+     "name": "Intelligence",
+     "kind": "small",
+     "x": -1117,
+     "y": -1322,
+     "stats": [
+      "+10 to Intelligence"
+     ],
+     "level": 30,
+     "from": 33,
+     "leg": 9
+    },
+    {
+     "n": 38,
+     "id": 7614,
+     "name": "Skill Duration",
+     "kind": "small",
+     "x": -898,
+     "y": -1322,
+     "stats": [
+      "10% increased Skill Effect Duration"
+     ],
+     "level": 31,
+     "from": 37,
+     "leg": 9
+    },
+    {
+     "n": 39,
+     "id": 13191,
+     "name": "Skill Duration",
+     "kind": "small",
+     "x": -617,
+     "y": -1322,
+     "stats": [
+      "10% increased Skill Effect Duration"
+     ],
+     "level": 32,
+     "from": 38,
+     "leg": 9
+    },
+    {
+     "n": 40,
+     "id": 1006,
+     "name": "Potency of Will",
+     "kind": "notable",
+     "x": -758,
+     "y": -1079,
+     "stats": [
+      "25% increased Skill Effect Duration"
+     ],
+     "level": 33,
+     "from": 39,
+     "leg": 9
+    },
+    {
+     "n": 41,
+     "id": 24824,
+     "name": "Minion Attack and Cast Speed",
+     "kind": "small",
+     "x": -4968,
+     "y": -4226,
+     "stats": [
+      "Minions have 4% increased Attack Speed",
+      "Minions have 4% increased Cast Speed"
+     ],
+     "level": 33,
+     "from": 19,
+     "leg": 10
+    },
+    {
+     "n": 42,
+     "id": 6764,
+     "name": "Intelligence",
+     "kind": "small",
+     "x": -5255,
+     "y": -4615,
+     "stats": [
+      "+10 to Intelligence"
+     ],
+     "level": 34,
+     "from": 41,
+     "leg": 10
+    },
+    {
+     "n": 43,
+     "id": 14057,
+     "name": "Life and Energy Shield",
+     "kind": "small",
+     "x": -6046,
+     "y": -4945,
+     "stats": [
+      "4% increased maximum Energy Shield",
+      "5% increased maximum Life"
+     ],
+     "level": 35,
+     "from": 42,
+     "leg": 10
+    },
+    {
+     "n": 44,
+     "id": 9386,
+     "name": "Life and Energy Shield",
+     "kind": "small",
+     "x": -6267,
+     "y": -5004,
+     "stats": [
+      "4% increased maximum Energy Shield",
+      "5% increased maximum Life"
+     ],
+     "level": 35,
+     "from": 43,
+     "leg": 10
+    },
+    {
+     "n": 45,
+     "id": 5743,
+     "name": "Life and Energy Shield",
+     "kind": "small",
+     "x": -6327,
+     "y": -4783,
+     "stats": [
+      "4% increased maximum Energy Shield",
+      "5% increased maximum Life"
+     ],
+     "level": 36,
+     "from": 44,
+     "leg": 10
+    },
+    {
+     "n": 46,
+     "id": 58218,
+     "name": "Purity of Flesh",
+     "kind": "notable",
+     "x": -6105,
+     "y": -4724,
+     "stats": [
+      "8% increased maximum Energy Shield",
+      "10% increased maximum Life",
+      "+8% to Chaos Resistance"
+     ],
+     "level": 37,
+     "from": 45,
+     "leg": 10
+    },
+    {
+     "n": 47,
+     "id": 64210,
+     "name": "Intelligence",
+     "kind": "small",
+     "x": -6747,
+     "y": -5005,
+     "stats": [
+      "+10 to Intelligence"
+     ],
+     "level": 38,
+     "from": 45,
+     "leg": 11
+    },
+    {
+     "n": 48,
+     "id": 26270,
+     "name": "Intelligence",
+     "kind": "small",
+     "x": -7672,
+     "y": -3404,
+     "stats": [
+      "+10 to Intelligence"
+     ],
+     "level": 38,
+     "from": 47,
+     "leg": 11
+    },
+    {
+     "n": 49,
+     "id": 41190,
+     "name": "Minion Damage and Life",
+     "kind": "small",
+     "x": -7663,
+     "y": -3702,
+     "stats": [
+      "Minions have 10% increased maximum Life",
+      "Minions deal 10% increased Damage"
+     ],
+     "level": 39,
+     "from": 48,
+     "leg": 11
+    },
+    {
+     "n": 50,
+     "id": 26481,
+     "name": "Minion Damage and Life",
+     "kind": "small",
+     "x": -7618,
+     "y": -3870,
+     "stats": [
+      "Minions have 10% increased maximum Life",
+      "Minions deal 10% increased Damage"
+     ],
+     "level": 40,
+     "from": 49,
+     "leg": 11
+    },
+    {
+     "n": 51,
+     "id": 19103,
+     "name": "Righteous Army",
+     "kind": "notable",
+     "x": -7786,
+     "y": -4160,
+     "stats": [
+      "Regenerate 1% of Life per second",
+      "Minions deal 20% increased Damage",
+      "Minions Regenerate 1% of Life per second"
+     ],
+     "level": 40,
+     "from": 50,
+     "leg": 11
+    },
+    {
+     "n": 52,
+     "id": 36634,
+     "name": "Basic Jewel Socket",
+     "kind": "jewel",
+     "x": -1981,
+     "y": -3754,
+     "stats": [],
+     "level": 41,
+     "from": 31,
+     "leg": 12
+    },
+    {
+     "n": 53,
+     "id": 60388,
+     "name": "Mana",
+     "kind": "small",
+     "x": -812,
+     "y": -6605,
+     "stats": [
+      "8% increased maximum Mana"
+     ],
+     "level": 42,
+     "from": 22,
+     "leg": 13
+    },
+    {
+     "n": 54,
+     "id": 24362,
+     "name": "Deep Thoughts",
+     "kind": "notable",
+     "x": -650,
+     "y": -6767,
+     "stats": [
+      "20% increased maximum Mana",
+      "20% increased Mana Regeneration Rate",
+      "+20 to Intelligence"
+     ],
+     "level": 43,
+     "from": 53,
+     "leg": 13
+    },
+    {
+     "n": 55,
+     "id": 48362,
+     "name": "Mana and Life",
+     "kind": "small",
+     "x": -144,
+     "y": -4582,
+     "stats": [
+      "5% increased maximum Life",
+      "8% increased maximum Mana"
+     ],
+     "level": 43,
+     "from": 5,
+     "leg": 14
+    },
+    {
+     "n": 56,
+     "id": 27203,
+     "name": "Heart and Soul",
+     "kind": "notable",
+     "x": -4,
+     "y": -4663,
+     "stats": [
+      "8% increased maximum Life",
+      "12% increased maximum Mana"
+     ],
+     "level": 44,
+     "from": 55,
+     "leg": 14
+    },
+    {
+     "n": 57,
+     "id": 25332,
+     "name": "Minion Damage and Attack and Cast Speed",
+     "kind": "small",
+     "x": -7953,
+     "y": -3535,
+     "stats": [
+      "Minions deal 10% increased Damage",
+      "Minions have 3% increased Attack Speed",
+      "Minions have 3% increased Cast Speed"
+     ],
+     "level": 45,
+     "from": 48,
+     "leg": 15
+    },
+    {
+     "n": 58,
+     "id": 29106,
+     "name": "Minion Damage and Attack and Cast Speed",
+     "kind": "small",
+     "x": -8121,
+     "y": -3579,
+     "stats": [
+      "Minions deal 10% increased Damage",
+      "Minions have 3% increased Attack Speed",
+      "Minions have 3% increased Cast Speed"
+     ],
+     "level": 45,
+     "from": 57,
+     "leg": 15
+    },
+    {
+     "n": 59,
+     "id": 15046,
+     "name": "Redemption",
+     "kind": "notable",
+     "x": -8288,
+     "y": -3870,
+     "stats": [
+      "Minions deal 20% increased Damage",
+      "Minions have 10% increased Attack Speed",
+      "Minions have 10% increased Cast Speed"
+     ],
+     "level": 46,
+     "from": 58,
+     "leg": 15
+    },
+    {
+     "n": 60,
+     "id": 46897,
+     "name": "Armour and Energy Shield",
+     "kind": "small",
+     "x": -6902,
+     "y": -3405,
+     "stats": [
+      "8% increased Armour",
+      "5% increased maximum Energy Shield"
+     ],
+     "level": 47,
+     "from": 48,
+     "leg": 16
+    },
+    {
+     "n": 61,
+     "id": 35958,
+     "name": "Faith and Steel",
+     "kind": "notable",
+     "x": -6902,
+     "y": -3125,
+     "stats": [
+      "15% increased Armour",
+      "10% increased maximum Energy Shield",
+      "+8% to all Elemental Resistances"
+     ],
+     "level": 48,
+     "from": 60,
+     "leg": 16
+    },
+    {
+     "n": 62,
+     "id": 22473,
+     "name": "Energy Shield",
+     "kind": "small",
+     "x": -287,
+     "y": -1815,
+     "stats": [
+      "6% increased maximum Energy Shield"
+     ],
+     "level": 48,
+     "from": 33,
+     "leg": 17
+    },
+    {
+     "n": 63,
+     "id": 3452,
+     "name": "Foresight",
+     "kind": "notable",
+     "x": 3,
+     "y": -1983,
+     "stats": [
+      "+20 to maximum Energy Shield",
+      "14% increased maximum Energy Shield",
+      "10% increased Energy Shield Recharge Rate"
+     ],
+     "level": 49,
+     "from": 62,
+     "leg": 17
+    },
+    {
+     "n": 64,
+     "id": 45680,
+     "name": "Mana",
+     "kind": "small",
+     "x": -1337,
+     "y": -1815,
+     "stats": [
+      "8% increased maximum Mana"
+     ],
+     "level": 50,
+     "from": 33,
+     "leg": 18
+    },
+    {
+     "n": 65,
+     "id": 25237,
+     "name": "Mana Regeneration and Mana Cost Efficiency",
+     "kind": "small",
+     "x": -1418,
+     "y": -1675,
+     "stats": [
+      "10% increased Mana Regeneration Rate",
+      "8% increased Mana Cost Efficiency"
+     ],
+     "level": 50,
+     "from": 64,
+     "leg": 18
+    },
+    {
+     "n": 66,
+     "id": 10835,
+     "name": "Dreamer",
+     "kind": "notable",
+     "x": -1580,
+     "y": -1675,
+     "stats": [
+      "30% increased Mana Regeneration Rate",
+      "15% increased Mana Cost Efficiency"
+     ],
+     "level": 51,
+     "from": 65,
+     "leg": 18
+    },
+    {
+     "n": 67,
+     "id": 39648,
+     "name": "Mana Regeneration and Life",
+     "kind": "small",
+     "x": -2548,
+     "y": -3873,
+     "stats": [
+      "4% increased maximum Life",
+      "10% increased Mana Regeneration Rate"
+     ],
+     "level": 52,
+     "from": 12,
+     "leg": 19
+    },
+    {
+     "n": 68,
+     "id": 17821,
+     "name": "Mana Regeneration and Life",
+     "kind": "small",
+     "x": -2791,
+     "y": -3732,
+     "stats": [
+      "4% increased maximum Life",
+      "10% increased Mana Regeneration Rate"
+     ],
+     "level": 53,
+     "from": 67,
+     "leg": 19
+    },
+    {
+     "n": 69,
+     "id": 21330,
+     "name": "Quick Recovery",
+     "kind": "notable",
+     "x": -2548,
+     "y": -3592,
+     "stats": [
+      "7% increased maximum Life",
+      "20% increased Mana Regeneration Rate",
+      "Regenerate 0.8% of Life per second"
+     ],
+     "level": 53,
+     "from": 68,
+     "leg": 19
+    },
+    {
+     "n": 70,
+     "id": 11128,
+     "name": "Avoid Interruption while Casting and Elemental Resistances",
+     "kind": "small",
+     "x": -144,
+     "y": -4420,
+     "stats": [
+      "+3% to all Elemental Resistances",
+      "15% chance to Ignore Stuns while Casting"
+     ],
+     "level": 54,
+     "from": 5,
+     "leg": 20
+    },
+    {
+     "n": 71,
+     "id": 8135,
+     "name": "Practical Application",
+     "kind": "notable",
+     "x": -4,
+     "y": -4339,
+     "stats": [
+      "+10% to all Elemental Resistances",
+      "25% chance to Ignore Stuns while Casting",
+      "+20 to Strength and Dexterity"
+     ],
+     "level": 55,
+     "from": 70,
+     "leg": 20
+    },
+    {
+     "n": 72,
+     "id": 22315,
+     "name": "Mana Regeneration",
+     "kind": "small",
+     "x": 1065,
+     "y": -5696,
+     "stats": [
+      "20% increased Mana Regeneration Rate"
+     ],
+     "level": 55,
+     "from": 26,
+     "leg": 21
+    },
+    {
+     "n": 73,
+     "id": 13753,
+     "name": "Energy Shield",
+     "kind": "small",
+     "x": 1232,
+     "y": -5651,
+     "stats": [
+      "6% increased maximum Energy Shield"
+     ],
+     "level": 56,
+     "from": 72,
+     "leg": 21
+    },
+    {
+     "n": 74,
+     "id": 42795,
+     "name": "Arcane Focus",
+     "kind": "notable",
+     "x": 1400,
+     "y": -5361,
+     "stats": [
+      "20% increased maximum Energy Shield",
+      "10% faster start of Energy Shield Recharge",
+      "+10 to Intelligence"
+     ],
+     "level": 57,
+     "from": 73,
+     "leg": 21
+    },
+    {
+     "n": 75,
+     "id": 44529,
+     "name": "Attack and Cast Speed, Accuracy",
+     "kind": "small",
+     "x": -4436,
+     "y": -2581,
+     "stats": [
+      "+20 to Accuracy Rating",
+      "4% increased Attack and Cast Speed"
+     ],
+     "level": 58,
+     "from": 15,
+     "leg": 22
+    },
+    {
+     "n": 76,
+     "id": 6237,
+     "name": "Precision",
+     "kind": "notable",
+     "x": -4274,
+     "y": -2419,
+     "stats": [
+      "6% increased Attack and Cast Speed",
+      "+20 to Dexterity",
+      "10% increased Accuracy Rating"
+     ],
+     "level": 58,
+     "from": 75,
+     "leg": 22
+    },
+    {
+     "n": 77,
+     "id": 40366,
+     "name": "Intelligence",
+     "kind": "small",
+     "x": -5016,
+     "y": -4956,
+     "stats": [
+      "+10 to Intelligence"
+     ],
+     "level": 59,
+     "from": 42,
+     "leg": 23
+    },
+    {
+     "n": 78,
+     "id": 42760,
+     "name": "Intelligence",
+     "kind": "small",
+     "x": -3396,
+     "y": -5762,
+     "stats": [
+      "+10 to Intelligence"
+     ],
+     "level": 60,
+     "from": 77,
+     "leg": 23
+    },
+    {
+     "n": 79,
+     "id": 56029,
+     "name": "Agility",
+     "kind": "notable",
+     "x": -3719,
+     "y": -5991,
+     "stats": [
+      "+30 to Dexterity"
+     ],
+     "level": 60,
+     "from": 78,
+     "leg": 23
+    },
+    {
+     "n": 80,
+     "id": 49651,
+     "name": "Intelligence",
+     "kind": "small",
+     "x": 2530,
+     "y": -6463,
+     "stats": [
+      "+10 to Intelligence"
+     ],
+     "level": 61,
+     "from": 27,
+     "leg": 24
+    },
+    {
+     "n": 81,
+     "id": 41635,
+     "name": "Intelligence",
+     "kind": "small",
+     "x": 3128,
+     "y": -6215,
+     "stats": [
+      "+10 to Intelligence"
+     ],
+     "level": 62,
+     "from": 80,
+     "leg": 24
+    },
+    {
+     "n": 82,
+     "id": 32710,
+     "name": "Intelligence",
+     "kind": "small",
+     "x": 3363,
+     "y": -5764,
+     "stats": [
+      "+10 to Intelligence"
+     ],
+     "level": 63,
+     "from": 81,
+     "leg": 24
+    },
+    {
+     "n": 83,
+     "id": 32345,
+     "name": "Alacrity",
+     "kind": "notable",
+     "x": 3363,
+     "y": -6155,
+     "stats": [
+      "+30 to Dexterity"
+     ],
+     "level": 63,
+     "from": 82,
+     "leg": 24
+    },
+    {
+     "n": 84,
+     "id": 5456,
+     "name": "Might",
+     "kind": "notable",
+     "x": -3429,
+     "y": -6158,
+     "stats": [
+      "+30 to Strength"
+     ],
+     "level": 64,
+     "from": 78,
+     "leg": 25
+    }
+   ],
+   "legs": [
+    {
+     "i": 1,
+     "target": "Lord of the Dead",
+     "kind": "notable",
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "from": 0,
+     "lv": [
+      2,
+      8
+     ],
+     "region": "a short way from your start, up"
+    },
+    {
+     "i": 2,
+     "target": "Enduring Bond",
+     "kind": "notable",
+     "steps": [
+      8,
+      9,
+      10,
+      11
+     ],
+     "from": 4,
+     "lv": [
+      9,
+      12
+     ],
+     "region": "a short way from your start, up and to the left"
+    },
+    {
+     "i": 3,
+     "target": "Retribution",
+     "kind": "notable",
+     "steps": [
+      12,
+      13,
+      14,
+      15
+     ],
+     "from": 8,
+     "lv": [
+      13,
+      15
+     ],
+     "region": "a fair way from your start, left"
+    },
+    {
+     "i": 4,
+     "target": "Sacrifice",
+     "kind": "notable",
+     "steps": [
+      16,
+      17,
+      18
+     ],
+     "from": 14,
+     "lv": [
+      15,
+      17
+     ],
+     "region": "a fair way from your start, left"
+    },
+    {
+     "i": 5,
+     "target": "Spiritual Command",
+     "kind": "notable",
+     "steps": [
+      19,
+      20
+     ],
+     "from": 17,
+     "lv": [
+      18,
+      18
+     ],
+     "region": "a fair way from your start, left"
+    },
+    {
+     "i": 6,
+     "target": "Cruel Preparation",
+     "kind": "notable",
+     "steps": [
+      21,
+      22,
+      23,
+      24
+     ],
+     "from": 4,
+     "lv": [
+      19,
+      21
+     ],
+     "region": "a fair way from your start, up and to the left"
+    },
+    {
+     "i": 7,
+     "target": "Indomitable Army",
+     "kind": "notable",
+     "steps": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+     ],
+     "from": 22,
+     "lv": [
+      22,
+      25
+     ],
+     "region": "a fair way from your start, up and to the right"
+    },
+    {
+     "i": 8,
+     "target": "Decay Ward",
+     "kind": "notable",
+     "steps": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+     ],
+     "from": 12,
+     "lv": [
+      26,
+      30
+     ],
+     "region": "a short way from your start, down and to the left"
+    },
+    {
+     "i": 9,
+     "target": "Potency of Will",
+     "kind": "notable",
+     "steps": [
+      37,
+      38,
+      39,
+      40
+     ],
+     "from": 33,
+     "lv": [
+      30,
+      33
+     ],
+     "region": "a short way from your start, down"
+    },
+    {
+     "i": 10,
+     "target": "Purity of Flesh",
+     "kind": "notable",
+     "steps": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46
+     ],
+     "from": 19,
+     "lv": [
+      33,
+      37
+     ],
+     "region": "far from your start, left"
+    },
+    {
+     "i": 11,
+     "target": "Righteous Army",
+     "kind": "notable",
+     "steps": [
+      47,
+      48,
+      49,
+      50,
+      51
+     ],
+     "from": 45,
+     "lv": [
+      38,
+      40
+     ],
+     "region": "far from your start, left"
+    },
+    {
+     "i": 12,
+     "target": "Basic Jewel Socket",
+     "kind": "jewel",
+     "steps": [
+      52
+     ],
+     "from": 31,
+     "lv": [
+      41,
+      41
+     ],
+     "region": "a short way from your start, left"
+    },
+    {
+     "i": 13,
+     "target": "Deep Thoughts",
+     "kind": "notable",
+     "steps": [
+      53,
+      54
+     ],
+     "from": 22,
+     "lv": [
+      42,
+      43
+     ],
+     "region": "a fair way from your start, up"
+    },
+    {
+     "i": 14,
+     "target": "Heart and Soul",
+     "kind": "notable",
+     "steps": [
+      55,
+      56
+     ],
+     "from": 5,
+     "lv": [
+      43,
+      44
+     ],
+     "region": "a short way from your start, up"
+    },
+    {
+     "i": 15,
+     "target": "Redemption",
+     "kind": "notable",
+     "steps": [
+      57,
+      58,
+      59
+     ],
+     "from": 48,
+     "lv": [
+      45,
+      46
+     ],
+     "region": "far from your start, left"
+    },
+    {
+     "i": 16,
+     "target": "Faith and Steel",
+     "kind": "notable",
+     "steps": [
+      60,
+      61
+     ],
+     "from": 48,
+     "lv": [
+      47,
+      48
+     ],
+     "region": "far from your start, left"
+    },
+    {
+     "i": 17,
+     "target": "Foresight",
+     "kind": "notable",
+     "steps": [
+      62,
+      63
+     ],
+     "from": 33,
+     "lv": [
+      48,
+      49
+     ],
+     "region": "right next to your start"
+    },
+    {
+     "i": 18,
+     "target": "Dreamer",
+     "kind": "notable",
+     "steps": [
+      64,
+      65,
+      66
+     ],
+     "from": 33,
+     "lv": [
+      50,
+      51
+     ],
+     "region": "a short way from your start, down and to the left"
+    },
+    {
+     "i": 19,
+     "target": "Quick Recovery",
+     "kind": "notable",
+     "steps": [
+      67,
+      68,
+      69
+     ],
+     "from": 12,
+     "lv": [
+      52,
+      53
+     ],
+     "region": "a short way from your start, left"
+    },
+    {
+     "i": 20,
+     "target": "Practical Application",
+     "kind": "notable",
+     "steps": [
+      70,
+      71
+     ],
+     "from": 5,
+     "lv": [
+      54,
+      55
+     ],
+     "region": "right next to your start"
+    },
+    {
+     "i": 21,
+     "target": "Arcane Focus",
+     "kind": "notable",
+     "steps": [
+      72,
+      73,
+      74
+     ],
+     "from": 26,
+     "lv": [
+      55,
+      57
+     ],
+     "region": "a short way from your start, up and to the right"
+    },
+    {
+     "i": 22,
+     "target": "Precision",
+     "kind": "notable",
+     "steps": [
+      75,
+      76
+     ],
+     "from": 15,
+     "lv": [
+      58,
+      58
+     ],
+     "region": "a fair way from your start, left"
+    },
+    {
+     "i": 23,
+     "target": "Agility",
+     "kind": "notable",
+     "steps": [
+      77,
+      78,
+      79
+     ],
+     "from": 42,
+     "lv": [
+      59,
+      60
+     ],
+     "region": "a fair way from your start, up and to the left"
+    },
+    {
+     "i": 24,
+     "target": "Alacrity",
+     "kind": "notable",
+     "steps": [
+      80,
+      81,
+      82,
+      83
+     ],
+     "from": 27,
+     "lv": [
+      61,
+      63
+     ],
+     "region": "a fair way from your start, up and to the right"
+    },
+    {
+     "i": 25,
+     "target": "Might",
+     "kind": "notable",
+     "steps": [
+      84
+     ],
+     "from": 78,
+     "lv": [
+      64,
+      64
+     ],
+     "region": "a fair way from your start, up and to the left"
+    }
+   ],
+   "startName": "Witch"
+  }
+ },
+ "gems": {
+  "setups": [
+   {
+    "name": "Freezing Pulse (levels 1 to 3)",
+    "role": "Leveling skill",
+    "slot": "Any linked sockets",
+    "from_level": 1,
+    "to_level": 3,
+    "skill": "Freezing Pulse",
+    "supports": [],
+    "note": "A Witch buys it from Nessa after Enemy at the Gate in Act 1. Switch to {g:Summon Raging Spirit} when Breaking Some Eggs gives it at level 4 and play it unsupported until level 8."
+   },
+   {
+    "name": "Summon Raging Spirit (levels 4 to 7)",
+    "role": "Main skill",
+    "slot": "Any linked sockets",
+    "from_level": 4,
+    "to_level": 7,
+    "skill": "Summon Raging Spirit",
+    "supports": [],
+    "note": "Infernal Legion can replace Melee Splash in early acts. Swap Splash for Added Fire Damage or Melee Physical Damage on bosses; Multistrike later."
+   },
+   {
+    "name": "Summon Raging Spirit (levels 8 to 69)",
+    "role": "Main skill",
+    "slot": "Any 3-link, ideally blue",
+    "from_level": 8,
+    "to_level": 69,
+    "skill": "Summon Raging Spirit",
+    "supports": [
+     {
+      "name": "Melee Splash",
+      "note": "The Caged Brute, Act 1"
+     },
+     {
+      "name": "Minion Damage",
+      "note": "The Caged Brute, Act 1"
+     }
+    ],
+    "note": "Infernal Legion can replace Melee Splash in early acts. Swap Splash for Added Fire Damage or Melee Physical Damage on bosses; Multistrike later."
+   },
+   {
+    "name": "Summon Raging Spirit (6-link, low budget)",
+    "role": "Main skill",
+    "slot": "Body armour, 6-link",
+    "from_level": 70,
+    "to_level": 89,
+    "skill": "Summon Raging Spirit",
+    "supports": [
+     {
+      "name": "Unleash"
+     },
+     {
+      "name": "Melee Splash",
+      "note": "Swap to Multistrike for single target"
+     },
+     {
+      "name": "Chance to Poison"
+     },
+     {
+      "name": "Added Chaos Damage"
+     },
+     {
+      "name": "Minion Damage"
+     }
+    ],
+    "note": "Hybrid: poison starts with the support gem alone."
+   },
+   {
+    "name": "Summon Raging Spirit (poison, endgame)",
+    "role": "Main skill",
+    "slot": "Body armour, 6-link",
+    "from_level": 90,
+    "skill": "Summon Raging Spirit",
+    "supports": [
+     {
+      "name": "Unleash"
+     },
+     {
+      "name": "Melee Splash",
+      "note": "Or Multistrike"
+     },
+     {
+      "name": "Chance to Poison"
+     },
+     {
+      "name": "Minion Damage"
+     },
+     {
+      "name": "Void Manipulation"
+     }
+    ],
+    "note": "The author lists Void Manipulation or Chance to Poison and Unbound Ailments as options. Unbound Ailments is left out of the filter because I did not verify its exact name."
+   },
+   {
+    "name": "Curses and Offering",
+    "role": "Utility",
+    "slot": "4-link",
+    "from_level": 38,
+    "skill": "Arcanist Brand",
+    "supports": [
+     {
+      "name": "Desecrate",
+      "note": "Level 1, before the Offering"
+     },
+     {
+      "name": "Flesh Offering"
+     },
+     {
+      "name": "Despair"
+     }
+    ],
+    "note": "Arcanist Brand needs level 38; skip it if it is not offered."
+   },
+   {
+    "name": "Spectres",
+    "role": "Utility",
+    "slot": "4-link",
+    "from_level": 28,
+    "skill": "Raise Spectre",
+    "supports": [
+     {
+      "name": "Animate Guardian"
+     },
+     {
+      "name": "Minion Life"
+     }
+    ],
+    "note": "Add Meat Shield at level 31 (Clarissa, Act 3)."
+   },
+   {
+    "name": "Clarity and Frostblink",
+    "role": "Utility",
+    "slot": "Spare sockets",
+    "from_level": 20,
+    "skill": "Clarity",
+    "supports": [],
+    "note": "Both are Intelligence gems, so they need no Strength or Dexterity. {g:Frostblink} is your movement skill. I left out {g:Determination}, {g:Vitality}, {g:Shield Charge} and {g:Summon Stone Golem}: all need Strength, up to 155 at gem level 20, which is exactly the gear hunt we want to avoid, and armour does little for an Energy Shield build."
+   }
+  ],
+  "priority": [
+   "Spirits last only 5 seconds by default, so stack duration ({k:Enduring Bond}, {k:Potency of Will}) and put quality on {g:Summon Raging Spirit}: quality gives a chance to summon an extra minion.",
+   "Level {g:Summon Raging Spirit} first; every spirit scales with its level.",
+   "Minion life and damage gems next, then the {g:Chance to Poison Support} once poison is the plan.",
+   "Buy a 6-link body armour before swapping to the endgame links."
+  ],
+  "notes": [
+   "Where each gem comes from is in the Gear tab's gem sources table; the rows I could not confirm say so."
+  ]
+ },
+ "gear": {
+  "stages": [
+   {
+    "id": "lvl",
+    "name": "Leveling",
+    "from_level": 1,
+    "slots": {
+     "weapon": {
+      "name": "Rare Wand or Sceptre",
+      "rarity": "rare",
+      "why": "The author wants +1 spell or minion skill levels first, then Minion damage.",
+      "prefixes": [
+       "+1 level of spell or minion skill gems",
+       "Minion damage"
+      ],
+      "suffixes": [
+       "Cast speed"
+      ]
+     },
+     "offhand": {
+      "name": "Rare Shield",
+      "rarity": "rare",
+      "prefixes": [
+       "Maximum Life",
+       "Recover Life on block"
+      ],
+      "suffixes": [
+       "Spell block",
+       "Elemental Resistances"
+      ]
+     },
+     "helmet": {
+      "name": "Rare Helmet",
+      "rarity": "rare",
+      "prefixes": [
+       "Maximum Life",
+       "+1 to +2 level of all Minion skill gems"
+      ],
+      "suffixes": [
+       "Elemental Resistances",
+       "Attributes"
+      ]
+     },
+     "body": {
+      "name": "Rare Body Armour",
+      "rarity": "rare",
+      "why": "Take enough Energy Shield to cast the blessing.",
+      "prefixes": [
+       "Maximum Life",
+       "Energy Shield"
+      ],
+      "suffixes": [
+       "Elemental Resistances"
+      ]
+     },
+     "gloves": {
+      "name": "Rare Gloves",
+      "rarity": "rare",
+      "prefixes": [
+       "Maximum Life"
+      ],
+      "suffixes": [
+       "Elemental Resistances",
+       "Chaos Resistance"
+      ]
+     },
+     "boots": {
+      "name": "Rare Boots",
+      "rarity": "rare",
+      "prefixes": [
+       "Movement Speed",
+       "Maximum Life"
+      ],
+      "suffixes": [
+       "Elemental Resistances"
+      ]
+     },
+     "belt": {
+      "name": "Rare Belt",
+      "rarity": "rare",
+      "prefixes": [
+       "Maximum Life"
+      ],
+      "suffixes": [
+       "Elemental Resistances"
+      ]
+     },
+     "amulet": {
+      "name": "Rare Amulet",
+      "rarity": "rare",
+      "prefixes": [
+       "Maximum Life"
+      ],
+      "suffixes": [
+       "Elemental Resistances",
+       "Attributes"
+      ]
+     },
+     "ring1": {
+      "name": "Rare Ring",
+      "rarity": "rare",
+      "prefixes": [
+       "Maximum Life"
+      ],
+      "suffixes": [
+       "Elemental Resistances"
+      ]
+     },
+     "ring2": {
+      "name": "Bone Ring",
+      "rarity": "rare",
+      "why": "The author runs one Bone Ring for Minion damage and attack speed.",
+      "prefixes": [
+       "Minion damage",
+       "Minion attack speed"
+      ],
+      "suffixes": [
+       "Elemental Resistances"
+      ]
+     }
+    }
+   },
+   {
+    "id": "early",
+    "name": "Early Maps",
+    "from_level": 70,
+    "slots": {
+     "weapon": {
+      "name": "Rare Wand or Sceptre",
+      "rarity": "rare",
+      "why": "The author wants +1 spell or minion skill levels first, then Minion damage.",
+      "prefixes": [
+       "+1 level of spell or minion skill gems",
+       "Minion damage"
+      ],
+      "suffixes": [
+       "Cast speed"
+      ]
+     },
+     "offhand": {
+      "name": "Aegis Aurora",
+      "rarity": "unique",
+      "why": "Optional; pairs with taking Mind Over Matter. I have no verified mod text for it.",
+      "budget_alt": "Rare shield with Recover Life on block and spell block"
+     },
+     "helmet": {
+      "name": "Rare Helmet",
+      "rarity": "rare",
+      "prefixes": [
+       "Maximum Life",
+       "+1 to +2 level of all Minion skill gems"
+      ],
+      "suffixes": [
+       "Elemental Resistances",
+       "Attributes"
+      ]
+     },
+     "body": {
+      "name": "Rare Vaal Regalia",
+      "rarity": "rare",
+      "why": "Energy Shield base that needs level 68 and 194 Intelligence, so you can wear it with the Intelligence you have. In a Path of Building test with +137 Life it gave about 1,007 Energy Shield and roughly +1,000 effective hit pool on a naked level 100 character.",
+      "base": "Vaal Regalia",
+      "prefixes": [
+       "Maximum Life",
+       "Energy Shield"
+      ],
+      "suffixes": [
+       "Elemental Resistances",
+       "Intelligence"
+      ]
+     },
+     "gloves": {
+      "name": "Rare Gloves",
+      "rarity": "rare",
+      "prefixes": [
+       "Maximum Life"
+      ],
+      "suffixes": [
+       "Elemental Resistances",
+       "Chaos Resistance"
+      ]
+     },
+     "boots": {
+      "name": "Rare Boots",
+      "rarity": "rare",
+      "prefixes": [
+       "Movement Speed",
+       "Maximum Life"
+      ],
+      "suffixes": [
+       "Elemental Resistances"
+      ]
+     },
+     "belt": {
+      "name": "Darkness Enthroned",
+      "rarity": "unique",
+      "why": "Boosts socketed Abyssal jewels by 50 to 100%: put your best Ghastly Eye jewels in it."
+     },
+     "amulet": {
+      "name": "The Jinxed Juju",
+      "rarity": "unique",
+      "why": "Extra defensive layers. Start with the Testudo anoint, then Death Attunement."
+     },
+     "ring1": {
+      "name": "Rare Ring",
+      "rarity": "rare",
+      "prefixes": [
+       "Maximum Life"
+      ],
+      "suffixes": [
+       "Elemental Resistances"
+      ]
+     },
+     "ring2": {
+      "name": "Bone Ring",
+      "rarity": "rare",
+      "why": "The author runs one Bone Ring for Minion damage and attack speed.",
+      "prefixes": [
+       "Minion damage",
+       "Minion attack speed"
+      ],
+      "suffixes": [
+       "Elemental Resistances"
+      ]
+     }
+    }
+   },
+   {
+    "id": "end",
+    "name": "Endgame",
+    "from_level": 90,
+    "slots": {
+     "weapon": {
+      "name": "Rare Minion Wand (poison)",
+      "rarity": "rare",
+      "why": "For the poison version: +skills, Minion damage, Minion attack speed and cast speed.",
+      "prefixes": [
+       "+levels of Minion skill gems",
+       "Increased Minion damage"
+      ],
+      "suffixes": [
+       "Minion attack speed",
+       "Cast speed"
+      ]
+     },
+     "offhand": {
+      "name": "Aegis Aurora",
+      "rarity": "unique",
+      "why": "Optional; pairs with taking Mind Over Matter. I have no verified mod text for it.",
+      "budget_alt": "Rare shield with Recover Life on block and spell block"
+     },
+     "helmet": {
+      "name": "Rare Helmet",
+      "rarity": "rare",
+      "prefixes": [
+       "Maximum Life",
+       "+1 to +2 level of all Minion skill gems"
+      ],
+      "suffixes": [
+       "Elemental Resistances",
+       "Attributes"
+      ]
+     },
+     "body": {
+      "name": "Rare Twilight Regalia",
+      "rarity": "rare",
+      "why": "Level 84 Energy Shield base that needs 293 Intelligence. In the same test with +137 Life it gave 1,346 Energy Shield and raised effective hit pool by about 1,283. It beat a Royal Plate with the same Life roll by a wide margin.",
+      "base": "Twilight Regalia",
+      "prefixes": [
+       "Maximum Life",
+       "Energy Shield"
+      ],
+      "suffixes": [
+       "Elemental Resistances",
+       "Intelligence"
+      ],
+      "budget_alt": "Vaal Regalia, or The Covenant on a high budget"
+     },
+     "gloves": {
+      "name": "Rare Gloves",
+      "rarity": "rare",
+      "prefixes": [
+       "Maximum Life"
+      ],
+      "suffixes": [
+       "Elemental Resistances",
+       "Chaos Resistance"
+      ]
+     },
+     "boots": {
+      "name": "Rare Boots",
+      "rarity": "rare",
+      "prefixes": [
+       "Movement Speed",
+       "Maximum Life"
+      ],
+      "suffixes": [
+       "Elemental Resistances"
+      ]
+     },
+     "belt": {
+      "name": "Darkness Enthroned",
+      "rarity": "unique",
+      "why": "Boosts socketed Abyssal jewels by 50 to 100%: put your best Ghastly Eye jewels in it."
+     },
+     "amulet": {
+      "name": "The Jinxed Juju",
+      "rarity": "unique",
+      "why": "Extra defensive layers. Start with the Testudo anoint, then Death Attunement."
+     },
+     "ring1": {
+      "name": "Rare Ring",
+      "rarity": "rare",
+      "prefixes": [
+       "Maximum Life"
+      ],
+      "suffixes": [
+       "Elemental Resistances"
+      ]
+     },
+     "ring2": {
+      "name": "Bone Ring",
+      "rarity": "rare",
+      "why": "The author runs one Bone Ring for Minion damage and attack speed.",
+      "prefixes": [
+       "Minion damage",
+       "Minion attack speed"
+      ],
+      "suffixes": [
+       "Elemental Resistances"
+      ]
+     }
+    }
+   }
+  ],
+  "flasks": [
+   {
+    "name": "Divine Life Flask",
+    "note": "Instant life and removes bleeding"
+   },
+   {
+    "name": "Granite Flask",
+    "note": "Armour; any extra mod"
+   },
+   {
+    "name": "Basalt Flask",
+    "note": "Prefix Transgressor, Masochist's or Flagellant's; suffix Abalone, Tortoise, Pangolin or Armadillo"
+   },
+   {
+    "name": "Granite Flask",
+    "note": "Prefix Transgressor, Masochist's or Flagellant's; any suffix"
+   },
+   {
+    "name": "Silver Flask",
+    "note": "Onslaught; prefix Transgressor, Masochist's or Flagellant's"
+   }
+  ],
+  "upgrade_order": [
+   "Resistance cap on every slot",
+   "Wand with +1 to Minion skill gems",
+   "{u:The Jinxed Juju} amulet",
+   "{u:Darkness Enthroned} belt with Ghastly Eye jewels",
+   "6-link body armour",
+   "{u:The Covenant}"
+  ]
+ },
+ "layers": {
+  "offense": [
+   {
+    "name": "{g:Summon Raging Spirit} level",
+    "detail": "Each +1 to Minion or spell gem levels raises every spirit's damage; helmet and wand rolls count."
+   },
+   {
+    "name": "Minion damage and life",
+    "detail": "{k:Lord of the Dead}, {k:Enduring Bond}, {k:Retribution}, {k:Mindless Aggression} and {g:Minion Damage Support} are the bulk of your multipliers."
+   },
+   {
+    "name": "Poison",
+    "detail": "{g:Chance to Poison Support} and Ghastly Eye jewels turn spirit hits into stacking chaos damage; {k:Unnatural Strength} adds chaos for it to scale."
+   }
+  ],
+  "defense": [
+   {
+    "name": "Life and resistances",
+    "target": "75% elemental resistances",
+    "detail": "Cap them on every slot; {k:Commander of Darkness} gives +30% elemental resistance to you within 6 metres."
+   },
+   {
+    "name": "Block and Energy Shield",
+    "target": "Shield block and spell block",
+    "detail": "A rare shield with block and recover-life-on-block, or {u:Aegis Aurora} with {k:Mind Over Matter}."
+   },
+   {
+    "name": "{k:Bone Barrier}",
+    "target": "Up to 10% physical damage reduction",
+    "detail": "Counts your minions; also leeches 1% of their damage back to you as Life."
+   }
+  ],
+  "next_stats": [
+   "Gem level of Summon Raging Spirit",
+   "Minion damage",
+   "Chance for Minions to poison",
+   "Maximum Life"
+  ],
+  "weaknesses": [
+   "Spirits last only 5 seconds, so they are re-summoned constantly and poison needs seconds to stack; the first seconds of a boss are slow.",
+   "No leech until {k:Bone Barrier} at level 75, which leeches 1% of minion damage to you as Life, so do not fight up close before that.",
+   "Heavy area attacks can wipe minions on a low budget."
+  ],
+  "avoid_mods": [
+   "Reduced Skill Effect Duration (cuts spirit lifetime and poison)",
+   "Minions cannot be revived or no-minion style modifiers"
+  ]
+ },
+ "playstyle": {
+  "mapping": [
+   {
+    "step": "Summon, then run",
+    "detail": "Cast {g:Summon Raging Spirit} when you see a pack, then keep moving. The spirits find targets on their own."
+   },
+   {
+    "step": "Refresh before they expire",
+    "detail": "Spirits time out; re-summon between packs so you always have a full set."
+   },
+   {
+    "step": "Curse with {g:Arcanist Brand}",
+    "detail": "The brand triggers {g:Desecrate}, {g:Flesh Offering} and {g:Despair} in order, so you do not cast them by hand."
+   }
+  ],
+  "bossing": [
+   {
+    "step": "Summon early and stay back",
+    "detail": "Poison needs seconds to stack, so summon as the fight starts."
+   },
+   {
+    "step": "Swap Splash for single target",
+    "detail": "Replace {g:Melee Splash Support} with {g:Multistrike Support} or {g:Melee Physical Damage Support}."
+   },
+   {
+    "step": "Keep spirits alive",
+    "detail": "Step out of area attacks; minions die to them first."
+   }
+  ],
+  "positioning": [
+   "Stay far enough back that you take no melee hits; you have no leech until Bone Barrier.",
+   "Leave any ground effect before your minions are wiped."
+  ],
+  "tips": [
+   "Use {g:Frostblink} or {g:Shield Charge} to reposition fast.",
+   "Keep a spare set of Ghastly Eye jewels with the best poison chance for the belt."
+  ]
+ },
+ "level_guide": [
+  {
+   "level": 1,
+   "gems": [
+    "Start with {g:Fireball}. After Enemy at the Gate take {g:Freezing Pulse} and use either until Breaking Some Eggs."
+   ],
+   "gear": [
+    "Wear any armour that drops. Up to 3 sockets until you find item level 25 gear (late Act 2 or Act 3)."
+   ]
+  },
+  {
+   "level": 2,
+   "gems": [],
+   "gear": [],
+   "passives": [
+    "Walk to, in this order: {k:Arcanist's Dominion} (about level 6); {k:Lord of the Dead} (about level 8); {k:Enduring Bond} (about level 12). Take the small nodes on each path."
+   ]
+  },
+  {
+   "level": 4,
+   "gems": [
+    "Take {g:Summon Raging Spirit} from Breaking Some Eggs (Act 1). Level with it from now on."
+   ],
+   "gear": []
+  },
+  {
+   "level": 8,
+   "gems": [
+    "Take {g:Minion Damage Support} and {g:Infernal Legion Support} from The Caged Brute, buy {g:Melee Splash Support} from Nessa, and link them to {g:Summon Raging Spirit}."
+   ],
+   "gear": [
+    "Use any wand or sceptre with +1 spell or minion skill levels, and a shield with life."
+   ],
+   "detour": [
+    "Act 1: take the Trial of Ascendancy in the Lower Prison (area level 8). You need all six Normal trials, so take each one as you pass it."
+   ]
+  },
+  {
+   "level": 10,
+   "gems": [
+    "Take {g:Clarity} from The Caged Brute if mana is tight."
+   ],
+   "gear": []
+  },
+  {
+   "level": 12,
+   "gems": [],
+   "gear": [
+    "Put {g:Summon Raging Spirit} and its supports in one linked group and the rest in a second. Check each gem's socket colour in game and fix colours with Chromatic Orbs, main group first."
+   ]
+  },
+  {
+   "level": 14,
+   "gems": [],
+   "gear": [],
+   "passives": [
+    "Walk to, in this order: {k:Retribution} (about level 15); {k:Sacrifice} (about level 17); {k:Spiritual Command} (about level 18); {k:Cruel Preparation} (about level 21); {k:Indomitable Army} (about level 25). Take the small nodes on each path."
+   ]
+  },
+  {
+   "level": 16,
+   "gems": [
+    "Take {g:Summon Skitterbots} from Yeena and {g:Desecrate} from Intruders in Black (Act 2)."
+   ],
+   "gear": [
+    "Fix resistances on rings, belt and boots."
+   ],
+   "detour": [
+    "Act 2: take the Trial of Ascendancy in the Chamber of Sins Level 2 (area level 16)."
+   ]
+  },
+  {
+   "level": 17,
+   "gems": [],
+   "gear": [],
+   "detour": [
+    "Act 2: take the Trial of Ascendancy in the Crypt Level 1 (area level 17)."
+   ]
+  },
+  {
+   "level": 20,
+   "gems": [
+    "Run {g:Clarity}, an Intelligence aura. {k:Commander of Darkness} gives you and allies attack and cast speed for each aura you run, but the other auras I checked (Determination, Vitality) need Strength, so skip them."
+   ],
+   "gear": [
+    "Mana: the full endgame setup costs about 138 Mana per second when you cast continuously (measured in Path of Building), so keep {g:Clarity} running and take {k:Deep Thoughts} and {k:Dreamer} (about levels 43 and 51) before you move to the 6-link."
+   ]
+  },
+  {
+   "level": 22,
+   "gems": [],
+   "gear": [],
+   "detour": [
+    "Act 2: kill all three bandits (Oak, Kraityn and Alira) for 2 passive points."
+   ]
+  },
+  {
+   "level": 25,
+   "gems": [],
+   "gear": [],
+   "detour": [
+    "Act 3: take the Trial of Ascendancy in the Crematorium (area level 25)."
+   ]
+  },
+  {
+   "level": 27,
+   "gems": [],
+   "gear": [],
+   "detour": [
+    "Act 3: take the Trial of Ascendancy in the Catacombs, the side area at the Marketplace (area level 27)."
+   ]
+  },
+  {
+   "level": 28,
+   "gems": [
+    "Take {g:Animate Guardian} from Sever the Right Hand (Act 3), optionally."
+   ],
+   "gear": [],
+   "passives": [
+    "Walk to, in this order: {k:Decay Ward} (about level 30); {k:Potency of Will} (about level 33). Take the small nodes on each path."
+   ]
+  },
+  {
+   "level": 30,
+   "gems": [
+    "Move {g:Summon Raging Spirit} to a 4-link with {g:Minion Damage Support} and {g:Melee Splash Support}. Add {g:Unleash Support} in Act 4."
+   ],
+   "gear": [
+    "Life and resistances come first on every slot. After Act 5 you take -30% to all resistances, and -60% after Act 10, so refill them from the Act 6 shops and your drops."
+   ],
+   "detour": [
+    "Act 3: take the Trial of Ascendancy in the Imperial Gardens (area level 30). With all six trials held, the Aspirants' Plaza in the Sarn Encampment opens the Normal Labyrinth."
+   ]
+  },
+  {
+   "level": 33,
+   "gems": [
+    "Run {g:Desecrate} and {g:Flesh Offering} together."
+   ],
+   "gear": [
+    "Gear rule while levelling: put a Life prefix on every slot first, then one resistance suffix per slot spread across fire, cold and lightning. Chaos resistance cannot appear on gear below item level 35. Tested in Path of Building at the level 33 stage (best-case rolls, quality removed): baseline 523 Life and 412 effective hit pool; three Magic pieces with a max Life prefix 747 Life and 658; three Rares with Life and a resistance 812; a full legal set (Tribal Circlet, Silk Gloves, Scholar Boots, Silk Robe with a cold resistance suffix) 854 Life and 1,088 effective hit pool with 233 Energy Shield. Gear did not change damage or mana."
+   ],
+   "detour": [
+    "DIVERT TO THE NORMAL LABYRINTH: once you hold all six trials (Act 1 Lower Prison, Act 2 Chamber of Sins Level 2 and Crypt Level 1, Act 3 Crematorium, Catacombs and Imperial Gardens), take the Aspirants' Plaza plaque in the Sarn Encampment. Lab level 33 suits characters around 28 to 35 and gives 2 Ascendancy points. Take {k:Commander of Darkness} first: it gives +1 Totem and doubles Totem placement speed and duration, which is the single biggest jump for this build. Finish it before the Act 4 boss."
+   ],
+   "passives": [
+    "Ascendancy: {k:Commander of Darkness}."
+   ]
+  },
+  {
+   "level": 36,
+   "gems": [],
+   "gear": [],
+   "passives": [
+    "Walk to, in this order: {k:Purity of Flesh} (about level 37); {k:Righteous Army} (about level 40); {k:Basic Jewel Socket} (about level 41); {k:Deep Thoughts} (about level 43); {k:Heart and Soul} (about level 44). Take the small nodes on each path."
+   ]
+  },
+  {
+   "level": 38,
+   "gems": [
+    "Add {g:Arcanist Brand} to the {g:Desecrate} and {g:Flesh Offering} group if the vendor offers it."
+   ],
+   "gear": []
+  },
+  {
+   "level": 40,
+   "gems": [],
+   "gear": [
+    "Aim for 75% elemental resistances before you enter Act 10. Gem requirements grow with gem level: at level 20, {g:Melee Splash} needs 111 Strength, {g:Chance to Poison} 111 Dexterity and {g:Desecrate} 98 Dexterity. The route reaches them from the tree at about level 60 to 65 with {k:Might}, {k:Precision}, {k:Agility} and {k:Alacrity}, so you do not need gear with Strength or Dexterity. Until then keep those supports at the gem level your attributes allow."
+   ]
+  },
+  {
+   "level": 45,
+   "gems": [],
+   "gear": [
+    "If you have the currency, buy {u:Tabula Rasa}: six white linked sockets, which the author lists as the low-budget alternative to a corrupted 6-link chest."
+   ]
+  },
+  {
+   "level": 46,
+   "gems": [],
+   "gear": [],
+   "passives": [
+    "Walk to, in this order: {k:Redemption} (about level 46); {k:Faith and Steel} (about level 48); {k:Foresight} (about level 49); {k:Dreamer} (about level 51); {k:Quick Recovery} (about level 53); {k:Practical Application} (about level 55); {k:Arcane Focus} (about level 57); {k:Precision} (about level 58); {k:Agility} (about level 60); {k:Alacrity} (about level 63); {k:Might} (about level 64). Take the small nodes on each path."
+   ]
+  },
+  {
+   "level": 47,
+   "gems": [],
+   "gear": [],
+   "detour": [
+    "Act 6: take the Cruel trial in the Prison (area level 47)."
+   ]
+  },
+  {
+   "level": 50,
+   "gems": [],
+   "gear": [
+    "Replace rares with 4-link bodies, then look for a 6-link body armour."
+   ]
+  },
+  {
+   "level": 51,
+   "gems": [],
+   "gear": [],
+   "detour": [
+    "Act 7: take the Cruel trial in the Crypt (area level 51)."
+   ]
+  },
+  {
+   "level": 52,
+   "gems": [],
+   "gear": [],
+   "detour": [
+    "Act 7: take the Cruel trial in the Chamber of Sins Level 2 (area level 52)."
+   ]
+  },
+  {
+   "level": 55,
+   "gems": [],
+   "gear": [
+    "Level 55 gear, tested in Path of Building at the level 55 stage (best-case rolls, quality 0, Energy Shield bases): the baseline is 1,225 Life and 1,133 effective hit pool. Life prefixes on Steel Circlet (+69), Samite Gloves (+62) and Samite Slippers (+62) lift that to 1,551 Life and 1,633; one 29% elemental suffix on each (fire, cold, lightning) gives 25% to each element and 1,990; a 20% chaos suffix on each takes chaos resistance from -52% to 8% and the pool to 2,119. A Rare Destroyer Regalia (level 53, 145 Intelligence) with +92 Life and +29% Fire Resistance then brings you to 1,707 Life, 497 Energy Shield and 2,792 effective hit pool. Priority per slot: Life, then an elemental suffix, then chaos. The Destroyer Regalia showed -3% movement speed in the calculator, so consider a movement speed suffix on the boots."
+   ],
+   "detour": [
+    "DIVERT TO THE CRUEL LABYRINTH: after the third Cruel trial, or when you reach the Act 8 town. Lab level 55 suits characters at 50 to 55 and gives 2 more points. Take {k:Mindless Aggression} here."
+   ],
+   "passives": [
+    "Ascendancy: {k:Mindless Aggression}."
+   ]
+  },
+  {
+   "level": 57,
+   "gems": [],
+   "gear": [],
+   "detour": [
+    "Act 8: take the Merciless trial in the Bath House (area level 57)."
+   ]
+  },
+  {
+   "level": 60,
+   "gems": [],
+   "gear": [
+    "Craft or buy a Rare Energy Shield chest with +Life: Vaal Regalia needs level 68 and 194 Intelligence, which you can wear."
+   ]
+  },
+  {
+   "level": 62,
+   "gems": [],
+   "gear": [],
+   "detour": [
+    "Act 9: take the Merciless trial in the Tunnel (area level 62)."
+   ]
+  },
+  {
+   "level": 65,
+   "gems": [],
+   "gear": []
+  },
+  {
+   "level": 67,
+   "gems": [],
+   "gear": [],
+   "detour": [
+    "Act 10: take the Merciless trial in the Ossuary (area level 67), before the Act 10 boss. All three Merciless trials must be done before the lab opens."
+   ]
+  },
+  {
+   "level": 68,
+   "gems": [],
+   "gear": [],
+   "detour": [
+    "DIVERT TO THE MERCILESS LABYRINTH: after the Ossuary trial and before the Act 10 boss. Lab level 68 suits characters at 65 to 70. The next points go toward {k:Unnatural Strength}."
+   ],
+   "passives": [
+    "Ascendancy: {k:Unnatural Strength}.",
+    "The route is complete at 84 points. Spend the few points you still have (including the four freed by dropping Physique, since Melee Splash runs at gem level 10) on {k:Ravenous Horde} (minions 30% increased Movement Speed, Onslaught on kill) or {k:Grave Intentions} (minions +27% Chaos Resistance and 20% of their Life as extra Energy Shield), otherwise on small Life and resistance nodes along its paths and on the jewel sockets you pass. The author swaps from a 90-point leveling tree to an endgame tree around now; I could not read his nodes, so I am not listing his respec."
+   ]
+  },
+  {
+   "level": 70,
+   "gems": [
+    "Move {g:Summon Raging Spirit} to a 6-link: {g:Unleash}, {g:Melee Splash}, {g:Chance to Poison}, {g:Added Chaos Damage}, {g:Minion Damage}."
+   ],
+   "gear": [
+    "Buy {u:The Jinxed Juju} and {u:Darkness Enthroned}; fill the belt with Ghastly Eye jewels."
+   ],
+   "detour": [
+    "Pantheon: use a Divine Vessel to fully unlock the Pantheon, then choose {k:Soul of the Brine King} as the major power and {k:Soul of Shakari} as the minor power."
+   ]
+  },
+  {
+   "level": 72,
+   "gems": [],
+   "gear": [],
+   "detour": [
+    "Start mapping once all three labs are done. The Eternal lab comes from a Labyrinth Trial found in a higher-tier map."
+   ]
+  },
+  {
+   "level": 75,
+   "gems": [],
+   "gear": [],
+   "detour": [
+    "ETERNAL LABYRINTH (after the campaign): needs an Offering to the Goddess, usually from a Labyrinth Trial in a Tier 6 or higher map. Lab level 75. Finish {k:Bone Barrier}."
+   ],
+   "passives": [
+    "Ascendancy: {k:Bone Barrier}."
+   ]
+  },
+  {
+   "level": 84,
+   "gems": [],
+   "gear": [
+    "Move to a Rare Twilight Regalia (level 84, 293 Intelligence) once you have the Intelligence for it."
+   ]
+  },
+  {
+   "level": 85,
+   "gems": [],
+   "gear": [
+    "Upgrade to {u:The Covenant} or a corrupted 6-link body armour if currency allows."
+   ]
+  },
+  {
+   "level": 90,
+   "gems": [
+    "Poison endgame setup: {g:Unleash}, {g:Melee Splash} or {g:Multistrike}, {g:Chance to Poison}, {g:Minion Damage}, {g:Void Manipulation}."
+   ],
+   "gear": []
+  }
+ ],
+ "campaign": [
+  {
+   "act": 1,
+   "levels": "Levels 1 to 13",
+   "mandatory": [
+    "The Hillock",
+    "Mud Flats glyphs (opens Submerged Passage)",
+    "Brutus in the Upper Prison (opens Prisoner's Gate)",
+    "Ship Graveyard (Allflame and Fairgraves)",
+    "Merveil in the Cavern of Anger"
+   ],
+   "worth": [
+    "Enemy at the Gate, Breaking Some Eggs, The Caged Brute and The Siren's Cadence: skill gem rewards",
+    "Dweller of the Deep and The Marooned Mariner: a passive point each",
+    "A Dirty Job: 2 passive respec points",
+    "Lord's Labyrinth: Trial of Ascendancy in the Lower Prison"
+   ],
+   "skip": [
+    "Fire Fury, Kuduku, Ironpoint, the Faun, Chatters, Ungulath, Burning Menace, Stranglecharm, Amarissa, Ambrosia, the Hailrake fight and most Coast and Ledge enemies"
+   ],
+   "lab": "Trial 1 of 6: Lower Prison"
+  },
+  {
+   "act": 2,
+   "levels": "Levels 13 to 23",
+   "mandatory": [
+    "Crossroads and Riverways",
+    "Western Forest (Captain Arteri, Ancient Seal path)",
+    "The Weaver (drops Maligaro's Spike)",
+    "Vaal Ruins and the Vaal Oversoul",
+    "Deal with the Bandits (The Apex, needed to enter the Pyramid)"
+   ],
+   "worth": [
+    "Sharp and Cruel, Intruders in Black: skill gem rewards",
+    "The Way Forward: a passive point",
+    "Kill all three bandits: 2 passive points",
+    "Through Sacred Ground: 2 passive respec points",
+    "Lord's Labyrinth: two Trials of Ascendancy"
+   ],
+   "skip": [
+    "Calaf, Gneiss, Bravalo, Soulmourn, Targa, Seleslatha, Q'uru, Archbishop Geofri, and the Fellshrine Ruins (unless you need the Trial)"
+   ],
+   "lab": "Trials 2 and 3 of 6: Chamber of Sins Level 2 and The Crypt Level 1"
+  },
+  {
+   "act": 3,
+   "levels": "Levels 23 to 33",
+   "mandatory": [
+    "Guard Captain and Lost in Love (opens the Sewers)",
+    "Piety in the Crematorium",
+    "Ribbon Spool in the Battlefront",
+    "Thaumetic Sulphite in the Docks",
+    "Infernal Talc in the Solaris Temple",
+    "Lunaris Temple and Piety",
+    "Sceptre of God and Dominus (final boss)"
+   ],
+   "worth": [
+    "Lost in Love, Sever the Right Hand: skill gem rewards",
+    "A Fixture of Fate (the Library): support gems, and Siosa's gem shop",
+    "Victario's Secrets: a passive point and 2 respec points",
+    "Piety's Pets: a passive point",
+    "Lord's Labyrinth: three Trials of Ascendancy"
+   ],
+   "skip": [
+    "Perpetus, Hatebeat, Captain Aurelianus, Shipyard Terror, Goddess of Purity, Kole, Fleshrend, Spinecrack, Tyrannursus, Thistlesage, Conqueror Wurm, Caliga, Paradisae Venenum, Trinian and A Swig of Hope"
+   ],
+   "lab": "Trials 4 to 6 of 6: The Crematorium, The Catacombs, The Imperial Gardens. Then run the Normal Labyrinth."
+  },
+  {
+   "act": 4,
+   "levels": "Levels 33 to 40",
+   "mandatory": [
+    "Voll (Deshret's Banner opens the Mines)",
+    "Kaom and King Kaom (Eye of Fury)",
+    "Daresso and the Grand Arena (Eye of Desire)",
+    "Belly of the Beast",
+    "Piety, the Abomination",
+    "The Harvest (Maligaro, Shavronne, Doedre for Malachai's organs)",
+    "Malachai"
+   ],
+   "worth": [
+    "Breaking the Seal, The King of Desire, The Eternal Nightmare: skill gem rewards",
+    "An Indomitable Spirit: a passive point and 2 respec points"
+   ],
+   "skip": [
+    "Hundred Foot Shadow, Pikerivet, Hammerstorm, Voidscream, Torchoak Grove, Triskeriaki, Eyepecker, Steelchaw, The Bone Queen, The Burning Man and The White Death"
+   ]
+  },
+  {
+   "act": 5,
+   "levels": "Levels 40 to 45",
+   "mandatory": [
+    "Overseer Krow (Return to Oriath)",
+    "Justicar Casticus (Eyes of Zeal)",
+    "High Templar Avarius and Innocence",
+    "The Ossuary (The Ravenous God)",
+    "Kitava"
+   ],
+   "worth": [
+    "In Service to Science: a passive point",
+    "Kitava's Torments: a passive point and 2 respec points",
+    "Death to Purity and The King's Feast: jewel rewards"
+   ],
+   "skip": [
+    "The Matriarch, Cato, The Risen Matriarch, Utula (optional kill, but gives a jewel choice) and the Stately Hideout"
+   ]
+  },
+  {
+   "act": 6,
+   "levels": "Levels 45 to 52",
+   "mandatory": [
+    "Karui Fortress and Tukohama (The Father of War)",
+    "Shavronne's Tower and Brutus (Essence of Umbra)",
+    "Brine King's Reef and Tsoagoth"
+   ],
+   "worth": [
+    "Fallen from Grace: 2 respec points and unlocks Lilly Roth's gem shop",
+    "The Father of War, The Cloven One, The Puppet Mistress: a passive point each",
+    "Lord's Labyrinth: the Cruel Trial in the Lower Prison"
+   ],
+   "skip": [
+    "Rhys of Abram (except for the Fallen from Grace reward), Raihara, Riptide, Dishonoured Queen (except for the Eye of Conquest), Fleetfreak, Defiled Proclamation, The Animal Pack, Hollowskull and Brinecrack"
+   ],
+   "lab": "Cruel trial 1 of 3: Lower Prison"
+  },
+  {
+   "act": 7,
+   "levels": "Levels 52 to 58",
+   "mandatory": [
+    "Greust (route to the Northern Forest)",
+    "Gruthkul (Lighting the Way, route to the Causeway)",
+    "Arakaali (final boss)",
+    "The Temple of Decay path through Yeena"
+   ],
+   "worth": [
+    "The Master of a Million Faces, Queen of Despair and Kishara's Star: a passive point each (Kishara's Star also gives 2 respec points)",
+    "Lord's Labyrinth: two Cruel Trials"
+   ],
+   "skip": [
+    "Bundle of Woe, Plague Retch, Tunnelworm, The Dreadstone, The Bone Sculptor, The Great White Bones and Blightblade. Maligaro's Sanctum is not skippable: it drops the Black Venom for the Chamber of Sins Level 2 key."
+   ],
+   "lab": "Cruel trials 2 and 3 of 3: The Crypt Level 1 and Chamber of Sins Level 2. Then run the Cruel Labyrinth."
+  },
+  {
+   "act": 8,
+   "levels": "Levels 58 to 63",
+   "mandatory": [
+    "Doedre the Vile (Essence of the Hag)",
+    "Tolman and the Quay",
+    "Dawn (Solar Eclipse, Sun Orb) and Dusk (Lunar Eclipse, Moon Orb)",
+    "Solaris and Lunaris (final boss)"
+   ],
+   "worth": [
+    "Love is Dead: a passive point and 2 respec points",
+    "The Gemling Legion and Reflection of Terror: a passive point each",
+    "Lord's Labyrinth: the Merciless Trial in the Bath House"
+   ],
+   "skip": [
+    "Lingering Abberation, Effigy of Fear, Ondar, Regulus, Nightbringer Lucius and the Solaris Concourse"
+   ],
+   "lab": "Merciless trial 1 of 3: The Bath House"
+  },
+  {
+   "act": 9,
+   "levels": "Levels 63 to 67",
+   "mandatory": [
+    "The Storm Blade and Bottled Storm (opens the Oasis)",
+    "Shakari (Queen of the Sands)",
+    "Garukhan and Kira (The Ruler of Highgate)",
+    "General Adus (Trarthan Powder)",
+    "Doedre Darksoul, Maligaro the Broken and Shavronne Unbound",
+    "The Depraved Trinity (final boss)"
+   ],
+   "worth": [
+    "Queen of the Sands and The Ruler of Highgate: a passive point each",
+    "Fastis Fortuna: 2 respec points",
+    "Lord's Labyrinth: the Merciless Trial in the Tunnels"
+   ],
+   "skip": [
+    "Hundred Foot Shadow, Boulderback, Droolmaw, the Basilisk, the Forbidden Vault and the Desert Hideout"
+   ],
+   "lab": "Merciless trial 2 of 3: The Tunnels"
+  },
+  {
+   "act": 10,
+   "levels": "Levels 67 to 70",
+   "mandatory": [
+    "Plaguewing (frees Bannon)",
+    "The Torched Courts and Innocence route",
+    "Vilenta"
+   ],
+   "worth": [
+    "Vilenta's Vengeance: a passive point",
+    "Safe Passage and An End to Hunger: quest rewards",
+    "Lord's Labyrinth: the Merciless Trial in the Ossuary"
+   ],
+   "skip": [
+    "The Reliquary. The source I used ended after Vilenta, so check the rest of Act 10 in game."
+   ],
+   "lab": "Merciless trial 3 of 3: The Ossuary, then run the Merciless Labyrinth before the Act 10 boss."
+  }
+ ],
+ "campaign_note": "Act ranges are approximate and match the area levels you will see. Mandatory means required to progress or to open the next area. The lists come from community campaign references that may date from 2023, so check any act that looks different in game. Passive point rewards add up over the campaign; resistances take a -30% penalty after Act 5 and again after Act 10.",
+ "gem_sources": {
+  "intro": "Summon Raging Spirit and its first supports come from Act 1 quests. Nessa in Act 1, Yeena in Act 2, Siosa in Act 3 and Lilly Roth in Acts 6 and 10 are the shops.",
+  "rows": [
+   {
+    "gem": "Summon Raging Spirit",
+    "act": 1,
+    "source": "Quest reward: Breaking Some Eggs",
+    "level": "Level 4",
+    "conf": "Confirmed"
+   },
+   {
+    "gem": "Melee Splash",
+    "act": 1,
+    "source": "The Caged Brute, Nessa (vendor)",
+    "level": "Level 8",
+    "conf": "Confirmed"
+   },
+   {
+    "gem": "Infernal Legion",
+    "act": 1,
+    "source": "Quest reward: The Caged Brute, or Nessa",
+    "level": "Level 8",
+    "conf": "Check in game if it is missing"
+   },
+   {
+    "gem": "Minion Damage",
+    "act": 1,
+    "source": "Quest reward: The Caged Brute",
+    "level": "Level 8",
+    "conf": "Confirmed"
+   },
+   {
+    "gem": "Clarity",
+    "act": 1,
+    "source": "Quest reward: The Caged Brute",
+    "level": "Level 10",
+    "conf": "Confirmed"
+   },
+   {
+    "gem": "Fireball",
+    "act": 1,
+    "source": "Starting gem",
+    "level": "Level 1",
+    "conf": "Confirmed"
+   },
+   {
+    "gem": "Summon Skitterbots",
+    "act": 2,
+    "source": "Yeena (Act 2 vendor)",
+    "level": "Level 16",
+    "conf": "Confirmed"
+   },
+   {
+    "gem": "Desecrate",
+    "act": 2,
+    "source": "Quest reward: Intruders in Black",
+    "level": "Level 16",
+    "conf": "Confirmed"
+   },
+   {
+    "gem": "Animate Guardian",
+    "act": 3,
+    "source": "Quest reward: Sever the Right Hand",
+    "level": "Level 28",
+    "conf": "Confirmed"
+   },
+   {
+    "gem": "Anger",
+    "act": 3,
+    "source": "Act 3 (unconfirmed)",
+    "level": "Not confirmed",
+    "conf": "Buy it from a vendor if the quest does not offer it"
+   },
+   {
+    "gem": "Arcanist Brand",
+    "act": 4,
+    "source": "Act 4 vendor",
+    "level": "Level 4 and up",
+    "conf": "Check in game"
+   },
+   {
+    "gem": "Melee Physical Damage, Added Fire Damage, Multistrike, Chance to Poison, Added Chaos Damage, Unleash",
+    "act": 0,
+    "source": "Vendors or quest rewards in later acts; not individually checked",
+    "level": "Level 18 and up",
+    "conf": "Class not confirmed"
+   }
+  ],
+  "note": "Rows marked Confirmed were checked; anything else, check in game."
+ },
+ "sources": [
+  {
+   "title": "BalorMage's Poison Summon Raging Spirits Necromancer Build Guide",
+   "url": "https://www.poe-vault.com/guides/balormage-summon-raging-spirits-necromancer-build-guide",
+   "site": "PoE Vault",
+   "note": "Pros, cons, gem stages, defenses; dated 12 Nov 2026."
+  },
+  {
+   "title": "Necromancer PoB, Passive Skill Tree and Gem Links",
+   "url": "https://www.poe-vault.com/guides/balormage-summon-raging-spirits-necromancer-pob-passive-skill-tree-gem-links",
+   "site": "PoE Vault",
+   "note": "Gem links by budget, masteries, jewels; the passive tree is only in the linked PoB."
+  },
+  {
+   "title": "Necromancer Ascendancy, Bandits and Pantheon",
+   "url": "https://www.poe-vault.com/guides/balormage-summon-raging-spirits-necromancer-ascendancy-bandits-pantheon-powers",
+   "site": "PoE Vault",
+   "note": "Ascendancy order, bandits, pantheon."
+  },
+  {
+   "title": "Author's Path of Building",
+   "url": "https://pobb.in/7_6IS6EVRZfT",
+   "site": "pobb.in",
+   "note": "Not readable from my environment; the route here is rebuilt from tree data."
+  }
+ ],
+ "confidence_notes": [
+  "Path of Building tests on a naked level 100 character with the route: the same Rare body armour with +137 Life gave about +1,284 effective hit pool as a Twilight Regalia, about +1,001 as a Vaal Regalia and +247 as a Royal Plate (which also needs 293 Strength and costs 5% movement speed). Energy Shield scales with the tree and about +2% per 10 Intelligence. These come from item stats I chose, not real tier values.",
+  "The import code has no gear and no auras enabled by default; mana sustain is a known problem (58 Mana per cast, about 138 Mana per second at 2.38 casts per second against 48 regeneration).",
+  "Summon Raging Spirit has a 5 second base duration, a 0.5 second cast time and a cap of 20 spirits, per poedb. Unleash may not modify some minion skills, according to the same page; the author uses it, so test it in game.",
+  "Route, Life and duration changes were reasoned from tree data and gem text, not simulated; load the code in Path of Building with your gear to compare real numbers.",
+  "This guide is synthesised from community guides and databases used as references; none is needed to follow it.",
+  "I could not open the author's Path of Building tree, so the passive route is my own reconstruction from 3.30 tree data (notable names and stats are real; picks, order and levels are mine).",
+  "Level estimates assume one point per level plus about 24 quest points by Act 10.",
+  "Ascendancy order and pantheon (Brine King upgraded, Shakari) come from the author's Ascendancy page; the lab levels are the standard lab levels.",
+  "Anger (author: Act 3, poedb: no Witch source) and Infernal Legion (Tidal Island vs The Caged Brute) conflict between sources and are flagged in the gem table.",
+  "Gem and gear performance claims, including over 200,000 effective health, are the author's own and untested.",
+  "The author swaps trees near level 68; the exact respec nodes were not readable, so none are listed. The 3.30 gold cost of respeccing was not verified.",
+  "The Pob import code is built from tree data and has not been loaded in Path of Building yet; add any gem that does not load by name.",
+  "Gear tiers in the Leveling tab were measured in Path of Building by the user at the level 33 and level 55 route stages with best-case max-roll Life and 29% elemental or 20% chaos resistance suffixes and quality removed; real drops will roll lower. The resistance penalty setting in the calculator was not confirmed. The Destroyer Regalia -3% movement speed is as shown in the calculator.",
+  "Passive Tree tab map: node positions are computed from the 3.30 tree export (group position plus orbit), drawn with straight lines where the game draws short arcs. The advice to find a notable with the passive tree search box, and that clicking a distant notable spends points along the shortest path, is from memory of the game and was not verified in this session. Step directions are arrows on the tree as drawn, not compass bearings.",
+  "Path of Building import code is stamped for the 3.30 tree. Only the Scion code has been opened in Path of Building so far; this one has not.",
+  "Early game checked for class access, gem level requirements and socket limits by item level. The level at which each Act 1 quest finishes is an estimate.",
+  "Arcanist Brand access for the Witch is unconfirmed.",
+  "Trial of Ascendancy detours sit at the area level of the area that holds the trial (Normal: Lower Prison 8, Chamber of Sins Level 2 16, Crypt Level 1 17, Crematorium 25, Catacombs 27, Imperial Gardens 30; Cruel: Prison 47, Crypt 51, Chamber of Sins Level 2 52; Merciless: Bath House 57, Tunnel 62, Ossuary 67). The bandit quest level is an estimate."
+ ],
+ "loot_filter": {
+  "influenced": [],
+  "cluster_jewels": [
+   "Large Cluster Jewel"
+  ],
+  "leveling_area_max": 67,
+  "es_only_armour": false,
+  "extra_gems": [
+   "Frostblink",
+   "Clarity",
+   "Summon Skitterbots",
+   "Infernal Legion",
+   "Multistrike",
+   "Melee Physical Damage",
+   "Added Fire Damage",
+   "Anger",
+   "Stormblast Mine",
+   "Frost Bomb"
+  ],
+  "drop_gems": [
+   "Unbound Ailments",
+   "Void Manipulation",
+   "Void Manipulation Support",
+   "Envy",
+   "Generosity"
+  ],
+  "weapon_class": "Wands"
+ },
+ "pob_code": "eJztWNtuGzcQ_ZXBvrQFpjbvu5tKKhw7dgPk1ihpHwt6l5KIcEmF5Drx3xdcSbGTFkGDoG7a5kWghuTM4cwZ4YxmP74dHFyZmGzw84oekQqM70Jv_XpevXxx_n1T_biYPdN583R1f7SubCxm0wqcuTJuXlFCKsg6rk3-5eCI_0YquNS-t3lePQneVNA5ndITPZh59avN3aYCnTrj-9Mb-xPTxTBo35lYwaCtX4bulckXMYzbeUUruLLmzePQm3n14vmDB9VidjwhWcyehGzS4lmwKXhYjsMQPDzXa-vXsNzaaHOCW87h29NwZXyCsIKXw2XUwI84-e4IGvH9NlifIYYxG1jFMExbkKMx0OusEXzIkDcG9Jg3IX6Tpr0fwGawvnNjbxIsczR-nTegfQ9n5m020eZr8KFspjBdT-N2G2JOMBgzObQRonk92mgG43OCNzZvwphhbXQ8gsfGGQPLrdNpAzZBKpcCrM2wKwNQAt8q9S70dz_A6aY8tpza5yVlfZ1A5_0NRo7g1OkJWvH4plTF9BBWqwl48O56gloqAemVdQ66MBZsObzRsYfz0Tk4e7Y8gpO-B-2vJzx5ozP0tp8y5YLu4fIavB7M0ex4V6fZi5JO3WV7ZZZb080rUS1mZQXZZmfm1aMJIef34DQMg_a9iaVYZzq-8ialapfLeSWFEDXKmimBvJaqRa6kYCh4WyOlghFUREqBrFaUIqdNLZExohhSSRqKtWoaVIS3DVJOSIu0rrlE0TIpkIumIUhJSwRy1VKJginVoOCqabFueYOUcIqc11Iio61skLaKS6RUSoq8obVC1tKaIidKNsikIC3WvGlQ1ExSpES0BGnDZYtccKKKm5oj56JusVZUIOW0LQfLnmiYQEXqlqIUVCJXhNb73nrYzyv-XlftLcl0wfc6Xp-8v0VKk6Vs4vWD1cp0Oc2ramLzrTbmpHgfy6mfdNqchzjomzZnpQVL3f6selLeg8fW986kBCfrdTSp3Pqf165WAqkgssaWNwplLTjKhtEGlWCUIFOsJigobctaNBRpSwlHrhQvpS_hmeCKoWjKJ6sZ4cgk56ygJaokRygUqmlr5LK8izFRYAnJUEjVEGSS8RopabhE3irRIK0bRpFRzglSSlmDDeUl3ZzKPxCugGybydB-oeSryT146b3OY9Tu3a_iV-7967hHeS05Cla3EoWQrEVV7gvClSpmRVAqwloUrZIUBS1p5KymBDnjQqIUUn2UwcjbpqRAUsm_ODafW6_dPdDOwSqMcQ9J-24vJ74y-iujP8polFIJhVQo8mWw-7iIv8VsWfRkOojA8mVp8iTye7PSo8sXZvh51M7m6wnAjfXRbuzwJYJ7rN_aYRyqvcOlyWD74mZvAOP1pTP9vMpxNBU4fVkuVwex_tAXEXv2bHk4UMTuyQ2oCdEHtlPturSLcWGGSdruVOyfDR4VvD68gk3D1XtwJj09xdgPUzdnLly41I4eTt42snm10i6Z6vhDBLfHhFuR_0Jg-pmBrbfBw5ke9Np8WuTPfPJL78wnv_YzY344Wt1p8JO-N32Z7kK6m3wfT6z_9IbaOfisjnqubSp8Nl2O5q5bSWdYbqxx_Z2Wd99Jj-zqP1zXk9hpb1OG-1H7_m4Le2aS6aLOd_szde5M2sDT1cpE69d3GvrMpK228Z9h054sfy-d9n9j_d08-gcb5jyGlC-d9a_u6pHHB0F1WKbF7GE2w0GzlfVBso3JLCft-KvR2-An887h7s6NLPvI0RJ7CrCYnQa_suti-OCf598B7JytVg=="
+}

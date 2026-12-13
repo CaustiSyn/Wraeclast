@@ -1,0 +1,144 @@
+{
+  "meta": {
+    "sample": true,
+    "game": "poe1",
+    "title": "Righteous Fire Juggernaut",
+    "class": "Marauder", "ascendancy": "Juggernaut",
+    "objective": "League Starter",
+    "league": "Sample league", "patch": "0.0", "verified_on": "not verified",
+    "max_level": 100,
+    "planner_url": "https://www.pathofexile.com/passive-skill-tree",
+    "summary": "A walking fire aura. {g:Righteous Fire} burns everything near you while {g:Fire Trap} handles single target, on a chassis built from Life regeneration and maximum Fire Resistance.",
+    "assumptions": ["Softcore Trade league", "Modest budget for the first week", "Placeholder data for layout review only"]
+  },
+  "ratings": [
+    {"vector": "League Start", "grade": "S", "why": "Works on self-found rares, needs no build-enabling unique."},
+    {"vector": "Clear Speed", "grade": "A", "why": "Kills while moving, limited by movement speed rather than damage."},
+    {"vector": "Bossing", "grade": "B", "why": "Damage over time ramps slowly, long fights on pinnacle bosses."},
+    {"vector": "Survivability", "grade": "S", "why": "High Life, very high regeneration and raised maximum resistances."}
+  ],
+  "overview": {
+    "why": ["Fits a league start: the core works on rares and scales smoothly with currency.", "One-button mapping keeps attention on movement and loot."],
+    "strengths": ["Very tanky for the investment", "No uniques required to start", "Relaxed playstyle"],
+    "weaknesses": ["Slow pinnacle boss kills", "Cannot run no-regeneration maps", "Needs resistance and regeneration thresholds before RF is sustainable"]
+  },
+  "progression": [
+    {"level": 1, "type": "gem", "title": "Start with {g:Ground Slam}", "detail": "Any early melee skill works until the fire skills come online."},
+    {"level": 4, "type": "gem", "title": "Pick up {g:Rolling Magma}", "detail": "Main leveling skill through Act 1."},
+    {"level": 12, "type": "gem", "title": "Swap to {g:Fire Trap} and {g:Holy Flame Totem}", "detail": "Trap for bosses, totem for packs."},
+    {"level": 16, "type": "gem", "title": "Add {g:Vitality}", "detail": "First reserved aura, raises Life regeneration."},
+    {"level": 18, "type": "passive", "title": "Reach the first Life and regeneration cluster", "detail": "Prioritise Life regeneration over damage for now."},
+    {"level": 24, "type": "gear", "title": "Cap Fire Resistance on rares", "detail": "Buy or craft Fire Resistance on every slot that can roll it."},
+    {"level": 33, "type": "ascendancy", "title": "First Labyrinth", "detail": "Take the first Ascendancy node on the route map."},
+    {"level": 40, "type": "gem", "title": "Turn on {g:Righteous Fire}", "detail": "Only once regeneration outpaces the burn. Test in town first."},
+    {"level": 55, "type": "ascendancy", "title": "Second Labyrinth"},
+    {"level": 62, "type": "gear", "title": "Fix resistances after the Act 10 penalty", "detail": "All elemental resistances back to cap before maps."},
+    {"level": 68, "type": "ascendancy", "title": "Third Labyrinth"},
+    {"level": 72, "type": "gear", "title": "Move to the Early Maps gear stage", "detail": "See the Gear tab for per-slot targets."},
+    {"level": 80, "type": "passive", "title": "Socket the first Cluster Jewel"},
+    {"level": 90, "type": "ascendancy", "title": "Fourth Labyrinth", "detail": "Final Ascendancy points."},
+    {"level": 95, "type": "gear", "title": "Move to the Endgame gear stage"}
+  ],
+  "tree": {
+    "nodes": [
+      {"id": "start", "name": "Marauder", "kind": "start", "x": 10, "y": 30, "level": 1, "points": 0},
+      {"id": "t1", "name": "", "kind": "travel", "x": 19, "y": 26, "level": 6, "points": 4},
+      {"id": "n1", "name": "Life and Regeneration", "kind": "notable", "x": 28, "y": 18, "level": 18, "points": 5, "note": "First Life regeneration cluster. This is what makes {g:Righteous Fire} sustainable later."},
+      {"id": "t2", "name": "", "kind": "travel", "x": 30, "y": 34, "level": 24, "points": 5},
+      {"id": "n2", "name": "Fire Damage", "kind": "notable", "x": 42, "y": 40, "level": 30, "points": 5, "note": "Burning damage cluster."},
+      {"id": "a1", "name": "Ascendancy I", "kind": "ascendancy", "x": 20, "y": 48, "level": 33, "points": 2},
+      {"id": "k1", "name": "Sample Keystone", "kind": "keystone", "x": 46, "y": 14, "level": 44, "points": 6, "note": "Placeholder keystone to show the diamond marker."},
+      {"id": "t3", "name": "", "kind": "travel", "x": 55, "y": 30, "level": 50, "points": 6},
+      {"id": "a2", "name": "Ascendancy II", "kind": "ascendancy", "x": 34, "y": 52, "level": 55, "points": 2},
+      {"id": "n3", "name": "Maximum Fire Resistance", "kind": "notable", "x": 66, "y": 20, "level": 60, "points": 6},
+      {"id": "j1", "name": "Jewel Socket", "kind": "jewel", "x": 68, "y": 42, "level": 66, "points": 3, "note": "First jewel socket. Later holds a Cluster Jewel."},
+      {"id": "a3", "name": "Ascendancy III", "kind": "ascendancy", "x": 48, "y": 54, "level": 68, "points": 2},
+      {"id": "n4", "name": "Life Wheel", "kind": "notable", "x": 80, "y": 30, "level": 78, "points": 8},
+      {"id": "j2", "name": "Cluster Jewel", "kind": "jewel", "x": 90, "y": 44, "level": 84, "points": 6},
+      {"id": "a4", "name": "Ascendancy IV", "kind": "ascendancy", "x": 62, "y": 54, "level": 90, "points": 2},
+      {"id": "n5", "name": "Damage over Time", "kind": "notable", "x": 90, "y": 16, "level": 94, "points": 7}
+    ],
+    "edges": [["start","t1"],["t1","n1"],["t1","t2"],["t2","n2"],["n1","k1"],["n2","t3"],["k1","t3"],["t3","n3"],["t3","j1"],["n3","n4"],["j1","n4"],["n4","j2"],["n4","n5"],["start","a1"],["a1","a2"],["a2","a3"],["a3","a4"]],
+    "ascendancy": [
+      {"name": "First node", "when": "Lab 1, level 33", "why": "Placeholder reason."},
+      {"name": "Second node", "when": "Lab 2, level 55", "why": "Placeholder reason."},
+      {"name": "Third node", "when": "Lab 3, level 68", "why": "Placeholder reason."},
+      {"name": "Fourth node", "when": "Lab 4, level 90", "why": "Placeholder reason."}
+    ],
+    "keystones": [{"name": "Sample Keystone", "why": "Placeholder."}],
+    "jewels": [{"name": "Large Cluster Jewel", "why": "Burning damage notables."}],
+    "masteries": [{"name": "Life Mastery", "why": "Placeholder."}],
+    "notes": ["Regeneration first, damage second, until Righteous Fire is sustained."]
+  },
+  "gems": {
+    "setups": [
+      {"name": "Leveling", "role": "Main skill", "slot": "Any 3-link", "from_level": 4, "to_level": 39, "skill": "Rolling Magma", "supports": [{"name": "Elemental Proliferation"}, {"name": "Combustion"}]},
+      {"name": "Righteous Fire", "role": "Clear", "slot": "Helmet", "from_level": 40, "skill": "Righteous Fire", "supports": [{"name": "Elemental Focus"}, {"name": "Burning Damage"}, {"name": "Concentrated Effect"}], "note": "Does not need a 6-link."},
+      {"name": "Fire Trap", "role": "Single target", "slot": "Body Armour 6-link", "from_level": 12, "skill": "Fire Trap", "supports": [{"name": "Elemental Focus"}, {"name": "Burning Damage"}, {"name": "Trap and Mine Damage"}, {"name": "Lifetap"}, {"name": "Empower"}]},
+      {"name": "Auras", "role": "Reservation", "slot": "Gloves", "from_level": 16, "skill": "Vitality", "supports": [{"name": "Purity of Fire"}, {"name": "Determination"}], "reservation": "Placeholder values"},
+      {"name": "Guard", "role": "Trigger", "slot": "Boots", "from_level": 38, "skill": "Molten Shell", "supports": [{"name": "Cast when Damage Taken"}]}
+    ],
+    "priority": ["Level {g:Righteous Fire} and {g:Fire Trap} first.", "Quality on {g:Fire Trap} before anything else."],
+    "notes": ["Placeholder link data for layout review."]
+  },
+  "gear": {
+    "stages": [
+      {"id": "lvl", "name": "Leveling", "from_level": 1, "slots": {
+        "weapon": {"name": "Rare Sceptre", "rarity": "rare", "prefixes": ["Fire Damage over Time Multiplier"], "suffixes": ["Fire Resistance"], "why": "Any sceptre with fire or damage over time modifiers."},
+        "offhand": {"name": "Rare Shield", "rarity": "rare", "prefixes": ["Maximum Life"], "suffixes": ["Fire Resistance", "Life Regeneration"]},
+        "helmet": {"name": "Rare Helmet", "rarity": "rare", "prefixes": ["Maximum Life"], "suffixes": ["Fire Resistance"]},
+        "body": {"name": "Rare Body Armour", "rarity": "rare", "prefixes": ["Maximum Life"], "suffixes": ["Resistances"]},
+        "gloves": {"name": "Rare Gloves", "rarity": "rare", "prefixes": ["Maximum Life"], "suffixes": ["Resistances"]},
+        "boots": {"name": "Rare Boots", "rarity": "rare", "prefixes": ["Movement Speed", "Maximum Life"], "suffixes": ["Resistances"]},
+        "belt": {"name": "Leather Belt", "rarity": "rare", "prefixes": ["Maximum Life"], "suffixes": ["Resistances"]},
+        "amulet": {"name": "Rare Amulet", "rarity": "rare", "prefixes": ["Maximum Life"], "suffixes": ["Life Regeneration"]},
+        "ring1": {"name": "Rare Ring", "rarity": "rare", "prefixes": ["Maximum Life"], "suffixes": ["Resistances"]},
+        "ring2": {"name": "Rare Ring", "rarity": "rare", "prefixes": ["Maximum Life"], "suffixes": ["Resistances"]}
+      }},
+      {"id": "maps", "name": "Early Maps", "from_level": 72, "slots": {
+        "weapon": {"name": "Rare Sceptre", "rarity": "rare", "base": "Sceptre", "prefixes": ["Fire Damage over Time Multiplier", "Fire Damage"], "suffixes": ["Damage over Time Multiplier", "Fire Resistance"], "why": "The largest single damage upgrade."},
+        "offhand": {"name": "Sample Unique Shield", "rarity": "unique", "mandatory": false, "mods": ["Maximum Fire Resistance", "Life Regeneration"], "why": "Placeholder optional unique.", "budget_alt": "{r:Rare Shield} with Life and Fire Resistance"},
+        "helmet": {"name": "Rare Helmet", "rarity": "rare", "prefixes": ["Maximum Life", "Armour"], "suffixes": ["Fire Resistance", "Chaos Resistance"], "implicits": ["Eldritch implicit placeholder"]},
+        "body": {"name": "Rare Body Armour", "rarity": "rare", "prefixes": ["Maximum Life", "Armour"], "suffixes": ["Life Regeneration", "Resistances"]},
+        "gloves": {"name": "Rare Gloves", "rarity": "rare", "prefixes": ["Maximum Life"], "suffixes": ["Resistances"]},
+        "boots": {"name": "Rare Boots", "rarity": "rare", "prefixes": ["Movement Speed", "Maximum Life"], "suffixes": ["Resistances"]},
+        "belt": {"name": "Stygian Vise", "rarity": "rare", "prefixes": ["Maximum Life"], "suffixes": ["Resistances"]},
+        "amulet": {"name": "Rare Amulet", "rarity": "rare", "prefixes": ["Maximum Life"], "suffixes": ["Damage over Time Multiplier"]},
+        "ring1": {"name": "Rare Ring", "rarity": "rare", "prefixes": ["Maximum Life"], "suffixes": ["Resistances"]},
+        "ring2": {"name": "Rare Ring", "rarity": "rare", "prefixes": ["Maximum Life"], "suffixes": ["Resistances"]}
+      }},
+      {"id": "end", "name": "Endgame", "from_level": 95, "slots": {
+        "weapon": {"name": "Rare Sceptre", "rarity": "rare", "prefixes": ["Top-tier Fire Damage over Time Multiplier"], "suffixes": ["Damage over Time Multiplier"]},
+        "offhand": {"name": "Sample Unique Shield", "rarity": "unique", "mods": ["Maximum Fire Resistance"]},
+        "helmet": {"name": "Rare Helmet", "rarity": "rare", "prefixes": ["Maximum Life"], "suffixes": ["Resistances"]},
+        "body": {"name": "Rare Body Armour", "rarity": "rare", "prefixes": ["Maximum Life"], "suffixes": ["Resistances"]},
+        "gloves": {"name": "Rare Gloves", "rarity": "rare", "prefixes": ["Maximum Life"], "suffixes": ["Resistances"]},
+        "boots": {"name": "Rare Boots", "rarity": "rare", "prefixes": ["Movement Speed"], "suffixes": ["Resistances"]},
+        "belt": {"name": "Stygian Vise", "rarity": "rare", "prefixes": ["Maximum Life"], "suffixes": ["Resistances"]},
+        "amulet": {"name": "Rare Amulet", "rarity": "rare", "prefixes": ["Maximum Life"], "suffixes": ["Damage over Time Multiplier"]},
+        "ring1": {"name": "Rare Ring", "rarity": "rare", "prefixes": ["Maximum Life"], "suffixes": ["Resistances"]},
+        "ring2": {"name": "Rare Ring", "rarity": "rare", "prefixes": ["Maximum Life"], "suffixes": ["Resistances"]}
+      }}
+    ],
+    "flasks": [{"name": "Life Flask", "note": "Bleed removal"}, {"name": "Ruby Flask", "note": "Raises Fire Resistance"}, {"name": "Granite Flask", "note": "Armour"}, {"name": "Quicksilver Flask", "note": "Movement speed"}],
+    "upgrade_order": ["Weapon with Fire Damage over Time Multiplier", "Resistance cap on every slot", "Body Armour 6-link for {g:Fire Trap}", "Cluster Jewels"]
+  },
+  "layers": {
+    "offense": [{"name": "Fire Damage over Time Multiplier", "detail": "The main multiplier, found on weapon, amulet and the tree."}, {"name": "Maximum Life", "detail": "{g:Righteous Fire} burn scales from your Life pool."}],
+    "defense": [{"name": "Life", "target": "Placeholder", "detail": "Large pool from the tree and every gear slot."}, {"name": "Life Regeneration", "target": "Placeholder", "detail": "Outpaces the Righteous Fire burn and most damage over time."}, {"name": "Maximum Fire Resistance", "target": "Placeholder", "detail": "Reduces the self-burn and fire hits."}],
+    "next_stats": ["Fire Damage over Time Multiplier", "Maximum Life"],
+    "weaknesses": ["Pinnacle bosses take time. Cover with {g:Fire Trap} uptime and curse support."],
+    "avoid_mods": ["Players cannot Regenerate Life", "Less Recovery Rate of Life (only with strong gear)"]
+  },
+  "playstyle": {
+    "mapping": [{"step": "Keep moving", "detail": "The aura does the killing. Use your movement skill on cooldown."}, {"step": "Throw {g:Fire Trap} at rares", "detail": "Anything that survives the aura."}],
+    "bossing": [{"step": "Apply curse and exposure", "detail": "Before the boss becomes active."}, {"step": "Keep {g:Fire Trap} burning under the boss", "detail": "Re-throw as soon as charges return."}, {"step": "Stay inside aura range"}],
+    "positioning": ["Stay close: the aura has a short radius.", "Leave degen ground quickly, it stacks with your own burn."],
+    "tips": ["Turn {g:Righteous Fire} back on after every death or zone change."]
+  },
+  "sources": [
+    {"title": "Maxroll PoE build guides", "url": "https://maxroll.gg/poe/category/build-guides", "site": "Maxroll", "note": "Placeholder source row"},
+    {"title": "PoE Vault", "url": "https://www.poe-vault.com/", "site": "PoE Vault", "note": "Placeholder source row"}
+  ],
+  "confidence_notes": ["Every value on this sample page is placeholder content for layout review."]
+}

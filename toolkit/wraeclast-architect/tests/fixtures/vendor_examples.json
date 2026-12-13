@@ -1,0 +1,67 @@
+{
+ "source": "strings copied from poe2.re screenshots, 28 Nov 2026",
+ "examples": [
+  {
+   "name": "example 1: elemental damage, life, mana, all spell skills, wands, helmets (OR)",
+   "mode": "or",
+   "options": [
+    "elemental_damage",
+    "max_life",
+    "max_mana",
+    "all_spell_skills",
+    "class:Wands",
+    "class:Helmets"
+   ],
+   "string": "\"\\d [cfl].+da|^\\+.*all sp.*ls$|\\d.+m life|\\d.+mana|s: (wa|he)\""
+  },
+  {
+   "name": "example 2: chaos damage, staves (OR)",
+   "mode": "or",
+   "options": [
+    "chaos_damage",
+    "class:Staves"
+   ],
+   "string": "\"\\d ch.+da|s: st\""
+  },
+  {
+   "name": "example 3: four resistances, amulets, rings (OR)",
+   "mode": "or",
+   "options": [
+    "fire_resistance",
+    "cold_resistance",
+    "lightning_resistance",
+    "chaos_resistance",
+    "class:Amulets",
+    "class:Rings"
+   ],
+   "string": "\"(re|ld|ng|os) res|s: (am|ri)\""
+  },
+  {
+   "name": "example 4: movement speed 30%, boots (OR)",
+   "mode": "or",
+   "options": [
+    "movement_speed_30",
+    "class:Boots"
+   ],
+   "string": "\"30% i.+mov|s: boo\""
+  },
+  {
+   "name": "example 5: many options (AND); rarity ticks give no term",
+   "mode": "and",
+   "options": [
+    "quality",
+    "sockets",
+    "attack_speed",
+    "cast_speed",
+    "chaos_damage",
+    "spirit",
+    "increased_rarity",
+    "strength",
+    "intelligence",
+    "dexterity",
+    "class:Boots"
+   ],
+   "string": "\"y: \\+\" \"ts: S\" \"\\d ch.+da\" \"o sp\" \"d rari\" \"ck spe\" \"st spe\" \"o (all a|str|d|int)\" \"s: boo\""
+  }
+ ]
+}

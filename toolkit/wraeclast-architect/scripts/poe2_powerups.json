@@ -1,0 +1,295 @@
+{
+ "source": "PoE 2 1.0 campaign (12 December 2026): Acts 1 to 4 from the Mobalytics 0.5 checklist with the Interlude rewards removed; Act 5 and 6 rewards from metabot.gg and outputlag.com. A further +1 skill point from a fishing spot in Act 5 is reported but not placed. Not yet checked in game.",
+ "items": [
+  {
+   "id": "p01",
+   "act": "Act I",
+   "zone": "Clearfell",
+   "how": "Kill Beira of the Rotten Pack",
+   "rw": "+10% Cold resistance",
+   "short": "+10% Cold resistance",
+   "kind": "Resistance",
+   "amt": null
+  },
+  {
+   "id": "p02",
+   "act": "Act I",
+   "zone": "Hunting Grounds",
+   "how": "Kill Crowbell",
+   "rw": "+2 Skill points",
+   "short": "+2 Skill points",
+   "kind": "Skill points",
+   "amt": 2
+  },
+  {
+   "id": "p03",
+   "act": "Act I",
+   "zone": "Freythorn",
+   "how": "Kill The King in the Mist",
+   "rw": "+30 Spirit",
+   "short": "+30 Spirit",
+   "kind": "Spirit",
+   "amt": 30
+  },
+  {
+   "id": "p04",
+   "act": "Act I",
+   "zone": "Ogham Farmlands",
+   "how": "Deliver Una's Lute (quest)",
+   "rw": "+2 Skill points",
+   "short": "+2 Skill points",
+   "kind": "Skill points",
+   "amt": 2
+  },
+  {
+   "id": "p05",
+   "act": "Act I",
+   "zone": "Ogham Village",
+   "how": "Deliver the Smithing Tools (quest)",
+   "rw": "Salvaging Bench",
+   "short": "Salvaging Bench",
+   "kind": "Bench",
+   "amt": null
+  },
+  {
+   "id": "p06",
+   "act": "Act I",
+   "zone": "Ogham Manor",
+   "how": "Kill Candlemass, The Living Rite",
+   "rw": "+20 Maximum Life",
+   "short": "+20 Maximum Life",
+   "kind": "Life",
+   "amt": null
+  },
+  {
+   "id": "p07",
+   "act": "Act II",
+   "zone": "Keth",
+   "how": "Kill Kabala, Constrictor Queen",
+   "rw": "+2 Skill points",
+   "short": "+2 Skill points",
+   "kind": "Skill points",
+   "amt": 2
+  },
+  {
+   "id": "p08",
+   "act": "Act II",
+   "zone": "Valley of the Titans",
+   "how": "Deliver the relics to the altar",
+   "rw": "+1 Charm slot, with a choice (swappable)",
+   "short": "A choice (see the zone card)",
+   "kind": "Choice",
+   "amt": null
+  },
+  {
+   "id": "p09",
+   "act": "Act II",
+   "zone": "Deshar",
+   "how": "Deliver the Final Letter to Shambrin (quest)",
+   "rw": "+2 Skill points",
+   "short": "+2 Skill points",
+   "kind": "Skill points",
+   "amt": 2
+  },
+  {
+   "id": "p10",
+   "act": "Act II",
+   "zone": "The Spires of Deshar",
+   "how": "Use the Sisters of Garukhan Shrine",
+   "rw": "+10% Lightning resistance",
+   "short": "+10% Lightning resistance",
+   "kind": "Resistance",
+   "amt": null
+  },
+  {
+   "id": "p11",
+   "act": "Act III",
+   "zone": "Jungle Ruins",
+   "how": "Kill Mighty Silverfist",
+   "rw": "+2 Skill points",
+   "short": "+2 Skill points",
+   "kind": "Skill points",
+   "amt": 2
+  },
+  {
+   "id": "p12",
+   "act": "Act III",
+   "zone": "Azak Bog",
+   "how": "Kill Ignagduk, The Bog Witch",
+   "rw": "+30 Spirit",
+   "short": "+30 Spirit",
+   "kind": "Spirit",
+   "amt": 30
+  },
+  {
+   "id": "p13",
+   "act": "Act III",
+   "zone": "The Venom Crypts",
+   "how": "Deliver the Venom Vial to Servi",
+   "rw": "One permanent choice: stun threshold, ailment threshold or mana regeneration",
+   "short": "A choice (see the zone card)",
+   "kind": "Choice",
+   "amt": null
+  },
+  {
+   "id": "p14",
+   "act": "Act III",
+   "zone": "Jiquani's Machinarium",
+   "how": "Kill Blackjaw, The Remnant",
+   "rw": "+10% Fire resistance",
+   "short": "+10% Fire resistance",
+   "kind": "Resistance",
+   "amt": null
+  },
+  {
+   "id": "p15",
+   "act": "Act III",
+   "zone": "The Molten Vault",
+   "how": "Kill Mektul, then talk to Oswald",
+   "rw": "Reforging Bench",
+   "short": "Reforging Bench",
+   "kind": "Bench",
+   "amt": null
+  },
+  {
+   "id": "p16",
+   "act": "Act III",
+   "zone": "Aggorat",
+   "how": "Sacrifice a Sacrificial Heart at the altar",
+   "rw": "+2 Skill points",
+   "short": "+2 Skill points",
+   "kind": "Skill points",
+   "amt": 2
+  },
+  {
+   "id": "p17",
+   "act": "Act IV",
+   "zone": "Journey's End",
+   "how": "Kill Omniphobia, Fear Manifest",
+   "rw": "+2 Skill points",
+   "short": "+2 Skill points",
+   "kind": "Skill points",
+   "amt": 2
+  },
+  {
+   "id": "p18",
+   "act": "Act IV",
+   "zone": "Eye of Hinekora",
+   "how": "Interact with the Eye",
+   "rw": "+5% Maximum Mana",
+   "short": "+5% Maximum Mana",
+   "kind": "Mana",
+   "amt": null
+  },
+  {
+   "id": "p19",
+   "act": "Act IV",
+   "zone": "Whakapanu Island",
+   "how": "Kill the Shark, return to Kingsmarch",
+   "rw": "One permanent choice: Kaom's or Rakiata's Lesson",
+   "short": "A choice (see the zone card)",
+   "kind": "Choice",
+   "amt": null
+  },
+  {
+   "id": "p20",
+   "act": "Act IV",
+   "zone": "Halls of the Dead",
+   "how": "Complete the 3 trials, offer the tattoos",
+   "rw": "One permanent choice of attribute or resistance",
+   "short": "A choice (see the zone card)",
+   "kind": "Choice",
+   "amt": null
+  },
+  {
+   "id": "p21",
+   "act": "Act IV",
+   "zone": "Trial of the Ancestors",
+   "how": "Kill Yama The White",
+   "rw": "+2 Skill points",
+   "short": "+2 Skill points",
+   "kind": "Skill points",
+   "amt": 2
+  },
+  {
+   "id": "p22",
+   "act": "Act IV",
+   "zone": "Abandoned Prison",
+   "how": "Pick a bonus from the Goddess of Justice",
+   "rw": "Flask recovery choice (swappable)",
+   "short": "A choice (see the zone card)",
+   "kind": "Choice",
+   "amt": null
+  },
+  {
+   "id": "p30",
+   "act": "Act V",
+   "zone": "The Cisterns",
+   "how": "Destroy the Roach Nests on the Waterwheel (Restoring the Supply), then return to Elwynian in The Hideaway",
+   "rw": "5% increased maximum Life",
+   "short": "+5% Maximum Life",
+   "kind": "Life",
+   "amt": null
+  },
+  {
+   "id": "p31",
+   "act": "Act V",
+   "zone": "The Grand Arena",
+   "how": "Kill Thrax, Cyclops of Trarthus (Dear Veronica): Book of Specialisation",
+   "rw": "+2 Skill points",
+   "short": "+2 Skill points",
+   "kind": "Skill points",
+   "amt": 2
+  },
+  {
+   "id": "p32",
+   "act": "Act V",
+   "zone": "Blighted Crypt",
+   "how": "The Blighted: destroy the Heart of the Blight, kill the Blighted Revulsion and take the Gemcrust Skull",
+   "rw": "+40 Spirit",
+   "short": "+40 Spirit",
+   "kind": "Spirit",
+   "amt": 40
+  },
+  {
+   "id": "p33",
+   "act": "Act V",
+   "zone": "Estate of the High Templar",
+   "how": "Read the book in the library",
+   "rw": "+5% Chaos resistance",
+   "short": "+5% Chaos resistance",
+   "kind": "Resistance",
+   "amt": null
+  },
+  {
+   "id": "p34",
+   "act": "Act V",
+   "zone": "Den of Pleasure",
+   "how": "Kill Armando, the Showman, in the Theater of Flesh (Pleasure and Pain): Book of Specialisation",
+   "rw": "+2 Skill points",
+   "short": "+2 Skill points",
+   "kind": "Skill points",
+   "amt": 2
+  },
+  {
+   "id": "p35",
+   "act": "Act VI",
+   "zone": "Oriana's Dream",
+   "how": "Kill Oriana, the Fractured: Book of Specialisation",
+   "rw": "+2 Skill points",
+   "short": "+2 Skill points",
+   "kind": "Skill points",
+   "amt": 2
+  },
+  {
+   "id": "p36",
+   "act": "Act VI",
+   "zone": "Nexus of Nightmare",
+   "how": "Kill The Beast: Book of Specialisation",
+   "rw": "+2 Skill points",
+   "short": "+2 Skill points",
+   "kind": "Skill points",
+   "amt": 2
+  }
+ ]
+}
