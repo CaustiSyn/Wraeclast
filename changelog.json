@@ -1,83 +1,35 @@
 {
  "mark": "wa-changelog",
- "generated": "2026-12-12",
+ "generated": "2026-12-13",
  "repo": "CaustiSyn/wraeclast",
- "head": "22603740d3614290cca79e319148ae6e5eeff9d7",
+ "head": "593b1ed1a461e9506f9922b175ce756f36d269d5",
  "releases": [
   {
-   "type": "push",
-   "pr": 0,
-   "sha": "22603740d3614290cca79e319148ae6e5eeff9d7",
-   "date": "2026-12-12",
-   "title": "App library: show + and - grades in colour; Credits name the 1.0 zone sources",
-   "branch": "",
+   "type": "pr",
+   "pr": 32,
+   "sha": "593b1ed1a461e9506f9922b175ce756f36d269d5",
+   "date": "2026-12-13",
+   "title": "Skip Jekyll on GitHub Pages",
+   "branch": "claude/project-thread-t66wpf",
    "kind": "Changed",
-   "merged_by": "Claude Code",
+   "merged_by": "Sylvain Duval (Syncrosys)",
    "source": "claude",
    "toolkit": "",
    "commits": [
     {
-     "sha": "22603740d3614290cca79e319148ae6e5eeff9d7",
-     "date": "2026-12-12",
-     "title": "App library: show + and - grades in colour; Credits name the 1.0 zone sources",
-     "body": "",
+     "sha": "f6efbb938f8d04d75ce313873b48544a2f31650f",
+     "date": "2026-12-13",
+     "title": "Skip Jekyll on GitHub Pages so each deploy is shorter",
+     "body": "The app is plain static HTML/JS with no Liquid tags or _-prefixed files, so Jekyll processing does nothing but add time to every Pages build.",
      "kind": "Changed",
      "author": "Claude Code",
      "source": "claude",
-     "session": "https://claude.ai/code/session_014kg1kjvLAcnFcB5aVZHeHB",
+     "session": "https://claude.ai/code/session_01Wrr8RJp7rB7jYUx2DsMCbK",
      "toolkit": "",
      "files": [
       [
-       "changed",
-       "index.html"
-      ]
-     ]
-    }
-   ],
-   "release": 40
-  },
-  {
-   "type": "push",
-   "pr": 0,
-   "sha": "880e7ee4fb15cfda3402c1f623f576f20b014dd7",
-   "date": "2026-12-12",
-   "title": "Viper Strike Infiltrator: Cobra Lash pack clear; +/- grade badges",
-   "branch": "",
-   "kind": "Changed",
-   "merged_by": "Claude Code",
-   "source": "claude",
-   "toolkit": "5.17",
-   "commits": [
-    {
-     "sha": "880e7ee4fb15cfda3402c1f623f576f20b014dd7",
-     "date": "2026-12-12",
-     "title": "Viper Strike Infiltrator: Cobra Lash pack clear; +/- grade badges",
-     "body": "- Cobra Lash with Chain I at level 14 as the pack skill: chains 4 more   times when thrown from Stealth, usable while moving. Poison I cannot be   obtained in 1.0, so it relies on poisons from Contagion's target, Viper   Strike and Pestilent Volley.\n- Clear Speed B+ to A-.\n- Grade badges and the library cards show + and - (toolkit v5.17).\n\nPasses tests/regress.py (26 checks).",
-     "kind": "Changed",
-     "author": "Claude Code",
-     "source": "claude",
-     "session": "https://claude.ai/code/session_014kg1kjvLAcnFcB5aVZHeHB",
-     "toolkit": "5.17",
-     "files": [
-      [
-       "changed",
-       "changelog.json"
-      ],
-      [
-       "changed",
-       "filters/poe2-viper-strike-poison-infiltrator-1-0.filter"
-      ],
-      [
-       "changed",
-       "guides/poe2-viper-strike-poison-infiltrator-1-0.html"
-      ],
-      [
-       "changed",
-       "library.json"
-      ],
-      [
-       "changed",
-       "sw.js"
+       "added",
+       ".nojekyll"
       ]
      ]
     }
@@ -85,23 +37,23 @@
    "release": 39
   },
   {
-   "type": "push",
-   "pr": 0,
-   "sha": "bea394527c88cd0697050752f6c371c8762e00f9",
+   "type": "pr",
+   "pr": 31,
+   "sha": "5622a712eb98b595c92c84276a92dd65ca7fac69",
    "date": "2026-12-12",
-   "title": "Viper Strike Infiltrator: league start, clear and survival pass",
-   "branch": "",
-   "kind": "Changed",
-   "merged_by": "Claude Code",
+   "title": "New guide: Spark Archmage Stormweaver (SSF, one or two buttons)",
+   "branch": "new/spark-archmage-stormweaver",
+   "kind": "Added",
+   "merged_by": "Kevin Webb (RealCaustic)",
    "source": "claude",
    "toolkit": "",
    "commits": [
     {
-     "sha": "bea394527c88cd0697050752f6c371c8762e00f9",
+     "sha": "00ee2b7360c5729128d5195bfd68e09ef40510da",
      "date": "2026-12-12",
-     "title": "Viper Strike Infiltrator: league start, clear and survival pass",
-     "body": "- Contagion (level 3) and Pestilent Volley (level 8) added: two more poison   spreaders, and a jump back out of melee.\n- Route adds Low Tolerance, Vigorous Remnants, Loose Flesh, The Wild Cat   and Life from Death; drops Silent Steps, Madness in the Bones and   Disorientation (116 points to about level 93). Still no respec.\n- Grades: League Start A, Clear Speed B+, Survivability B, Bossing A.\n\nPasses tests/regress.py (26 checks).",
-     "kind": "Changed",
+     "title": "New guide: Spark Archmage Stormweaver (SSF, one or two buttons)",
+     "body": "- Spark for packs; button 2 for bosses: Flame Wall, Orb of Storms (14),   then Lightning Conduit (52). Archmage at 58, Blink, Mana Remnants.\n- Stormweaver: Constant Gale, Force of Will, Strike Twice, Shaper of   Storms. Passive route on spell and lightning damage and mana   regeneration (114 points to about level 91), no respec.\n- Solo self-found gear plan (Voltaic Staff, Energy Shield, maximum mana).\n\nPasses tests/regress.py (26 checks). Not played yet.",
+     "kind": "Added",
      "author": "Claude Code",
      "source": "claude",
      "session": "https://claude.ai/code/session_014kg1kjvLAcnFcB5aVZHeHB",
@@ -112,12 +64,12 @@
        "changelog.json"
       ],
       [
-       "changed",
-       "filters/poe2-viper-strike-poison-infiltrator-1-0.filter"
+       "added",
+       "filters/poe2-spark-archmage-stormweaver-ssf.filter"
       ],
       [
-       "changed",
-       "guides/poe2-viper-strike-poison-infiltrator-1-0.html"
+       "added",
+       "guides/poe2-spark-archmage-stormweaver-ssf.html"
       ],
       [
        "changed",
@@ -133,16 +85,16 @@
    "release": 38
   },
   {
-   "type": "push",
-   "pr": 0,
-   "sha": "f45ecae76485bdc97157c4e6f03b92ef2f6da487",
+   "type": "pr",
+   "pr": 30,
+   "sha": "5d4cbde2a95f549c66b11236d6c8c57bfedae328",
    "date": "2026-12-12",
    "title": "Viper Strike Infiltrator: mobility pass (Blink, Viper's Bite, movement route)",
-   "branch": "",
+   "branch": "update/viper-optimise",
    "kind": "Changed",
-   "merged_by": "Claude Code",
+   "merged_by": "Kevin Webb (RealCaustic)",
    "source": "claude",
-   "toolkit": "",
+   "toolkit": "5.17",
    "commits": [
     {
      "sha": "f45ecae76485bdc97157c4e6f03b92ef2f6da487",
@@ -176,19 +128,102 @@
        "sw.js"
       ]
      ]
+    },
+    {
+     "sha": "bea394527c88cd0697050752f6c371c8762e00f9",
+     "date": "2026-12-12",
+     "title": "Viper Strike Infiltrator: league start, clear and survival pass",
+     "body": "- Contagion (level 3) and Pestilent Volley (level 8) added: two more poison   spreaders, and a jump back out of melee.\n- Route adds Low Tolerance, Vigorous Remnants, Loose Flesh, The Wild Cat   and Life from Death; drops Silent Steps, Madness in the Bones and   Disorientation (116 points to about level 93). Still no respec.\n- Grades: League Start A, Clear Speed B+, Survivability B, Bossing A.\n\nPasses tests/regress.py (26 checks).",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kjvLAcnFcB5aVZHeHB",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-viper-strike-poison-infiltrator-1-0.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-viper-strike-poison-infiltrator-1-0.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    },
+    {
+     "sha": "880e7ee4fb15cfda3402c1f623f576f20b014dd7",
+     "date": "2026-12-12",
+     "title": "Viper Strike Infiltrator: Cobra Lash pack clear; +/- grade badges",
+     "body": "- Cobra Lash with Chain I at level 14 as the pack skill: chains 4 more   times when thrown from Stealth, usable while moving. Poison I cannot be   obtained in 1.0, so it relies on poisons from Contagion's target, Viper   Strike and Pestilent Volley.\n- Clear Speed B+ to A-.\n- Grade badges and the library cards show + and - (toolkit v5.17).\n\nPasses tests/regress.py (26 checks).",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kjvLAcnFcB5aVZHeHB",
+     "toolkit": "5.17",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-viper-strike-poison-infiltrator-1-0.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-viper-strike-poison-infiltrator-1-0.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    },
+    {
+     "sha": "22603740d3614290cca79e319148ae6e5eeff9d7",
+     "date": "2026-12-12",
+     "title": "App library: show + and - grades in colour; Credits name the 1.0 zone sources",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kjvLAcnFcB5aVZHeHB",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "index.html"
+      ]
+     ]
     }
    ],
    "release": 37
   },
   {
-   "type": "push",
-   "pr": 0,
-   "sha": "7a37f1862512b1a224a05d745d2b59de98d24e10",
+   "type": "pr",
+   "pr": 29,
+   "sha": "a93917b866e6d0eb92a8ab4fea573011b5417ef3",
    "date": "2026-12-12",
-   "title": "PoE 2 guides: 1.0 campaign levels, Acts 5 and 6 rewards (toolkit v5.16)",
-   "branch": "",
+   "title": "PoE 2 guides: 1.0 campaign levels and Act 5 and 6 rewards (toolkit v5.16)",
+   "branch": "update/poe2-1-0-campaign",
    "kind": "Changed",
-   "merged_by": "Claude Code",
+   "merged_by": "Kevin Webb (RealCaustic)",
    "source": "claude",
    "toolkit": "5.16",
    "commits": [
