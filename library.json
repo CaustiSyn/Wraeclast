@@ -317,5 +317,34 @@
     "B"
    ]
   ]
+ },
+ {
+  "slug": "poe2-ice-shot-deadeye-speedfarmer",
+  "game": "poe2",
+  "title": "Ice Shot Deadeye Speedfarmer",
+  "cls": "Ranger",
+  "asc": "Deadeye",
+  "objective": "Speedfarming Maps",
+  "patch": "1.0.0",
+  "verified": "2026-12-13",
+  "summary": "A one-button map blaster: Ice Shot sprays shards through every pack, Herald of Ice chains explosions off everything that shatters, and Gathering Winds keeps you moving. Levels on Lightning Arrow and Lightning Rod, swaps to ice at 31, and becomes a screen-clearing mapper from level 65 with Nova Projectiles and a bigger Herald. No required unique.",
+  "ratings": [
+   [
+    "League Start",
+    "S"
+   ],
+   [
+    "Clear Speed",
+    "A+"
+   ],
+   [
+    "Bossing",
+    "A-"
+   ],
+   [
+    "Survivability",
+    "C"
+   ]
+  ]
  }
 ]
