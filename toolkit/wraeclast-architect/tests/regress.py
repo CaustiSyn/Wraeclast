@@ -1060,6 +1060,19 @@ def check_library(ctx):
     if L.tier({"ratings": [{"grade": g} for g in ("S", "S", "A", "S")]}) != "S" or L.tier({"ratings": [{"grade": g} for g in ("C", "B-", "C", "C")]}) != "C" \
             or L.tier({"meta": {"tier": "B"}, "ratings": [{"grade": "S"}] * 4}) != "B":
         probs.append("wa_library.tier: wrong grade averaging or meta.tier ignored")
+    tpl = open(os.path.join(HERE, "..", "app_template", "index.html"), encoding="utf-8").read()
+    for t in ('data-mark="wa-get"', 'id="get-btn"', 'href="#get"', 'id="wa-get-cfg"', 'id="install"', "Add to Home Screen", "companion_repo", "skill_repo"):
+        if t not in tpl:
+            probs.append("app template: Get the app view missing %r" % t)
+    try:
+        cfg = json.loads(re.search(r'<script type="application/json" id="wa-get-cfg">(.*?)</script>', tpl, re.S).group(1))
+        repos = (cfg.get("companion_repo") if isinstance(cfg.get("companion_repo"), list) else [cfg.get("companion_repo", "")]) + [cfg.get("skill_repo", "")]
+        if not all(re.match(r"^[\w.-]+/[\w.-]+$", r or "") for r in repos):
+            probs.append("app template: Get the app config repos are not owner/name: %r" % cfg)
+    except Exception as ex:
+        probs.append("app template: Get the app config is not valid JSON (%s)" % ex)
+    if re.search(r"gh[pousr]_[A-Za-z0-9]{20,}|github_pat_", tpl):
+        probs.append("app template: a GitHub token is written in the page")
     try:
         import playwright  # noqa: F401
     except Exception:
