@@ -288,5 +288,34 @@
     "B"
    ]
   ]
+ },
+ {
+  "slug": "poe2-galvanic-stormblast-tactician",
+  "game": "poe2",
+  "title": "Galvanic and Stormblast Crossbow Tactician",
+  "cls": "Mercenary",
+  "asc": "Tactician",
+  "objective": "League Starter (fast clear, big boss damage)",
+  "patch": "1.0.0",
+  "verified": "2026-12-13",
+  "summary": "A crossbow Mercenary that levels on Permafrost Bolts and Fragmentation Rounds, clears with chaining Galvanic Rounds from level 14, and from level 41 deletes bosses by stacking Stormblast Bolts and dodge rolling so a Mirage's grenade detonates them. Two buttons, no required uniques, and the Tactician's Pin locks packs and bosses in place.",
+  "ratings": [
+   [
+    "League Start",
+    "A"
+   ],
+   [
+    "Clear Speed",
+    "A"
+   ],
+   [
+    "Bossing",
+    "S"
+   ],
+   [
+    "Survivability",
+    "B"
+   ]
+  ]
  }
 ]
