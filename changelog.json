@@ -2,8 +2,80 @@
  "mark": "wa-changelog",
  "generated": "2026-12-13",
  "repo": "caustisyn/wraeclast",
- "head": "5a14a98b1e4d19dd62b74c47f01be7ef525b45c6",
+ "head": "654f51dd80ffa2ac31de98d9cbd15ad01c22220d",
  "releases": [
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "654f51dd80ffa2ac31de98d9cbd15ad01c22220d",
+   "date": "2026-12-13",
+   "title": "Toolkit v5.18: build browser on the app home page (version, changelog, SKILL.md, schema, screenshots)",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "5.18",
+   "commits": [
+    {
+     "sha": "654f51dd80ffa2ac31de98d9cbd15ad01c22220d",
+     "date": "2026-12-13",
+     "title": "Toolkit v5.18: build browser on the app home page (version, changelog, SKILL.md, schema, screenshots)",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_01Wrr8RMRB3iHSX23ohxoCUg",
+     "toolkit": "5.18",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/VERSION"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.18/home-desktop.jpg"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.18/home-filtered.jpg"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.18/home-light.jpg"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.18/home-phone.jpg"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.18/home-search-wildcard.jpg"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/references/build-schema.md"
+      ]
+     ]
+    }
+   ],
+   "release": 43
+  },
   {
    "type": "push",
    "pr": 0,
@@ -2734,19 +2806,23 @@
    "items": [
     {
      "kind": "Added",
-     "text": "App home page is now a build browser: builds grouped by tier (S, A, B, C) with the class emblem, attribute stripe, class and Ascendancy, guide sources and the four grades; dropdowns for class, Ascendancy, source and tier (with counts, the Ascendancy list follows the class); sort by tier, build name, class, Ascendancy, source or recently checked; tapping a class, Ascendancy or source on a row filters by it; Clear filters; choices are remembered."
+     "text": "App home page is now a build browser laid out like the Sanctuary Architect home page, in the PoE bronze theme: a search box with a Sort menu (Recommended, Tier, Newest, Class, Ascendancy, Build name); labelled chip rows for Game, Class (attribute-coloured diamonds), Ascendancy (shown once a class is picked), Type (Leveling, League Starter, SSF, Mapping, Bossing, Tanky), Source (Meta guides or Original, plus a guide-site menu), By (who submitted or last updated a guide) and Tier (S, A, B, C/D with a menu to filter on the overall tier or one grade); \"Current league only\"; a live \"N of N builds\" count and Clear filters. Every chip shows its count."
     },
     {
      "kind": "Added",
-     "text": "Search takes wildcards (`*` any letters, `?` one letter), part of a word, any capitals, a one or two letter typo, and field searches (`class:`, `asc:`, `source:`, `tier:`, `game:`); every word must match. Press `/` to jump to the search box."
+     "text": "Builds show as a grid of large cards: class-coloured banner with the class emblem, class, Ascendancy and game, the title, a tier box (A+, B- and so on), type tags with the main one highlighted, guide sites, a short description, \"Submitted by\" or \"Latest update by ... first by ...\", league, patch and date, Open guide and Loot filter, and a League / Clear / Boss / Tough / Overall grade row. On a phone the filter rows fold into a Filters button."
     },
     {
      "kind": "Added",
-     "text": "New `scripts/wa_library.py`: `build_app.py` adds `tier`, `sources`, `league`, `emblem` and `stripe` to every `library.json` entry on every run, read from each guide's build data, so older guides get them too. Optional `meta.tier` and `meta.source` override the averaged tier and the detected sources."
+     "text": "Search takes wildcards (`*` any letters, `?` one letter), part of a word, any capitals, a one or two letter typo, and field searches (`class:`, `asc:`, `source:`, `type:`, `by:`, `tier:`, `game:`); every word must match. Press `/` to jump to the search box."
     },
     {
      "kind": "Added",
-     "text": "New regression check `library` and `tests/browser_home.py` (wildcard, partial, typo and field searches, every filter and sort, Credits, Changelog and the navigation bar, phone width)."
+     "text": "New `scripts/wa_library.py`: `build_app.py` adds `tier`, `grade`, `focus`, `sources`, `league`, `by`, `updated_by`, `emblem`, `stripe`, `colors` and `banner` to every `library.json` entry on every run, from each guide's build data and the app folder's git history (no email addresses), so older guides get them too. Optional `meta.tier`, `meta.source`, `meta.focus` and `meta.by` override."
+    },
+    {
+     "kind": "Added",
+     "text": "New regression check `library` and `tests/browser_home.py` (wildcard, partial, typo and field searches, every chip row, the source menu, Current league only, Clear filters, every sort, Credits, Changelog and the navigation bar, phone width)."
     }
    ]
   },

@@ -143,7 +143,7 @@ def main(argv):
         b = wa_library.guide_build(os.path.join(app, "guides", e["slug"] + ".html"))
         if b is None and e["slug"] in added:
             b = json.load(open(added[e["slug"]], encoding="utf-8"))
-        wa_library.enrich(e, b)
+        wa_library.enrich(e, b, app)
     json.dump(lib, open(lp, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     log = wa_auditlog.write(app, TOOLKIT_CHANGELOG)  # history up to the last commit; the view fetches newer ones when online
     cache, n = write_sw(app)

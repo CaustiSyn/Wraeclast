@@ -29,8 +29,9 @@ Checks
   classid     the guide has one original class emblem (vector, no game art) in the header, the banner carries the class's attribute
               colours (per game: Str red, Dex green, Int blue, Scion prismatic), and one Tips & Tricks tab with a class section naming
               the class and its Ascendancy picks, a collapsible Items section, no source-site names and no tips from the other game
-  library     build_app.py gives each library.json entry a tier (S/A/B/C), guide sources, an emblem with ids of its own and a stripe;
-              the app template's home page has the class, Ascendancy, source, tier and sort controls and the wildcard search; with
+  library     build_app.py gives each library.json entry a tier (S/A/B/C) and grade, type tags, guide sources, submitter and last
+              updater (no email), an emblem with ids of its own, colours and a banner; the app template's home page has the card grid,
+              the class, Ascendancy, type, source, by and tier chip rows, the site, focus and sort menus and the wildcard search; with
               playwright, tests/browser_home.py checks wildcard, partial, typo and field searches and every filter on a scratch app
   changelog   the app template has the Changelog view; wa_auditlog.py, run on a scratch git history, tags Claude Code and user commits
               right, maps Syncrosys and RealCaustic to their names, groups a merged pull request, and writes no email address
@@ -1026,7 +1027,8 @@ def check_library(ctx):
     probs = []
     app = os.path.join(HERE, "..", "app_template", "index.html")
     page = open(app, encoding="utf-8").read()
-    for need in ('id="f-cls"', 'id="f-asc"', 'id="f-src"', 'id="f-tier"', 'id="f-sort"', 'id="q"', "function glob(", "function lev(", 'id="f-clear"'):
+    for need in ('id="r-cls"', 'id="r-asc"', 'id="r-type"', 'id="r-kind"', 'id="r-by"', 'id="r-tier"', 'id="f-src"', 'id="f-on"', 'id="f-cur"',
+                 'id="f-sort"', 'id="q"', "function glob(", "function lev(", 'id="f-clear"', 'class="grid"'):
         if need not in page:
             probs.append("app template: home page has no %s" % need)
     scratch = tempfile.mkdtemp(prefix="wa_app_")
@@ -1046,8 +1048,12 @@ def check_library(ctx):
         probs.append("library entry: a source that is not a known build-guide site: %r" % e.get("sources"))
     if "<svg" not in e.get("emblem", "") or 'id="wa-em-g"' in e.get("emblem", ""):
         probs.append("library entry: emblem missing or its gradient ids are not made unique")
-    if not e.get("stripe"):
-        probs.append("library entry: no attribute stripe")
+    if not e.get("stripe") or not e.get("colors") or not e.get("banner"):
+        probs.append("library entry: no attribute stripe, colours or banner")
+    if not e.get("focus") or not e.get("by") or not e.get("updated_by") or not re.match(r"^[SABC][+-]?$", e.get("grade", "")):
+        probs.append("library entry: focus, by, updated_by or grade missing: %r" % {k: e.get(k) for k in ("focus", "by", "updated_by", "grade")})
+    if any("@" in str(e.get(k, "")) for k in ("by", "updated_by")):
+        probs.append("library entry: an email address in by or updated_by")
     if L.tier({"ratings": [{"grade": g} for g in ("S", "S", "A", "S")]}) != "S" or L.tier({"ratings": [{"grade": g} for g in ("C", "B-", "C", "C")]}) != "C" \
             or L.tier({"meta": {"tier": "B"}, "ratings": [{"grade": "S"}] * 4}) != "B":
         probs.append("wa_library.tier: wrong grade averaging or meta.tier ignored")
