@@ -1,5 +1,12 @@
 # Wraeclast Architect toolkit - changelog
 
+## v5.18
+- App home page is now a build browser laid out like the Sanctuary Architect home page, in the PoE bronze theme: a search box with a Sort menu (Recommended, Tier, Newest, Class, Ascendancy, Build name); labelled chip rows for Game, Class (attribute-coloured diamonds), Ascendancy (shown once a class is picked), Type (Leveling, League Starter, SSF, Mapping, Bossing, Tanky), Source (Meta guides or Original, plus a guide-site menu), By (who submitted or last updated a guide) and Tier (S, A, B, C/D with a menu to filter on the overall tier or one grade); "Current league only"; a live "N of N builds" count and Clear filters. Every chip shows its count.
+- Builds show as a grid of large cards: class-coloured banner with the class emblem, class, Ascendancy and game, the title, a tier box (A+, B- and so on), type tags with the main one highlighted, guide sites, a short description, "Submitted by" or "Latest update by ... first by ...", league, patch and date, Open guide and Loot filter, and a League / Clear / Boss / Tough / Overall grade row. On a phone the filter rows fold into a Filters button.
+- Search takes wildcards (`*` any letters, `?` one letter), part of a word, any capitals, a one or two letter typo, and field searches (`class:`, `asc:`, `source:`, `type:`, `by:`, `tier:`, `game:`); every word must match. Press `/` to jump to the search box.
+- New `scripts/wa_library.py`: `build_app.py` adds `tier`, `grade`, `focus`, `sources`, `league`, `by`, `updated_by`, `emblem`, `stripe`, `colors` and `banner` to every `library.json` entry on every run, from each guide's build data and the app folder's git history (no email addresses), so older guides get them too. Optional `meta.tier`, `meta.source`, `meta.focus` and `meta.by` override.
+- New regression check `library` and `tests/browser_home.py` (wildcard, partial, typo and field searches, every chip row, the source menu, Current league only, Clear filters, every sort, Credits, Changelog and the navigation bar, phone width).
+
 ## v5.17
 - Grades can carry a + or - (for example `A-`, `B+`): the guide badges, the Overview table and the app's library cards show it, colour still follows the letter. `render_guide.py` accepts S, A, B or C with an optional + or -.
 - App template: the Credits card names the 1.0 zone sources (it still named the 0.5 ones).

@@ -53,20 +53,74 @@ input[type=search]{flex:1 1 200px;min-width:0;background:var(--panel);color:var(
 .cm ul.f{margin:4px 0;padding-left:18px;font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}.cm a,.rel a.pr{color:var(--accent)}
 .tk h3{font:700 15px system-ui,sans-serif;margin:0 0 6px;color:var(--accent)}.tk li{margin:4px 0;font-size:14px}.tk ul{margin:0;padding-left:20px}
 @media (prefers-color-scheme:dark){.pill.claude{background:#a58ef0;border-color:#a58ef0;color:#14110d}.pill.mixed{border-color:#a58ef0;color:#a58ef0}}
+main{max-width:1480px}#changelog,#credits{max-width:760px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sc{font-variant:small-caps;letter-spacing:.05em}
+.top{display:flex;gap:10px;margin-bottom:12px}.top input{flex:1 1 auto;min-width:0;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:12px 14px;font:inherit;font-size:16px}
+select{appearance:none;-webkit-appearance:none;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b8860b' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center/11px 8px;color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:9px 30px 9px 12px;font:16px Georgia,serif;min-height:44px}
+.sortsel select{min-width:230px;height:100%}
+.fbox>summary{display:none}.frows{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.frow{display:flex;gap:10px;align-items:flex-start}
+.fl{flex:0 0 110px;font:17px/40px Georgia,serif;font-variant:small-caps;letter-spacing:.12em;text-transform:lowercase;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 auto}
+.fc{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:3px;background:var(--panel);color:var(--fg);font:16px/1 Georgia,serif;font-variant:small-caps;letter-spacing:.06em}
+.fc:hover{border-color:var(--accent)}.fc:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.fc[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,var(--panel));color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.fc[data-n="0"]{opacity:.45}.fc .n{font-variant:normal;color:var(--muted);font-size:13px}
+.dia{width:10px;height:10px;transform:rotate(45deg);background:var(--d,var(--accent));flex:0 0 10px;border-radius:1px}
+.mini{margin-left:auto}.mini select{font-size:14px;min-height:40px}
+.count{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:14px;color:var(--muted);margin:0 0 14px;min-height:32px}
+.ck{display:inline-flex;gap:8px;align-items:center;color:var(--fg);cursor:pointer;min-height:32px}.ck input{width:18px;height:18px;accent-color:var(--accent)}
+.linkbtn{all:unset;cursor:pointer;color:var(--accent);font:15px Georgia,serif;text-decoration:underline;padding:4px 2px}.linkbtn:focus-visible{outline:2px solid var(--accent)}
+.qhelp{font-size:13px;color:var(--muted)}.qhelp summary{cursor:pointer;color:var(--accent);min-height:28px;display:inline-flex;align-items:center}
+.qhelp[open]{flex-basis:100%}.qhelp ul{margin:4px 0;padding-left:18px}.qhelp li{margin:3px 0}.qhelp p{margin:4px 0}.qhelp code{font:600 12.5px ui-monospace,Consolas,monospace;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;align-items:stretch}
+.bc{--S:#e0483a;--A:#ef8a2c;--B:#e3c046;--C:#9a948a;position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:3px;overflow:hidden;min-width:0}
+.bc .ban{position:relative;display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;padding:20px 18px 18px;background:var(--banner),linear-gradient(180deg,color-mix(in srgb,var(--cc) 22%,var(--panel)),var(--panel));border-bottom:3px solid var(--cc);text-decoration:none;color:inherit;min-height:150px}
+.bc .frame{width:76px;height:76px;border:2px solid color-mix(in srgb,var(--cc) 70%,#e8d5a8);background:rgba(10,8,6,.55);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 18px rgba(0,0,0,.6)}
+.bc .frame svg{width:60px;height:60px;display:block}
+.bc .kick{font:15px/1.3 Georgia,serif;font-variant:small-caps;letter-spacing:.14em;text-transform:lowercase;color:color-mix(in srgb,var(--cc) 55%,#f1e6cc);margin-bottom:4px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bc h2{font:700 24px/1.12 Georgia,serif;font-variant:small-caps;letter-spacing:.02em;margin:0;color:var(--accent);text-wrap:balance;overflow-wrap:anywhere}
+.bc .ban:hover h2{text-decoration:underline;text-underline-offset:4px}
+.tbox{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:62px;height:66px;border:3px solid var(--tc);color:var(--tc);background:rgba(10,8,6,.35);font:700 32px/1 Georgia,serif;padding:0 6px}
+.tbox small{font:11px Georgia,serif;letter-spacing:.14em;color:color-mix(in srgb,var(--tc) 70%,var(--muted));margin-bottom:3px}
+.bc .bd{display:flex;flex-direction:column;gap:9px;padding:14px 18px 0;flex:1 1 auto}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tg{all:unset;cursor:pointer;font:13.5px/1 Georgia,serif;font-variant:small-caps;letter-spacing:.08em;border:1px solid var(--line);padding:6px 9px;color:var(--muted)}
+.tg.main{color:var(--accent);border-color:var(--accent)}.tg.orig{color:#5aa0e6;border-color:#5aa0e6}.tg.site{font-variant:normal;letter-spacing:0;font-size:12.5px}
+.tg.more{cursor:default}.tg:hover,.tg:focus-visible{border-color:var(--accent);color:var(--accent)}
+.bc .desc{margin:0;font-size:15px;color:var(--fg);opacity:.85;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}.bc .desc.open{display:block}
+.bc .by,.bc .lg{font-size:13.5px;color:var(--muted)}.bc .by b{color:var(--accent);font-weight:700}
+.bc .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:4px}
+.bc .acts a{color:var(--accent);font:600 14px system-ui,sans-serif;text-decoration:none;border:1px solid var(--line);border-radius:3px;padding:8px 12px;min-height:40px;display:inline-flex;align-items:center}.bc .acts a:hover{border-color:var(--accent)}
+.bc .acts a.p{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.gr{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);margin:14px 18px 0;padding:12px 0 14px;text-align:center}
+.gr div{display:flex;flex-direction:column;gap:3px;min-width:0}.gr small{font:11.5px Georgia,serif;letter-spacing:.08em;color:var(--muted)}.gr b{font:700 22px/1 Georgia,serif}
+.gS{color:var(--S)}.gA{color:var(--A)}.gB{color:var(--B)}.gC,.gD{color:var(--C)}
+@media (prefers-color-scheme:light){.bc{--S:#c0392b;--A:#c76a12;--B:#a3830f;--C:#7a746a}.bc .kick{color:color-mix(in srgb,var(--cc) 70%,#3a2a10)}.bc .frame{background:rgba(30,22,12,.75)}.tbox{background:rgba(255,250,240,.6)}}
+@media (max-width:640px){.fbox>summary{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:44px;margin-bottom:8px;font:17px Georgia,serif;font-variant:small-caps;letter-spacing:.1em;color:var(--accent);border:1px solid var(--line);border-radius:3px;padding:6px 14px;background:var(--panel)}.fbox>summary #fsum{color:var(--muted);font-size:14px;font-variant:normal;letter-spacing:0}.fc{font-size:15px;min-height:40px;padding:5px 11px}.frow{flex-direction:column;gap:4px}.fl{flex-basis:auto;line-height:1.2}.mini{margin-left:0}.top{flex-direction:column}.sortsel select{width:100%}.bc h2{font-size:21px}.bc .ban{grid-template-columns:60px 1fr auto;gap:10px;padding:16px 14px}.bc .frame{width:60px;height:60px}.bc .frame svg{width:46px;height:46px}.gr small{font-size:10.5px;letter-spacing:.06em}}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style><style id="wa-upd-css">#wa-upd{position:fixed;top:max(10px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 20px);padding:6px 6px 6px 16px;background:#1b1712;color:#f1e6cc;border:1px solid #8a6d2b;border-radius:22px;box-shadow:0 6px 22px rgba(0,0,0,.45);font:600 14px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}#wa-upd button{all:unset;box-sizing:border-box;min-height:36px;min-width:36px;padding:0 14px;border-radius:22px;cursor:pointer;text-align:center}#wa-upd #wa-upd-go{background:#e8c872;color:#1b1712}#wa-upd #wa-upd-x{color:#e8c872;font-size:20px;padding:0 10px}#wa-upd button:focus-visible{outline:2px solid #e8c872;outline-offset:2px}</style></head><body><main>
 <h1>Wraeclast Architect</h1>
 <nav class="views" aria-label="Sections"><a href="#" id="v-lib" aria-current="page">Builds</a><a href="#changelog" id="v-log">Changelog</a><a href="#credits" id="v-cred">Credits</a></nav>
 <div id="lib-view">
-<p class="sub">Path of Exile league-starter and levelling guides, with a loot filter for each build. Works offline once opened. <span id="status"></span></p>
-<div class="tools">
-<input id="q" type="search" placeholder="Search class, skill or ascendancy" aria-label="Search builds">
-<button class="chip" id="install" type="button">Install app</button>
-</div>
-<div class="tabs" role="group" aria-label="Game"><button class="chip" type="button" data-g="all" aria-pressed="true">All</button><button class="chip" type="button" data-g="poe1" aria-pressed="false">PoE 1</button><button class="chip" type="button" data-g="poe2" aria-pressed="false">PoE 2</button></div>
-<div id="list" aria-live="polite"></div>
-<p class="note">Loot filters: download the .filter file, then copy it into <b>Documents/My Games/Path of Exile</b> (PoE 1) or <b>Documents/My Games/Path of Exile 2</b> (PoE 2) on the PC that runs the game, and pick it in Options &rarr; UI. Grades are the guide's own, and none of these builds has been playtested yet.</p>
+<p class="sub">Path of Exile league-starter and levelling guides, with a loot filter for each build. Works offline once opened. <span id="status"></span> <button class="chip" id="install" type="button">Install app</button></p>
+<div class="top"><input id="q" type="search" placeholder="Search builds, classes, sources&hellip; (sorc*, *mancer)" aria-label="Search builds" aria-describedby="q-help" autocomplete="off" spellcheck="false">
+<label class="sortsel"><span class="vh">Sort</span><select id="f-sort" aria-label="Sort builds"><option value="rec">Sort: Recommended</option><option value="tier">Sort: Tier</option><option value="new">Sort: Newest</option><option value="cls">Sort: Class</option><option value="asc">Sort: Ascendancy</option><option value="name">Sort: Build name</option></select></label></div>
+<details class="fbox" id="fbox" open><summary>Filters <span id="fsum"></span></summary><div class="frows">
+<div class="frow"><span class="fl">Game</span><div class="chips" id="r-game" role="group" aria-label="Game"></div></div>
+<div class="frow"><span class="fl">Class</span><div class="chips" id="r-cls" role="group" aria-label="Class"></div></div>
+<div class="frow" id="row-asc" hidden><span class="fl">Ascendancy</span><div class="chips" id="r-asc" role="group" aria-label="Ascendancy"></div></div>
+<div class="frow"><span class="fl">Type</span><div class="chips" id="r-type" role="group" aria-label="Type"></div></div>
+<div class="frow"><span class="fl">Source</span><div class="chips" id="r-kind" role="group" aria-label="Source"></div><label class="mini"><span class="vh">Guide site</span><select id="f-src" aria-label="Guide site"></select></label></div>
+<div class="frow"><span class="fl">By</span><div class="chips" id="r-by" role="group" aria-label="Submitted or updated by"></div></div>
+<div class="frow"><span class="fl">Tier</span><div class="chips" id="r-tier" role="group" aria-label="Tier"></div><label class="mini"><span class="vh">Grade the tier filter uses</span><select id="f-on" aria-label="Grade the tier filter uses"><option value="">for the build's overall tier</option><option value="League Start">for League Start</option><option value="Clear Speed">for Clear Speed</option><option value="Bossing">for Bossing</option><option value="Survivability">for Survivability</option></select></label></div>
+</div></details>
+<div class="count"><label class="ck"><input type="checkbox" id="f-cur"> Current league only</label><span id="count" aria-live="polite"></span><button type="button" class="linkbtn" id="f-clear" hidden>Clear filters</button>
+<details class="qhelp" id="q-help"><summary>Search tips</summary><p>Search matches build name, class, Ascendancy, type, source, author and tier, ignores capitals, and forgives a typo. Every word must match.</p><ul><li><code>*</code> stands for any letters: <code>sorc*</code> finds Sorceress, <code>*mancer</code> finds Necromancer.</li><li><code>?</code> stands for one letter: <code>s?ark</code> finds Spark.</li><li>Part of a word is enough: <code>ranger</code>, <code>storm</code>, <code>hiero</code>.</li><li>Name a field to narrow it: <code>class:shadow</code>, <code>asc:storm*</code>, <code>source:maxroll</code>, <code>type:ssf</code>, <code>by:syncrosys</code>, <code>tier:s</code>, <code>game:poe2</code>.</li></ul></details></div>
+<div id="list" class="grid"></div>
+<p class="note">Loot filters: download the .filter file, then copy it into <b>Documents/My Games/Path of Exile</b> (PoE 1) or <b>Documents/My Games/Path of Exile 2</b> (PoE 2) on the PC that runs the game, and pick it in Options &rarr; UI. Grades are the guide's own; the tier is the build's overall grade (the four grades averaged unless the guide sets one). Sources are the build-guide sites each guide was based on; Original means no guide site. "Submitted by" and "latest update by" come from who added and last changed the guide in the app's history. None of these builds has been playtested yet.</p>
 </div>
 <section id="changelog" data-mark="wa-changelog" hidden>
 <h2>Changelog</h2>
@@ -85,25 +139,106 @@ input[type=search]{flex:1 1 200px;min-width:0;background:var(--panel);color:var(
 </main>
 <script>
 (function(){
-var list=document.getElementById("list"),q=document.getElementById("q"),st=document.getElementById("status"),lib=[],game="all";try{game=localStorage.getItem("wa:game")||"all";}catch(e){}
+var list=document.getElementById("list"),q=document.getElementById("q"),st=document.getElementById("status"),cnt=document.getElementById("count"),clr=document.getElementById("f-clear"),lib=[];
+var F={game:"all",cls:"",asc:"",type:"",kind:"",src:"",by:"",tier:"",on:"",cur:"",sort:"rec"},TIERS=["S","A","B","C"],VEC=["League Start","Clear Speed","Bossing","Survivability"],SHORT={"League Start":"League","Clear Speed":"Clear","Bossing":"Boss","Survivability":"Tough"};
+try{var sv=JSON.parse(localStorage.getItem("wa:browse")||"{}");for(var k in F)if(typeof sv[k]==="string")F[k]=sv[k];}catch(e){}
+function save(){try{localStorage.setItem("wa:browse",JSON.stringify(F));localStorage.setItem("wa:game",F.game);}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function resume(slug){try{var s=JSON.parse(localStorage.getItem("wa:"+slug)||"null");if(s&&s.level>1)return"Resume at level "+s.level;}catch(e){}return"";}
+/* ---- search: every word must match; * = any letters, ? = one letter; plain words match part of a word or forgive one or two typos */
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/['’]/g,"");}
+function words(s){return norm(s).split(/[^a-z0-9*?]+/).filter(Boolean);}
+function gameName(g){return g==="poe2"?"PoE 2":"PoE 1";}
+function srcs(b){return b.sources&&b.sources.length?b.sources:["Original"];}
+function fields(b){return{name:b.title,cls:b.cls,asc:b.asc,src:srcs(b).join(" ")+(srcs(b)[0]==="Original"?" ai crafted off-meta":" meta guide"),tier:b.tier?b.tier+" tier":"",type:(b.focus||[]).join(" "),by:[b.by,b.updated_by].join(" "),game:b.game+" "+gameName(b.game)+(b.game==="poe2"?" poe2 path of exile 2":" poe1 path of exile 1"),obj:b.objective||""};}
+var FIELD={name:"name",title:"name",build:"name",class:"cls",cls:"cls",asc:"asc",ascendancy:"asc",ascend:"asc",source:"src",src:"src",site:"src",tier:"tier",game:"game",obj:"obj",type:"type",focus:"type",by:"by",author:"by"};
+function lev(a,b,max){/* edit distance with swapped letters counted once; gives up past max */
+  if(Math.abs(a.length-b.length)>max)return max+1;var p2=[],p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;
+  for(i=1;i<=a.length;i++){var c=[i],lo=i;for(j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])c[j]=Math.min(c[j],p2[j-2]+1);lo=Math.min(lo,c[j]);}
+    if(lo>max)return max+1;p2=p;p=c;}return p[b.length];}
+function glob(t){return new RegExp("^"+t.replace(/[.+^${}()|[\]\\]/g,"\\$&").replace(/\*/g,".*").replace(/\?/g,".")+"$");}
+function tokMatch(t,txt){
+  if(!t)return true;var ws=words(txt),whole=norm(txt);
+  if(/[*?]/.test(t)){var re=glob(t);if(ws.some(function(w){return re.test(w);}))return true;
+    /* a pattern can span words: "storm*weaver", "disciple*varashta" */
+    var all=ws.join(" ");return new RegExp(re.source.replace(/^\^/,"(^| )").replace(/\$$/,"($| )")).test(all)||re.test(all);}
+  if(whole.indexOf(t)>=0||ws.join("").indexOf(t)>=0)return true;
+  if(t.length<4||/\d/.test(t))return false;var max=t.length>=7?2:1;
+  return ws.some(function(w){return lev(t,w,max)<=max||(w.length>t.length&&lev(t,w.slice(0,t.length),max)<=max);});}
+function parse(s){return norm(s).split(/\s+/).filter(Boolean).map(function(x){var m=x.match(/^([a-z]+):(.*)$/);return m&&FIELD[m[1]]?{f:FIELD[m[1]],t:m[2]}:{f:"",t:x};}).filter(function(x){return x.t;});}
+function matches(b,toks){var fs=fields(b),any=[fs.name,fs.cls,fs.asc,fs.src,fs.tier,fs.game,fs.type,fs.by].join(" ");
+  return toks.every(function(x){return tokMatch(x.t,x.f?fs[x.f]:any);});}
+/* ---- filters */
+function srcKind(b){return srcs(b)[0]==="Original"?"orig":"meta";}
+function gradeOf(b){if(!F.on)return b.tier;var r=(b.ratings||[]).filter(function(x){return x[0]===F.on;})[0];return r?String(r[1]).charAt(0):"";}
+function ver(p){return String(p||"0").split(".").map(function(n){return("0000"+(parseInt(n,10)||0)).slice(-4);}).join(".");}
+var CUR={};function curLeagues(){CUR={};var top={};lib.forEach(function(b){if(!top[b.game]||ver(b.patch)>top[b.game])top[b.game]=ver(b.patch);});lib.forEach(function(b){if(ver(b.patch)===top[b.game])CUR[b.game+"|"+(b.league||b.patch)]=1;});}
+function isCur(b){return!!CUR[b.game+"|"+(b.league||b.patch)];}
+var TEST={game:function(b,v){return b.game===v;},cls:function(b,v){return b.cls===v;},asc:function(b,v){return b.asc===v;},type:function(b,v){return(b.focus||[]).indexOf(v)>=0;},
+  kind:function(b,v){return srcKind(b)===v;},src:function(b,v){return srcs(b).indexOf(v)>=0;},by:function(b,v){return b.by===v||b.updated_by===v;},tier:function(b,v){return gradeOf(b)===v;},cur:function(b,v){return isCur(b);}};
+function pass(b,skip){for(var k in TEST){var v=F[k];if(k===skip||!v||(k==="game"&&v==="all"))continue;if(!TEST[k](b,v))return false;}return true;}
+function counts(key,vals){var toks=parse(q.value),C={};lib.filter(function(b){return pass(b,key)&&matches(b,toks);}).forEach(function(b){vals(b).forEach(function(v){C[v]=(C[v]||0)+1;});});return C;}
+function uniq(fn,sorter){var o=[];lib.forEach(function(b){fn(b).forEach(function(v){if(v&&o.indexOf(v)<0)o.push(v);});});return sorter?o.sort(sorter):o;}
+function chips(id,key,values,label,dia,vals){var C=counts(key,vals),el=document.getElementById(id);
+  el.innerHTML=values.map(function(v){var d=dia?dia(v):"";return'<button type="button" class="fc" data-k="'+key+'" data-v="'+esc(v)+'" data-n="'+(C[v]||0)+'" aria-pressed="'+(F[key]===v)+'">'+(d?'<span class="dia" style="--d:'+esc(d)+'"></span>':"")+esc(label?label(v):v)+' <span class="n">('+(C[v]||0)+')</span></button>';}).join("");}
+function clsColor(c){var b=lib.filter(function(x){return x.cls===c;})[0],cs=(b&&b.colors)||["#b8860b"];return cs.length>1?"linear-gradient(135deg,"+cs.join(",")+")":cs[0];}
+var TC={S:"#e0483a",A:"#ef8a2c",B:"#e3c046",C:"#9a948a"};
+function controls(){
+  chips("r-game","game",["poe1","poe2"],function(v){return gameName(v);},null,function(b){return[b.game];});
+  chips("r-cls","cls",uniq(function(b){return[b.cls];},function(a,b){return a.localeCompare(b);}),null,clsColor,function(b){return[b.cls];});
+  var ascs=uniq(function(b){return F.cls&&b.cls!==F.cls?[]:[b.asc];},function(a,b){return a.localeCompare(b);});
+  document.getElementById("row-asc").hidden=!F.cls&&!F.asc;chips("r-asc","asc",ascs,null,null,function(b){return[b.asc];});
+  var TO=["Leveling","League Starter","SSF","Mapping","Bossing","Tanky","Overall"];
+  chips("r-type","type",uniq(function(b){return b.focus||[];},function(a,b){return TO.indexOf(a)-TO.indexOf(b);}),null,null,function(b){return b.focus||[];});
+  chips("r-kind","kind",["meta","orig"],function(v){return v==="meta"?"Meta guides":"Original (AI-crafted)";},function(v){return v==="orig"?"#5aa0e6":"";},function(b){return[srcKind(b)];});
+  chips("r-by","by",uniq(function(b){return[b.by,b.updated_by];},function(a,b){return a.localeCompare(b);}),null,null,function(b){return b.by===b.updated_by?[b.by]:[b.by,b.updated_by];});
+  chips("r-tier","tier",TIERS,function(v){return v==="C"?"C/D":v;},function(v){return TC[v];},function(b){return[gradeOf(b)];});
+  var C=counts("src",srcs),vs=uniq(srcs,function(a,b){return a==="Original"?1:b==="Original"?-1:a.localeCompare(b);}),el=document.getElementById("f-src");
+  el.innerHTML='<option value="">any guide site</option>'+vs.map(function(v){return'<option value="'+esc(v)+'">'+esc(v)+" ("+(C[v]||0)+")</option>";}).join("");el.value=F.src;
+  var nOn=["cls","asc","type","kind","src","by","tier","cur"].filter(function(k){return F[k];}).length+(F.game!=="all"?1:0);document.getElementById("fsum").textContent=nOn?"("+nOn+" on)":"";document.getElementById("f-on").value=F.on;document.getElementById("f-sort").value=F.sort;document.getElementById("f-cur").checked=!!F.cur;}
+var ORDER={rec:null,tier:null,name:function(b){return b.title;},cls:function(b){return b.cls;},asc:function(b){return b.asc;},new:function(b){return"~"+(9e9-Date.parse(b.verified||0));}};
+function gv(b){var g=b.grade||b.tier||"C";return TIERS.indexOf(g.charAt(0))*3+(/\+$/.test(g)?-1:/-$/.test(g)?1:0);}
+function cmp(a,b){var r=0;
+  if(F.sort==="rec")r=(isCur(b)?1:0)-(isCur(a)?1:0)||gv(a)-gv(b)||String(b.verified).localeCompare(String(a.verified));
+  else if(F.sort==="tier")r=gv(a)-gv(b);
+  else{var f=ORDER[F.sort]||ORDER.name,x=f(a),y=f(b);r=String(x).localeCompare(String(y));}
+  return r||a.title.localeCompare(b.title);}
+function card(b){var r=resume(b.slug),t=b.tier||"C",g=b.grade||t,cc=(b.colors||["#b8860b"])[0],fo=b.focus||[],ss=srcs(b),href="guides/"+esc(b.slug)+".html";
+  var grades=VEC.map(function(v){var x=(b.ratings||[]).filter(function(y){return y[0]===v;})[0],gg=x?String(x[1]):"-";return'<div><small>'+esc((SHORT[v]||v).toUpperCase())+'</small><b class="g'+esc(gg.charAt(0))+'">'+esc(gg)+'</b></div>';}).join("")+'<div><small>OVERALL</small><b class="g'+esc(t)+'">'+esc(g)+'</b></div>';
+  return'<article class="bc" style="--cc:'+esc(cc)+';--banner:'+esc(b.banner||"none")+';--tc:'+TC[t]+'">'+
+  '<a class="ban" href="'+href+'"><div class="frame" aria-hidden="true">'+(b.emblem||"")+'</div><div><div class="kick">'+esc(b.cls)+" &middot; "+esc(b.asc)+" &middot; "+esc(gameName(b.game))+'</div><h2>'+esc(b.title)+'</h2></div><div class="tbox" title="'+esc(g)+' tier: the build\'s overall grade"><small>TIER</small>'+esc(g)+'</div></a>'+
+  '<div class="bd"><div class="tags">'+fo.map(function(f,i){return'<button type="button" class="tg'+(i?"":" main")+'" data-k="type" data-v="'+esc(f)+'" title="Show every '+esc(f)+' build">'+esc(f)+'</button>';}).join("")+
+  (srcKind(b)==="orig"?'<button type="button" class="tg orig" data-k="kind" data-v="orig">Original &middot; AI-crafted</button>':ss.slice(0,2).map(function(s){return'<button type="button" class="tg site" data-k="src" data-v="'+esc(s)+'" title="Show every guide from '+esc(s)+'">'+esc(s)+'</button>';}).join("")+(ss.length>2?'<span class="tg site more" title="'+esc(ss.slice(2).join(", "))+'">+'+(ss.length-2)+'</span>':""))+'</div>'+
+  '<p class="desc" title="Tap to show all">'+esc(b.summary)+'</p>'+
+  '<div class="by">'+(b.updated_by&&b.updated_by!==b.by?'Latest update by <b>'+esc(b.updated_by)+'</b> &middot; first by '+esc(b.by):'Submitted by <b>'+esc(b.by||"Claude")+'</b>')+'</div>'+
+  '<div class="lg">'+esc(b.league?b.league+" · ":"")+"patch "+esc(b.patch)+" &middot; updated "+esc(b.verified)+(isCur(b)?"":" &middot; older league")+'</div>'+
+  '<div class="acts"><a class="p" href="'+href+'">Open guide</a>'+(b.filter===false?"":'<a href="filters/'+esc(b.slug)+'.filter" download="'+esc(b.slug)+'.filter">Loot filter</a>')+(r?'<span class="resume">'+r+'</span>':"")+'</div></div>'+
+  '<div class="gr">'+grades+'</div></article>';}
 function draw(){
-  var t=q.value.trim().toLowerCase(),n=0;
-  if(["all","poe1","poe2"].indexOf(game)<0)game="all";
-  [].forEach.call(document.querySelectorAll(".tabs:not(.srcs) .chip"),function(c){var g=c.getAttribute("data-g"),k=lib.filter(function(b){return g==="all"||b.game===g;}).length;c.setAttribute("aria-pressed",g===game?"true":"false");c.textContent=(g==="all"?"All":g==="poe1"?"PoE 1":"PoE 2")+" ("+k+")";});
-  list.innerHTML=lib.filter(function(b){return(game==="all"||b.game===game)&&(!t||(b.title+" "+b.cls+" "+b.asc+" "+b.objective).toLowerCase().indexOf(t)>=0);}).map(function(b){n++;
-    var r=resume(b.slug);
-    return'<section class="card '+(b.game==="poe2"?"poe2":"poe1")+'"><h2>'+esc(b.title)+'</h2><div class="meta"><span class="game">'+(b.game==="poe2"?"PoE 2":"PoE 1")+'</span>'+esc(b.cls)+" &middot; "+esc(b.asc)+" &middot; patch "+esc(b.patch)+" &middot; checked "+esc(b.verified)+'</div>'+
-    '<div class="grades">'+b.ratings.map(function(x){return'<span class="g">'+esc(x[0])+' <b class="'+esc(String(x[1]).charAt(0))+'">'+esc(x[1])+'</b></span>';}).join("")+'</div>'+
-    '<p>'+esc(b.summary)+'</p><div class="row"><a class="btn p" href="guides/'+esc(b.slug)+'.html">Open guide</a>'+
-    (b.filter===false?"":'<a class="btn s" href="filters/'+esc(b.slug)+'.filter" download="'+esc(b.slug)+'.filter">Loot filter</a>')+(r?'<span class="resume">'+r+'</span>':"")+'</div></section>';}).join("");
-  if(!n)list.innerHTML='<p class="empty">No build matches that search.</p>';
+  if(["all","poe1","poe2"].indexOf(F.game)<0)F.game="all";if(!(F.sort in ORDER))F.sort="rec";
+  controls();
+  var toks=parse(q.value),out=lib.filter(function(b){return pass(b)&&matches(b,toks);}).sort(cmp);
+  list.innerHTML=out.map(card).join("")||'<p class="empty">No build matches. Try fewer words, a wildcard such as <b>sorc*</b>, or clear the filters.</p>';
+  var on=F.cls||F.asc||F.type||F.kind||F.src||F.by||F.tier||F.cur||F.game!=="all"||q.value.trim();
+  cnt.textContent=lib.length?out.length+" of "+lib.length+" builds":"";clr.hidden=!on;
 }
-fetch("library.json").then(function(r){return r.json();}).then(function(d){lib=d;draw();}).catch(function(){list.innerHTML='<p class="empty">Could not load the library.</p>';});
+function set(k,v){F[k]=F[k]===v&&k!=="sort"&&k!=="on"&&k!=="src"?"":v;if(k==="game"&&!F.game)F.game="all";
+  if(k==="cls"){var a=lib.filter(function(b){return b.asc===F.asc;})[0];if(a&&F.cls&&a.cls!==F.cls||!F.cls)F.asc="";}
+  if(k==="asc"&&F.asc){var c=lib.filter(function(b){return b.asc===F.asc;})[0];if(c)F.cls=c.cls;}save();draw();}
+fetch("library.json").then(function(r){return r.json();}).then(function(d){lib=d.map(function(b){if(!b.tier){var s=0,n=0;(b.ratings||[]).forEach(function(x){var v={S:4,A:3,B:2,C:1}[String(x[1]).charAt(0)];if(v){s+=v+(/\+$/.test(x[1])?1/3:/-$/.test(x[1])?-1/3:0);n++;}});var m=n?s/n:1;b.tier=m>=3.5?"S":m>=2.5?"A":m>=1.5?"B":"C";}
+  if(!b.focus)b.focus=[b.objective&&/level/i.test(b.objective)?"Leveling":"League Starter"];if(!b.by)b.by="Claude";return b;});curLeagues();draw();}).catch(function(){list.innerHTML='<p class="empty">Could not load the library.</p>';});
+if(window.matchMedia&&matchMedia("(max-width:640px)").matches)document.getElementById("fbox").open=false;
 q.addEventListener("input",draw);
-[].forEach.call(document.querySelectorAll(".tabs:not(.srcs) .chip"),function(c){c.addEventListener("click",function(){game=c.getAttribute("data-g");try{localStorage.setItem("wa:game",game);}catch(e){}draw();});});
-window.addEventListener("pageshow",draw);
+document.getElementById("lib-view").addEventListener("click",function(e){var t=e.target.closest("[data-k]");if(t){set(t.getAttribute("data-k"),t.getAttribute("data-v"));return;}
+  var p=e.target.closest("p.desc");if(p)p.classList.toggle("open");});
+document.getElementById("f-sort").addEventListener("change",function(e){set("sort",e.target.value);});
+document.getElementById("f-on").addEventListener("change",function(e){set("on",e.target.value);});
+document.getElementById("f-src").addEventListener("change",function(e){set("src",e.target.value);});
+document.getElementById("f-cur").addEventListener("change",function(e){F.cur=e.target.checked?"1":"";save();draw();});
+clr.addEventListener("click",function(){F.cls=F.asc=F.type=F.kind=F.src=F.by=F.tier=F.cur="";F.game="all";q.value="";save();draw();q.focus();});
+document.addEventListener("keydown",function(e){if(e.key==="/"&&!e.target.closest("input,textarea,select,[contenteditable]")&&!document.getElementById("lib-view").hidden){e.preventDefault();q.focus();}});
+window.addEventListener("pageshow",function(){if(lib.length)draw();});
 function view(){var h=location.hash,c=h==="#credits",l=h==="#changelog";document.getElementById("credits").hidden=!c;document.getElementById("changelog").hidden=!l;document.getElementById("lib-view").hidden=c||l;
   document.getElementById("v-cred").setAttribute("aria-current",c?"page":"false");document.getElementById("v-log").setAttribute("aria-current",l?"page":"false");document.getElementById("v-lib").setAttribute("aria-current",c||l?"false":"page");
   if(l)loadLog();}
