@@ -33,6 +33,9 @@ Checks
               updater (no email), an emblem with ids of its own, colours and a banner; the app template's home page has the card grid,
               the class, Ascendancy, type, source, by and tier chip rows, the site, focus and sort menus and the wildcard search; with
               playwright, tests/browser_home.py checks wildcard, partial, typo and field searches and every filter on a scratch app
+  version     one VERSION file (wraeclast-architect/VERSION) matching CHANGELOG.md and SKILL.md; scripts/wa_version.py, run against
+              a local copy of a newer release, reports it with its changes, says "up to date" on the same version, prints nothing when
+              offline, and --install replaces the skill only from a well-formed zip (backup kept, path escapes and wrong folders refused)
   changelog   the app template has the Changelog view; wa_auditlog.py, run on a scratch git history, tags Claude Code and user commits
               right, maps Syncrosys and RealCaustic to their names, groups a merged pull request, and writes no email address
 """
@@ -1075,10 +1078,89 @@ def check_library(ctx):
     shutil.rmtree(scratch, ignore_errors=True)
     return probs
 
+_VERSION_PROBS = None
+
+
+def check_version(ctx):
+    """Static (same for every fixture, so it runs once): one version file that agrees with CHANGELOG.md and SKILL.md, and
+    scripts/wa_version.py reports a newer published version, stays silent offline, sends nothing but fixed GETs, and
+    installs only a well-formed release zip (backup kept, path escapes refused)."""
+    global _VERSION_PROBS
+    if _VERSION_PROBS is not None:
+        return _VERSION_PROBS
+    import shutil, subprocess, time, zipfile
+    root = os.path.normpath(os.path.join(HERE, ".."))
+    probs = []
+    ver = open(os.path.join(root, "VERSION")).read().strip()
+    top = re.search(r"^## v(\S+)", open(os.path.join(root, "CHANGELOG.md")).read(), re.M)
+    if not top or top.group(1) != ver:
+        probs.append("VERSION %s but CHANGELOG.md top entry is %s" % (ver, top and top.group(1)))
+    skill = open(os.path.join(root, "SKILL.md")).read()
+    if "toolkit v%s" % ver not in skill.split("---")[1]:
+        probs.append("SKILL.md description does not say toolkit v%s" % ver)
+    if "scripts/wa_version.py" not in skill:
+        probs.append("SKILL.md does not run the version check")
+    if os.path.exists(os.path.join(root, "..", "VERSION")):
+        probs.append("a second VERSION file next to the skill folder: keep only wraeclast-architect/VERSION")
+    src = open(os.path.join(root, "scripts", "wa_version.py")).read()
+    if src.count("urlopen(") != 1 or "?" in "".join(re.findall(r'"https://[^"]*"', src)) or "Cookie" in src:
+        probs.append("wa_version.py: requests must be plain GETs to fixed URLs through fetch() (no query string, no cookies)")
+    script = os.path.join(root, "scripts", "wa_version.py")
+
+    def run(env, *args):
+        e = dict(os.environ, **env)
+        t = time.time()
+        r = subprocess.run([sys.executable, "-I", script] + list(args), capture_output=True, text=True, env=e, timeout=60)
+        return r, time.time() - t
+    tmp = tempfile.mkdtemp(prefix="wa_version_")
+    pub = os.path.join(tmp, "pub")
+    os.makedirs(pub)
+    log = open(os.path.join(root, "CHANGELOG.md")).read()
+    open(os.path.join(pub, "CHANGELOG.md"), "w").write("# x\n\n## v999.1\n- Newest test change\n\n## v999.0\n- Older test change\n\n" + log.split("\n", 1)[1])
+    open(os.path.join(pub, "VERSION"), "w").write("999.1\n")
+    base = {"WA_VERSION_BASE": "file://" + pub}
+    r, _ = run(base)
+    if r.returncode or "UPDATE AVAILABLE" not in r.stdout or "v%s is installed, v999.1 is published" % ver not in r.stdout \
+            or "Newest test change" not in r.stdout or "Older test change" not in r.stdout or "toolkit-v999.1" not in r.stdout:
+        probs.append("wa_version.py did not report the newer version with its changes: %r" % (r.stdout + r.stderr)[-300:])
+    open(os.path.join(pub, "VERSION"), "w").write(ver)
+    r, _ = run(base)
+    if r.returncode or "up to date" not in r.stdout:
+        probs.append("wa_version.py: same version not reported as up to date: %r" % r.stdout[-200:])
+    r, took = run({"WA_VERSION_BASE": "file://" + os.path.join(tmp, "missing")})
+    if r.returncode or r.stdout.strip() or took > 15:
+        probs.append("wa_version.py is not silent and quick when the repository can't be reached (exit %d, %r)" % (r.returncode, r.stdout[-200:]))
+    # --install on a scratch skill folder, from a scratch release zip
+    open(os.path.join(pub, "VERSION"), "w").write("999.1\n")
+    sk = os.path.join(tmp, "skills", "wraeclast-architect")
+    shutil.copytree(root, sk, ignore=shutil.ignore_patterns("fixtures", "__pycache__", "*.json", "examples", "app_template"))
+    good = os.path.join(tmp, "good-v{v}.zip")
+    with zipfile.ZipFile(good.format(v="999.1"), "w") as z:
+        z.writestr("wraeclast-architect/SKILL.md", '---\nname: "wraeclast-architect"\n---\nnew\n')
+        z.writestr("wraeclast-architect/VERSION", "999.1\n")
+    bad = os.path.join(tmp, "bad-v{v}.zip")
+    with zipfile.ZipFile(bad.format(v="999.1"), "w") as z:
+        z.writestr("wraeclast-architect/SKILL.md", "x")
+        z.writestr("wraeclast-architect/VERSION", "999.1")
+        z.writestr("wraeclast-architect/../../evil.txt", "x")
+    r, _ = run(dict(base, WA_VERSION_ZIP="file://" + bad), "--install", sk)
+    if r.returncode == 0 or os.path.exists(os.path.join(tmp, "evil.txt")) or open(os.path.join(sk, "VERSION")).read().strip() != ver:
+        probs.append("wa_version.py --install accepted a zip with a path outside its folder")
+    r, _ = run(dict(base, WA_VERSION_ZIP="file://" + good), "--install", sk)
+    backups = glob.glob(os.path.join(tmp, "skills", "wraeclast-architect.bak-v%s-*" % ver))
+    if r.returncode or open(os.path.join(sk, "VERSION")).read().strip() != "999.1" or len(backups) != 1:
+        probs.append("wa_version.py --install did not replace the skill and keep one backup: %r" % (r.stdout + r.stderr)[-300:])
+    r, _ = run(dict(base, WA_VERSION_ZIP="file://" + good), "--install", os.path.join(tmp, "pub"))
+    if r.returncode == 0:
+        probs.append("wa_version.py --install accepted a folder that is not the skill")
+    shutil.rmtree(tmp, ignore_errors=True)
+    _VERSION_PROBS = probs
+    return probs
+
 
 CHECKS = [("pipeline", check_pipeline), ("filter", check_filter), ("walk", check_walk), ("pob", check_pob),
           ("ascendancy", check_ascendancy), ("gems", check_gems), ("tokens", check_tokens), ("text", check_text), ("levels", check_levels), ("poe2", check_poe2),
-          ("tips2", check_tips2), ("filter2", check_filter2), ("tree2", check_tree2), ("pob2", check_pob2), ("vendor", check_vendor), ("bases", check_bases), ("xp", check_xp), ("tabs", check_tabs), ("browser", check_browser), ("credits", check_credits), ("nav", check_nav), ("library", check_library), ("guidelog", check_guidelog), ("changelog", check_changelog), ("classid", check_classid), ("patch10", check_patch10), ("campaign10", check_campaign10)]
+          ("tips2", check_tips2), ("filter2", check_filter2), ("tree2", check_tree2), ("pob2", check_pob2), ("vendor", check_vendor), ("bases", check_bases), ("xp", check_xp), ("tabs", check_tabs), ("browser", check_browser), ("credits", check_credits), ("nav", check_nav), ("library", check_library), ("guidelog", check_guidelog), ("changelog", check_changelog), ("classid", check_classid), ("patch10", check_patch10), ("campaign10", check_campaign10), ("version", check_version)]
 
 
 def run_build(path, keep=None, online=False):
