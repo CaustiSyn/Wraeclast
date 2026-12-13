@@ -29,6 +29,9 @@ Checks
   classid     the guide has one original class emblem (vector, no game art) in the header, the banner carries the class's attribute
               colours (per game: Str red, Dex green, Int blue, Scion prismatic), and one Tips & Tricks tab with a class section naming
               the class and its Ascendancy picks, a collapsible Items section, no source-site names and no tips from the other game
+  library     build_app.py gives each library.json entry a tier (S/A/B/C), guide sources, an emblem with ids of its own and a stripe;
+              the app template's home page has the class, Ascendancy, source, tier and sort controls and the wildcard search; with
+              playwright, tests/browser_home.py checks wildcard, partial, typo and field searches and every filter on a scratch app
   changelog   the app template has the Changelog view; wa_auditlog.py, run on a scratch git history, tags Claude Code and user commits
               right, maps Syncrosys and RealCaustic to their names, groups a merged pull request, and writes no email address
 """
@@ -1018,9 +1021,58 @@ def check_campaign10(ctx):
     return out
 
 
+def check_library(ctx):
+    import subprocess, shutil, wa_library as L
+    probs = []
+    app = os.path.join(HERE, "..", "app_template", "index.html")
+    page = open(app, encoding="utf-8").read()
+    for need in ('id="f-cls"', 'id="f-asc"', 'id="f-src"', 'id="f-tier"', 'id="f-sort"', 'id="q"', "function glob(", "function lev(", 'id="f-clear"'):
+        if need not in page:
+            probs.append("app template: home page has no %s" % need)
+    scratch = tempfile.mkdtemp(prefix="wa_app_")
+    flt = os.path.join(ctx["dir"], "out.filter")
+    r = subprocess.run([sys.executable, os.path.join(HERE, "..", "scripts", "build_app.py"), scratch, "--add", os.path.join(ctx["dir"], "build.json"),
+                        os.path.join(ctx["dir"], "guide.html"), flt if os.path.exists(flt) else "-"], capture_output=True, text=True)
+    if r.returncode:
+        return probs + ["build_app.py failed: %s" % (r.stderr or r.stdout)[-300:]]
+    lib = json.load(open(os.path.join(scratch, "library.json"), encoding="utf-8"))
+    e = lib[0] if lib else {}
+    if e.get("tier") not in L.TIERS:
+        probs.append("library entry: tier %r is not S, A, B or C" % e.get("tier"))
+    if not e.get("sources") or not all(isinstance(x, str) and x for x in e["sources"]):
+        probs.append("library entry: no guide sources")
+    names = set(L.GUIDE_SITES.values()) | {L.ORIGINAL} | set(L.sources(ctx["build"]))
+    if any(x not in names for x in e.get("sources", [])):
+        probs.append("library entry: a source that is not a known build-guide site: %r" % e.get("sources"))
+    if "<svg" not in e.get("emblem", "") or 'id="wa-em-g"' in e.get("emblem", ""):
+        probs.append("library entry: emblem missing or its gradient ids are not made unique")
+    if not e.get("stripe"):
+        probs.append("library entry: no attribute stripe")
+    if L.tier({"ratings": [{"grade": g} for g in ("S", "S", "A", "S")]}) != "S" or L.tier({"ratings": [{"grade": g} for g in ("C", "B-", "C", "C")]}) != "C" \
+            or L.tier({"meta": {"tier": "B"}, "ratings": [{"grade": "S"}] * 4}) != "B":
+        probs.append("wa_library.tier: wrong grade averaging or meta.tier ignored")
+    try:
+        import playwright  # noqa: F401
+    except Exception:
+        print("    WARN playwright not installed: home page browser test not run")
+        shutil.rmtree(scratch, ignore_errors=True)
+        return probs
+    r = subprocess.run([sys.executable, "-I", os.path.join(HERE, "browser_home.py"), scratch, tempfile.mkdtemp(prefix="wa_shots_")],
+                       capture_output=True, text=True, timeout=400)
+    text = r.stdout + r.stderr
+    if "Executable doesn't exist" in text or "BrowserType.launch" in text:
+        print("    WARN chromium not installed for playwright: browser_home.py not run")
+    else:
+        probs += ["browser_home.py: %s" % l[5:] for l in r.stdout.splitlines() if l.startswith("FAIL")]
+        if r.returncode and not any(l.startswith("FAIL") for l in r.stdout.splitlines()):
+            probs.append("browser_home.py exited %d: %s" % (r.returncode, text[-300:].strip()))
+    shutil.rmtree(scratch, ignore_errors=True)
+    return probs
+
+
 CHECKS = [("pipeline", check_pipeline), ("filter", check_filter), ("walk", check_walk), ("pob", check_pob),
           ("ascendancy", check_ascendancy), ("gems", check_gems), ("tokens", check_tokens), ("text", check_text), ("levels", check_levels), ("poe2", check_poe2),
-          ("tips2", check_tips2), ("filter2", check_filter2), ("tree2", check_tree2), ("pob2", check_pob2), ("vendor", check_vendor), ("bases", check_bases), ("xp", check_xp), ("tabs", check_tabs), ("browser", check_browser), ("credits", check_credits), ("nav", check_nav), ("guidelog", check_guidelog), ("changelog", check_changelog), ("classid", check_classid), ("patch10", check_patch10), ("campaign10", check_campaign10)]
+          ("tips2", check_tips2), ("filter2", check_filter2), ("tree2", check_tree2), ("pob2", check_pob2), ("vendor", check_vendor), ("bases", check_bases), ("xp", check_xp), ("tabs", check_tabs), ("browser", check_browser), ("credits", check_credits), ("nav", check_nav), ("library", check_library), ("guidelog", check_guidelog), ("changelog", check_changelog), ("classid", check_classid), ("patch10", check_patch10), ("campaign10", check_campaign10)]
 
 
 def run_build(path, keep=None, online=False):

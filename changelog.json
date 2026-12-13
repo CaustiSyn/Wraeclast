@@ -1,9 +1,365 @@
 {
  "mark": "wa-changelog",
  "generated": "2026-12-13",
- "repo": "CaustiSyn/wraeclast",
- "head": "593b1ed1a461e9506f9922b175ce756f36d269d5",
+ "repo": "caustisyn/wraeclast",
+ "head": "2d9a7eceaf038a75560e385e46cc26aa08d84e7a",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 0,
+   "sha": "2d9a7eceaf038a75560e385e46cc26aa08d84e7a",
+   "date": "2026-12-13",
+   "title": "New guide: Galvanic and Stormblast Crossbow Tactician (PoE 2 1.0)",
+   "branch": "",
+   "kind": "Added",
+   "merged_by": "Sylvain Duval (Syncrosys)",
+   "source": "claude",
+   "toolkit": "5.17",
+   "commits": [
+    {
+     "sha": "1df3383c5a490aa5271c4b2269df4b65f80f5987",
+     "date": "2026-12-13",
+     "title": "New guide: Galvanic and Stormblast Crossbow Tactician (PoE 2 1.0 league starter)",
+     "body": "Mercenary Tactician on crossbows: Permafrost Bolts and Fragmentation Rounds to level 14, Galvanic Rounds clear, Stormblast Bolts detonated by a Projected Mirage grenade for bosses. Built with toolkit v5.17: 97-point route on the 1.0 tree timed on the twelve 1.0 passive point quests, six-act campaign plan, loot filter, vendor and resistance search strings, PoB code. tests/regress.py: all 26 checks pass on this build and on all 11 fixtures.",
+     "kind": "Added",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "5.17",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "added",
+       "filters/poe2-galvanic-stormblast-tactician.filter"
+      ],
+      [
+       "added",
+       "guides/poe2-galvanic-stormblast-tactician.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 41
+  },
+  {
+   "type": "pr",
+   "pr": 0,
+   "sha": "40ba67333104dde04567d90c4d701985238b0dca",
+   "date": "2026-12-13",
+   "title": "Add toolkit/: Wraeclast Architect skill source (v5.17)",
+   "branch": "",
+   "kind": "Added",
+   "merged_by": "Sylvain Duval (Syncrosys)",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "62ff02f966667a156bd923b887e0de437fff9e81",
+     "date": "2026-12-13",
+     "title": "Add toolkit/: Wraeclast Architect skill source, v5.17",
+     "body": "The skill source (SKILL.md, scripts/, tests/, app_template/, assets/, references/, examples/) now lives in this repo under toolkit/wraeclast-architect/, pinned by toolkit/VERSION (5.17). Seeded byte-identical from the v5.17 skill installed on Syl's account. toolkit/package.py builds the reproducible upload zip and refuses to build when versions disagree or the Credits/copyright are missing.",
+     "kind": "Added",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_01Wrr8RMAYUcGK7FhfGzHCzm",
+     "toolkit": "",
+     "files": [
+      [
+       "added",
+       ".gitignore"
+      ],
+      [
+       "added",
+       "toolkit/README.md"
+      ],
+      [
+       "added",
+       "toolkit/VERSION"
+      ],
+      [
+       "added",
+       "toolkit/package.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/README.md"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/THIRD_PARTY.md"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/app_template/icons/icon-192.png"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/app_template/icons/icon-512.png"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/app_template/index.html"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/app_template/manifest.webmanifest"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/assets/template.html"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/examples/saboteur/body.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/examples/saboteur/head.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/examples/saboteur/mk.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/references/build-schema.md"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/references/sample-build.json"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/acq.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/ascendancy_ring.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/asciify.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/build_app.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/gem_audit.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/pob2_tree_lua2json.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/pob_export.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/pob_export2.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/poe2_data.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/poe2_filter_vocab.json"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/poe2_patch_changes.json"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/poe2_powerups.json"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/poe2_snapshot.json"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/poe2_vendor.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/poe2_vendor_tiers.json"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/poe2_vendor_tiers.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/poe2_zones.json"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/post_patch.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/render_guide.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/reqlvl.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/run_pipeline.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/tree_ref.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/tree_ref2.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/treemap.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/treewalk.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/wa_auditlog.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/wa_classid.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/wa_credits.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/wa_extras.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/wa_filter2.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/wa_nav.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/wa_tabs.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/wa_tips.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/wa_tips2.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/wa_vendor.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/wa_xp.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/wa_zones.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/tests/browser_equipment.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/tests/browser_vendor.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/tests/browser_zones.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/tests/fixtures/deadeye/build.json"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/tests/fixtures/druid/build.json"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/tests/fixtures/hiero/build.json"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/tests/fixtures/infiltrator/build.json"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/tests/fixtures/saboteur/build.json"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/tests/fixtures/scion/build.json"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/tests/fixtures/shadow/build.json"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/tests/fixtures/sorceress/build.json"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/tests/fixtures/varashta/build.json"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/tests/fixtures/vendor_examples.json"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/tests/fixtures/witch/build.json"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    }
+   ],
+   "release": 40
+  },
   {
    "type": "pr",
    "pr": 32,

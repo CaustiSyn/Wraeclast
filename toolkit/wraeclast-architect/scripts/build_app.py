@@ -10,7 +10,8 @@ APP_DIR is the app folder (for example a clone of the repository). Missing app f
 Each --add copies the guide (wrapped as a full web page, with the Home / Back / tab / Forward bar from wa_nav.py) and the filter, and adds or replaces the build's
 entry in library.json. Then sw.js is rewritten with every file to cache and a cache name derived from the file contents,
 so phones pick up changes without a manual version bump. Nothing here depends on a particular build or class.
-Every run also rewrites changelog.json (wa_auditlog.py) for the app's Changelog view: the version audit log built from the app
+Every run also refreshes each library.json entry's tier, guide sources, class emblem and attribute stripe (wa_library.py),
+which the home page's build browser filters and sorts on. Every run also rewrites changelog.json (wa_auditlog.py) for the app's Changelog view: the version audit log built from the app
 folder's git history (who, what, when, which pull request, Claude Code or user commit) and the toolkit CHANGELOG.md.
 """
 import hashlib, json, os, re, shutil, sys
@@ -20,6 +21,7 @@ import wa_credits
 import wa_nav
 import wa_auditlog
 import wa_classid
+import wa_library
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(HERE, "..", "app_template")
@@ -136,6 +138,12 @@ def main(argv):
         else:
             shutil.copy(flt, os.path.join(app, "filters", slug + ".filter"))
         lib = [x for x in lib if x["slug"] != slug] + [e]
+    added = {json.load(open(bj, encoding="utf-8"))["meta"]["slug"]: bj for bj, _, _ in adds}
+    for e in lib:  # tier, sources, emblem and stripe for the home page's filters, refreshed for every guide on every run (wa_library.py)
+        b = wa_library.guide_build(os.path.join(app, "guides", e["slug"] + ".html"))
+        if b is None and e["slug"] in added:
+            b = json.load(open(added[e["slug"]], encoding="utf-8"))
+        wa_library.enrich(e, b)
     json.dump(lib, open(lp, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     log = wa_auditlog.write(app, TOOLKIT_CHANGELOG)  # history up to the last commit; the view fetches newer ones when online
     cache, n = write_sw(app)
