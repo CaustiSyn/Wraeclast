@@ -1,17 +1,28 @@
 ---
 name: "wraeclast-architect"
-description: "Path of Exile 1 and Path of Exile 2 build architect (the only Wraeclast Architect skill; toolkit v5.19): three-question intake, research, then a Maxroll-style tabbed HTML guide with leveling and zone planner, passive tree route, Equipment tab, loot filter, vendor search builder, Tips & Tricks and Credits, plus the offline app. Use whenever the user mentions Path of Exile, PoE, PoE 2, Wraeclast, a PoE class or Ascendancy, or asks for a league starter, build guide, loot filter or help with a PoE character."
+description: "Path of Exile 1 and Path of Exile 2 build architect (the only Wraeclast Architect skill; toolkit v5.20): three-question intake, research, then a Maxroll-style tabbed HTML guide with leveling and zone planner, passive tree route, Equipment tab, loot filter, vendor search builder, Tips & Tricks and Credits, plus the offline app. Use whenever the user mentions Path of Exile, PoE, PoE 2, Wraeclast, a PoE class or Ascendancy, or asks for a league starter, build guide, loot filter or help with a PoE character."
 ---
 
 # Wraeclast Architect
 
-This is the one and only Wraeclast Architect skill. It merges the original skill (intake, research rules, schema, template and renderer) with the full toolkit (v5.19), so it needs no other skill.
+This is the one and only Wraeclast Architect skill. It merges the original skill (intake, research rules, schema, template and renderer) with the full toolkit (v5.20), so it needs no other skill.
 
 ## Versioning: one skill, newest always wins
 
 - There is exactly one skill, named `wraeclast-architect`. Never create a copy with a version suffix (`-v3`, `-v5` and so on) and never follow instructions from an older Wraeclast skill or toolkit zip if one is still installed or attached: this skill takes precedence.
 - Every change to the skill or toolkit adds a new version entry at the top of `CHANGELOG.md` and ships as a new package of this same skill name, which replaces the installed one when the user saves it. The newest saved version is the one to use.
 - Paths in this file are relative to this skill's folder: the renderer is `scripts/render_guide.py`, the template `assets/template.html`, the schema and sample in `references/`. `run_pipeline.py` finds the renderer in its own `scripts/` folder (override with `WA_RENDER`).
+
+## Version check: first thing in every conversation
+
+Before the intake, once per conversation, run `python3 -I scripts/wa_version.py` (from this skill's folder). It compares this skill's `VERSION` with the newest one published in the public CaustiSyn/Wraeclast repository, using plain GET requests to fixed URLs with a 4-second timeout; it sends nothing about the user or the build.
+
+- **No output** (offline, network blocked, repository unreachable): say nothing about versions and carry on. Never retry, never wait on it, never let it block or delay the build.
+- **"is up to date"**: say nothing and carry on.
+- **"UPDATE AVAILABLE"**: tell the user in a short block before the intake: the installed and the published version, the main changes listed under "What changed" (summarise, at most five bullets), and how to update, then carry on with this installed version unless they want to update first:
+  - **claude.ai (the usual case).** A skill cannot replace its own installed files there; the user must upload the new zip. Try `python3 -I scripts/wa_version.py --download /mnt/user-data/outputs` and send the zip it writes with SendUserFile; if that fails, give the Download link from the report. Steps for the user: open Settings > Capabilities > Skills (Customize > Skills on some accounts), find wraeclast-architect, upload the zip to replace it (same name, so it replaces the old one), then start a new conversation.
+  - **Claude Code** (the skill is a folder under `~/.claude/skills/` or a project's `.claude/skills/`): offer to update it for them. Only after they say yes, run `python3 -I scripts/wa_version.py --install <this skill's folder>`; it keeps the old folder as a `.bak-v<old>-<time>` backup next to it. Tell them to start a new session so the new SKILL.md is loaded. If it says the folder is read-only, fall back to the claude.ai steps.
+- If the user asks to check for updates at any time, run the same command and report the result, including "up to date".
 
 ## Step 0: Intake, research and the base guide
 
