@@ -1,5 +1,11 @@
 # Wraeclast Architect toolkit - changelog
 
+## v5.18
+- App home page is now a build browser: builds grouped by tier (S, A, B, C) with the class emblem, attribute stripe, class and Ascendancy, guide sources and the four grades; dropdowns for class, Ascendancy, source and tier (with counts, the Ascendancy list follows the class); sort by tier, build name, class, Ascendancy, source or recently checked; tapping a class, Ascendancy or source on a row filters by it; Clear filters; choices are remembered.
+- Search takes wildcards (`*` any letters, `?` one letter), part of a word, any capitals, a one or two letter typo, and field searches (`class:`, `asc:`, `source:`, `tier:`, `game:`); every word must match. Press `/` to jump to the search box.
+- New `scripts/wa_library.py`: `build_app.py` adds `tier`, `sources`, `league`, `emblem` and `stripe` to every `library.json` entry on every run, read from each guide's build data, so older guides get them too. Optional `meta.tier` and `meta.source` override the averaged tier and the detected sources.
+- New regression check `library` and `tests/browser_home.py` (wildcard, partial, typo and field searches, every filter and sort, Credits, Changelog and the navigation bar, phone width).
+
 ## v5.17
 - Grades can carry a + or - (for example `A-`, `B+`): the guide badges, the Overview table and the app's library cards show it, colour still follows the letter. `render_guide.py` accepts S, A, B or C with an optional + or -.
 - App template: the Credits card names the 1.0 zone sources (it still named the 0.5 ones).

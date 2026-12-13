@@ -2,8 +2,72 @@
  "mark": "wa-changelog",
  "generated": "2026-12-13",
  "repo": "caustisyn/wraeclast",
- "head": "2d9a7eceaf038a75560e385e46cc26aa08d84e7a",
+ "head": "5a14a98b1e4d19dd62b74c47f01be7ef525b45c6",
  "releases": [
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "5a14a98b1e4d19dd62b74c47f01be7ef525b45c6",
+   "date": "2026-12-13",
+   "title": "Home page build browser: filter and sort by class, Ascendancy, source and tier; wildcard and typo-tolerant search",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "5a14a98b1e4d19dd62b74c47f01be7ef525b45c6",
+     "date": "2026-12-13",
+     "title": "Home page build browser: filter and sort by class, Ascendancy, source and tier; wildcard and typo-tolerant search",
+     "body": "library.json entries now carry tier, guide sources, class emblem and attribute stripe (wa_library.py), refreshed for every guide on every build_app.py run. New regress check \"library\" and tests/browser_home.py.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_01Wrr8RMRB3iHSX23ohxoCUg",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "index.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/app_template/index.html"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/build_app.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/wa_library.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/tests/browser_home.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    }
+   ],
+   "release": 42
+  },
   {
    "type": "pr",
    "pr": 0,
@@ -2664,6 +2728,28 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "5.18",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "App home page is now a build browser: builds grouped by tier (S, A, B, C) with the class emblem, attribute stripe, class and Ascendancy, guide sources and the four grades; dropdowns for class, Ascendancy, source and tier (with counts, the Ascendancy list follows the class); sort by tier, build name, class, Ascendancy, source or recently checked; tapping a class, Ascendancy or source on a row filters by it; Clear filters; choices are remembered."
+    },
+    {
+     "kind": "Added",
+     "text": "Search takes wildcards (`*` any letters, `?` one letter), part of a word, any capitals, a one or two letter typo, and field searches (`class:`, `asc:`, `source:`, `tier:`, `game:`); every word must match. Press `/` to jump to the search box."
+    },
+    {
+     "kind": "Added",
+     "text": "New `scripts/wa_library.py`: `build_app.py` adds `tier`, `sources`, `league`, `emblem` and `stripe` to every `library.json` entry on every run, read from each guide's build data, so older guides get them too. Optional `meta.tier` and `meta.source` override the averaged tier and the detected sources."
+    },
+    {
+     "kind": "Added",
+     "text": "New regression check `library` and `tests/browser_home.py` (wildcard, partial, typo and field searches, every filter and sort, Credits, Changelog and the navigation bar, phone width)."
+    }
+   ]
+  },
   {
    "version": "5.17",
    "title": "",
