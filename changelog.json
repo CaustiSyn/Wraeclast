@@ -2,8 +2,96 @@
  "mark": "wa-changelog",
  "generated": "2026-12-13",
  "repo": "caustisyn/wraeclast",
- "head": "4360618efc029e01d0350c41b6d5a9b93aac47b1",
+ "head": "cab90b65f9eedd3c7f5286bb4076513a21515942",
  "releases": [
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "cab90b65f9eedd3c7f5286bb4076513a21515942",
+   "date": "2026-12-13",
+   "title": "Toolkit v5.19: Get the app button and Apps view on the home page",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "5.19",
+   "commits": [
+    {
+     "sha": "cab90b65f9eedd3c7f5286bb4076513a21515942",
+     "date": "2026-12-13",
+     "title": "Toolkit v5.19: Get the app button and Apps view on the home page",
+     "body": "Header button and a new Apps view listing every install option: the web app (Install button, Installed state, per-browser steps with the visitor's opened), the PoE 2 Companion overlay (Windows, AppImage, .deb, .rpm, visitor's system highlighted) and the builder skill zip. Links come from one config block (wa-get-cfg); public repos get direct release downloads via the GitHub API, a private repo falls back to its releases page with an access note. Regression: library check and browser_home.py cover the view.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_01Wrr8RLUCLQWvanHwPQg4Ee",
+     "toolkit": "5.19",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "index.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/VERSION"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.19/desktop-get-public-preview.jpg"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.19/desktop-get.jpg"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.19/desktop-home.jpg"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.19/phone-get.jpg"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.19/phone-home.jpg"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/app_template/index.html"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/build_app.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/browser_home.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    }
+   ],
+   "release": 43
+  },
   {
    "type": "pr",
    "pr": 0,
@@ -2880,7 +2968,7 @@
     },
     {
      "kind": "Added",
-     "text": "Download links come from one config block in `app_template/index.html` (`wa-get-cfg`: `companion_repo`, `skill_repo`, `skill_tag`). When the repository is public the page reads its latest release from the GitHub API and links each file directly; when it is private, offline or has no release yet, it links the releases page and says why. The Companion repository is private today, so its link works only for people with access; the skill zip appears once a `toolkit-v*` release with a zip is published."
+     "text": "Download links come from one config block in `app_template/index.html` (`wa-get-cfg`: `companion_repo`, `skill_repo`, `skill_tag`). When the repository is public the page reads its latest release from the GitHub API and links each file directly; when it is private, offline or has no release yet, it links the releases page and says why. `companion_repo` lists `CaustiSyn/POE2-Companion-Releases` (the planned public installers-only repository, not created yet) and then the private `CaustiSyn/POE2-Companion`: until the public one has a release, the Companion link opens only for people with access; the skill zip appears once a `toolkit-v*` release with a zip is published."
     },
     {
      "kind": "Added",

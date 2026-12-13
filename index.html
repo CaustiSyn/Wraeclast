@@ -153,9 +153,9 @@ select{appearance:none;-webkit-appearance:none;background:var(--panel) url("data
 <section id="get" data-mark="wa-get" hidden>
 <h2>Get the app</h2>
 <p class="sub">Every way to install Wraeclast Architect and its tools. The button for your system is highlighted.</p>
-<!-- Download links: change only these values. companion_repo / skill_repo are GitHub "owner/name". When the repository is public,
-     the page lists the latest release's files as direct downloads; when it is private, it links to the releases page instead. -->
-<script type="application/json" id="wa-get-cfg">{"companion_repo":"CaustiSyn/POE2-Companion","skill_repo":"CaustiSyn/Wraeclast","skill_tag":"toolkit-v"}</script>
+<!-- Download links: change only these values. Repos are GitHub "owner/name"; companion_repo may list several, tried in order.
+     The first public repository with a release gives direct downloads; if none, the page links the last one's releases page. -->
+<script type="application/json" id="wa-get-cfg">{"companion_repo":["CaustiSyn/POE2-Companion-Releases","CaustiSyn/POE2-Companion"],"skill_repo":"CaustiSyn/Wraeclast","skill_tag":"toolkit-v"}</script>
 <div class="ga">
 <article class="card" id="ga-web"><h3>Web app</h3><div class="ver">Phone, tablet and desktop &middot; works offline</div>
 <p class="what">This site, installed as an app: every guide and loot filter, a home-screen icon, no browser bars, and it keeps working without a connection.</p>
@@ -337,6 +337,7 @@ function loadLog(){
 [].forEach.call(document.querySelectorAll("#changelog .chip"),function(c){c.addEventListener("click",function(){src=c.getAttribute("data-src");drawLog();});});
 /* wa-get: Get the app view. Release files come from the GitHub API when the repository is public; a private one gets a releases-page link. */
 var GC={};try{GC=JSON.parse(document.getElementById("wa-get-cfg").textContent);}catch(e){}
+var CREPOS=[].concat(GC.companion_repo||[]);
 function osName(){var u=navigator.userAgent||"",p=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||"";
   if(/iPhone|iPad|iPod/.test(u)||(/Mac/.test(p)&&navigator.maxTouchPoints>1))return"ios";if(/Android/i.test(u))return"android";
   if(/Win/i.test(p)||/Windows/.test(u))return"windows";if(/Mac/i.test(p))return"mac";if(/Linux|X11|CrOS/i.test(p+u))return"linux";return"";}
@@ -350,7 +351,7 @@ function webSteps(){var inst=standalone();document.getElementById("ga-installed"
   var want=OS==="ios"?"ios":OS==="android"?"android":FF?"firefox":SAF&&OS==="mac"?"mac":"desktop";
   [].forEach.call(document.querySelectorAll("#ga-steps details"),function(d){d.open=d.getAttribute("data-os")===want;});}
 var getTried=false;
-function compDraw(rel){var el=document.getElementById("comp-dl"),note=document.getElementById("comp-note"),repo=GC.companion_repo||"",first=true;
+function compDraw(rel){var el=document.getElementById("comp-dl"),note=document.getElementById("comp-note"),repo=CREPOS[CREPOS.length-1]||"",first=true;
   if(rel&&rel.assets){document.getElementById("comp-ver").textContent="Desktop overlay · version "+String(rel.tag_name||"").replace(/^v/,"")+" · Windows and Linux";
     el.innerHTML=COMP.map(function(c){var a=rel.assets.filter(function(x){return c.re.test(x.name);})[0];if(!a)return"";var you=c.os&&c.os===OS&&first;if(you)first=false;
       return'<a href="'+esc(a.browser_download_url)+'" download class="'+(you?"you":"")+'" data-os="'+c.os+'">'+esc(c.label)+(you?" (your system)":"")+' <small>'+esc(c.kind)+(a.size?" · "+mb(a.size):"")+'</small></a>';}).join("");
@@ -366,7 +367,7 @@ function skillDraw(rel){var el=document.getElementById("skill-dl"),note=document
   note.innerHTML='<p class="gnote">No skill zip has been published as a release yet'+(navigator.onLine===false?" (or you are offline)":"")+'.</p>';}
 function relJson(url){return fetch(url,{headers:{Accept:"application/vnd.github+json"}}).then(function(r){if(!r.ok)throw r.status;return r.json();});}
 function loadGet(){webSteps();if(getTried)return;getTried=true;compDraw(null);skillDraw(null);if(navigator.onLine===false)return;
-  if(GC.companion_repo)relJson("https://api.github.com/repos/"+GC.companion_repo+"/releases/latest").then(compDraw).catch(function(){});
+  (function next(i){if(i<CREPOS.length)relJson("https://api.github.com/repos/"+CREPOS[i]+"/releases/latest").then(compDraw).catch(function(){next(i+1);});})(0);
   if(GC.skill_repo)relJson("https://api.github.com/repos/"+GC.skill_repo+"/releases?per_page=30").then(function(rs){
     skillDraw(rs.filter(function(r){return!r.draft&&String(r.tag_name).indexOf(GC.skill_tag||"")===0&&(r.assets||[]).some(function(x){return/\.zip$/i.test(x.name);});})[0]||null);}).catch(function(){});}
 window.addEventListener("hashchange",view);view();

@@ -1063,7 +1063,8 @@ def check_library(ctx):
             probs.append("app template: Get the app view missing %r" % t)
     try:
         cfg = json.loads(re.search(r'<script type="application/json" id="wa-get-cfg">(.*?)</script>', tpl, re.S).group(1))
-        if not all(re.match(r"^[\w.-]+/[\w.-]+$", cfg.get(k, "")) for k in ("companion_repo", "skill_repo")):
+        repos = (cfg.get("companion_repo") if isinstance(cfg.get("companion_repo"), list) else [cfg.get("companion_repo", "")]) + [cfg.get("skill_repo", "")]
+        if not all(re.match(r"^[\w.-]+/[\w.-]+$", r or "") for r in repos):
             probs.append("app template: Get the app config repos are not owner/name: %r" % cfg)
     except Exception as ex:
         probs.append("app template: Get the app config is not valid JSON (%s)" % ex)
