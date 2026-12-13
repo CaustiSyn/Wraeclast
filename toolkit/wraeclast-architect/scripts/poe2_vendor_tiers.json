@@ -1,0 +1,27 @@
+{
+ "min_ilvl": {
+  "all_spell_skills": 5,
+  "cast_speed": 1,
+  "chaos_resistance": 16,
+  "chaos_spell_skills": 2,
+  "cold_resistance": 1,
+  "cold_spell_skills": 2,
+  "fire_resistance": 1,
+  "fire_spell_skills": 2,
+  "lightning_resistance": 1,
+  "lightning_spell_skills": 2,
+  "max_life": 1,
+  "minion_skills": 5,
+  "physical_spell_skills": 2,
+  "spirit": 16
+ },
+ "movement": {
+  "10": 1,
+  "15": 16,
+  "20": 33,
+  "25": 46,
+  "30": 65,
+  "35": 82
+ },
+ "source": "PoE 2 game data (Path of Building 2 export), Data/ModItem.lua"
+}

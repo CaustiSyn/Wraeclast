@@ -1,0 +1,581 @@
+{
+ "_source": "PoE 2 1.0 campaign (12 December 2026): 96 zones in route order with area levels from metabot.gg's 1.0 leveling route; Act 5 and Act 6 levels cross-checked with outputlag.com. Not yet checked in game (Client.txt). No recommended levels or great-EXP flags: the 0.5 Campaign EXP guide no longer matches the 1.0 area levels. Penalty formula from poe2wiki.net, exact to level 65.",
+ "zones": [
+  {
+   "act": "Act I",
+   "name": "The Riverbank",
+   "area": 1,
+   "label": "1"
+  },
+  {
+   "act": "Act I",
+   "name": "Clearfell",
+   "area": 2,
+   "label": "2"
+  },
+  {
+   "act": "Act I",
+   "name": "Mud Burrow",
+   "area": 3,
+   "label": "3"
+  },
+  {
+   "act": "Act I",
+   "name": "The Grelwood",
+   "area": 4,
+   "label": "4"
+  },
+  {
+   "act": "Act I",
+   "name": "The Red Vale",
+   "area": 5,
+   "label": "5"
+  },
+  {
+   "act": "Act I",
+   "name": "The Grim Tangle",
+   "area": 6,
+   "label": "6"
+  },
+  {
+   "act": "Act I",
+   "name": "Cemetery of the Eternals",
+   "area": 7,
+   "label": "7"
+  },
+  {
+   "act": "Act I",
+   "name": "Mausoleum of the Praetor",
+   "area": 8,
+   "label": "8"
+  },
+  {
+   "act": "Act I",
+   "name": "Tomb of the Consort",
+   "area": 8,
+   "label": "8"
+  },
+  {
+   "act": "Act I",
+   "name": "Hunting Grounds",
+   "area": 10,
+   "label": "10"
+  },
+  {
+   "act": "Act I",
+   "name": "Freythorn",
+   "area": 11,
+   "label": "11"
+  },
+  {
+   "act": "Act I",
+   "name": "Ogham Farmlands",
+   "area": 12,
+   "label": "12"
+  },
+  {
+   "act": "Act I",
+   "name": "Ogham Village",
+   "area": 13,
+   "label": "13"
+  },
+  {
+   "act": "Act I",
+   "name": "The Manor Ramparts",
+   "area": 14,
+   "label": "14"
+  },
+  {
+   "act": "Act I",
+   "name": "Root Hollow",
+   "area": 15,
+   "label": "15"
+  },
+  {
+   "act": "Act I",
+   "name": "Ogham Manor",
+   "area": 15,
+   "label": "15"
+  },
+  {
+   "act": "Act II",
+   "name": "Vastiri Outskirts",
+   "area": 16,
+   "label": "16"
+  },
+  {
+   "act": "Act II",
+   "name": "Mawdun Quarry",
+   "area": 17,
+   "label": "17"
+  },
+  {
+   "act": "Act II",
+   "name": "Mawdun Mine",
+   "area": 18,
+   "label": "18"
+  },
+  {
+   "act": "Act II",
+   "name": "Traitor's Passage",
+   "area": 19,
+   "label": "19"
+  },
+  {
+   "act": "Act II",
+   "name": "The Halani Gates",
+   "area": 20,
+   "label": "20"
+  },
+  {
+   "act": "Act II",
+   "name": "Keth",
+   "area": 21,
+   "label": "21"
+  },
+  {
+   "act": "Act II",
+   "name": "Mastodon Badlands",
+   "area": 21,
+   "label": "21"
+  },
+  {
+   "act": "Act II",
+   "name": "Valley of the Titans",
+   "area": 21,
+   "label": "21"
+  },
+  {
+   "act": "Act II",
+   "name": "The Lost City",
+   "area": 22,
+   "label": "22"
+  },
+  {
+   "act": "Act II",
+   "name": "The Bone Pits",
+   "area": 22,
+   "label": "22"
+  },
+  {
+   "act": "Act II",
+   "name": "The Titan Grotto",
+   "area": 22,
+   "label": "22"
+  },
+  {
+   "act": "Act II",
+   "name": "Trial of the Sekhemas",
+   "area": 22,
+   "label": "22"
+  },
+  {
+   "act": "Act II",
+   "name": "Buried Shrines",
+   "area": 23,
+   "label": "23"
+  },
+  {
+   "act": "Act II",
+   "name": "Deshar",
+   "area": 28,
+   "label": "28"
+  },
+  {
+   "act": "Act II",
+   "name": "Path of Mourning",
+   "area": 29,
+   "label": "29"
+  },
+  {
+   "act": "Act II",
+   "name": "The Spires of Deshar",
+   "area": 30,
+   "label": "30"
+  },
+  {
+   "act": "Act II",
+   "name": "The Dreadnought's Wake",
+   "area": 30,
+   "label": "30"
+  },
+  {
+   "act": "Act II",
+   "name": "Dreadnought",
+   "area": 31,
+   "label": "31"
+  },
+  {
+   "act": "Act III",
+   "name": "Sandswept Marsh",
+   "area": 33,
+   "label": "33"
+  },
+  {
+   "act": "Act III",
+   "name": "Jungle Ruins",
+   "area": 34,
+   "label": "34"
+  },
+  {
+   "act": "Act III",
+   "name": "Infested Barrens",
+   "area": 35,
+   "label": "35"
+  },
+  {
+   "act": "Act III",
+   "name": "The Venom Crypts",
+   "area": 35,
+   "label": "35"
+  },
+  {
+   "act": "Act III",
+   "name": "Chimeral Wetlands",
+   "area": 36,
+   "label": "36"
+  },
+  {
+   "act": "Act III",
+   "name": "Jiquani's Machinarium",
+   "area": 37,
+   "label": "37"
+  },
+  {
+   "act": "Act III",
+   "name": "Jiquani's Sanctum",
+   "area": 38,
+   "label": "38"
+  },
+  {
+   "act": "Act III",
+   "name": "The Trial of Chaos",
+   "area": 38,
+   "label": "38"
+  },
+  {
+   "act": "Act III",
+   "name": "The Temple of Chaos",
+   "area": 38,
+   "label": "38"
+  },
+  {
+   "act": "Act III",
+   "name": "The Matlan Waterways",
+   "area": 39,
+   "label": "39"
+  },
+  {
+   "act": "Act III",
+   "name": "The Azak Bog",
+   "area": 40,
+   "label": "40"
+  },
+  {
+   "act": "Act III",
+   "name": "The Drowned City",
+   "area": 40,
+   "label": "40"
+  },
+  {
+   "act": "Act III",
+   "name": "The Molten Vault",
+   "area": 41,
+   "label": "41"
+  },
+  {
+   "act": "Act III",
+   "name": "Apex of Filth",
+   "area": 41,
+   "label": "41"
+  },
+  {
+   "act": "Act III",
+   "name": "Temple of Kopec",
+   "area": 42,
+   "label": "42"
+  },
+  {
+   "act": "Act III",
+   "name": "Utzaal",
+   "area": 43,
+   "label": "43"
+  },
+  {
+   "act": "Act III",
+   "name": "Library of Kamasa",
+   "area": 43,
+   "label": "43"
+  },
+  {
+   "act": "Act III",
+   "name": "Aggorat",
+   "area": 44,
+   "label": "44"
+  },
+  {
+   "act": "Act III",
+   "name": "The Black Chambers",
+   "area": 45,
+   "label": "45"
+  },
+  {
+   "act": "Act IV",
+   "name": "Isle of Kin",
+   "area": 46,
+   "label": "46"
+  },
+  {
+   "act": "Act IV",
+   "name": "Kedge Bay",
+   "area": 46,
+   "label": "46"
+  },
+  {
+   "act": "Act IV",
+   "name": "Whakapanu Island",
+   "area": 46,
+   "label": "46"
+  },
+  {
+   "act": "Act IV",
+   "name": "Eye of Hinekora",
+   "area": 46,
+   "label": "46"
+  },
+  {
+   "act": "Act IV",
+   "name": "Abandoned Prison",
+   "area": 46,
+   "label": "46"
+  },
+  {
+   "act": "Act IV",
+   "name": "Shrike Island",
+   "area": 46,
+   "label": "46"
+  },
+  {
+   "act": "Act IV",
+   "name": "Volcanic Warrens",
+   "area": 47,
+   "label": "47"
+  },
+  {
+   "act": "Act IV",
+   "name": "Journey's End",
+   "area": 47,
+   "label": "47"
+  },
+  {
+   "act": "Act IV",
+   "name": "Singing Caverns",
+   "area": 47,
+   "label": "47"
+  },
+  {
+   "act": "Act IV",
+   "name": "Halls of the Dead",
+   "area": 47,
+   "label": "47"
+  },
+  {
+   "act": "Act IV",
+   "name": "Solitary Confinement",
+   "area": 47,
+   "label": "47"
+  },
+  {
+   "act": "Act IV",
+   "name": "Trial of the Ancestors",
+   "area": 51,
+   "label": "51"
+  },
+  {
+   "act": "Act IV",
+   "name": "Arastas",
+   "area": 52,
+   "label": "52"
+  },
+  {
+   "act": "Act IV",
+   "name": "The Excavation",
+   "area": 52,
+   "label": "52"
+  },
+  {
+   "act": "Act IV",
+   "name": "Isle of Decay",
+   "area": 53,
+   "label": "53"
+  },
+  {
+   "act": "Act IV",
+   "name": "Ngakanu",
+   "area": 53,
+   "label": "53"
+  },
+  {
+   "act": "Act IV",
+   "name": "Heart of the Tribe",
+   "area": 53,
+   "label": "53"
+  },
+  {
+   "act": "Act IV",
+   "name": "Plunder's Point",
+   "area": 53,
+   "label": "53"
+  },
+  {
+   "act": "Act IV",
+   "name": "Brinerot Cove",
+   "area": 53,
+   "label": "53"
+  },
+  {
+   "act": "Act V",
+   "name": "Oriath Harbour",
+   "area": 54,
+   "label": "54"
+  },
+  {
+   "act": "Act V",
+   "name": "Slums of Theopolis",
+   "area": 54,
+   "label": "54"
+  },
+  {
+   "act": "Act V",
+   "name": "The Cisterns",
+   "area": 55,
+   "label": "55"
+  },
+  {
+   "act": "Act V",
+   "name": "Plaza of Patrons",
+   "area": 55,
+   "label": "55"
+  },
+  {
+   "act": "Act V",
+   "name": "The Grand Arena",
+   "area": 56,
+   "label": "56"
+  },
+  {
+   "act": "Act V",
+   "name": "Eternal Pantheon",
+   "area": 56,
+   "label": "56"
+  },
+  {
+   "act": "Act V",
+   "name": "The Hallowed Tombs",
+   "area": 56,
+   "label": "56"
+  },
+  {
+   "act": "Act V",
+   "name": "Gardens of Cecilia",
+   "area": 57,
+   "label": "57"
+  },
+  {
+   "act": "Act V",
+   "name": "Fallen Estates",
+   "area": 57,
+   "label": "57"
+  },
+  {
+   "act": "Act V",
+   "name": "Blighted Crypt",
+   "area": 58,
+   "label": "58"
+  },
+  {
+   "act": "Act V",
+   "name": "Estate of the High Templar",
+   "area": 58,
+   "label": "58"
+  },
+  {
+   "act": "Act V",
+   "name": "The Undercroft",
+   "area": 58,
+   "label": "58"
+  },
+  {
+   "act": "Act V",
+   "name": "Den of Pleasure",
+   "area": 59,
+   "label": "59"
+  },
+  {
+   "act": "Act V",
+   "name": "Cradle of the Nine",
+   "area": 59,
+   "label": "59"
+  },
+  {
+   "act": "Act V",
+   "name": "The Procession Hall",
+   "area": 59,
+   "label": "59"
+  },
+  {
+   "act": "Act V",
+   "name": "Noble Terraces",
+   "area": 60,
+   "label": "60"
+  },
+  {
+   "act": "Act V",
+   "name": "Square of the Saviour",
+   "area": 60,
+   "label": "60"
+  },
+  {
+   "act": "Act VI",
+   "name": "Corrupted Expanse",
+   "area": 61,
+   "label": "61"
+  },
+  {
+   "act": "Act VI",
+   "name": "Asala's Dream",
+   "area": 61,
+   "label": "61"
+  },
+  {
+   "act": "Act VI",
+   "name": "Doryani's Dream",
+   "area": 61,
+   "label": "61"
+  },
+  {
+   "act": "Act VI",
+   "name": "Tavakai's Dream",
+   "area": 61,
+   "label": "61"
+  },
+  {
+   "act": "Act VI",
+   "name": "Oriana's Dream",
+   "area": 63,
+   "label": "63"
+  },
+  {
+   "act": "Act VI",
+   "name": "Domain of the Beast",
+   "area": 64,
+   "label": "64"
+  },
+  {
+   "act": "Act VI",
+   "name": "Nexus of Nightmare",
+   "area": 64,
+   "label": "64"
+  }
+ ]
+}

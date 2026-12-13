@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14110d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Wraeclast Architect</title>
+<style>
+:root{--bg:#f4efe4;--panel:#fffaf0;--fg:#211c14;--muted:#6b6250;--line:#d8ccb0;--accent:#8a5a00;--gold:#b8860b;--S:#b8860b;--A:#2f7d4a;--B:#2d6a9f;--C:#8a8a8a;--p1:#8a5a00;--p2:#2d6a9f}
+@media (prefers-color-scheme:dark){:root{--bg:#14110d;--panel:#1d1912;--fg:#efe6d2;--muted:#a99f88;--line:#3a3222;--accent:#e8c872;--gold:#e8c872;--S:#e8c872;--A:#6fcf8a;--B:#7ab6e8;--C:#9a9a9a;--p1:#e8c872;--p2:#7ab6e8;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+main{max-width:760px;margin:0 auto}
+h1{font:700 26px/1.15 Georgia,"Times New Roman",serif;margin:0;color:var(--accent);text-wrap:balance;letter-spacing:.01em}
+.sub{color:var(--muted);margin:4px 0 16px;font-size:14px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+input[type=search]{flex:1 1 200px;min-width:0;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}
+.chip{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:600 13px system-ui,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--gc,var(--line));border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.card.poe1{--gc:var(--p1)}.card.poe2{--gc:var(--p2)}
+.game{display:inline-block;font:700 11px/1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--gc);color:var(--gc);border-radius:6px;padding:3px 7px;margin-right:6px;vertical-align:1px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.card h2{font:700 19px/1.25 Georgia,serif;margin:0 0 2px;text-wrap:balance}
+.meta{color:var(--muted);font-size:13px;margin-bottom:8px}
+.grades{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.g{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:12px;color:var(--muted)}
+.g b{font-size:14px}.g b.S{color:var(--S)}.g b.A{color:var(--A)}.g b.B{color:var(--B)}.g b.C{color:var(--C)}
+.card p{margin:6px 0 12px;font-size:14.5px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;text-align:center;border-radius:10px;padding:10px 16px;font:600 14px system-ui,sans-serif;border:1px solid var(--accent);min-height:44px;line-height:22px}
+.btn.p{background:var(--accent);color:var(--bg)}.btn.s{color:var(--accent);background:transparent}
+.resume{font-size:12px;color:var(--muted);align-self:center}
+.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:20px;padding-top:12px}
+#status{font-size:13px;color:var(--muted)}
+#install{display:none}
+.empty{color:var(--muted);text-align:center;padding:30px 0}
+.views{display:flex;gap:8px;margin:0 0 14px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.views a{text-decoration:none;color:var(--muted);font:600 14px system-ui,sans-serif;padding:8px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.views a[aria-current=page]{color:var(--accent);background:var(--panel);border:1px solid var(--line)}
+#credits h2{font:700 19px/1.25 Georgia,serif;margin:0 0 8px}#credits h3{font:700 15px system-ui,sans-serif;margin:0 0 6px;color:var(--accent)}
+#credits ul{margin:0;padding-left:20px}#credits li{margin:4px 0}#credits a{color:var(--accent)}#credits p{font-size:14px;margin:0 0 10px}
+#changelog h2{font:700 19px/1.25 Georgia,serif;margin:0 0 4px}#changelog .sub{margin-bottom:12px}
+.rel h3{font:700 16px/1.3 Georgia,serif;margin:0 0 4px;text-wrap:balance}.rel h3 a{color:inherit;text-decoration:none}
+.pill{display:inline-block;font:700 11px/1 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:4px 7px;margin:0 4px 4px 0;border:1px solid var(--line);color:var(--muted)}
+.pill.claude{background:#6b4fbb;border-color:#6b4fbb;color:#fff}.pill.user{background:var(--A);border-color:var(--A);color:var(--bg)}.pill.mixed{border-color:#6b4fbb;color:#6b4fbb}
+.pill.Added{color:var(--A);border-color:var(--A)}.pill.Fixed{color:var(--B);border-color:var(--B)}.pill.Removed{color:#c0392b;border-color:#c0392b}.pill.Changed{color:var(--accent);border-color:var(--accent)}
+.pill.ver{color:var(--accent);border-color:var(--accent)}.pill.live{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.cm{border-top:1px solid var(--line);padding:8px 0 2px;font-size:14px}.cm:first-of-type{border-top:0}.cm .who{color:var(--muted);font-size:13px}
+.cm details{margin-top:4px}.cm summary{cursor:pointer;color:var(--accent);font-size:13px;min-height:28px}.cm pre{white-space:pre-wrap;font:13px/1.45 system-ui,sans-serif;margin:6px 0;color:var(--fg)}
+.cm ul.f{margin:4px 0;padding-left:18px;font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}.cm a,.rel a.pr{color:var(--accent)}
+.tk h3{font:700 15px system-ui,sans-serif;margin:0 0 6px;color:var(--accent)}.tk li{margin:4px 0;font-size:14px}.tk ul{margin:0;padding-left:20px}
+@media (prefers-color-scheme:dark){.pill.claude{background:#a58ef0;border-color:#a58ef0;color:#14110d}.pill.mixed{border-color:#a58ef0;color:#a58ef0}}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style><style id="wa-upd-css">#wa-upd{position:fixed;top:max(10px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 20px);padding:6px 6px 6px 16px;background:#1b1712;color:#f1e6cc;border:1px solid #8a6d2b;border-radius:22px;box-shadow:0 6px 22px rgba(0,0,0,.45);font:600 14px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}#wa-upd button{all:unset;box-sizing:border-box;min-height:36px;min-width:36px;padding:0 14px;border-radius:22px;cursor:pointer;text-align:center}#wa-upd #wa-upd-go{background:#e8c872;color:#1b1712}#wa-upd #wa-upd-x{color:#e8c872;font-size:20px;padding:0 10px}#wa-upd button:focus-visible{outline:2px solid #e8c872;outline-offset:2px}</style></head><body><main>
+<h1>Wraeclast Architect</h1>
+<nav class="views" aria-label="Sections"><a href="#" id="v-lib" aria-current="page">Builds</a><a href="#changelog" id="v-log">Changelog</a><a href="#credits" id="v-cred">Credits</a></nav>
+<div id="lib-view">
+<p class="sub">Path of Exile league-starter and levelling guides, with a loot filter for each build. Works offline once opened. <span id="status"></span></p>
+<div class="tools">
+<input id="q" type="search" placeholder="Search class, skill or ascendancy" aria-label="Search builds">
+<button class="chip" id="install" type="button">Install app</button>
+</div>
+<div class="tabs" role="group" aria-label="Game"><button class="chip" type="button" data-g="all" aria-pressed="true">All</button><button class="chip" type="button" data-g="poe1" aria-pressed="false">PoE 1</button><button class="chip" type="button" data-g="poe2" aria-pressed="false">PoE 2</button></div>
+<div id="list" aria-live="polite"></div>
+<p class="note">Loot filters: download the .filter file, then copy it into <b>Documents/My Games/Path of Exile</b> (PoE 1) or <b>Documents/My Games/Path of Exile 2</b> (PoE 2) on the PC that runs the game, and pick it in Options &rarr; UI. Grades are the guide's own, and none of these builds has been playtested yet.</p>
+</div>
+<section id="changelog" data-mark="wa-changelog" hidden>
+<h2>Changelog</h2>
+<p class="sub">Version audit log: every change to this app, who made it, what changed or was fixed, and whether Claude Code or a person wrote it. <span id="cl-status"></span></p>
+<div class="tabs srcs" role="group" aria-label="Made by"><button class="chip" type="button" data-src="all" aria-pressed="true">All</button><button class="chip" type="button" data-src="claude" aria-pressed="false">Claude Code</button><button class="chip" type="button" data-src="user" aria-pressed="false">User commits</button></div>
+<div id="cl-list" aria-live="polite"><p class="empty">Loading the change history&hellip;</p></div>
+<h2 style="margin-top:22px">Toolkit versions</h2>
+<p class="sub">What each version of the WraeclastArchitect builder added, changed or fixed. Guides are rebuilt with the newest version.</p>
+<div id="cl-tk"></div>
+</section>
+<section id="credits" data-mark="wa-credits" hidden>
+<h2>Credits</h2>
+<div class="card"><h3>Created by</h3><ul><li><b>Sylvain Duval</b> &middot; <a href="mailto:syncrosys@gmail.com">syncrosys@gmail.com</a></li><li><b>Kevin Webb</b> &middot; <a href="mailto:kevinpwebb@gmail.com">kevinpwebb@gmail.com</a></li></ul></div>
+<div class="card"><h3>Copyright and legal</h3><p>Copyright &copy; 2026 Sylvain Duval and Kevin Webb. All rights reserved.</p><p>WraeclastArchitect is the original work of Sylvain Duval and Kevin Webb. That work includes the skill instructions, source code and scripts, the guide and app templates, page design and layout, original icons and illustrations, loot filter rules, written build guides and guide text, and documentation. It is protected by copyright law. No part of it may be copied, reproduced, modified, distributed, published, sold or used to make derivative works without the prior written permission of both creators, except that a player may use a guide or loot filter for personal, non-commercial play.</p><p>Path of Exile and Path of Exile 2, and their names, items, skills, artwork and game data, belong to Grinding Gear Games. WraeclastArchitect is an unofficial fan-made tool. It is not affiliated with or endorsed by Grinding Gear Games, and no ownership of Grinding Gear Games material is claimed. Game names and data appear only to identify the content a guide describes.</p><p>Third-party data keeps its own licence: passive tree and item data from Path of Building Community (MIT) and Grinding Gear Games' skill tree export, and item class names from NeverSink's loot filter (MIT). PoE 2 zone area levels in the zone planner come from the 1.0 campaign route on metabot.gg, cross-checked with outputlag.com, Act 5 and 6 rewards from the same two sites, and the experience penalty formula from poe2wiki.net. The planner's code began as an adaptation of P4wny PoE2 Companion (MIT, P4wnyhof) and ExileXP (MIT, andreins).</p><p>To ask for permission, contact either creator at the addresses above.</p></div>
+</section>
+</main>
+<script>
+(function(){
+var list=document.getElementById("list"),q=document.getElementById("q"),st=document.getElementById("status"),lib=[],game="all";try{game=localStorage.getItem("wa:game")||"all";}catch(e){}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function resume(slug){try{var s=JSON.parse(localStorage.getItem("wa:"+slug)||"null");if(s&&s.level>1)return"Resume at level "+s.level;}catch(e){}return"";}
+function draw(){
+  var t=q.value.trim().toLowerCase(),n=0;
+  if(["all","poe1","poe2"].indexOf(game)<0)game="all";
+  [].forEach.call(document.querySelectorAll(".tabs:not(.srcs) .chip"),function(c){var g=c.getAttribute("data-g"),k=lib.filter(function(b){return g==="all"||b.game===g;}).length;c.setAttribute("aria-pressed",g===game?"true":"false");c.textContent=(g==="all"?"All":g==="poe1"?"PoE 1":"PoE 2")+" ("+k+")";});
+  list.innerHTML=lib.filter(function(b){return(game==="all"||b.game===game)&&(!t||(b.title+" "+b.cls+" "+b.asc+" "+b.objective).toLowerCase().indexOf(t)>=0);}).map(function(b){n++;
+    var r=resume(b.slug);
+    return'<section class="card '+(b.game==="poe2"?"poe2":"poe1")+'"><h2>'+esc(b.title)+'</h2><div class="meta"><span class="game">'+(b.game==="poe2"?"PoE 2":"PoE 1")+'</span>'+esc(b.cls)+" &middot; "+esc(b.asc)+" &middot; patch "+esc(b.patch)+" &middot; checked "+esc(b.verified)+'</div>'+
+    '<div class="grades">'+b.ratings.map(function(x){return'<span class="g">'+esc(x[0])+' <b class="'+esc(String(x[1]).charAt(0))+'">'+esc(x[1])+'</b></span>';}).join("")+'</div>'+
+    '<p>'+esc(b.summary)+'</p><div class="row"><a class="btn p" href="guides/'+esc(b.slug)+'.html">Open guide</a>'+
+    (b.filter===false?"":'<a class="btn s" href="filters/'+esc(b.slug)+'.filter" download="'+esc(b.slug)+'.filter">Loot filter</a>')+(r?'<span class="resume">'+r+'</span>':"")+'</div></section>';}).join("");
+  if(!n)list.innerHTML='<p class="empty">No build matches that search.</p>';
+}
+fetch("library.json").then(function(r){return r.json();}).then(function(d){lib=d;draw();}).catch(function(){list.innerHTML='<p class="empty">Could not load the library.</p>';});
+q.addEventListener("input",draw);
+[].forEach.call(document.querySelectorAll(".tabs:not(.srcs) .chip"),function(c){c.addEventListener("click",function(){game=c.getAttribute("data-g");try{localStorage.setItem("wa:game",game);}catch(e){}draw();});});
+window.addEventListener("pageshow",draw);
+function view(){var h=location.hash,c=h==="#credits",l=h==="#changelog";document.getElementById("credits").hidden=!c;document.getElementById("changelog").hidden=!l;document.getElementById("lib-view").hidden=c||l;
+  document.getElementById("v-cred").setAttribute("aria-current",c?"page":"false");document.getElementById("v-log").setAttribute("aria-current",l?"page":"false");document.getElementById("v-lib").setAttribute("aria-current",c||l?"false":"page");
+  if(l)loadLog();}
+/* wa-changelog: built by wa_auditlog.py from git history and the toolkit CHANGELOG; newer commits are fetched from GitHub when online */
+var CL=null,src="all",live=[],liveTried=false;
+var SRC={claude:"Claude Code",user:"User commit",mixed:"Claude Code + user"};
+var TRL=/^(co-authored-by:\s*claude\b|claude-session:)/im;
+function day(d){return esc(String(d||"").slice(0,10));}
+function pills(r){return'<span class="pill '+esc(r.source)+'">'+esc(SRC[r.source]||r.source)+'</span><span class="pill '+esc(r.kind)+'">'+esc(r.kind)+'</span>'+(r.toolkit?'<span class="pill ver">toolkit v'+esc(r.toolkit)+'</span>':"");}
+function cm(c){var f=c.files||[],b=c.body||"";
+  return'<div class="cm"><b>'+esc(c.title)+'</b> '+pills(c)+'<div class="who">'+(c.source==="claude"?"Written by Claude Code"+(c.author&&c.author!=="Claude Code"?", committed by "+esc(c.author):""):"Committed by "+esc(c.author))+" &middot; "+day(c.date)+" &middot; "+esc(String(c.sha).slice(0,7))+
+  (c.session?' &middot; <a href="'+esc(c.session)+'" rel="noopener" target="_blank">Claude session</a>':"")+'</div>'+
+  (b||f.length?'<details><summary>Details'+(f.length?" ("+f.length+" file"+(f.length>1?"s":"")+")":"")+'</summary>'+(b?"<pre>"+esc(b)+"</pre>":"")+(f.length?'<ul class="f">'+f.slice(0,40).map(function(x){return"<li>"+esc(x[0])+": "+esc(x[1])+"</li>";}).join("")+(f.length>40?"<li>and "+(f.length-40)+" more</li>":"")+"</ul>":"")+"</details>":"")+'</div>';}
+function rel(r){var cs=(r.commits||[]).filter(function(c){return src==="all"||c.source===src;});
+  var url=CL&&CL.repo?"https://github.com/"+CL.repo:"";
+  return'<section class="card rel"><h3>'+(r.live?'<span class="pill live">new since this copy</span> ':"")+(r.release?"Release "+esc(r.release)+": ":"")+esc(r.title)+'</h3><div class="meta">'+day(r.date)+" &middot; "+
+  (r.type==="pr"?(url?'<a class="pr" href="'+url+"/pull/"+esc(r.pr)+'" rel="noopener" target="_blank">PR #'+esc(r.pr)+"</a>":"PR #"+esc(r.pr))+" &middot; merged by "+esc(r.merged_by):"pushed by "+esc(r.merged_by))+'</div>'+pills(r)+cs.map(cm).join("")+'</section>';}
+function drawLog(){
+  var el=document.getElementById("cl-list");if(!CL){return;}
+  [].forEach.call(document.querySelectorAll("#changelog .chip"),function(c){c.setAttribute("aria-pressed",c.getAttribute("data-src")===src?"true":"false");});
+  var rs=live.concat(CL.releases||[]).filter(function(r){return src==="all"||(r.commits||[]).some(function(c){return c.source===src;});});
+  el.innerHTML=rs.length?rs.map(rel).join(""):'<p class="empty">'+((CL.releases||[]).length?"No change matches that filter.":"No commit history in this copy of the app.")+'</p>';
+  var tk=CL.toolkit||[];
+  document.getElementById("cl-tk").innerHTML=tk.map(function(v){var K={};v.items.forEach(function(i){(K[i.kind]=K[i.kind]||[]).push(i.text);});
+    return'<section class="card tk"><h3>v'+esc(v.version)+(v.title?" &middot; "+esc(v.title):"")+'</h3>'+["Added","Fixed","Changed","Removed"].filter(function(k){return K[k];}).map(function(k){return'<span class="pill '+k+'">'+k+'</span><ul>'+K[k].map(function(t){return"<li>"+esc(t)+"</li>";}).join("")+"</ul>";}).join("")+'</section>';}).join("")||'<p class="empty">No toolkit changelog in this copy.</p>';
+}
+function who(login,name){var N=(CL&&CL.names)||{},k=String(login||name||"").toLowerCase();return N[k]||N[String(name||"").toLowerCase()]||String(name||login||"unknown").replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g,"");}
+function topUp(){
+  if(liveTried||!CL||!CL.repo||!CL.head||!navigator.onLine)return;liveTried=true;
+  var s=document.getElementById("cl-status");
+  fetch("https://api.github.com/repos/"+CL.repo+"/commits?per_page=40").then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(a){
+    var out=[],pr=null;for(var i=0;i<a.length&&a[i].sha!==CL.head;i++){var x=a[i],m=x.commit.message||"",t=m.split("\n")[0],au=x.commit.author||{},lg=x.author&&x.author.login;
+      var k=/^(fix|fixed|fixes)\b/i.test(t)?"Fixed":/^(remove|delete|drop)\b/i.test(t)?"Removed":/^(add|new)\b/i.test(t)?"Added":"Changed";
+      var pm=t.match(/^Merge pull request #(\d+) from \S+?\/((fix|feature|cleanup)\/)?/);
+      if(pm&&x.parents&&x.parents.length>1){var pt=(m.split("\n").filter(function(l){return l.trim();})[1]||t);
+        pr={live:true,type:"pr",pr:pm[1],date:au.date,title:pt,kind:pm[3]==="fix"?"Fixed":pm[3]==="cleanup"?"Removed":pm[3]==="feature"?"Added":k,merged_by:who(lg,au.name),source:"user",commits:[]};out.push(pr);continue;}
+      var cl=TRL.test(m)||String(au.email).toLowerCase()==="noreply@anthropic.com"||String(au.name).toLowerCase()==="claude";
+      var se=(m.match(/^Claude-Session:\s*(https:\/\/claude\.ai\/\S+)/im)||[])[1]||"";
+      var c={sha:x.sha,date:au.date,title:t,body:m.split("\n").slice(1).filter(function(l){return!/^\s*(co-authored-by|claude-session|signed-off-by):/i.test(l);}).join("\n").trim().replace(/([^\n])\n(?![\n*-])/g,"$1 ").replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g,""),kind:k,author:cl?"Claude Code":who(lg,au.name),source:cl?"claude":"user",session:se,files:[]};
+      if(pr){pr.commits.push(c);var ss={};pr.commits.forEach(function(y){ss[y.source]=1;});pr.source=Object.keys(ss).length>1?"mixed":c.source;}
+      else out.push({live:true,type:"push",date:au.date,title:t,kind:k,merged_by:c.author,source:c.source,commits:[c]});}
+    live=out;if(out.length)s.textContent=out.length+" newer change"+(out.length>1?"s":"")+" from GitHub shown at the top.";drawLog();
+  }).catch(function(){});
+}
+function loadLog(){
+  if(CL){topUp();return;}
+  fetch("changelog.json").then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){CL=d;document.getElementById("cl-status").textContent="History as of "+d.generated+".";drawLog();topUp();})
+  .catch(function(){document.getElementById("cl-list").innerHTML='<p class="empty">This copy of the app has no change history yet. It is added the next time the app is built.</p>';});
+}
+[].forEach.call(document.querySelectorAll("#changelog .chip"),function(c){c.addEventListener("click",function(){src=c.getAttribute("data-src");drawLog();});});
+window.addEventListener("hashchange",view);view();
+var dp=null,ib=document.getElementById("install");
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;ib.style.display="inline-block";});
+ib.addEventListener("click",function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display="none";});});
+if("serviceWorker"in navigator){
+  (function(){var had=!!navigator.serviceWorker.controller,shown=false;function showUpd(){if(shown)return;shown=true;var b=document.createElement("div");b.id="wa-upd";b.setAttribute("role","status");b.innerHTML='<span>New guides available.</span><button type="button" id="wa-upd-go">Reload</button><button type="button" id="wa-upd-x" aria-label="Dismiss">\u00d7</button>';document.body.appendChild(b);document.getElementById("wa-upd-go").addEventListener("click",function(){location.reload();});document.getElementById("wa-upd-x").addEventListener("click",function(){b.remove();});}navigator.serviceWorker.addEventListener("controllerchange",function(){if(had)showUpd();had=true;});})();navigator.serviceWorker.register("sw.js").then(function(reg){document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")reg.update().catch(function(){});});return navigator.serviceWorker.ready;}).then(function(){st.textContent="Saved for offline use.";}).catch(function(){st.textContent="Offline copy unavailable here: it needs an https address.";});
+}else st.textContent="Offline copy unavailable in this browser.";
+})();
+</script><!-- wa-nav --><style id="wa-nav-css">#wa-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(8px,env(safe-area-inset-bottom,0px));z-index:70;display:flex;gap:2px;padding:4px;background:#1b1712;border:1px solid #8a6d2b;border-radius:16px;box-shadow:0 6px 22px rgba(0,0,0,.45);font:600 11px/1.1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;max-width:calc(100vw - 16px)}#wa-nav a,#wa-nav button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:56px;min-height:44px;padding:4px 8px;border-radius:12px;color:#e8c872;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}#wa-nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#wa-nav a:hover,#wa-nav button:hover{background:#2a2318}#wa-nav a:focus-visible,#wa-nav button:focus-visible{outline:2px solid #e8c872;outline-offset:-2px}#wa-nav [aria-disabled=true]{opacity:.35;cursor:default;background:none}#wa-nav [hidden]{display:none!important}#wa-nav .sep{width:1px;margin:6px 2px;background:#4a3d22}#wa-nav-pad{height:calc(72px + env(safe-area-inset-bottom,0px))}@media (max-width:380px){#wa-nav a,#wa-nav button{min-width:48px;padding:4px 4px}}@media print{#wa-nav,#wa-nav-pad{display:none}}</style><div id="wa-nav-pad" aria-hidden="true"></div><nav id="wa-nav" data-mark="wa-nav" data-tabs=".views a" aria-label="App navigation"><a id="wa-home" href="#" title="Home: all builds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></a><button id="wa-back" type="button" title="Back (Alt+Left)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg><span>Back</span></button><span class="sep" aria-hidden="true"></span><button id="wa-prev" type="button" title="Previous tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Prev tab</span></button><button id="wa-next" type="button" title="Next tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span>Next tab</span></button><span class="sep" aria-hidden="true"></span><button id="wa-fwd" type="button" title="Forward (Alt+Right)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg><span>Forward</span></button></nav><script>(function(){
+var nav=document.getElementById("wa-nav");if(!nav)return;
+var home=document.getElementById("wa-home"),bk=document.getElementById("wa-back"),fw=document.getElementById("wa-fwd"),
+pv=document.getElementById("wa-prev"),nx=document.getElementById("wa-next"),N=window.navigation;
+function tabs(){var r=document.querySelectorAll(nav.getAttribute("data-tabs")||"#tabs a");return[].filter.call(r,function(a){return a.offsetParent!==null||a.getClientRects().length;});}
+function cur(t){for(var i=0;i<t.length;i++)if(t[i].getAttribute("aria-current")==="page")return i;return t.length?0:-1;}
+function dis(b,off,label){b.setAttribute("aria-disabled",off?"true":"false");if(label)b.setAttribute("aria-label",label);}
+function upd(){
+  var t=tabs(),i=cur(t),has=t.length>1;
+  pv.hidden=nx.hidden=!has;[].forEach.call(nav.querySelectorAll(".sep"),function(s,k){s.hidden=!has&&k===1;});
+  if(has){dis(pv,i<=0,i>0?"Previous tab: "+t[i-1].textContent:"Previous tab");dis(nx,i>=t.length-1,i<t.length-1?"Next tab: "+t[i+1].textContent:"Next tab");
+    pv.title=pv.getAttribute("aria-label");nx.title=nx.getAttribute("aria-label");}
+  dis(fw,!!(N&&N.canGoForward===false),"Forward");
+}
+function go(d){var t=tabs(),i=cur(t)+d;if(i<0||i>=t.length)return;t[i].click();}
+pv.addEventListener("click",function(){go(-1);});
+nx.addEventListener("click",function(){go(1);});
+bk.addEventListener("click",function(){
+  /* opened straight on a guide (no history inside the app): Back goes to the builds list instead of doing nothing */
+  if(N&&N.canGoBack===false){location.href=home.href;return;}
+  if(!N&&history.length<2){location.href=home.href;return;}
+  history.back();});
+fw.addEventListener("click",function(){if(fw.getAttribute("aria-disabled")!=="true")history.forward();});
+home.addEventListener("click",function(){if(home.getAttribute("href")==="#")setTimeout(function(){window.scrollTo(0,0);},0);});
+document.addEventListener("keydown",function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest("input,textarea,select,[contenteditable]"))return;
+  if(e.key==="["){go(-1);}else if(e.key==="]"){go(1);}});
+window.addEventListener("hashchange",function(){setTimeout(upd,0);});
+window.addEventListener("pageshow",upd);
+if(N&&N.addEventListener)N.addEventListener("currententrychange",function(){setTimeout(upd,0);});
+var tb=document.getElementById("tabs");if(tb&&window.MutationObserver)new MutationObserver(upd).observe(tb,{childList:true,subtree:true,attributes:true});
+upd();
+})();</script></body></html>
