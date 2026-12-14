@@ -1,5 +1,11 @@
 # Wraeclast Architect toolkit - changelog
 
+## v5.23
+- Gems tab: a support with its own `from_level` (later than its setup's) shows "Lv N" and stays dimmed until the chosen level, so a skill's supports can join one socket at a time without splitting the setup. Schema documents `supports[].from_level`.
+- `gem_avail2.py --fix in.json out.json`: gives every setup support the first level it can be used (its support level has dropped and its socket exists; sockets open at the setup's level, then 25, 45 and 65), removes a support that only becomes possible after its setup retires, and prints each change. Level guide text is left for the writer.
+- `gem_avail2.py` no longer warns when two skills share a support gem: patch 0.3 allowed the same support on several skills.
+- Guides corrected for support gem timing (version bump each): Druid Shaman Totems (Hardy Totems II and Burgeon II to 45, Heft to 55), Ice Shot Deadeye (Charged Mark to 55, fourth sockets to 45), Arc Stormweaver (Considered Casting with the third socket), Varashta (Living Lightning I with the third socket), Viper Strike Infiltrator (Swift Affliction I second, Deadly Poison I third at about 25, Deadly Poison II at 45), Galvanic Stormblast Tactician (nine supports moved to when they can drop) and Spark Archmage (one-support-per-skill note removed).
+
 ## v5.22
 - New `scripts/gem_avail2.py`: PoE 2 support gem timing. A support gem of tier N needs an Uncut Support Gem of level N, and those first drop at area level 1, 16, 33, 45 and 55 (poe2db drop levels; the zone is read from `poe2_zones.json`). Skill gems start with 2 support sockets; Lesser, Greater and Perfect Jeweller's Orbs (3, 4, 5 sockets) first drop at 25, 45 and 65. It checks every setup (a support may carry its own `from_level`), every `{g:Support}` in a level line, and warns when two different skills share a support over the same levels. `--table` prints the zones.
 - `run_pipeline.py` prints its result for every PoE 2 build; new regression check `gemtiers` fails a build updated with toolkit 5.22 or later on any error and only warns for older guides, so the existing guides can be fixed one at a time.
