@@ -1,9 +1,77 @@
 {
  "mark": "wa-changelog",
- "generated": "2026-12-13",
+ "generated": "2026-12-14",
  "repo": "CaustiSyn/wraeclast",
- "head": "44eb880f839b34d679d3f214ea39adf3bf167ccc",
+ "head": "af993cd9ccbfdd931d116f798df2e9e6de5ac712",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 0,
+   "sha": "af993cd9ccbfdd931d116f798df2e9e6de5ac712",
+   "date": "2026-12-13",
+   "title": "Spark filter: hide off-hand gear for staff builds (toolkit v5.21)",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "5.21",
+   "commits": [
+    {
+     "sha": "8bfca116a88be6f846a14e151afabf9b63b269b6",
+     "date": "2026-12-13",
+     "title": "Spark filter: hide quivers, shields, foci and sceptres for staff builds (toolkit v5.21)",
+     "body": "A build whose only weapons take both hands and that has no off-hand slot no longer keeps every off-hand class visible. Bow builds keep quivers. New regression check in filter2. Spark Archmage guide and filter rebuilt.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "5.21",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-spark-archmage-stormweaver-ssf.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-spark-archmage-stormweaver-ssf.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_filter2.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    }
+   ],
+   "release": 45
+  },
   {
    "type": "pr",
    "pr": 0,
@@ -3063,6 +3131,28 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "5.22",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "New `scripts/gem_avail2.py`: PoE 2 support gem timing. A support gem of tier N needs an Uncut Support Gem of level N, and those first drop at area level 1, 16, 33, 45 and 55 (poe2db drop levels; the zone is read from `poe2_zones.json`). Skill gems start with 2 support sockets; Lesser, Greater and Perfect Jeweller's Orbs (3, 4, 5 sockets) first drop at 25, 45 and 65. It checks every setup (a support may carry its own `from_level`), every `{g:Support}` in a level line, and warns when two different skills share a support over the same levels. `--table` prints the zones."
+    },
+    {
+     "kind": "Added",
+     "text": "`run_pipeline.py` prints its result for every PoE 2 build; new regression check `gemtiers` fails a build updated with toolkit 5.22 or later on any error and only warns for older guides, so the existing guides can be fixed one at a time."
+    },
+    {
+     "kind": "Added",
+     "text": "SKILL.md: PoE 2 support gem timing rule."
+    },
+    {
+     "kind": "Added",
+     "text": "Spark Archmage Stormweaver version 2: Spark split into five setups by socket (Considered Casting at 22, Controlled Destruction at 25, Mobility at 33, a fourth socket at 45, a fifth at 65); Mobility, Harmonic Remnants I and Lightning Mastery moved to when they can drop; Orb of Storms gets Concentrated Area. Found in a playtest: the first version put Mobility at level 8."
+    }
+   ]
+  },
   {
    "version": "5.21",
    "title": "",
