@@ -3,6 +3,7 @@
 by the level the guide uses it?
 
 Usage:  python3 -I gem_avail2.py build.json [--table]
+        python3 -I gem_avail2.py --fix build.json out.json   # give every support the from_level it can first have
 
 Rules (poe2db item data, 1.0):
 - A support gem of tier N is cut from an Uncut Support Gem of level N or higher. Those first drop at drop level
@@ -10,8 +11,7 @@ Rules (poe2db item data, 1.0):
   read from poe2_zones.json, and the character level is taken to be about the area level.
 - A skill gem starts with 2 support sockets. Lesser, Greater and Perfect Jeweller's Orbs set it to 3, 4 and 5 sockets
   and first drop at drop level 25, 45 and 65 (JEWELLER_DROP).
-- Each support gem can be socketed in only one skill at a time: two different skills sharing a support over the same
-  levels is reported as a WARN (setups of the same skill are stages, not a clash).
+- Since 0.3 the same support gem may be socketed in several skills at once, so sharing a support is not checked.
 
 Checks every gems.setups entry (a support may carry its own from_level), and every {g:Support} named in a
 level_guide gems line. Prints ERROR and WARN lines and exits 1 on any error. Names that are not support gems in the
@@ -90,14 +90,6 @@ def audit(b, S=None):
             elif k > BASE_SOCKETS and lv < JEWELLER_DROP[k]:
                 errs.append("%s: %s is support %d from level %d, but a %s (%d sockets) first drops at %s"
                             % (s.get("name"), n, k, lv, JEWELLER_NAME[k], k, where(JEWELLER_DROP[k], Z)))
-    seen = set()
-    for i, (n, a, b_, s1, k1) in enumerate(use):
-        for n2, c, d, s2, k2 in use[i + 1:]:
-            # two setups of the same skill are stages or alternatives, not two skills at once
-            if n == n2 and k1 != k2 and a <= d and c <= b_ and (n, k1, k2) not in seen:
-                seen.add((n, k1, k2))
-                warns.append("%s is socketed in both %s and %s at levels %d to %d; a support gem can be in one skill only"
-                            % (n, s1, s2, max(a, c), min(b_, d)))
     # 2. level guide text: a support named on a level before it can drop
     for e in b.get("level_guide", []) or []:
         for line in e.get("gems", []) or []:
@@ -106,6 +98,41 @@ def audit(b, S=None):
                 if t and e["level"] < SUPPORT_DROP[t]:
                     errs.append("level %d text names %s (tier %d), first found at %s" % (e["level"], n, t, where(SUPPORT_DROP[t], Z)))
     return errs, warns
+
+
+def fix(b, S=None):
+    """Set each setup support's from_level to the first level it can have: its support level must have dropped, and
+    its socket must exist. Sockets open at the setup's level (2), then at 25, 45 and 65; supports fill them in the
+    order they become available (ties keep the guide's order). A support that only becomes available after the setup
+    retires is removed. Returns the list of changes; level_guide text is not touched."""
+    S = S or poe2_data.load()
+    changes = []
+    for s in (b.get("gems") or {}).get("setups", []) or []:
+        lo, hi = s.get("from_level", 1) or 1, s.get("to_level") or 100
+        sups = s.get("supports", []) or []
+        items = []
+        for i, x in enumerate(sups):
+            x = x if isinstance(x, dict) else {"name": x}
+            t = support_tier(x["name"], S)
+            own = max(lo, x.get("from_level") or lo, SUPPORT_DROP.get(t, 1) if t else 1)
+            items.append((own, i, x))
+        sockets = [lo, lo] + [max(lo, JEWELLER_DROP[k]) for k in (3, 4, 5)]
+        keep = []
+        for k, (own, i, x) in enumerate(sorted(items, key=lambda z: (z[0], z[1]))):
+            lv = max(own, sockets[k]) if k < 5 else 999
+            if lv > hi:
+                changes.append("%s: removed %s (first possible at level %s, setup ends at %d)" % (s.get("name"), x["name"], lv if lv < 999 else "never", hi))
+                continue
+            old = x.get("from_level") or lo
+            if lv > lo:
+                x["from_level"] = lv
+            else:
+                x.pop("from_level", None)
+            if lv != old:
+                changes.append("%s: %s from level %d" % (s.get("name"), x["name"], lv))
+            keep.append((i, x))
+        s["supports"] = [x for i, x in sorted(keep, key=lambda z: z[0])]
+    return changes
 
 
 def table():
@@ -120,6 +147,12 @@ def table():
 
 if __name__ == "__main__":
     args = sys.argv[1:]
+    if args[:1] == ["--fix"] and len(args) == 3:
+        bb = json.load(open(args[1], encoding="utf-8"))
+        for c in fix(bb):
+            print("FIX  ", c)
+        json.dump(bb, open(args[2], "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+        sys.exit(0)
     if "--table" in args:
         table()
         args.remove("--table")

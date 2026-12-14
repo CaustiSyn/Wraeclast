@@ -126,6 +126,8 @@ th{font-weight:500;color:var(--dim);font-size:.76rem;text-transform:uppercase;le
 .sock.main{border-color:var(--gem)}
 .sock.main::before{box-shadow:0 0 0 2px var(--panel2),0 0 0 3px var(--gem)}
 .sock.sup::before{background:var(--dim)}
+.sock.later{opacity:.5;border-style:dashed}
+.sock .from{font-size:.72em;color:var(--dim);margin-left:2px}
 .link{width:10px;height:2px;background:var(--accent)}
 
 /* gear doll */
@@ -267,7 +269,7 @@ P.gems=function(){
     var a=(s.from_level||1)<=S.level&&S.level<=(s.to_level||MAX);
     return'<div class="setup'+(a?"":" off")+'"><div class="tools"><h3>'+esc(s.name)+'</h3><span class="pill'+(a?" now":"")+'">'+(a?"Active now":"Lv "+(s.from_level||1)+"–"+(s.to_level||MAX))+"</span></div>"+
       '<span class="lbl">'+esc([s.role,s.slot].filter(Boolean).join(" · "))+"</span>"+
-      '<div class="sockets"><span class="sock main">'+esc(s.skill)+"</span>"+(s.supports||[]).map(function(x){return'<span class="link"></span><span class="sock sup" title="'+esc(x.note||"")+'">'+esc(x.name||x)+"</span>";}).join("")+"</div>"+
+      '<div class="sockets"><span class="sock main">'+esc(s.skill)+"</span>"+(s.supports||[]).map(function(x){var lv=x.from_level&&x.from_level>(s.from_level||1)?x.from_level:0;return'<span class="link"></span><span class="sock sup'+(lv&&S.level<lv?" later":"")+'" title="'+esc(x.note||"")+'">'+esc(x.name||x)+(lv?'<small class="from">Lv '+lv+"</small>":"")+"</span>";}).join("")+"</div>"+
       (s.reservation?'<p><span class="lbl">'+(isPoe2()?"Spirit":"Reservation")+"</span> "+esc(s.reservation)+"</p>":"")+(s.note?'<p class="muted">'+fmt(s.note)+"</p>":"")+"</div>";
   }).join("")+"</div>";
   h+='<div class="cols">'+box(isPoe2()?"Uncut Gem priority":"Gem acquisition",list(G.priority))+box("Notes",list(G.notes))+"</div>";
