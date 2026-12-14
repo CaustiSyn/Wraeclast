@@ -36,6 +36,9 @@ Checks
   version     one VERSION file (wraeclast-architect/VERSION) matching CHANGELOG.md and SKILL.md; scripts/wa_version.py, run against
               a local copy of a newer release, reports it with its changes, says "up to date" on the same version, prints nothing when
               offline, and --install replaces the skill only from a well-formed zip (backup kept, path escapes and wrong folders refused)
+  gemtiers    PoE 2: every support gem and support socket can drop by the level the guide uses it (scripts/gem_avail2.py: support
+              levels 1 to 5 first drop at area level 1, 16, 33, 45, 55; 3, 4 and 5 sockets need Jeweller's Orbs from 25, 45, 65);
+              a build updated with toolkit 5.22 or later fails on an error, an older guide only gets WARN lines
   changelog   the app template has the Changelog view; wa_auditlog.py, run on a scratch git history, tags Claude Code and user commits
               right, maps Syncrosys and RealCaustic to their names, groups a merged pull request, and writes no email address
 """
@@ -1187,9 +1190,40 @@ def check_version(ctx):
     return probs
 
 
+def check_gemtiers(ctx):
+    """PoE 2: every support gem and support socket can drop by the level the guide uses it (gem_avail2.py). Builds made or
+    updated with toolkit 5.22 or later must pass; older guides only get WARN lines until they are next updated."""
+    b = ctx["build"]
+    if b.get("meta", {}).get("game") != "poe2":
+        return []
+    import gem_avail2
+    errs, warns = gem_avail2.audit(b)
+    ctx["warn"].extend("gem timing: " + w for w in warns)
+    def ver(v):
+        try:
+            return tuple(int(x) for x in str(v).split("."))
+        except ValueError:
+            return (0,)
+    newest = max([ver(c.get("toolkit", "0")) for c in b.get("meta", {}).get("changelog", []) or []] or [(0,)])
+    if newest >= (5, 22):
+        return errs
+    ctx["warn"].extend("gem timing (guide older than toolkit 5.22): " + e for e in errs)
+    out = []
+    # the rule itself must hold whatever the fixture says
+    t = {k: gem_avail2.first_zone(v)["act"] for k, v in gem_avail2.SUPPORT_DROP.items()}
+    if t[2] != "Act II" or t[3] != "Act III" or gem_avail2.JEWELLER_DROP != {3: 25, 4: 45, 5: 65}:
+        out.append("gem_avail2: support tier or Jeweller's Orb drop levels changed: %r %r" % (t, gem_avail2.JEWELLER_DROP))
+    fake = {"meta": {"game": "poe2"}, "gems": {"setups": [{"name": "x", "skill": "Spark", "from_level": 8,
+            "supports": [{"name": "Pierce I"}, {"name": "Mobility"}, {"name": "Arcane Surge"}]}]}, "level_guide": []}
+    e2, _ = gem_avail2.audit(fake)
+    if not any("Mobility (tier 3)" in e for e in e2) or not any("Lesser Jeweller" in e for e in e2):
+        out.append("gem_avail2 no longer catches a level 3 support or a third socket used too early")
+    return out
+
+
 CHECKS = [("pipeline", check_pipeline), ("filter", check_filter), ("walk", check_walk), ("pob", check_pob),
           ("ascendancy", check_ascendancy), ("gems", check_gems), ("tokens", check_tokens), ("text", check_text), ("levels", check_levels), ("poe2", check_poe2),
-          ("tips2", check_tips2), ("filter2", check_filter2), ("tree2", check_tree2), ("pob2", check_pob2), ("vendor", check_vendor), ("bases", check_bases), ("xp", check_xp), ("tabs", check_tabs), ("browser", check_browser), ("credits", check_credits), ("nav", check_nav), ("library", check_library), ("guidelog", check_guidelog), ("changelog", check_changelog), ("classid", check_classid), ("patch10", check_patch10), ("campaign10", check_campaign10), ("version", check_version)]
+          ("tips2", check_tips2), ("filter2", check_filter2), ("tree2", check_tree2), ("pob2", check_pob2), ("vendor", check_vendor), ("bases", check_bases), ("xp", check_xp), ("tabs", check_tabs), ("browser", check_browser), ("credits", check_credits), ("nav", check_nav), ("library", check_library), ("guidelog", check_guidelog), ("changelog", check_changelog), ("classid", check_classid), ("patch10", check_patch10), ("campaign10", check_campaign10), ("version", check_version), ("gemtiers", check_gemtiers)]
 
 
 def run_build(path, keep=None, online=False):

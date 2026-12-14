@@ -1,5 +1,11 @@
 # Wraeclast Architect toolkit - changelog
 
+## v5.22
+- New `scripts/gem_avail2.py`: PoE 2 support gem timing. A support gem of tier N needs an Uncut Support Gem of level N, and those first drop at area level 1, 16, 33, 45 and 55 (poe2db drop levels; the zone is read from `poe2_zones.json`). Skill gems start with 2 support sockets; Lesser, Greater and Perfect Jeweller's Orbs (3, 4, 5 sockets) first drop at 25, 45 and 65. It checks every setup (a support may carry its own `from_level`), every `{g:Support}` in a level line, and warns when two different skills share a support over the same levels. `--table` prints the zones.
+- `run_pipeline.py` prints its result for every PoE 2 build; new regression check `gemtiers` fails a build updated with toolkit 5.22 or later on any error and only warns for older guides, so the existing guides can be fixed one at a time.
+- SKILL.md: PoE 2 support gem timing rule.
+- Spark Archmage Stormweaver version 2: Spark split into five setups by socket (Considered Casting at 22, Controlled Destruction at 25, Mobility at 33, a fourth socket at 45, a fifth at 65); Mobility, Harmonic Remnants I and Lightning Mastery moved to when they can drop; Orb of Storms gets Concentrated Area. Found in a playtest: the first version put Mobility at level 8.
+
 ## v5.21
 - PoE 2 loot filter: a build whose only weapons take both hands (staff, quarterstaff, bow, crossbow, two-handed mace or sword) and that has no off-hand slot no longer keeps every off-hand class visible. Shields (all four classes), foci, sceptres and quivers are now treated as classes the build does not use: normal and magic ones are hidden, rares show small until Waystone maps. A bow build still keeps quivers. Builds with a one-handed weapon and no off-hand slot keep every off-hand class visible, as before. Found when the Spark Archmage filter showed a magic Fire Quiver.
 
