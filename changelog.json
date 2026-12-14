@@ -1,9 +1,77 @@
 {
  "mark": "wa-changelog",
- "generated": "2026-12-13",
- "repo": "CaustiSyn/wraeclast",
- "head": "44eb880f839b34d679d3f214ea39adf3bf167ccc",
+ "generated": "2026-12-14",
+ "repo": "caustisyn/wraeclast",
+ "head": "af993cd9ccbfdd931d116f798df2e9e6de5ac712",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 0,
+   "sha": "af993cd9ccbfdd931d116f798df2e9e6de5ac712",
+   "date": "2026-12-13",
+   "title": "Spark filter: hide off-hand gear for staff builds (toolkit v5.21)",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "5.21",
+   "commits": [
+    {
+     "sha": "8bfca116a88be6f846a14e151afabf9b63b269b6",
+     "date": "2026-12-13",
+     "title": "Spark filter: hide quivers, shields, foci and sceptres for staff builds (toolkit v5.21)",
+     "body": "A build whose only weapons take both hands and that has no off-hand slot no longer keeps every off-hand class visible. Bow builds keep quivers. New regression check in filter2. Spark Archmage guide and filter rebuilt.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "5.21",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-spark-archmage-stormweaver-ssf.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-spark-archmage-stormweaver-ssf.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_filter2.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    }
+   ],
+   "release": 45
+  },
   {
    "type": "pr",
    "pr": 0,
@@ -3063,6 +3131,28 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "5.22",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "Passive Tree tab: the map can be explored. Mouse wheel zooms around the pointer, drag pans, double-click zooms in; on phones pinch zooms and one finger pans. New **+**, **-** and **Reset** buttons sit on the map (keyboard: + and -, arrow keys, 0 to reset), and a tap on the small overview map moves the big map there. After each zoom or pan the map is drawn again for the new view, so labels, line widths and node sizes stay readable; far out, the tree's own dots and links are drawn thicker so the shape stays visible. Reset, Close, All, the leg buttons and a level change that moves to another leg go back to the leg's own view."
+    },
+    {
+     "kind": "Added",
+     "text": "Node tooltips: hovering any node on the map (a tap on phones; tap again to close) shows its kind, name and stats, and for route nodes the step, leg and level (and whether you have taken it). They replace the browser's slow built-in titles. Every guide now carries a compact table of the tree's drawn nodes (name and stats, from GGG's tree export for PoE 1 and the PoE 2 game-data snapshot for PoE 2, matched by position to the dots already drawn), so nodes off the route have tooltips too; about 70 KB more per guide once compressed."
+    },
+    {
+     "kind": "Added",
+     "text": "New `scripts/wa_treezoom.py` (runs last in `run_pipeline.py`; `build_app.py` refreshes the code in every guide it wraps or finds, keeping the node table). All 11 published guides patched in place."
+    },
+    {
+     "kind": "Added",
+     "text": "Regression: new check `treezoom` (code once, node table matches the drawn tree and the route's names, no doubling when re-run or wrapped) and `tests/browser_tree.py` in `browser` (wheel zoom keeps the point under the pointer, drag pan, pinch, buttons, Reset and Close, tooltips on route and off-route nodes, tap on phones, no sideways scroll, no console errors)."
+    }
+   ]
+  },
   {
    "version": "5.21",
    "title": "",
