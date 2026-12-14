@@ -1,18 +1,82 @@
 {
  "mark": "wa-changelog",
  "generated": "2026-12-13",
- "repo": "caustisyn/wraeclast",
- "head": "cab90b65f9eedd3c7f5286bb4076513a21515942",
+ "repo": "CaustiSyn/wraeclast",
+ "head": "44eb880f839b34d679d3f214ea39adf3bf167ccc",
  "releases": [
   {
-   "type": "push",
+   "type": "pr",
    "pr": 0,
-   "sha": "cab90b65f9eedd3c7f5286bb4076513a21515942",
+   "sha": "44eb880f839b34d679d3f214ea39adf3bf167ccc",
    "date": "2026-12-13",
-   "title": "Toolkit v5.19: Get the app button and Apps view on the home page",
+   "title": "Toolkit v5.20: skill version check and auto-built release zip",
    "branch": "",
    "kind": "Changed",
-   "merged_by": "Claude Code",
+   "merged_by": "Sylvain Duval (Syncrosys)",
+   "source": "claude",
+   "toolkit": "5.19",
+   "commits": [
+    {
+     "sha": "b03fceb5b6a7a8f0ebe1f857b66ff5b147682a89",
+     "date": "2026-12-13",
+     "title": "Toolkit v5.19: skill version check, one VERSION file, release zip built by GitHub Actions",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_01Wrr8RNCoSDsxJ13YFM72hi",
+     "toolkit": "5.19",
+     "files": [
+      [
+       "added",
+       ".github/workflows/toolkit-release.yml"
+      ],
+      [
+       "changed",
+       "toolkit/README.md"
+      ],
+      [
+       "removed",
+       "toolkit/VERSION"
+      ],
+      [
+       "changed",
+       "toolkit/package.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/wa_version.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    }
+   ],
+   "release": 44
+  },
+  {
+   "type": "pr",
+   "pr": 0,
+   "sha": "16b55c3870b56ea691caec9b9ed7a0a0ee299a4d",
+   "date": "2026-12-13",
+   "title": "Get the app button and Apps view on the home page (toolkit v5.19)",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Sylvain Duval (Syncrosys)",
    "source": "claude",
    "toolkit": "5.19",
    "commits": [
@@ -82,6 +146,47 @@
       [
        "changed",
        "toolkit/wraeclast-architect/tests/browser_home.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    },
+    {
+     "sha": "f7734f64dd00c0caeb5f53ffc82cee076917210b",
+     "date": "2026-12-13",
+     "title": "Apps view: try the public POE2-Companion-Releases repo first, then the private one",
+     "body": "companion_repo is now a list; the first public repo with a release gives direct downloads, else the page links the last one's releases page. Direct downloads appear on their own once CaustiSyn/POE2-Companion-Releases has a release.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_01Wrr8RLUCLQWvanHwPQg4Ee",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "index.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/app_template/index.html"
       ],
       [
        "changed",
@@ -2958,6 +3063,38 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "5.21",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "PoE 2 loot filter: a build whose only weapons take both hands (staff, quarterstaff, bow, crossbow, two-handed mace or sword) and that has no off-hand slot no longer keeps every off-hand class visible. Shields (all four classes), foci, sceptres and quivers are now treated as classes the build does not use: normal and magic ones are hidden, rares show small until Waystone maps. A bow build still keeps quivers. Builds with a one-handed weapon and no off-hand slot keep every off-hand class visible, as before. Found when the Spark Archmage filter showed a magic Fire Quiver."
+    }
+   ]
+  },
+  {
+   "version": "5.20",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "Version check: new `scripts/wa_version.py`, run once at the start of every conversation (SKILL.md \"Version check\"). It compares the installed `VERSION` with the newest one in the public CaustiSyn/Wraeclast repository (raw.githubusercontent.com, then the GitHub Pages copy) with plain GET requests to fixed URLs, a 4-second timeout and nothing about the user sent; offline or blocked it prints nothing and the build goes on. When a newer version exists it reports installed vs published, the CHANGELOG entries in between and the release zip link. `--download DIR` fetches the release zip so Claude can hand it over for upload in claude.ai; `--install SKILL_DIR` replaces a Claude Code skill folder (only after the user agrees; old folder kept as a backup; only a zip with one `wraeclast-architect/` folder whose VERSION matches is accepted)."
+    },
+    {
+     "kind": "Added",
+     "text": "One version file: `toolkit/VERSION` moved into the skill as `wraeclast-architect/VERSION`, so the installed skill knows its own version. `toolkit/package.py` reads it, checks it against CHANGELOG.md and SKILL.md, checks the Credits and copyright as before, and `--notes` prints the top CHANGELOG entry."
+    },
+    {
+     "kind": "Added",
+     "text": "GitHub Actions workflow `toolkit-release.yml` (runs only when `toolkit/` changes): on a pull request it runs the package checks and the version checker and keeps the zip as a 7-day build artifact; on `main` it tags `toolkit-v<VERSION>` and publishes a release with the zip attached when that release does not exist yet. Bumping VERSION is what makes a release; no hand-built zips. The app's Apps view (v5.19) shows the newest `toolkit-v*` release zip, so it picks these up by itself."
+    },
+    {
+     "kind": "Added",
+     "text": "New regression check `version`: one VERSION file in agreement with CHANGELOG.md and SKILL.md; `wa_version.py` against a local copy of a newer release reports it with its changes, says up to date on the same version, stays silent and quick offline, and `--install` replaces the skill only from a well-formed zip (backup kept, path escapes and wrong folders refused)."
+    }
+   ]
+  },
   {
    "version": "5.19",
    "title": "",

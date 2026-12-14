@@ -44,6 +44,9 @@ WEAPONS = ["Bows", "Bucklers", "Crest Shields", "Crossbows", "Daggers", "Foci", 
            "Quarterstaves", "Quivers", "Sceptres", "Spears", "Staves", "Talismans", "Targes", "Tower Shields", "Traps",
            "Two Hand Maces", "Two Hand Swords", "Wands"]
 
+# weapons that take both hands: a build that only uses these has no off-hand slot (a bow still takes a quiver)
+TWO_HANDED = {"Staves", "Quarterstaves", "Bows", "Crossbows", "Two Hand Maces", "Two Hand Swords"}
+
 # currency tiers are choices (not verified facts); every name is checked against the vocabulary below
 CUR_S = ["Mirror of Kalandra", "Hinekora's Lock", "Perfect Exalted Orb", "Divine Orb"]
 CUR_A = ["Exalted Orb", "Greater Exalted Orb", "Orb of Annulment", "Perfect Chaos Orb", "Greater Chaos Orb", "Perfect Regal Orb",
@@ -152,8 +155,14 @@ def used_classes(b, S, warns):
                 uniq.append(it["name"])
     seen = {slot for st in (b.get("gear") or {}).get("stages", []) or [] for slot in (st.get("slots") or {})}
     if "offhand" not in seen:
-        classes |= {"Foci", "Bucklers", "Crest Shields", "Targes", "Tower Shields", "Quivers", "Sceptres"}
-        warns.append("no offhand slot in the gear stages; every off-hand class stays visible")
+        wclasses = classes & set(WEAPONS)
+        if wclasses and wclasses <= TWO_HANDED:
+            # a two-handed weapon leaves no off-hand: hide shields, foci and sceptres; a bow still takes a quiver
+            if "Bows" in wclasses:
+                classes.add("Quivers")
+        else:
+            classes |= {"Foci", "Bucklers", "Crest Shields", "Targes", "Tower Shields", "Quivers", "Sceptres"}
+            warns.append("no offhand slot in the gear stages; every off-hand class stays visible")
     classes |= set(SLOT_CLASS.values())  # every build wears armour, jewellery and a belt; only weapon and off-hand classes differ
     for c in lf.get("keep_classes", []) or []:
         if c in CLASSES:

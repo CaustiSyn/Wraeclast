@@ -427,6 +427,22 @@ def filter2_rules(text, b, filt):
             out.append("filter: a build base tier comes after the generic rare rules, so it would never match")
     elif any("BaseType" in bl[2] and bl[1].startswith("build bases") for bl in blocks):
         out.append("filter: build bases are not split into rarity and quality tiers")
+    # off-hand classes: a two-handed build with no off-hand slot hides them (a bow keeps quivers); the rule is checked on
+    # synthetic builds so it holds whatever the fixture build wields
+    OFF = {"Foci", "Bucklers", "Crest Shields", "Targes", "Tower Shields", "Quivers", "Sceptres"}
+    def _used(weapon_base_text):
+        g = {"meta": b.get("meta", {}), "gear": {"stages": [{"name": "t", "slots": {"weapon": {"name": weapon_base_text, "rarity": "rare"}}}]}}
+        try:
+            return filt.used_classes(g, filt.poe2_data.load(), [])[0]
+        except Exception as e:
+            return {"ERROR " + str(e)}
+    staff, bow, wand = _used("Rare Voltaic Staff"), _used("Rare Bow"), _used("Rare Wand")
+    if staff & OFF:
+        out.append("filter: a staff build with no off-hand slot still uses off-hand classes: %s" % sorted(staff & OFF))
+    if (bow & OFF) != {"Quivers"}:
+        out.append("filter: a bow build should keep quivers and no other off-hand class, got %s" % sorted(bow & OFF))
+    if not OFF <= wand:
+        out.append("filter: a one-handed build with no off-hand slot must keep every off-hand class visible")
     return out
 
 
