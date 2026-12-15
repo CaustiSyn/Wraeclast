@@ -56,8 +56,11 @@ def body_html():
 
 
 def patch_guide(page):
-    """Add the Credits tab to a rendered guide. Returns the page unchanged if it already has one."""
-    if "/* %s */" % MARK in page or '["credits","Credits"]' in page:
+    """Add the Credits tab to a rendered guide, or refresh the notice in one that already has it (so a notice change reaches every guide)."""
+    if "/* %s */" % MARK in page:
+        return re.sub(r"(/\* %s \*/P\.credits=function\(\)\{return )\"(?:[^\"\\]|\\.)*\"(;\};)" % MARK,
+                      lambda m: m.group(1) + json.dumps(body_html()) + m.group(2), page, count=1, flags=re.S)
+    if '["credits","Credits"]' in page:
         return page
     m = re.search(r"var TABS=\[(.*?)\];", page, re.S)
     if not m:

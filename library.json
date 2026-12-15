@@ -45,7 +45,7 @@
    "Tanky"
   ],
   "by": "Real-Caustic",
-  "updated_by": "Real-Caustic",
+  "updated_by": "Claude",
   "colors": [
    "#c43a2e",
    "#3c70cc"
@@ -93,7 +93,7 @@
    "Mapping"
   ],
   "by": "Real-Caustic",
-  "updated_by": "Real-Caustic",
+  "updated_by": "Claude",
   "colors": [
    "#3c70cc"
   ],
@@ -142,7 +142,7 @@
    "Mapping"
   ],
   "by": "Real-Caustic",
-  "updated_by": "Real-Caustic",
+  "updated_by": "Claude",
   "colors": [
    "#c43a2e",
    "#d6a83c",
@@ -195,7 +195,7 @@
    "Bossing"
   ],
   "by": "Real-Caustic",
-  "updated_by": "Real-Caustic",
+  "updated_by": "Claude",
   "colors": [
    "#3a9c4c",
    "#3c70cc"
@@ -248,7 +248,7 @@
    "Bossing"
   ],
   "by": "Syncrosys",
-  "updated_by": "Syncrosys",
+  "updated_by": "Claude",
   "colors": [
    "#c43a2e",
    "#3a9c4c"
@@ -295,7 +295,7 @@
   ],
   "league": "Conquerors of Wraeclast",
   "by": "Real-Caustic",
-  "updated_by": "Real-Caustic",
+  "updated_by": "Claude",
   "emblem": "<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Druid Shaman emblem\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"ebd6315g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"rgb(196,58,46)\"/><stop offset=\"100%\" stop-color=\"rgb(60,112,204)\"/></linearGradient><radialGradient id=\"ebd6315s\" cx=\"50%\" cy=\"35%\" r=\"65%\"><stop offset=\"0%\" stop-color=\"#fff\" stop-opacity=\".22\"/><stop offset=\"100%\" stop-color=\"#000\" stop-opacity=\".35\"/></radialGradient></defs><path d=\"M14 94 L14 40 Q14 6 50 6 Q86 6 86 40 L86 94 Z\" fill=\"url(#ebd6315g)\" stroke=\"#e8d5a8\" stroke-width=\"2.5\"/><path d=\"M14 94 L14 40 Q14 6 50 6 Q86 6 86 40 L86 94 Z\" fill=\"url(#ebd6315s)\"/><path d=\"M14 94 L14 40 Q14 6 50 6 Q86 6 86 40 L86 94 Z\" fill=\"none\" stroke=\"#1a1206\" stroke-opacity=\".55\" stroke-width=\"1\" transform=\"translate(50 50) scale(.86) translate(-50 -50)\"/><path d=\"M62 28 Q38 40 38 66 L36 72 M38 66 Q60 58 62 28 M42 58 L52 52 M46 48 L56 42\" fill=\"none\" stroke=\"#f1dfb0\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
   "stripe": "linear-gradient(90deg,rgb(196,58,46),rgb(60,112,204),transparent)",
   "colors": [
@@ -345,7 +345,7 @@
   ],
   "league": "Conquerors of Wraeclast",
   "by": "Real-Caustic",
-  "updated_by": "Real-Caustic",
+  "updated_by": "Claude",
   "emblem": "<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Shadow Infiltrator emblem\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"ee6a92dg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"rgb(58,156,76)\"/><stop offset=\"100%\" stop-color=\"rgb(60,112,204)\"/></linearGradient><radialGradient id=\"ee6a92ds\" cx=\"50%\" cy=\"35%\" r=\"65%\"><stop offset=\"0%\" stop-color=\"#fff\" stop-opacity=\".22\"/><stop offset=\"100%\" stop-color=\"#000\" stop-opacity=\".35\"/></radialGradient></defs><path d=\"M32 6 L68 6 L94 32 L94 68 L68 94 L32 94 L6 68 L6 32 Z\" fill=\"url(#ee6a92dg)\" stroke=\"#e8d5a8\" stroke-width=\"2.5\"/><path d=\"M32 6 L68 6 L94 32 L94 68 L68 94 L32 94 L6 68 L6 32 Z\" fill=\"url(#ee6a92ds)\"/><path d=\"M32 6 L68 6 L94 32 L94 68 L68 94 L32 94 L6 68 L6 32 Z\" fill=\"none\" stroke=\"#1a1206\" stroke-opacity=\".55\" stroke-width=\"1\" transform=\"translate(50 50) scale(.86) translate(-50 -50)\"/><text x=\"50\" y=\"60\" text-anchor=\"middle\" font-size=\"28\" fill=\"#f1dfb0\" font-family=\"Georgia,serif\">I</text></svg>",
   "stripe": "linear-gradient(90deg,rgb(58,156,76),rgb(60,112,204),transparent)",
   "colors": [
@@ -395,7 +395,7 @@
   ],
   "league": "Conquerors of Wraeclast",
   "by": "Syncrosys",
-  "updated_by": "Real-Caustic",
+  "updated_by": "Claude",
   "emblem": "<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Ranger Deadeye emblem\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"e29378dg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"rgb(58,156,76)\"/><stop offset=\"100%\" stop-color=\"rgb(58,156,76)\"/></linearGradient><radialGradient id=\"e29378ds\" cx=\"50%\" cy=\"35%\" r=\"65%\"><stop offset=\"0%\" stop-color=\"#fff\" stop-opacity=\".22\"/><stop offset=\"100%\" stop-color=\"#000\" stop-opacity=\".35\"/></radialGradient></defs><path d=\"M50 4 L92 50 L50 96 L8 50 Z\" fill=\"url(#e29378dg)\" stroke=\"#e8d5a8\" stroke-width=\"2.5\"/><path d=\"M50 4 L92 50 L50 96 L8 50 Z\" fill=\"url(#e29378ds)\"/><path d=\"M50 4 L92 50 L50 96 L8 50 Z\" fill=\"none\" stroke=\"#1a1206\" stroke-opacity=\".55\" stroke-width=\"1\" transform=\"translate(50 50) scale(.86) translate(-50 -50)\"/><path d=\"M50 30 V42 M50 58 V70 M30 50 H42 M58 50 H70 M50 36 A14 14 0 1 1 49.9 36 Z M50 48 V52\" fill=\"none\" stroke=\"#f1dfb0\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
   "stripe": "linear-gradient(90deg,rgb(58,156,76),transparent)",
   "colors": [
@@ -446,7 +446,7 @@
   ],
   "league": "Conquerors of Wraeclast",
   "by": "Real-Caustic",
-  "updated_by": "Real-Caustic",
+  "updated_by": "Claude",
   "emblem": "<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Sorceress Stormweaver emblem\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"e22054eg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"rgb(60,112,204)\"/><stop offset=\"100%\" stop-color=\"rgb(60,112,204)\"/></linearGradient><radialGradient id=\"e22054es\" cx=\"50%\" cy=\"35%\" r=\"65%\"><stop offset=\"0%\" stop-color=\"#fff\" stop-opacity=\".22\"/><stop offset=\"100%\" stop-color=\"#000\" stop-opacity=\".35\"/></radialGradient></defs><path d=\"M50 6 A44 44 0 1 1 49.9 6 Z\" fill=\"url(#e22054eg)\" stroke=\"#e8d5a8\" stroke-width=\"2.5\"/><path d=\"M50 6 A44 44 0 1 1 49.9 6 Z\" fill=\"url(#e22054es)\"/><path d=\"M50 6 A44 44 0 1 1 49.9 6 Z\" fill=\"none\" stroke=\"#1a1206\" stroke-opacity=\".55\" stroke-width=\"1\" transform=\"translate(50 50) scale(.86) translate(-50 -50)\"/><path d=\"M56 28 L38 52 H50 L44 72 L64 46 H52 Z\" fill=\"none\" stroke=\"#f1dfb0\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
   "stripe": "linear-gradient(90deg,rgb(60,112,204),transparent)",
   "colors": [
@@ -495,7 +495,7 @@
   ],
   "league": "Conquerors of Wraeclast",
   "by": "Real-Caustic",
-  "updated_by": "Real-Caustic",
+  "updated_by": "Claude",
   "emblem": "<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Sorceress Disciple of Varashta emblem\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"e931f66g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"rgb(60,112,204)\"/><stop offset=\"100%\" stop-color=\"rgb(60,112,204)\"/></linearGradient><radialGradient id=\"e931f66s\" cx=\"50%\" cy=\"35%\" r=\"65%\"><stop offset=\"0%\" stop-color=\"#fff\" stop-opacity=\".22\"/><stop offset=\"100%\" stop-color=\"#000\" stop-opacity=\".35\"/></radialGradient></defs><path d=\"M50 6 A44 44 0 1 1 49.9 6 Z\" fill=\"url(#e931f66g)\" stroke=\"#e8d5a8\" stroke-width=\"2.5\"/><path d=\"M50 6 A44 44 0 1 1 49.9 6 Z\" fill=\"url(#e931f66s)\"/><path d=\"M50 6 A44 44 0 1 1 49.9 6 Z\" fill=\"none\" stroke=\"#1a1206\" stroke-opacity=\".55\" stroke-width=\"1\" transform=\"translate(50 50) scale(.86) translate(-50 -50)\"/><path d=\"M30 58 H62 Q70 58 72 50 Q64 52 60 50 Q58 42 50 42 Q42 42 40 50 Z M50 42 Q46 34 52 28 Q56 34 50 42 M40 64 H60\" fill=\"none\" stroke=\"#f1dfb0\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
   "stripe": "linear-gradient(90deg,rgb(60,112,204),transparent)",
   "colors": [
@@ -546,7 +546,7 @@
   ],
   "league": "Conquerors of Wraeclast",
   "by": "Real-Caustic",
-  "updated_by": "Real-Caustic",
+  "updated_by": "Claude",
   "emblem": "<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Sorceress Stormweaver emblem\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"ec51b50g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"rgb(60,112,204)\"/><stop offset=\"100%\" stop-color=\"rgb(60,112,204)\"/></linearGradient><radialGradient id=\"ec51b50s\" cx=\"50%\" cy=\"35%\" r=\"65%\"><stop offset=\"0%\" stop-color=\"#fff\" stop-opacity=\".22\"/><stop offset=\"100%\" stop-color=\"#000\" stop-opacity=\".35\"/></radialGradient></defs><path d=\"M50 6 A44 44 0 1 1 49.9 6 Z\" fill=\"url(#ec51b50g)\" stroke=\"#e8d5a8\" stroke-width=\"2.5\"/><path d=\"M50 6 A44 44 0 1 1 49.9 6 Z\" fill=\"url(#ec51b50s)\"/><path d=\"M50 6 A44 44 0 1 1 49.9 6 Z\" fill=\"none\" stroke=\"#1a1206\" stroke-opacity=\".55\" stroke-width=\"1\" transform=\"translate(50 50) scale(.86) translate(-50 -50)\"/><path d=\"M56 28 L38 52 H50 L44 72 L64 46 H52 Z\" fill=\"none\" stroke=\"#f1dfb0\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
   "stripe": "linear-gradient(90deg,rgb(60,112,204),transparent)",
   "colors": [

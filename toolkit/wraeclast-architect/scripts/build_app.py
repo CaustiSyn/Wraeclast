@@ -118,7 +118,7 @@ def main(argv):
         gp = os.path.join(app, "guides", g)
         if g.endswith(".html"):
             old = open(gp, encoding="utf-8").read()
-            new = wa_nav.patch_guide(wa_classid.patch_guide(wa_auditlog.strip_guide(old)))
+            new = wa_nav.patch_guide(wa_classid.patch_guide(wa_auditlog.strip_guide(wa_credits.patch_guide(old))))
             if new != old:
                 open(gp, "w", encoding="utf-8").write(new)
     lp = os.path.join(app, "library.json")
