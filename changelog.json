@@ -2,8 +2,153 @@
  "mark": "wa-changelog",
  "generated": "2026-12-15",
  "repo": "caustisyn/wraeclast",
- "head": "8dd5505e1156067483662116722366a6c31df64e",
+ "head": "045a90bd127155b3a22b67cae8fa415800db5aa1",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 0,
+   "sha": "045a90bd127155b3a22b67cae8fa415800db5aa1",
+   "date": "2026-12-15",
+   "title": "Keep main's library.json and changelog.json (regenerated on the next app build)",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "5.22",
+   "commits": [
+    {
+     "sha": "01e48c9de939c50d24e7703b5a7fe2daf44695c7",
+     "date": "2026-12-14",
+     "title": "Passive tree map: zoom, pan and node tooltips (toolkit v5.22)",
+     "body": "Mouse wheel and pinch zoom, drag pan, + / - / Reset buttons, tap on the overview map to move there. Hovering any node (tap on phones) shows its name and stats, plus step, leg and level for route nodes. Each guide gets a compact node table from the tree data for nodes off the route.\n\nNew scripts/wa_treezoom.py, run last by run_pipeline.py and refreshed by build_app.py. All 11 published guides patched. New regress check treezoom and tests/browser_tree.py.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_01Wrr8RJs6S4TR5zUAoYZKwo",
+     "toolkit": "5.22",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-tornado-shot-reliquarian-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-druid-shaman-totems.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-galvanic-stormblast-tactician.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-spark-archmage-stormweaver-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-viper-strike-poison-infiltrator-1-0.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.22/tree-tap-phone-poe2.png"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.22/tree-tooltip-poe1.png"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.22/tree-zoomed-out-poe1.png"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/build_app.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/run_pipeline.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/wa_treezoom.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/tests/browser_tree.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    },
+    {
+     "sha": "77ac53570e6bcb321aef876de3e3d344134b30ec",
+     "date": "2026-12-15",
+     "title": "Keep main's library.json and changelog.json (regenerated on the next app build)",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_01Wrr8RJs6S4TR5zUAoYZKwo",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "library.json"
+      ]
+     ]
+    }
+   ],
+   "release": 52
+  },
   {
    "type": "push",
    "pr": 0,
@@ -6725,7 +6870,7 @@
     },
     {
      "kind": "Added",
-     "text": "Seeded art: 37 PoE 2 portraits (cut from a poe2wiki.net Character portraits screenshot, 96 px) and 340 PoE 1 gem icons (from the 2018 client art, 48 px). PoE 1 portraits and PoE 2 gem icons are not seeded yet (the wikis block automated fetching): add them with `python3 scripts/wa_art.py portraits GAME DIR` and `python3 scripts/wa_art.py gems GAME DIR`."
+     "text": "Seeded art: 37 PoE 2 portraits (180 px, from the poe2wiki.net file list Syl captured as PDFs), 485 PoE 2 gem icons (skill-bar icons and support gem inventory icons from the same PDFs; 158 of the 216 gems the PoE 2 guides name), 340 PoE 1 gem icons (2018 client art, 48 px). The PDFs hold about 5,000 of the wiki's files, so some gems still have no icon (they keep their plain name). Gem icons also show in the Equipment tab's skills panel; a tier numeral (\"Poison II\") shares the base gem's icon. PoE 1 portraits are not seeded yet."
     },
     {
      "kind": "Added",

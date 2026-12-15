@@ -2,7 +2,7 @@
 """Game art in guides: class/Ascendancy portraits in the header and gem icons in the Gems tab.
 
   python wa_art.py gems GAME SRC_DIR [SRC_DIR ...]   # import gem pictures (any *.png) as 48 px WebP into toolkit art/gems/GAME
-  python wa_art.py portraits GAME SRC_DIR            # import "<Name> portrait.png" files as 96 px WebP into art/portraits/GAME
+  python wa_art.py portraits GAME SRC_DIR            # import "<Name> portrait.png" files as 180 px WebP into art/portraits/GAME
   python wa_art.py report                            # list what the manifest holds
 
 The art lives in toolkit art/ (source of truth, with art/manifest.json) and build_app.py copies it to the app's assets/ folder, which sw.js
@@ -24,11 +24,12 @@ HERE = Path(__file__).resolve().parent
 ART = HERE.parent / "art"
 MANIFEST = ART / "manifest.json"
 MARK = "wa-art"
-GEM_PX, PORTRAIT_W = 48, 96
+GEM_PX, PORTRAIT_W = 48, 180
 
 
 def key(name):
-    n = re.sub(r"[^a-z0-9]", "", str(name).lower())
+    n = re.sub(r"\s+(I{1,3}|IV|V)$", "", str(name).strip())  # "Poison II" shares the icon of "Poison"
+    n = re.sub(r"[^a-z0-9]", "", n.lower())
     return n[:-7] if n.endswith("support") and len(n) > 7 else n
 
 
@@ -124,10 +125,10 @@ def gem_map(game, page, manifest=None):
 
 
 GEM_JS = (
-    "(function(){var M=%s;function k(s){s=s.toLowerCase().replace(/[^a-z0-9]/g,\"\");return s.length>7&&s.slice(-7)===\"support\"?s.slice(0,-7):s;}"
-    "var g=P.gems;if(!g)return;P.gems=function(){return g().replace(/(<span class=\"sock [^\"]*\"[^>]*>)([^<]*)/g,function(a,o,n){"
+    "(function(){var M=%s;function k(s){s=s.replace(/\\s+(I{1,3}|IV|V)$/,\"\").toLowerCase().replace(/[^a-z0-9]/g,\"\");return s.length>7&&s.slice(-7)===\"support\"?s.slice(0,-7):s;}"
+    "[\"gems\",\"equipment\"].forEach(function(t){var g=P[t];if(!g)return;P[t]=function(){return g.apply(this,arguments).replace(/(<span class=\"sock [^\"]*\"[^>]*>)([^<]*)/g,function(a,o,n){"
     "var f=M[k(n.replace(/&amp;/g,\"&\").replace(/&#39;|&apos;/g,\"'\"))];"
-    "return f?o+'<img class=\"wa-gem\" src=\"'+f+'\" alt=\"\" width=\"24\" height=\"24\" loading=\"lazy\" onerror=\"this.remove()\"> '+n:a;});};})();"
+    "return f?o+'<img class=\"wa-gem\" src=\"'+f+'\" alt=\"\" width=\"24\" height=\"24\" loading=\"lazy\" onerror=\"this.remove()\"> '+n:a;});};});})();"
 )
 GEM_CSS = ".wa-gem{vertical-align:-6px;margin-right:2px;border-radius:4px}"
 
@@ -137,11 +138,11 @@ def figure_img(game, cls, asc, manifest=None):
     src = portrait_src(game, cls, asc, manifest)
     if not src:
         return ""
-    return ('<img class="wa-art" src="%s" alt="%s portrait" width="96" height="76" '
+    return ('<img class="wa-art" src="%s" alt="%s portrait" width="132" height="103" '
             'onload="this.parentNode.classList.add(\'has-art\')" onerror="this.remove()">' % (src, (asc or cls).replace('"', "")))
 
 
-PORTRAIT_CSS = (".wa-portrait .wa-art{display:none;width:96px;height:auto;border-radius:6px;border:1px solid var(--line,#3a3228);"
+PORTRAIT_CSS = (".wa-portrait .wa-art{display:none;width:132px;height:auto;border-radius:6px;border:1px solid var(--line,#3a3228);"
                 "filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}.wa-portrait.has-art .wa-art{display:block}.wa-portrait.has-art svg{display:none}"
                 "@media(max-width:640px){.wa-portrait .wa-art{width:76px}}")
 
@@ -153,7 +154,7 @@ def gem_patch(page, game):
 
 
 def main(argv):
-    if len(argv) >= 4 and argv[0] == "gems":
+    if len(argv) >= 3 and argv[0] == "gems":
         print("OK    %d gem icons" % import_gems(argv[1], argv[2:]))
     elif len(argv) == 3 and argv[0] == "portraits":
         print("OK    %d portraits" % import_portraits(argv[1], argv[2]))
