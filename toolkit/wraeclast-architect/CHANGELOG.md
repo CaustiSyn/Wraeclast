@@ -1,5 +1,9 @@
 # Wraeclast Architect toolkit - changelog
 
+## v5.25
+- Equipment tab (PoE 2): the skills panel shows "Lv N" on a support that joins later and dims it until then, like the Gems tab; the off-hand slot reads "None: two-handed weapon" when the stage's weapon takes both hands.
+- Spark Archmage Stormweaver version 5: clearing and boss setups with a one-gem swap (Unleash for Pierce I), the Voltaic Staff's Lightning Bolt with Controlled Destruction and Unleash, Frost Bomb as the boss opener from 2 to 51 with a retirement callout at 52, Lightning Conduit with damage supports, jewellery bases (Lazuli Ring, resistance ring, Azure Amulet; Pearl Ring and Invoking Belt from 32). Arcane Surge, Flame Wall, Shock Conduction I and Elemental Penetration removed. Plan from a simulation of the 1.0 game data.
+
 ## v5.24
 - `gem_avail2.py` now checks skill gems too: a Tier N skill gem must not be used before the character level a level N gem needs, and no level-tied text (level guide lines, progression, respecs, setup and support notes) may name a skill before the player has it. A line that itself says to cut or socket the skill counts as an optional early pick-up when its tier allows. The `gemtiers` regression check covers both, with synthetic cases.
 - SKILL.md: the rule, and the skill gem level table.

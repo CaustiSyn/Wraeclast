@@ -404,57 +404,6 @@
   "banner": "linear-gradient(100deg, rgba(58,156,76,0.55) 0%, rgba(58,156,76,0.24750000000000003) 40%, transparent 85%)"
  },
  {
-  "slug": "poe2-spark-archmage-stormweaver-ssf",
-  "game": "poe2",
-  "title": "Spark Archmage Stormweaver (SSF)",
-  "cls": "Sorceress",
-  "asc": "Stormweaver",
-  "objective": "SSF league starter to endgame, one or two buttons",
-  "patch": "1.0.0",
-  "verified": "2026-12-15",
-  "summary": "A two-button lightning caster for solo self-found play. Spark clears every pack and you can cast it while moving; the second button is a big hit for bosses and rares: Flame Wall early, Orb of Storms from level 14 and Lightning Conduit from level 52. From level 58 Archmage turns your maximum mana into extra lightning damage on every cast, so the passive tree is built on spell damage, lightning damage and mana regeneration.",
-  "ratings": [
-   [
-    "League Start",
-    "A"
-   ],
-   [
-    "Clear Speed",
-    "A"
-   ],
-   [
-    "Bossing",
-    "B+"
-   ],
-   [
-    "Survivability",
-    "B"
-   ]
-  ],
-  "tier": "A",
-  "grade": "A-",
-  "focus": [
-   "SSF",
-   "League Starter",
-   "Mapping"
-  ],
-  "sources": [
-   "PoE Vault",
-   "Mobalytics",
-   "Raiddex",
-   "ConquestCapped"
-  ],
-  "league": "Conquerors of Wraeclast",
-  "by": "Real-Caustic",
-  "updated_by": "Real-Caustic",
-  "emblem": "<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Sorceress Stormweaver emblem\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"ec51b50g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"rgb(60,112,204)\"/><stop offset=\"100%\" stop-color=\"rgb(60,112,204)\"/></linearGradient><radialGradient id=\"ec51b50s\" cx=\"50%\" cy=\"35%\" r=\"65%\"><stop offset=\"0%\" stop-color=\"#fff\" stop-opacity=\".22\"/><stop offset=\"100%\" stop-color=\"#000\" stop-opacity=\".35\"/></radialGradient></defs><path d=\"M50 6 A44 44 0 1 1 49.9 6 Z\" fill=\"url(#ec51b50g)\" stroke=\"#e8d5a8\" stroke-width=\"2.5\"/><path d=\"M50 6 A44 44 0 1 1 49.9 6 Z\" fill=\"url(#ec51b50s)\"/><path d=\"M50 6 A44 44 0 1 1 49.9 6 Z\" fill=\"none\" stroke=\"#1a1206\" stroke-opacity=\".55\" stroke-width=\"1\" transform=\"translate(50 50) scale(.86) translate(-50 -50)\"/><path d=\"M56 28 L38 52 H50 L44 72 L64 46 H52 Z\" fill=\"none\" stroke=\"#f1dfb0\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
-  "stripe": "linear-gradient(90deg,rgb(60,112,204),transparent)",
-  "colors": [
-   "#3c70cc"
-  ],
-  "banner": "linear-gradient(100deg, rgba(60,112,204,0.55) 0%, rgba(60,112,204,0.24750000000000003) 40%, transparent 85%)"
- },
- {
   "slug": "poe2-stormweaver-arc-levelling",
   "game": "poe2",
   "title": "Stormweaver Arc Levelling Sorceress",
@@ -548,6 +497,57 @@
   "by": "Real-Caustic",
   "updated_by": "Real-Caustic",
   "emblem": "<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Sorceress Disciple of Varashta emblem\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"e931f66g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"rgb(60,112,204)\"/><stop offset=\"100%\" stop-color=\"rgb(60,112,204)\"/></linearGradient><radialGradient id=\"e931f66s\" cx=\"50%\" cy=\"35%\" r=\"65%\"><stop offset=\"0%\" stop-color=\"#fff\" stop-opacity=\".22\"/><stop offset=\"100%\" stop-color=\"#000\" stop-opacity=\".35\"/></radialGradient></defs><path d=\"M50 6 A44 44 0 1 1 49.9 6 Z\" fill=\"url(#e931f66g)\" stroke=\"#e8d5a8\" stroke-width=\"2.5\"/><path d=\"M50 6 A44 44 0 1 1 49.9 6 Z\" fill=\"url(#e931f66s)\"/><path d=\"M50 6 A44 44 0 1 1 49.9 6 Z\" fill=\"none\" stroke=\"#1a1206\" stroke-opacity=\".55\" stroke-width=\"1\" transform=\"translate(50 50) scale(.86) translate(-50 -50)\"/><path d=\"M30 58 H62 Q70 58 72 50 Q64 52 60 50 Q58 42 50 42 Q42 42 40 50 Z M50 42 Q46 34 52 28 Q56 34 50 42 M40 64 H60\" fill=\"none\" stroke=\"#f1dfb0\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
+  "stripe": "linear-gradient(90deg,rgb(60,112,204),transparent)",
+  "colors": [
+   "#3c70cc"
+  ],
+  "banner": "linear-gradient(100deg, rgba(60,112,204,0.55) 0%, rgba(60,112,204,0.24750000000000003) 40%, transparent 85%)"
+ },
+ {
+  "slug": "poe2-spark-archmage-stormweaver-ssf",
+  "game": "poe2",
+  "title": "Spark Archmage Stormweaver (SSF)",
+  "cls": "Sorceress",
+  "asc": "Stormweaver",
+  "objective": "SSF league starter to endgame, one or two buttons",
+  "patch": "1.0.0",
+  "verified": "2026-12-15",
+  "summary": "A lightning caster for solo self-found play. Spark clears every pack and you can cast it while moving, with Orb of Storms as the second clearing button from level 14. Bosses get a one-gem swap on Spark, the Voltaic Staff's free Lightning Bolt, Frost Bomb as the opener until level 52, then Lightning Conduit. Archmage turns your maximum mana into lightning damage from level 58.",
+  "ratings": [
+   [
+    "League Start",
+    "A"
+   ],
+   [
+    "Clear Speed",
+    "A"
+   ],
+   [
+    "Bossing",
+    "A-"
+   ],
+   [
+    "Survivability",
+    "B"
+   ]
+  ],
+  "tier": "A",
+  "grade": "A-",
+  "focus": [
+   "SSF",
+   "League Starter",
+   "Mapping"
+  ],
+  "sources": [
+   "PoE Vault",
+   "Mobalytics",
+   "Raiddex",
+   "ConquestCapped"
+  ],
+  "league": "Conquerors of Wraeclast",
+  "by": "Real-Caustic",
+  "updated_by": "Real-Caustic",
+  "emblem": "<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Sorceress Stormweaver emblem\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"ec51b50g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"rgb(60,112,204)\"/><stop offset=\"100%\" stop-color=\"rgb(60,112,204)\"/></linearGradient><radialGradient id=\"ec51b50s\" cx=\"50%\" cy=\"35%\" r=\"65%\"><stop offset=\"0%\" stop-color=\"#fff\" stop-opacity=\".22\"/><stop offset=\"100%\" stop-color=\"#000\" stop-opacity=\".35\"/></radialGradient></defs><path d=\"M50 6 A44 44 0 1 1 49.9 6 Z\" fill=\"url(#ec51b50g)\" stroke=\"#e8d5a8\" stroke-width=\"2.5\"/><path d=\"M50 6 A44 44 0 1 1 49.9 6 Z\" fill=\"url(#ec51b50s)\"/><path d=\"M50 6 A44 44 0 1 1 49.9 6 Z\" fill=\"none\" stroke=\"#1a1206\" stroke-opacity=\".55\" stroke-width=\"1\" transform=\"translate(50 50) scale(.86) translate(-50 -50)\"/><path d=\"M56 28 L38 52 H50 L44 72 L64 46 H52 Z\" fill=\"none\" stroke=\"#f1dfb0\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
   "stripe": "linear-gradient(90deg,rgb(60,112,204),transparent)",
   "colors": [
    "#3c70cc"

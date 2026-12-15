@@ -129,7 +129,7 @@ Show # any other uncut gem
 # ---- BUILD GEMS (cut skill and support gems the build uses)
 Show # gems this build uses
 	Class == "Skill Gems" "Support Gems"
-	BaseType == "Spark" "Pierce I" "Arcane Surge" "Considered Casting" "Controlled Destruction" "Mobility" "Lightning Attunement" "Flame Wall" "Orb of Storms" "Overabundance I" "Concentrated Area" "Lightning Conduit" "Rapid Casting II" "Lightning Exposure" "Elemental Penetration" "Mana Remnants" "Harmonic Remnants I" "Blink" "Archmage" "Lightning Mastery" "Clarity I" "Atmospheric Mana"
+	BaseType == "Spark" "Pierce I" "Controlled Destruction" "Zenith I" "Unleash" "Mobility" "Lightning Attunement" "Lightning Bolt" "Frost Bomb" "Orb of Storms" "Overabundance I" "Concentrated Area" "Lightning Conduit" "Rapid Casting II" "Lightning Exposure" "Considered Casting" "Mana Remnants" "Harmonic Remnants I" "Blink" "Archmage" "Lightning Mastery" "Clarity I" "Atmospheric Mana"
 	SetFontSize 45
 	SetTextColor 0 0 0 255
 	SetBorderColor 255 255 255 255
@@ -302,7 +302,7 @@ Show # any unique
 Show # build bases, rare with quality (superior): the bases the guide names
 	Rarity Rare
 	Quality >= 1
-	BaseType == "Voltaic Staff" "Iron Crown" "Beaded Circlet" "Feathered Robe" "Silk Robe" "Padded Leggings" "Silk Slippers" "Jewelled Gloves" "Solar Amulet"
+	BaseType == "Voltaic Staff" "Iron Crown" "Beaded Circlet" "Feathered Robe" "Silk Robe" "Padded Leggings" "Silk Slippers" "Azure Amulet" "Solar Amulet" "Lazuli Ring" "Two-Stone Ring" "Pearl Ring" "Jewelled Gloves" "Invoking Belt"
 	SetFontSize 45
 	SetTextColor 0 0 0 255
 	SetBorderColor 255 255 255 255
@@ -312,7 +312,7 @@ Show # build bases, rare with quality (superior): the bases the guide names
 	MinimapIcon 0 Yellow Star
 Show # build bases, rare: the bases the guide names
 	Rarity Rare
-	BaseType == "Voltaic Staff" "Iron Crown" "Beaded Circlet" "Feathered Robe" "Silk Robe" "Padded Leggings" "Silk Slippers" "Jewelled Gloves" "Solar Amulet"
+	BaseType == "Voltaic Staff" "Iron Crown" "Beaded Circlet" "Feathered Robe" "Silk Robe" "Padded Leggings" "Silk Slippers" "Azure Amulet" "Solar Amulet" "Lazuli Ring" "Two-Stone Ring" "Pearl Ring" "Jewelled Gloves" "Invoking Belt"
 	SetFontSize 42
 	SetTextColor 0 0 0 255
 	SetBorderColor 255 200 60 255
@@ -323,7 +323,7 @@ Show # build bases, rare: the bases the guide names
 Show # build bases, magic with quality (superior): the bases the guide names
 	Rarity Magic
 	Quality >= 1
-	BaseType == "Voltaic Staff" "Iron Crown" "Beaded Circlet" "Feathered Robe" "Silk Robe" "Padded Leggings" "Silk Slippers" "Jewelled Gloves" "Solar Amulet"
+	BaseType == "Voltaic Staff" "Iron Crown" "Beaded Circlet" "Feathered Robe" "Silk Robe" "Padded Leggings" "Silk Slippers" "Azure Amulet" "Solar Amulet" "Lazuli Ring" "Two-Stone Ring" "Pearl Ring" "Jewelled Gloves" "Invoking Belt"
 	SetFontSize 40
 	SetTextColor 255 255 255 255
 	SetBorderColor 136 136 255 255
@@ -333,7 +333,7 @@ Show # build bases, magic with quality (superior): the bases the guide names
 	MinimapIcon 1 Blue Diamond
 Show # build bases, magic: the bases the guide names
 	Rarity Magic
-	BaseType == "Voltaic Staff" "Iron Crown" "Beaded Circlet" "Feathered Robe" "Silk Robe" "Padded Leggings" "Silk Slippers" "Jewelled Gloves" "Solar Amulet"
+	BaseType == "Voltaic Staff" "Iron Crown" "Beaded Circlet" "Feathered Robe" "Silk Robe" "Padded Leggings" "Silk Slippers" "Azure Amulet" "Solar Amulet" "Lazuli Ring" "Two-Stone Ring" "Pearl Ring" "Jewelled Gloves" "Invoking Belt"
 	SetFontSize 38
 	SetTextColor 136 136 255 255
 	SetBorderColor 136 136 255 255
@@ -342,7 +342,7 @@ Show # build bases, magic: the bases the guide names
 Show # build bases, white with quality (superior): the bases the guide names
 	Rarity Normal
 	Quality >= 1
-	BaseType == "Voltaic Staff" "Iron Crown" "Beaded Circlet" "Feathered Robe" "Silk Robe" "Padded Leggings" "Silk Slippers" "Jewelled Gloves" "Solar Amulet"
+	BaseType == "Voltaic Staff" "Iron Crown" "Beaded Circlet" "Feathered Robe" "Silk Robe" "Padded Leggings" "Silk Slippers" "Azure Amulet" "Solar Amulet" "Lazuli Ring" "Two-Stone Ring" "Pearl Ring" "Jewelled Gloves" "Invoking Belt"
 	SetFontSize 36
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
@@ -350,7 +350,7 @@ Show # build bases, white with quality (superior): the bases the guide names
 	MinimapIcon 2 White Circle
 Show # build bases, white: the bases the guide names
 	Rarity Normal
-	BaseType == "Voltaic Staff" "Iron Crown" "Beaded Circlet" "Feathered Robe" "Silk Robe" "Padded Leggings" "Silk Slippers" "Jewelled Gloves" "Solar Amulet"
+	BaseType == "Voltaic Staff" "Iron Crown" "Beaded Circlet" "Feathered Robe" "Silk Robe" "Padded Leggings" "Silk Slippers" "Azure Amulet" "Solar Amulet" "Lazuli Ring" "Two-Stone Ring" "Pearl Ring" "Jewelled Gloves" "Invoking Belt"
 	SetFontSize 32
 	SetTextColor 200 200 200 255
 	SetBorderColor 130 130 130 255
