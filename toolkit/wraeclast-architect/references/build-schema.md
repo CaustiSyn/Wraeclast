@@ -62,7 +62,8 @@ Edge: `["idA", "idB"]`. Connect nodes in the order they are pathed.
 
 ## gems.setups
 
-`{name, role, slot, from_level, to_level, skill, supports[] {name, note}, reservation, note}`
+`{name, role, slot, from_level, to_level, skill, supports[] {name, note, from_level}, reservation, note}`
+- A support's optional `from_level` (later than the setup's) marks a support that joins later, for example when its socket or its support level can first drop: the Gems tab shows it dimmed with "Lv N" until that level.
 - `skill` is the active skill, `supports` are its links in priority order (drop from the end
   when short on sockets).
 - `reservation`: Mana or Life reservation for PoE 1, Spirit cost for PoE 2. Only verified values.

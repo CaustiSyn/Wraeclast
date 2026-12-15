@@ -1,9 +1,133 @@
 {
  "mark": "wa-changelog",
- "generated": "2026-12-14",
+ "generated": "2026-12-15",
  "repo": "caustisyn/wraeclast",
- "head": "af993cd9ccbfdd931d116f798df2e9e6de5ac712",
+ "head": "01e48c9de939c50d24e7703b5a7fe2daf44695c7",
  "releases": [
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "01e48c9de939c50d24e7703b5a7fe2daf44695c7",
+   "date": "2026-12-14",
+   "title": "Passive tree map: zoom, pan and node tooltips (toolkit v5.22)",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "5.22",
+   "commits": [
+    {
+     "sha": "01e48c9de939c50d24e7703b5a7fe2daf44695c7",
+     "date": "2026-12-14",
+     "title": "Passive tree map: zoom, pan and node tooltips (toolkit v5.22)",
+     "body": "Mouse wheel and pinch zoom, drag pan, + / - / Reset buttons, tap on the overview map to move there. Hovering any node (tap on phones) shows its name and stats, plus step, leg and level for route nodes. Each guide gets a compact node table from the tree data for nodes off the route.\n\nNew scripts/wa_treezoom.py, run last by run_pipeline.py and refreshed by build_app.py. All 11 published guides patched. New regress check treezoom and tests/browser_tree.py.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_01Wrr8RJs6S4TR5zUAoYZKwo",
+     "toolkit": "5.22",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-tornado-shot-reliquarian-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-druid-shaman-totems.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-galvanic-stormblast-tactician.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-spark-archmage-stormweaver-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-viper-strike-poison-infiltrator-1-0.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.22/tree-tap-phone-poe2.png"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.22/tree-tooltip-poe1.png"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.22/tree-zoomed-out-poe1.png"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/build_app.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/run_pipeline.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/wa_treezoom.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/tests/browser_tree.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    }
+   ],
+   "release": 46
+  },
   {
    "type": "pr",
    "pr": 0,
@@ -3132,7 +3256,7 @@
  ],
  "toolkit": [
   {
-   "version": "5.22",
+   "version": "5.26",
    "title": "",
    "items": [
     {
@@ -3150,6 +3274,82 @@
     {
      "kind": "Added",
      "text": "Regression: new check `treezoom` (code once, node table matches the drawn tree and the route's names, no doubling when re-run or wrapped) and `tests/browser_tree.py` in `browser` (wheel zoom keeps the point under the pointer, drag pan, pinch, buttons, Reset and Close, tooltips on route and off-route nodes, tap on phones, no sideways scroll, no console errors)."
+    }
+   ]
+  },
+  {
+   "version": "5.25",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "Equipment tab (PoE 2): the skills panel shows \"Lv N\" on a support that joins later and dims it until then, like the Gems tab; the off-hand slot reads \"None: two-handed weapon\" when the stage's weapon takes both hands."
+    },
+    {
+     "kind": "Added",
+     "text": "Spark Archmage Stormweaver version 5: clearing and boss setups with a one-gem swap (Unleash for Pierce I), the Voltaic Staff's Lightning Bolt with Controlled Destruction and Unleash, Frost Bomb as the boss opener from 2 to 51 with a retirement callout at 52, Lightning Conduit with damage supports, jewellery bases (Lazuli Ring, resistance ring, Azure Amulet; Pearl Ring and Invoking Belt from 32). Arcane Surge, Flame Wall, Shock Conduction I and Elemental Penetration removed. Plan from a simulation of the 1.0 game data."
+    }
+   ]
+  },
+  {
+   "version": "5.24",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "`gem_avail2.py` now checks skill gems too: a Tier N skill gem must not be used before the character level a level N gem needs, and no level-tied text (level guide lines, progression, respecs, setup and support notes) may name a skill before the player has it. A line that itself says to cut or socket the skill counts as an optional early pick-up when its tier allows. The `gemtiers` regression check covers both, with synthetic cases."
+    },
+    {
+     "kind": "Added",
+     "text": "SKILL.md: the rule, and the skill gem level table."
+    },
+    {
+     "kind": "Added",
+     "text": "Guides corrected: Ice Shot Deadeye (Ice-Tipped Arrows is Tier 9 in 1.0: level 15 to 31), Arc Stormweaver (Arc 12 to 14, Mana Remnants 8 to 11), Varashta (Arctic Armour 8 to 11), Spark Archmage (Blink line reworded as an optional pick-up)."
+    }
+   ]
+  },
+  {
+   "version": "5.23",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "Gems tab: a support with its own `from_level` (later than its setup's) shows \"Lv N\" and stays dimmed until the chosen level, so a skill's supports can join one socket at a time without splitting the setup. Schema documents `supports[].from_level`."
+    },
+    {
+     "kind": "Fixed",
+     "text": "`gem_avail2.py --fix in.json out.json`: gives every setup support the first level it can be used (its support level has dropped and its socket exists; sockets open at the setup's level, then 25, 45 and 65), removes a support that only becomes possible after its setup retires, and prints each change. Level guide text is left for the writer."
+    },
+    {
+     "kind": "Added",
+     "text": "`gem_avail2.py` no longer warns when two skills share a support gem: patch 0.3 allowed the same support on several skills."
+    },
+    {
+     "kind": "Added",
+     "text": "Guides corrected for support gem timing (version bump each): Druid Shaman Totems (Hardy Totems II and Burgeon II to 45, Heft to 55), Ice Shot Deadeye (Charged Mark to 55, fourth sockets to 45), Arc Stormweaver (Considered Casting with the third socket), Varashta (Living Lightning I with the third socket), Viper Strike Infiltrator (Swift Affliction I second, Deadly Poison I third at about 25, Deadly Poison II at 45), Galvanic Stormblast Tactician (nine supports moved to when they can drop) and Spark Archmage (one-support-per-skill note removed)."
+    }
+   ]
+  },
+  {
+   "version": "5.22",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "New `scripts/gem_avail2.py`: PoE 2 support gem timing. A support gem of tier N needs an Uncut Support Gem of level N, and those first drop at area level 1, 16, 33, 45 and 55 (poe2db drop levels; the zone is read from `poe2_zones.json`). Skill gems start with 2 support sockets; Lesser, Greater and Perfect Jeweller's Orbs (3, 4, 5 sockets) first drop at 25, 45 and 65. It checks every setup (a support may carry its own `from_level`), every `{g:Support}` in a level line, and warns when two different skills share a support over the same levels. `--table` prints the zones."
+    },
+    {
+     "kind": "Added",
+     "text": "`run_pipeline.py` prints its result for every PoE 2 build; new regression check `gemtiers` fails a build updated with toolkit 5.22 or later on any error and only warns for older guides, so the existing guides can be fixed one at a time."
+    },
+    {
+     "kind": "Added",
+     "text": "SKILL.md: PoE 2 support gem timing rule."
+    },
+    {
+     "kind": "Added",
+     "text": "Spark Archmage Stormweaver version 2: Spark split into five setups by socket (Considered Casting at 22, Controlled Destruction at 25, Mobility at 33, a fourth socket at 45, a fifth at 65); Mobility, Harmonic Remnants I and Lightning Mastery moved to when they can drop; Orb of Storms gets Concentrated Area. Found in a playtest: the first version put Mobility at level 8."
     }
    ]
   },

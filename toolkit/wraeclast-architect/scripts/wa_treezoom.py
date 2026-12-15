@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Passive tree map you can explore: zoom, pan and node tooltips (toolkit v5.22).
+"""Passive tree map you can explore: zoom, pan and node tooltips (toolkit v5.26).
 
   python wa_treezoom.py guide.html [build.json]
 

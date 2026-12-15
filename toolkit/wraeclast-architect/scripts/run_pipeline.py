@@ -22,6 +22,9 @@ def step(args, log):
     return r.returncode == 0 and "ERROR" not in out
 
 
+sys.path.insert(0, HERE)
+
+
 def run(build, out_dir, online=False):
     os.makedirs(out_dir, exist_ok=True)
     os.makedirs(CACHE, exist_ok=True)
@@ -47,6 +50,12 @@ def run(build, out_dir, online=False):
         ok = step([os.path.join(HERE, "wa_tips2.py"), b, g], log)
     if ok:           # last: group the tab bar (Equipment, Play, About) once every tab has been added
         ok = step([os.path.join(HERE, "wa_tabs.py"), g], log)
+    if ok and not poe1:  # PoE 2: support gem tiers and sockets against when they can drop (reported; tests/regress.py decides)
+        import gem_avail2
+        errs, warns = gem_avail2.audit(json.load(open(b, encoding="utf-8")))
+        log += ["ERROR gem timing: " + e for e in errs] + ["WARN  gem timing: " + w for w in warns]
+        if not errs:
+            log.append("OK    gem timing: every skill, support gem and socket is available by the level the guide names it")
     if ok:           # passive tree map: wheel and pinch zoom, drag pan, tooltips for every node (node table from the tree data)
         ok = step(["-I", os.path.join(HERE, "wa_treezoom.py"), g, b], log)
     return ok, "\n".join(log)

@@ -97,9 +97,10 @@ P.equipment=function(){
   h+='<div class="tools"><span class="lbl">Stage</span>'+st.map(function(s){return'<button class="btn" data-stage="'+esc(s.id)+'" aria-pressed="'+(s===cur)+'">'+esc(s.name)+' <span class="muted">'+(s.from_level||1)+"+</span></button>";}).join("")+
     (has2?'<span class="lbl">Weapon set</span><button class="btn" data-wset="1" aria-pressed="'+(S.wset===1)+'">I</button><button class="btn" data-wset="2" aria-pressed="'+(S.wset===2)+'">II</button>':"")+"</div>";
   function get(k){if(S.wset===2&&has2&&(k==="weapon"||k==="offhand"))return cur.slots[k+"2"];return cur.slots[k];}
+  function twoHanded(){var w=get("weapon");return !!(w&&/staff|stave|bow|crossbow|quarterstaff|two hand|great|warstaff/i.test((w.base||"")+" "+(w.name||"")));}
   if(!S.slot||!get(S.slot))S.slot=(SLOTS.filter(function(s){return get(s[0]);})[0]||[null])[0];
   h+='<div class="gearwrap"><div class="doll">'+SLOTS.map(function(s){var it=get(s[0]);
-    return'<button class="slot'+(it?" r-"+esc(it.rarity||"rare"):" empty")+'" style="grid-area:'+s[0]+'" data-slot="'+s[0]+'" aria-pressed="'+(S.slot===s[0])+'"'+(it?"":" disabled")+">"+ico(s[0])+'<span class="lbl">'+s[1]+'</span><span class="nm">'+esc(it?it.name:"Any")+"</span></button>";}).join("")+"</div>";
+    return'<button class="slot'+(it?" r-"+esc(it.rarity||"rare"):" empty")+'" style="grid-area:'+s[0]+'" data-slot="'+s[0]+'" aria-pressed="'+(S.slot===s[0])+'"'+(it?"":" disabled")+">"+ico(s[0])+'<span class="lbl">'+s[1]+'</span><span class="nm">'+esc(it?it.name:(s[0]==="offhand"&&twoHanded()?"None: two-handed weapon":"Any"))+"</span></button>";}).join("")+"</div>";
   var it=S.slot&&get(S.slot);
   if(it){
     var lab=SLOTS.filter(function(s){return s[0]===S.slot;})[0][1];
@@ -121,7 +122,7 @@ P.equipment=function(){
     h+='<section class="eq-skills"><h3>Skills at this stage</h3><div class="row">'+sk.map(function(s){return'<button data-eq-skill="'+esc(s.name)+'" aria-pressed="'+(s===sel)+'">'+esc(s.name)+"</button>";}).join("")+"</div>"+
       '<div class="setup"><div class="tools"><h3>'+esc(sel.name)+'</h3><span class="pill">Lv '+(sel.from_level||1)+"\u2013"+(sel.to_level||MAX)+"</span></div>"+
       '<span class="lbl">'+esc([sel.role,sel.slot].filter(Boolean).join(" \u00b7 "))+"</span>"+
-      '<div class="sockets"><span class="sock main">'+esc(sel.skill)+"</span>"+(sel.supports||[]).map(function(x){return'<span class="link"></span><span class="sock sup" title="'+esc(x.note||"")+'">'+esc(x.name||x)+"</span>";}).join("")+"</div>"+
+      '<div class="sockets"><span class="sock main">'+esc(sel.skill)+"</span>"+(sel.supports||[]).map(function(x){var lv=x.from_level&&x.from_level>(sel.from_level||1)?x.from_level:0;return'<span class="link"></span><span class="sock sup'+(lv&&S.level<lv?" later":"")+'" title="'+esc(x.note||"")+'">'+esc(x.name||x)+(lv?'<small class="from">Lv '+lv+"</small>":"")+"</span>";}).join("")+"</div>"+
       (sel.reservation?'<p><span class="lbl">'+(isPoe2()?"Spirit":"Reservation")+"</span> "+esc(sel.reservation)+"</p>":"")+(sel.note?'<p class="muted">'+fmt(sel.note)+"</p>":"")+"</div></section>";
   }
   var secs=eqSections();
