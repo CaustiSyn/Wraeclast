@@ -1,5 +1,11 @@
 # Wraeclast Architect toolkit - changelog
 
+## v5.26
+- Game art in guides (Syl, 2026-12-15: GGG is lenient for non-monetized fan projects; revisit if the app is ever monetized). New `scripts/wa_art.py` and toolkit `art/` folder (`art/manifest.json` plus WebP files): class/Ascendancy portraits replace the vector emblem in the guide header when one exists for the Ascendancy (else the class), and gem icons show before gems on the Gems tab. Both are shared files, not inlined: `build_app.py` copies `art/` to the app's `assets/` folder, adds every file to sw.js so guides work offline, and guides reference `../assets/...`. Every picture is optional: a missing file removes itself and the emblem or plain gem name stays. Guides gain no embedded image data.
+- Seeded art: 37 PoE 2 portraits (cut from a poe2wiki.net Character portraits screenshot, 96 px) and 340 PoE 1 gem icons (from the 2018 client art, 48 px). PoE 1 portraits and PoE 2 gem icons are not seeded yet (the wikis block automated fetching): add them with `python3 scripts/wa_art.py portraits GAME DIR` and `python3 scripts/wa_art.py gems GAME DIR`.
+- Credits notice now states that class portraits and gem icons are Grinding Gear Games artwork shown only to identify the class or gem, with the source wikis credited (wiki text CC BY-NC-SA 3.0). SKILL.md and `wa_classid.py` no longer forbid game art; the rule is now "identification only, through `wa_art.py`, nothing else".
+- `classid` regression check: raster art is allowed only as the shared `../assets/` WebP files, never as embedded image data.
+
 ## v5.25
 - Equipment tab (PoE 2): the skills panel shows "Lv N" on a support that joins later and dims it until then, like the Gems tab; the off-hand slot reads "None: two-handed weapon" when the stage's weapon takes both hands.
 - Spark Archmage Stormweaver version 5: clearing and boss setups with a one-gem swap (Unleash for Pierce I), the Voltaic Staff's Lightning Bolt with Controlled Destruction and Unleash, Frost Bomb as the boss opener from 2 to 51 with a retirement callout at 52, Lightning Conduit with damage supports, jewellery bases (Lazuli Ring, resistance ring, Azure Amulet; Pearl Ring and Invoking Belt from 32). Arcane Surge, Flame Wall, Shock Conduction I and Elemental Penetration removed. Plan from a simulation of the 1.0 game data.

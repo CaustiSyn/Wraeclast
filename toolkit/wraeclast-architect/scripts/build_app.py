@@ -22,6 +22,7 @@ import wa_nav
 import wa_auditlog
 import wa_classid
 import wa_library
+import wa_art
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(HERE, "..", "app_template")
@@ -66,6 +67,7 @@ def entry(build, slug):
 def write_sw(app):
     lib = json.load(open(os.path.join(app, "library.json"), encoding="utf-8"))
     files = ["./"] + STATIC + ["library.json"] + (["changelog.json"] if os.path.exists(os.path.join(app, "changelog.json")) else [])
+    files += wa_art.files_for(app)  # class portraits and gem icons (assets/), so guides show them offline
     for e in lib:
         files.append("guides/%s.html" % e["slug"])
         if e.get("filter") is not False:
@@ -110,6 +112,7 @@ def main(argv):
     ip = os.path.join(app, "index.html")
     page = open(ip, encoding="utf-8").read()  # read before opening for write, which empties the file
     open(ip, "w", encoding="utf-8").write(patch_index(page))
+    wa_art.sync(app)  # toolkit art/ -> APP/assets, before the guides are patched (they reference ../assets/)
     releases = wa_auditlog.from_git(app)  # None when the app folder is not a git clone
     for g in sorted(os.listdir(os.path.join(app, "guides"))):  # guides added before the bar or the Tips tab get them; an old Changelog tab is removed
         gp = os.path.join(app, "guides", g)

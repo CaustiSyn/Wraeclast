@@ -7,8 +7,9 @@ class's main attributes, and a Tips & Tricks tab for the game the guide is for.
 run_pipeline.py runs it after CHANGELOG.md is written; build_app.py runs it on every guide in the app, reading the build from the
 guide's own build-data block when no build.json is given.
 
-* Emblem: original vector artwork drawn here (a frame shape per class, a glyph per Ascendancy). It is never GGG's class art:
-  the Credits notice claims only the creators' own work, so official portraits cannot be copied into a guide.
+* Emblem: original vector artwork drawn here (a frame shape per class, a glyph per Ascendancy). Since v5.26 a class/Ascendancy portrait from
+  the shared art folder (wa_art.py, Grinding Gear Games artwork shown only to identify the class, credited on the Credits tab) replaces it when
+  one exists; the emblem is the fallback for any Ascendancy without a portrait or when the picture does not load.
 * Banner: the class's attribute colours (Strength red, Dexterity green, Intelligence blue, Scion prismatic) fade from the left
   edge of the header into the page background. The mapping is per game, because PoE 1 and PoE 2 have different class lists.
 * Tips & Tricks: general quality-of-life tips, early-game loot (what to pick up, whites and blues, sell or disenchant), a section
@@ -24,6 +25,9 @@ import json
 import re
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import wa_art
 
 MARK = "wa-classid"
 CHECKED = "2026-11-28"
@@ -425,8 +429,11 @@ def patch_guide(page, build=None):
     css = (CSS.replace("@BANNER@", banner_css(code) or "none").replace("@BANNER_L@", banner_css(code, .2) or "none")
            .replace("@STRIPE@", stripe_css(code)))
     attr_txt = "Prismatic" if code == "P" else "/".join(ATTR_NAME[c][:3] for c in code)
-    fig = ('<figure class="wa-portrait" data-attrs="%s" title="Original emblem, not game art">%s<figcaption>%s<small>%s</small></figcaption></figure>'
-           % (code, emblem_svg(game, cls, asc), _html.escape(asc or cls), _html.escape(" &middot; ".join(x for x in (cls, attr_txt) if x)).replace("&amp;middot;", "&middot;")))
+    art = wa_art.figure_img(game, cls, asc)
+    gem_js, gem_css = wa_art.gem_patch(page, game)
+    css += wa_art.PORTRAIT_CSS + gem_css
+    fig = ('<figure class="wa-portrait" data-attrs="%s" title="%s">%s%s<figcaption>%s<small>%s</small></figcaption></figure>'
+           % (code, "Class portrait, (c) Grinding Gear Games" if art else "Original emblem, not game art", art, emblem_svg(game, cls, asc), _html.escape(asc or cls), _html.escape(" &middot; ".join(x for x in (cls, attr_txt) if x)).replace("&amp;middot;", "&middot;")))
     js = ("/* %s */(function(){var st=document.createElement(\"style\");st.textContent=%s;document.head.appendChild(st);"
           "var h=document.getElementById(\"hero\");if(!h||h.querySelector(\".wa-id\"))return;var h1=h.querySelector(\"h1\");if(!h1)return;"
           "var g=document.createElement(\"div\");g.className=\"wa-id\";var t=document.createElement(\"div\");t.className=\"wa-id-text\";"
@@ -434,7 +441,7 @@ def patch_guide(page, build=None):
           "var p=h1.nextElementSibling&&h1.nextElementSibling.tagName===\"P\"?h1.nextElementSibling:null;"
           "h.insertBefore(g,lbl||h1);[lbl,h1,p].forEach(function(e){if(e)t.appendChild(e);});g.appendChild(t);"
           "g.insertAdjacentHTML(\"beforeend\",%s);})();\n"
-          "P.tips=function(){return %s;};/* /%s */\n") % (MARK, json.dumps(css), json.dumps(fig), json.dumps(body_html(build, game)), MARK)
+          "P.tips=function(){return %s;};%s/* /%s */\n") % (MARK, json.dumps(css), json.dumps(fig), json.dumps(body_html(build, game)), gem_js, MARK)
     return page.replace(marker, js + marker)
 
 
