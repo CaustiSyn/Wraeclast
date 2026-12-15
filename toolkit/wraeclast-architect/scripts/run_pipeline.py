@@ -4,7 +4,8 @@
   python run_pipeline.py build.json OUT_DIR [--online]
 
 Writes OUT_DIR/guide.html, OUT_DIR/out.filter and OUT_DIR/CHANGELOG.md. Steps: render_guide.py, wa_extras.py (filter and tabs), wa_vendor.py and wa_xp.py and wa_zones.py (PoE 2 tabs), post_patch.py
-(tab scroll fix), asciify.py (ASCII-only page), wa_credits.py (Credits tab), wa_auditlog.py --guide (CHANGELOG.md), wa_classid.py (class emblem, banner colours, Tips & Tricks tab), wa_tips.py or wa_tips2.py (tooltips), then wa_tabs.py (groups the tab bar: Equipment, Play, About).
+(tab scroll fix), asciify.py (ASCII-only page), wa_credits.py (Credits tab), wa_auditlog.py --guide (CHANGELOG.md), wa_classid.py (class emblem, banner colours, Tips & Tricks tab), wa_tips.py or wa_tips2.py (tooltips), then wa_tabs.py (groups the tab bar: Equipment, Play, About)
+and wa_treezoom.py (zoom, pan and node tooltips on the passive tree map).
 Environment: WA_RENDER (render_guide.py path), WA_TREE (tree export), WA_POEDB (poedb cache). Exit code 1 on any ERROR line.
 """
 import json, os, shutil, subprocess, sys
@@ -55,6 +56,8 @@ def run(build, out_dir, online=False):
         log += ["ERROR gem timing: " + e for e in errs] + ["WARN  gem timing: " + w for w in warns]
         if not errs:
             log.append("OK    gem timing: every skill, support gem and socket is available by the level the guide names it")
+    if ok:           # passive tree map: wheel and pinch zoom, drag pan, tooltips for every node (node table from the tree data)
+        ok = step(["-I", os.path.join(HERE, "wa_treezoom.py"), g, b], log)
     return ok, "\n".join(log)
 
 

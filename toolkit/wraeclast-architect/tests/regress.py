@@ -21,7 +21,8 @@ Checks
   tabs        the tab bar is grouped (v5.10): one Equipment tab (P.equipment, once), every tab in TABS is either grouped or aliased so old links work,
               the tab CSS sits inside a style element (never printed as text), and the Equipment tab's slot rule comes from the guide's own filter
   browser     when playwright and chromium are installed: tests/browser_equipment.py (grouped tab bar, aliases, every slot, stages, skills, filter
-              bar, desktop and phone, no sideways scroll, no console errors) and, for PoE 2, tests/browser_zones.py (zone planner and power-ups in Leveling, #xp alias, tooltips on gems and skills in the Do now strip) and tests/browser_vendor.py (the search builder); otherwise a WARN
+              bar, desktop and phone, no sideways scroll, no console errors), tests/browser_tree.py (passive tree map: wheel zoom around the
+              pointer, drag pan, pinch, + / - / Reset, Close resets, tooltips on route and off-route nodes, tap on phones) and, for PoE 2, tests/browser_zones.py (zone planner and power-ups in Leveling, #xp alias, tooltips on gems and skills in the Do now strip) and tests/browser_vendor.py (the search builder); otherwise a WARN
   credits     the guide, the app template and a guide wrapped by build_app.py show both creators and the copyright notice
   nav         the app template and a guide wrapped by build_app.py have the Home / Back / tab / Forward bar, once, and no old Library link
   guidelog    the guide has NO Changelog tab (v5.6: the app's main page has the Changelog view) and CHANGELOG.md is written next to it;
@@ -33,6 +34,8 @@ Checks
               updater (no email), an emblem with ids of its own, colours and a banner; the app template's home page has the card grid,
               the class, Ascendancy, type, source, by and tier chip rows, the site, focus and sort menus and the wildcard search; with
               playwright, tests/browser_home.py checks wildcard, partial, typo and field searches and every filter on a scratch app
+  treezoom    the tree map has the zoom, pan and tooltip code once, a node table that matches the drawn tree (names and stats, positions
+              of drawn nodes only), and re-running wa_treezoom.py or build_app.py's wrap does not duplicate it
   version     one VERSION file (wraeclast-architect/VERSION) matching CHANGELOG.md and SKILL.md; scripts/wa_version.py, run against
               a local copy of a newer release, reports it with its changes, says "up to date" on the same version, prints nothing when
               offline, and --install replaces the skill only from a well-formed zip (backup kept, path escapes and wrong folders refused)
@@ -779,7 +782,7 @@ def check_browser(ctx):
     build = os.path.abspath(os.path.join(ctx["dir"], "build.json"))
     shots = tempfile.mkdtemp(prefix="wa_shots_")
     poe2 = ctx["build"].get("meta", {}).get("game") == "poe2"
-    jobs = [("browser_equipment.py", [guide, shots, build])] + ([("browser_zones.py", [guide, shots]), ("browser_vendor.py", [guide, shots])] if poe2 else [])
+    jobs = [("browser_equipment.py", [guide, shots, build]), ("browser_tree.py", [guide, shots])] + ([("browser_zones.py", [guide, shots]), ("browser_vendor.py", [guide, shots])] if poe2 else [])
     out = []
     for name, args in jobs:
         r = subprocess.run([sys.executable, "-I", os.path.join(HERE, name)] + args, capture_output=True, text=True, timeout=400)
@@ -790,6 +793,40 @@ def check_browser(ctx):
         out += ["%s: %s" % (name, l.strip()) for l in r.stdout.splitlines() if l.startswith("FAIL")]
         if r.returncode and not any(l.startswith("FAIL") for l in r.stdout.splitlines()):
             out.append("%s exited %d: %s" % (name, r.returncode, text[-200:].strip()))
+    return out
+
+
+def check_treezoom(ctx):
+    import wa_treezoom as TZ, build_app
+    b = ctx["build"]
+    guide = open(os.path.join(ctx["dir"], "guide.html"), encoding="utf-8").read()
+    W = (b.get("tree") or {}).get("walk")
+    if not W:
+        return []
+    out = []
+    for label, page in (("guide", guide), ("guide patched again", TZ.patch_guide(guide, b)[0]), ("app guide", build_app.wrap_guide(guide))):
+        if page.count(TZ.JS_START) != 1 or page.count(TZ.JS_END) != 1 or page.count('id="wa-treezoom-css"') != 1:
+            out.append("%s: zoom code or style is missing or doubled" % label)
+        if page.count('id="tree-nodes"') > 1:
+            out.append("%s: node table doubled" % label)
+    m = re.search(r'<script id="tree-nodes" type="application/json">(.*?)</script>', guide, re.S)
+    if not m:
+        ctx["warn"].append("no node table: only route nodes have tooltips (is the tree data on this machine?)")
+        return out
+    D = json.loads(m.group(1))
+    drawn = set()
+    for k in ("s", "n", "k", "j"):
+        drawn.update((int(x), int(y)) for x, y in re.findall(r"M(-?\d+) (-?\d+)h0", W["bg"].get(k, "")))
+    pos = {(D["p"][i], D["p"][i + 1]) for i in range(0, len(D["p"]), 3)}
+    if pos - drawn:
+        out.append("node table has %d positions the map does not draw" % len(pos - drawn))
+    if len(pos) < 0.9 * len(drawn):
+        out.append("node table covers %d of %d drawn nodes" % (len(pos), len(drawn)))
+    for st in W["steps"]:
+        i = next((j for j in range(0, len(D["p"]), 3) if (D["p"][j], D["p"][j + 1]) == (st["x"], st["y"])), None)
+        if i is None or D["s"][D["p"][i + 2]][0] != st["name"]:
+            out.append("route step %s %s: the node table has %s there" % (st["n"], st["name"], "nothing" if i is None else repr(D["s"][D["p"][i + 2]][0])))
+            break
     return out
 
 
@@ -1237,7 +1274,7 @@ def check_gemtiers(ctx):
 
 CHECKS = [("pipeline", check_pipeline), ("filter", check_filter), ("walk", check_walk), ("pob", check_pob),
           ("ascendancy", check_ascendancy), ("gems", check_gems), ("tokens", check_tokens), ("text", check_text), ("levels", check_levels), ("poe2", check_poe2),
-          ("tips2", check_tips2), ("filter2", check_filter2), ("tree2", check_tree2), ("pob2", check_pob2), ("vendor", check_vendor), ("bases", check_bases), ("xp", check_xp), ("tabs", check_tabs), ("browser", check_browser), ("credits", check_credits), ("nav", check_nav), ("library", check_library), ("guidelog", check_guidelog), ("changelog", check_changelog), ("classid", check_classid), ("patch10", check_patch10), ("campaign10", check_campaign10), ("version", check_version), ("gemtiers", check_gemtiers)]
+          ("tips2", check_tips2), ("filter2", check_filter2), ("tree2", check_tree2), ("pob2", check_pob2), ("vendor", check_vendor), ("bases", check_bases), ("xp", check_xp), ("tabs", check_tabs), ("browser", check_browser), ("treezoom", check_treezoom), ("credits", check_credits), ("nav", check_nav), ("library", check_library), ("guidelog", check_guidelog), ("changelog", check_changelog), ("classid", check_classid), ("patch10", check_patch10), ("campaign10", check_campaign10), ("version", check_version), ("gemtiers", check_gemtiers)]
 
 
 def run_build(path, keep=None, online=False):
