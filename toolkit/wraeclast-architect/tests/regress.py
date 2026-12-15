@@ -919,8 +919,8 @@ def check_classid(ctx):
     for c in ("SDI" if code == "P" else code):
         if "rgba(%d,%d,%d," % K.ATTR[c] not in block:
             probs.append("banner: no %s colour" % K.ATTR_NAME[c])
-    if re.search(r"<image|data:image|\\.png|\\.jpg|\\.webp", block, re.I):
-        probs.append("emblem uses a raster image: draw original vector artwork, never game art")
+    if re.search(r"<image|data:image|\\.png|\\.jpg", block, re.I) or re.search(r"\\.webp", re.sub(r"\.\./assets/[a-z0-9/]+\.webp", "", block), re.I):
+        probs.append("class identity embeds a raster image: portraits and gem icons are shared ../assets/ WebP files from wa_art.py, never inlined")
     tips = re.search(r"P\.tips=function\(\)\{return (\".*?\");\};", block, re.S)
     body = json.loads(tips.group(1)) if tips else ""
     other = {"poe1": ("Path of Exile 2", "Hooded One", "Una ", "Spirit", "Reforging Bench", "Charms", "Uncut"),
