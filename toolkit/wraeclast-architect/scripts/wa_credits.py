@@ -31,9 +31,9 @@ NOTICE = [
     "Path of Exile and Path of Exile 2, and their names, items, skills, artwork and game data, belong to Grinding Gear Games. "
     "WraeclastArchitect is an unofficial fan-made tool. It is not affiliated with or endorsed by Grinding Gear Games, and no "
     "ownership of Grinding Gear Games material is claimed. Game names and data appear only to identify the content a guide describes. "
-    "Class portraits and gem icons shown in guides are Grinding Gear Games artwork, copyright Grinding Gear Games, used only to identify the "
-    "class or gem a guide describes, in a free, non-commercial fan project; they were taken from the Path of Exile Wiki (poewiki.net) and "
-    "the Path of Exile 2 Wiki (poe2wiki.net), whose own text is available under CC BY-NC-SA 3.0. The creators' copyright above does not cover this artwork.",
+    "Class portraits, gem icons and passive tree icons shown in guides are Grinding Gear Games artwork, copyright Grinding Gear Games, used only to identify the "
+    "class, gem or passive a guide describes, in a free, non-commercial fan project; they were taken from the Path of Exile Wiki (poewiki.net), "
+    "the Path of Exile 2 Wiki (poe2wiki.net), whose own text is available under CC BY-NC-SA 3.0, and Path of Building Community's PoE 2 passive tree sheet (MIT). The creators' copyright above does not cover this artwork.",
     "Third-party data keeps its own licence: passive tree and item data from Path of Building Community (MIT) and Grinding Gear "
     "Games' skill tree export, and item class names from NeverSink's loot filter (MIT). PoE 2 zone area levels in the zone planner come from the 1.0 campaign route on metabot.gg, cross-checked with outputlag.com, Act 5 and 6 rewards from the same two sites, and the experience penalty formula from poe2wiki.net. The planner's code began as an adaptation of P4wny PoE2 Companion (MIT, P4wnyhof) and ExileXP (MIT, andreins).",
     "To ask for permission, contact either creator at the addresses above.",
