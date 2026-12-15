@@ -14,7 +14,7 @@ Use them wherever one of those is named, they carry the in-game colour coding re
 
 | Key | Tab | Contents |
 |---|---|---|
-| `meta` | hero | `game` ("poe1" or "poe2"), `title`, `class`, `ascendancy`, `objective`, `league`, `patch`, `verified_on` (date), `summary` (two sentences), `assumptions[]`, `planner_url` (https link to the source guide's tree or planner), `max_level` (100) |
+| `meta` | hero | `game` ("poe1" or "poe2"), `title`, `class`, `ascendancy`, `objective`, `league`, `patch`, `verified_on` (date), `summary` (two sentences), `assumptions[]`, `planner_url` (https link to the source guide's tree or planner), `max_level` (100); optional `tier` (S/A/B/C, the app's overall tier; otherwise the four grades averaged) `source` (string or list naming the guide sites, when `sources[]` would detect them wrong), `focus` (list of type tags such as Leveling, League Starter, SSF, Mapping, Bossing, Tanky) and `by` (who submitted it) for the app's build browser |
 | `ratings` | hero, Overview | Exactly four, in order: League Start, Clear Speed, Bossing, Survivability. Each `{vector, grade (S/A/B/C, optionally with + or -, e.g. `A-`, `B+`), why}`; the badge shows the + or -. Use a +/- only when the `why` says what keeps it from the next letter |
 | `overview` | Overview | `why[]`, `strengths[]`, `weaknesses[]` |
 | `progression` | Leveling | Checklist steps `{level (int), type, title, detail}`. `type` is one of passive, gem, gear, ascendancy, quest, respec |
@@ -62,7 +62,8 @@ Edge: `["idA", "idB"]`. Connect nodes in the order they are pathed.
 
 ## gems.setups
 
-`{name, role, slot, from_level, to_level, skill, supports[] {name, note}, reservation, note}`
+`{name, role, slot, from_level, to_level, skill, supports[] {name, note, from_level}, reservation, note}`
+- A support's optional `from_level` (later than the setup's) marks a support that joins later, for example when its socket or its support level can first drop: the Gems tab shows it dimmed with "Lv N" until that level.
 - `skill` is the active skill, `supports` are its links in priority order (drop from the end
   when short on sockets).
 - `reservation`: Mana or Life reservation for PoE 1, Spirit cost for PoE 2. Only verified values.

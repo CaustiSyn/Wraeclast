@@ -38,7 +38,7 @@ Run it again with the same inputs and it changes nothing.
 
 `run_pipeline.py` and `build_app.py` run `scripts/wa_classid.py` on every guide: an original class emblem right of the title, a header
 banner in the class's attribute colours (per game), and a Tips & Tricks tab for that game only, with a section for the build's class and
-a collapsible Items section. Edit tips, colours and emblems only in that file, and update its CHECKED date when you re-check the tips.
+a collapsible Items section. Class portraits and gem icons come from `art/` (see `scripts/wa_art.py`). Edit tips, colours and emblems only in that file, and update its CHECKED date when you re-check the tips.
 
     python3 -I scripts/wa_classid.py guide.html [build.json]   # safe to re-run: the block is replaced
 

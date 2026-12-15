@@ -21,7 +21,8 @@ Checks
   tabs        the tab bar is grouped (v5.10): one Equipment tab (P.equipment, once), every tab in TABS is either grouped or aliased so old links work,
               the tab CSS sits inside a style element (never printed as text), and the Equipment tab's slot rule comes from the guide's own filter
   browser     when playwright and chromium are installed: tests/browser_equipment.py (grouped tab bar, aliases, every slot, stages, skills, filter
-              bar, desktop and phone, no sideways scroll, no console errors) and, for PoE 2, tests/browser_zones.py (zone planner and power-ups in Leveling, #xp alias, tooltips on gems and skills in the Do now strip) and tests/browser_vendor.py (the search builder); otherwise a WARN
+              bar, desktop and phone, no sideways scroll, no console errors), tests/browser_tree.py (passive tree map: wheel zoom around the
+              pointer, drag pan, pinch, + / - / Reset, Close resets, tooltips on route and off-route nodes, tap on phones) and, for PoE 2, tests/browser_zones.py (zone planner and power-ups in Leveling, #xp alias, tooltips on gems and skills in the Do now strip) and tests/browser_vendor.py (the search builder); otherwise a WARN
   credits     the guide, the app template and a guide wrapped by build_app.py show both creators and the copyright notice
   nav         the app template and a guide wrapped by build_app.py have the Home / Back / tab / Forward bar, once, and no old Library link
   guidelog    the guide has NO Changelog tab (v5.6: the app's main page has the Changelog view) and CHANGELOG.md is written next to it;
@@ -29,6 +30,19 @@ Checks
   classid     the guide has one original class emblem (vector, no game art) in the header, the banner carries the class's attribute
               colours (per game: Str red, Dex green, Int blue, Scion prismatic), and one Tips & Tricks tab with a class section naming
               the class and its Ascendancy picks, a collapsible Items section, no source-site names and no tips from the other game
+  library     build_app.py gives each library.json entry a tier (S/A/B/C) and grade, type tags, guide sources, submitter and last
+              updater (no email), an emblem with ids of its own, colours and a banner; the app template's home page has the card grid,
+              the class, Ascendancy, type, source, by and tier chip rows, the site, focus and sort menus and the wildcard search; with
+              playwright, tests/browser_home.py checks wildcard, partial, typo and field searches and every filter on a scratch app
+  treezoom    the tree map has the zoom, pan and tooltip code once, a node table that matches the drawn tree (names and stats, positions
+              of drawn nodes only), and re-running wa_treezoom.py or build_app.py's wrap does not duplicate it
+  version     one VERSION file (wraeclast-architect/VERSION) matching CHANGELOG.md and SKILL.md; scripts/wa_version.py, run against
+              a local copy of a newer release, reports it with its changes, says "up to date" on the same version, prints nothing when
+              offline, and --install replaces the skill only from a well-formed zip (backup kept, path escapes and wrong folders refused)
+  gemtiers    PoE 2: every skill gem is cut no earlier than its tier allows and named in level-tied text only once the
+              player has it; every support gem and support socket can drop by the level the guide uses it (scripts/gem_avail2.py: support
+              levels 1 to 5 first drop at area level 1, 16, 33, 45, 55; 3, 4 and 5 sockets need Jeweller's Orbs from 25, 45, 65);
+              a build updated with toolkit 5.22 or later fails on an error, an older guide only gets WARN lines
   changelog   the app template has the Changelog view; wa_auditlog.py, run on a scratch git history, tags Claude Code and user commits
               right, maps Syncrosys and RealCaustic to their names, groups a merged pull request, and writes no email address
 """
@@ -420,6 +434,22 @@ def filter2_rules(text, b, filt):
             out.append("filter: a build base tier comes after the generic rare rules, so it would never match")
     elif any("BaseType" in bl[2] and bl[1].startswith("build bases") for bl in blocks):
         out.append("filter: build bases are not split into rarity and quality tiers")
+    # off-hand classes: a two-handed build with no off-hand slot hides them (a bow keeps quivers); the rule is checked on
+    # synthetic builds so it holds whatever the fixture build wields
+    OFF = {"Foci", "Bucklers", "Crest Shields", "Targes", "Tower Shields", "Quivers", "Sceptres"}
+    def _used(weapon_base_text):
+        g = {"meta": b.get("meta", {}), "gear": {"stages": [{"name": "t", "slots": {"weapon": {"name": weapon_base_text, "rarity": "rare"}}}]}}
+        try:
+            return filt.used_classes(g, filt.poe2_data.load(), [])[0]
+        except Exception as e:
+            return {"ERROR " + str(e)}
+    staff, bow, wand = _used("Rare Voltaic Staff"), _used("Rare Bow"), _used("Rare Wand")
+    if staff & OFF:
+        out.append("filter: a staff build with no off-hand slot still uses off-hand classes: %s" % sorted(staff & OFF))
+    if (bow & OFF) != {"Quivers"}:
+        out.append("filter: a bow build should keep quivers and no other off-hand class, got %s" % sorted(bow & OFF))
+    if not OFF <= wand:
+        out.append("filter: a one-handed build with no off-hand slot must keep every off-hand class visible")
     return out
 
 
@@ -752,7 +782,7 @@ def check_browser(ctx):
     build = os.path.abspath(os.path.join(ctx["dir"], "build.json"))
     shots = tempfile.mkdtemp(prefix="wa_shots_")
     poe2 = ctx["build"].get("meta", {}).get("game") == "poe2"
-    jobs = [("browser_equipment.py", [guide, shots, build])] + ([("browser_zones.py", [guide, shots]), ("browser_vendor.py", [guide, shots])] if poe2 else [])
+    jobs = [("browser_equipment.py", [guide, shots, build]), ("browser_tree.py", [guide, shots])] + ([("browser_zones.py", [guide, shots]), ("browser_vendor.py", [guide, shots])] if poe2 else [])
     out = []
     for name, args in jobs:
         r = subprocess.run([sys.executable, "-I", os.path.join(HERE, name)] + args, capture_output=True, text=True, timeout=400)
@@ -763,6 +793,40 @@ def check_browser(ctx):
         out += ["%s: %s" % (name, l.strip()) for l in r.stdout.splitlines() if l.startswith("FAIL")]
         if r.returncode and not any(l.startswith("FAIL") for l in r.stdout.splitlines()):
             out.append("%s exited %d: %s" % (name, r.returncode, text[-200:].strip()))
+    return out
+
+
+def check_treezoom(ctx):
+    import wa_treezoom as TZ, build_app
+    b = ctx["build"]
+    guide = open(os.path.join(ctx["dir"], "guide.html"), encoding="utf-8").read()
+    W = (b.get("tree") or {}).get("walk")
+    if not W:
+        return []
+    out = []
+    for label, page in (("guide", guide), ("guide patched again", TZ.patch_guide(guide, b)[0]), ("app guide", build_app.wrap_guide(guide))):
+        if page.count(TZ.JS_START) != 1 or page.count(TZ.JS_END) != 1 or page.count('id="wa-treezoom-css"') != 1:
+            out.append("%s: zoom code or style is missing or doubled" % label)
+        if page.count('id="tree-nodes"') > 1:
+            out.append("%s: node table doubled" % label)
+    m = re.search(r'<script id="tree-nodes" type="application/json">(.*?)</script>', guide, re.S)
+    if not m:
+        ctx["warn"].append("no node table: only route nodes have tooltips (is the tree data on this machine?)")
+        return out
+    D = json.loads(m.group(1))
+    drawn = set()
+    for k in ("s", "n", "k", "j"):
+        drawn.update((int(x), int(y)) for x, y in re.findall(r"M(-?\d+) (-?\d+)h0", W["bg"].get(k, "")))
+    pos = {(D["p"][i], D["p"][i + 1]) for i in range(0, len(D["p"]), 3)}
+    if pos - drawn:
+        out.append("node table has %d positions the map does not draw" % len(pos - drawn))
+    if len(pos) < 0.9 * len(drawn):
+        out.append("node table covers %d of %d drawn nodes" % (len(pos), len(drawn)))
+    for st in W["steps"]:
+        i = next((j for j in range(0, len(D["p"]), 3) if (D["p"][j], D["p"][j + 1]) == (st["x"], st["y"])), None)
+        if i is None or D["s"][D["p"][i + 2]][0] != st["name"]:
+            out.append("route step %s %s: the node table has %s there" % (st["n"], st["name"], "nothing" if i is None else repr(D["s"][D["p"][i + 2]][0])))
+            break
     return out
 
 
@@ -855,8 +919,8 @@ def check_classid(ctx):
     for c in ("SDI" if code == "P" else code):
         if "rgba(%d,%d,%d," % K.ATTR[c] not in block:
             probs.append("banner: no %s colour" % K.ATTR_NAME[c])
-    if re.search(r"<image|data:image|\\.png|\\.jpg|\\.webp", block, re.I):
-        probs.append("emblem uses a raster image: draw original vector artwork, never game art")
+    if re.search(r"<image|data:image|\\.png|\\.jpg", block, re.I) or re.search(r"\\.webp", re.sub(r"\.\./assets/[a-z0-9/]+\.webp", "", block), re.I):
+        probs.append("class identity embeds a raster image: portraits and gem icons are shared ../assets/ WebP files from wa_art.py, never inlined")
     tips = re.search(r"P\.tips=function\(\)\{return (\".*?\");\};", block, re.S)
     body = json.loads(tips.group(1)) if tips else ""
     other = {"poe1": ("Path of Exile 2", "Hooded One", "Una ", "Spirit", "Reforging Bench", "Charms", "Uncut"),
@@ -1018,9 +1082,199 @@ def check_campaign10(ctx):
     return out
 
 
+def check_library(ctx):
+    import subprocess, shutil, wa_library as L
+    probs = []
+    app = os.path.join(HERE, "..", "app_template", "index.html")
+    page = open(app, encoding="utf-8").read()
+    for need in ('id="r-cls"', 'id="r-asc"', 'id="r-type"', 'id="r-kind"', 'id="r-by"', 'id="r-tier"', 'id="f-src"', 'id="f-on"', 'id="f-cur"',
+                 'id="f-sort"', 'id="q"', "function glob(", "function lev(", 'id="f-clear"', 'class="grid"'):
+        if need not in page:
+            probs.append("app template: home page has no %s" % need)
+    scratch = tempfile.mkdtemp(prefix="wa_app_")
+    flt = os.path.join(ctx["dir"], "out.filter")
+    r = subprocess.run([sys.executable, os.path.join(HERE, "..", "scripts", "build_app.py"), scratch, "--add", os.path.join(ctx["dir"], "build.json"),
+                        os.path.join(ctx["dir"], "guide.html"), flt if os.path.exists(flt) else "-"], capture_output=True, text=True)
+    if r.returncode:
+        return probs + ["build_app.py failed: %s" % (r.stderr or r.stdout)[-300:]]
+    lib = json.load(open(os.path.join(scratch, "library.json"), encoding="utf-8"))
+    e = lib[0] if lib else {}
+    if e.get("tier") not in L.TIERS:
+        probs.append("library entry: tier %r is not S, A, B or C" % e.get("tier"))
+    if not e.get("sources") or not all(isinstance(x, str) and x for x in e["sources"]):
+        probs.append("library entry: no guide sources")
+    names = set(L.GUIDE_SITES.values()) | {L.ORIGINAL} | set(L.sources(ctx["build"]))
+    if any(x not in names for x in e.get("sources", [])):
+        probs.append("library entry: a source that is not a known build-guide site: %r" % e.get("sources"))
+    if "<svg" not in e.get("emblem", "") or 'id="wa-em-g"' in e.get("emblem", ""):
+        probs.append("library entry: emblem missing or its gradient ids are not made unique")
+    if not e.get("stripe") or not e.get("colors") or not e.get("banner"):
+        probs.append("library entry: no attribute stripe, colours or banner")
+    if not e.get("focus") or not e.get("by") or not e.get("updated_by") or not re.match(r"^[SABC][+-]?$", e.get("grade", "")):
+        probs.append("library entry: focus, by, updated_by or grade missing: %r" % {k: e.get(k) for k in ("focus", "by", "updated_by", "grade")})
+    if any("@" in str(e.get(k, "")) for k in ("by", "updated_by")):
+        probs.append("library entry: an email address in by or updated_by")
+    if L.tier({"ratings": [{"grade": g} for g in ("S", "S", "A", "S")]}) != "S" or L.tier({"ratings": [{"grade": g} for g in ("C", "B-", "C", "C")]}) != "C" \
+            or L.tier({"meta": {"tier": "B"}, "ratings": [{"grade": "S"}] * 4}) != "B":
+        probs.append("wa_library.tier: wrong grade averaging or meta.tier ignored")
+    tpl = open(os.path.join(HERE, "..", "app_template", "index.html"), encoding="utf-8").read()
+    for t in ('data-mark="wa-get"', 'id="get-btn"', 'href="#get"', 'id="wa-get-cfg"', 'id="install"', "Add to Home Screen", "companion_repo", "skill_repo"):
+        if t not in tpl:
+            probs.append("app template: Get the app view missing %r" % t)
+    try:
+        cfg = json.loads(re.search(r'<script type="application/json" id="wa-get-cfg">(.*?)</script>', tpl, re.S).group(1))
+        repos = (cfg.get("companion_repo") if isinstance(cfg.get("companion_repo"), list) else [cfg.get("companion_repo", "")]) + [cfg.get("skill_repo", "")]
+        if not all(re.match(r"^[\w.-]+/[\w.-]+$", r or "") for r in repos):
+            probs.append("app template: Get the app config repos are not owner/name: %r" % cfg)
+    except Exception as ex:
+        probs.append("app template: Get the app config is not valid JSON (%s)" % ex)
+    if re.search(r"gh[pousr]_[A-Za-z0-9]{20,}|github_pat_", tpl):
+        probs.append("app template: a GitHub token is written in the page")
+    try:
+        import playwright  # noqa: F401
+    except Exception:
+        print("    WARN playwright not installed: home page browser test not run")
+        shutil.rmtree(scratch, ignore_errors=True)
+        return probs
+    r = subprocess.run([sys.executable, "-I", os.path.join(HERE, "browser_home.py"), scratch, tempfile.mkdtemp(prefix="wa_shots_")],
+                       capture_output=True, text=True, timeout=400)
+    text = r.stdout + r.stderr
+    if "Executable doesn't exist" in text or "BrowserType.launch" in text:
+        print("    WARN chromium not installed for playwright: browser_home.py not run")
+    else:
+        probs += ["browser_home.py: %s" % l[5:] for l in r.stdout.splitlines() if l.startswith("FAIL")]
+        if r.returncode and not any(l.startswith("FAIL") for l in r.stdout.splitlines()):
+            probs.append("browser_home.py exited %d: %s" % (r.returncode, text[-300:].strip()))
+    shutil.rmtree(scratch, ignore_errors=True)
+    return probs
+
+_VERSION_PROBS = None
+
+
+def check_version(ctx):
+    """Static (same for every fixture, so it runs once): one version file that agrees with CHANGELOG.md and SKILL.md, and
+    scripts/wa_version.py reports a newer published version, stays silent offline, sends nothing but fixed GETs, and
+    installs only a well-formed release zip (backup kept, path escapes refused)."""
+    global _VERSION_PROBS
+    if _VERSION_PROBS is not None:
+        return _VERSION_PROBS
+    import shutil, subprocess, time, zipfile
+    root = os.path.normpath(os.path.join(HERE, ".."))
+    probs = []
+    ver = open(os.path.join(root, "VERSION")).read().strip()
+    top = re.search(r"^## v(\S+)", open(os.path.join(root, "CHANGELOG.md")).read(), re.M)
+    if not top or top.group(1) != ver:
+        probs.append("VERSION %s but CHANGELOG.md top entry is %s" % (ver, top and top.group(1)))
+    skill = open(os.path.join(root, "SKILL.md")).read()
+    if "toolkit v%s" % ver not in skill.split("---")[1]:
+        probs.append("SKILL.md description does not say toolkit v%s" % ver)
+    if "scripts/wa_version.py" not in skill:
+        probs.append("SKILL.md does not run the version check")
+    if os.path.exists(os.path.join(root, "..", "VERSION")):
+        probs.append("a second VERSION file next to the skill folder: keep only wraeclast-architect/VERSION")
+    src = open(os.path.join(root, "scripts", "wa_version.py")).read()
+    if src.count("urlopen(") != 1 or "?" in "".join(re.findall(r'"https://[^"]*"', src)) or "Cookie" in src:
+        probs.append("wa_version.py: requests must be plain GETs to fixed URLs through fetch() (no query string, no cookies)")
+    script = os.path.join(root, "scripts", "wa_version.py")
+
+    def run(env, *args):
+        e = dict(os.environ, **env)
+        t = time.time()
+        r = subprocess.run([sys.executable, "-I", script] + list(args), capture_output=True, text=True, env=e, timeout=60)
+        return r, time.time() - t
+    tmp = tempfile.mkdtemp(prefix="wa_version_")
+    pub = os.path.join(tmp, "pub")
+    os.makedirs(pub)
+    log = open(os.path.join(root, "CHANGELOG.md")).read()
+    open(os.path.join(pub, "CHANGELOG.md"), "w").write("# x\n\n## v999.1\n- Newest test change\n\n## v999.0\n- Older test change\n\n" + log.split("\n", 1)[1])
+    open(os.path.join(pub, "VERSION"), "w").write("999.1\n")
+    base = {"WA_VERSION_BASE": "file://" + pub}
+    r, _ = run(base)
+    if r.returncode or "UPDATE AVAILABLE" not in r.stdout or "v%s is installed, v999.1 is published" % ver not in r.stdout \
+            or "Newest test change" not in r.stdout or "Older test change" not in r.stdout or "toolkit-v999.1" not in r.stdout:
+        probs.append("wa_version.py did not report the newer version with its changes: %r" % (r.stdout + r.stderr)[-300:])
+    open(os.path.join(pub, "VERSION"), "w").write(ver)
+    r, _ = run(base)
+    if r.returncode or "up to date" not in r.stdout:
+        probs.append("wa_version.py: same version not reported as up to date: %r" % r.stdout[-200:])
+    r, took = run({"WA_VERSION_BASE": "file://" + os.path.join(tmp, "missing")})
+    if r.returncode or r.stdout.strip() or took > 15:
+        probs.append("wa_version.py is not silent and quick when the repository can't be reached (exit %d, %r)" % (r.returncode, r.stdout[-200:]))
+    # --install on a scratch skill folder, from a scratch release zip
+    open(os.path.join(pub, "VERSION"), "w").write("999.1\n")
+    sk = os.path.join(tmp, "skills", "wraeclast-architect")
+    shutil.copytree(root, sk, ignore=shutil.ignore_patterns("fixtures", "__pycache__", "*.json", "examples", "app_template"))
+    good = os.path.join(tmp, "good-v{v}.zip")
+    with zipfile.ZipFile(good.format(v="999.1"), "w") as z:
+        z.writestr("wraeclast-architect/SKILL.md", '---\nname: "wraeclast-architect"\n---\nnew\n')
+        z.writestr("wraeclast-architect/VERSION", "999.1\n")
+    bad = os.path.join(tmp, "bad-v{v}.zip")
+    with zipfile.ZipFile(bad.format(v="999.1"), "w") as z:
+        z.writestr("wraeclast-architect/SKILL.md", "x")
+        z.writestr("wraeclast-architect/VERSION", "999.1")
+        z.writestr("wraeclast-architect/../../evil.txt", "x")
+    r, _ = run(dict(base, WA_VERSION_ZIP="file://" + bad), "--install", sk)
+    if r.returncode == 0 or os.path.exists(os.path.join(tmp, "evil.txt")) or open(os.path.join(sk, "VERSION")).read().strip() != ver:
+        probs.append("wa_version.py --install accepted a zip with a path outside its folder")
+    r, _ = run(dict(base, WA_VERSION_ZIP="file://" + good), "--install", sk)
+    backups = glob.glob(os.path.join(tmp, "skills", "wraeclast-architect.bak-v%s-*" % ver))
+    if r.returncode or open(os.path.join(sk, "VERSION")).read().strip() != "999.1" or len(backups) != 1:
+        probs.append("wa_version.py --install did not replace the skill and keep one backup: %r" % (r.stdout + r.stderr)[-300:])
+    r, _ = run(dict(base, WA_VERSION_ZIP="file://" + good), "--install", os.path.join(tmp, "pub"))
+    if r.returncode == 0:
+        probs.append("wa_version.py --install accepted a folder that is not the skill")
+    shutil.rmtree(tmp, ignore_errors=True)
+    _VERSION_PROBS = probs
+    return probs
+
+
+def check_gemtiers(ctx):
+    """PoE 2: every support gem and support socket can drop by the level the guide uses it (gem_avail2.py). Builds made or
+    updated with toolkit 5.22 or later must pass; older guides only get WARN lines until they are next updated."""
+    b = ctx["build"]
+    if b.get("meta", {}).get("game") != "poe2":
+        return []
+    import gem_avail2
+    errs, warns = gem_avail2.audit(b)
+    ctx["warn"].extend("gem timing: " + w for w in warns)
+    def ver(v):
+        try:
+            return tuple(int(x) for x in str(v).split("."))
+        except ValueError:
+            return (0,)
+    newest = max([ver(c.get("toolkit", "0")) for c in b.get("meta", {}).get("changelog", []) or []] or [(0,)])
+    if newest >= (5, 22):
+        return errs
+    ctx["warn"].extend("gem timing (guide older than toolkit 5.22): " + e for e in errs)
+    out = []
+    # the rule itself must hold whatever the fixture says
+    t = {k: gem_avail2.first_zone(v)["act"] for k, v in gem_avail2.SUPPORT_DROP.items()}
+    if t[2] != "Act II" or t[3] != "Act III" or gem_avail2.JEWELLER_DROP != {3: 25, 4: 45, 5: 65}:
+        out.append("gem_avail2: support tier or Jeweller's Orb drop levels changed: %r %r" % (t, gem_avail2.JEWELLER_DROP))
+    fake = {"meta": {"game": "poe2"}, "gems": {"setups": [{"name": "x", "skill": "Spark", "from_level": 8,
+            "supports": [{"name": "Pierce I"}, {"name": "Mobility"}, {"name": "Arcane Surge"}]}]}, "level_guide": []}
+    e2, _ = gem_avail2.audit(fake)
+    if not any("Mobility (tier 3)" in e for e in e2) or not any("Lesser Jeweller" in e for e in e2):
+        out.append("gem_avail2 no longer catches a level 3 support or a third socket used too early")
+    fake2 = {"meta": {"game": "poe2"}, "gems": {"setups": [
+        {"name": "a", "skill": "Frost Bomb", "from_level": 1, "supports": [], "note": "Drop your {g:Orb of Storms} first."},
+        {"name": "b", "skill": "Orb of Storms", "from_level": 14, "supports": []},
+        {"name": "c", "skill": "Arc", "from_level": 12, "supports": []}]},
+        "level_guide": [{"level": 3, "gems": ["Place {g:Frost Bomb}, then {g:Orb of Storms}."]},
+                        {"level": 26, "gems": ["If you have the Spirit, socket {g:Blink} now."]}]}
+    e3, _ = gem_avail2.audit(fake2)
+    if not any("Orb of Storms, which the player only gets at level 14" in e for e in e3):
+        out.append("gem_avail2 no longer catches a skill named before the player has it")
+    if not any("Arc (Tier 5) is used from level 12" in e for e in e3):
+        out.append("gem_avail2 no longer catches a skill gem cut before its tier allows")
+    if any("Blink" in e for e in e3):
+        out.append("gem_avail2 flags an optional early pick-up that its tier allows")
+    return out
+
+
 CHECKS = [("pipeline", check_pipeline), ("filter", check_filter), ("walk", check_walk), ("pob", check_pob),
           ("ascendancy", check_ascendancy), ("gems", check_gems), ("tokens", check_tokens), ("text", check_text), ("levels", check_levels), ("poe2", check_poe2),
-          ("tips2", check_tips2), ("filter2", check_filter2), ("tree2", check_tree2), ("pob2", check_pob2), ("vendor", check_vendor), ("bases", check_bases), ("xp", check_xp), ("tabs", check_tabs), ("browser", check_browser), ("credits", check_credits), ("nav", check_nav), ("guidelog", check_guidelog), ("changelog", check_changelog), ("classid", check_classid), ("patch10", check_patch10), ("campaign10", check_campaign10)]
+          ("tips2", check_tips2), ("filter2", check_filter2), ("tree2", check_tree2), ("pob2", check_pob2), ("vendor", check_vendor), ("bases", check_bases), ("xp", check_xp), ("tabs", check_tabs), ("browser", check_browser), ("treezoom", check_treezoom), ("credits", check_credits), ("nav", check_nav), ("library", check_library), ("guidelog", check_guidelog), ("changelog", check_changelog), ("classid", check_classid), ("patch10", check_patch10), ("campaign10", check_campaign10), ("version", check_version), ("gemtiers", check_gemtiers)]
 
 
 def run_build(path, keep=None, online=False):

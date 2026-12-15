@@ -10,7 +10,8 @@ APP_DIR is the app folder (for example a clone of the repository). Missing app f
 Each --add copies the guide (wrapped as a full web page, with the Home / Back / tab / Forward bar from wa_nav.py) and the filter, and adds or replaces the build's
 entry in library.json. Then sw.js is rewritten with every file to cache and a cache name derived from the file contents,
 so phones pick up changes without a manual version bump. Nothing here depends on a particular build or class.
-Every run also rewrites changelog.json (wa_auditlog.py) for the app's Changelog view: the version audit log built from the app
+Every run also refreshes each library.json entry's tier, guide sources, class emblem and attribute stripe (wa_library.py),
+which the home page's build browser filters and sorts on. Every run also rewrites changelog.json (wa_auditlog.py) for the app's Changelog view: the version audit log built from the app
 folder's git history (who, what, when, which pull request, Claude Code or user commit) and the toolkit CHANGELOG.md.
 """
 import hashlib, json, os, re, shutil, sys
@@ -20,10 +21,14 @@ import wa_credits
 import wa_nav
 import wa_auditlog
 import wa_classid
+import wa_library
+import wa_art
+import wa_treezoom
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(HERE, "..", "app_template")
 TOOLKIT_CHANGELOG = os.path.join(HERE, "..", "CHANGELOG.md")
+GET_MARK = 'data-mark="wa-get"'  # the home page's Get the app view (web app install, PoE2 Companion, skill zip)
 STATIC = ["index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"]
 HEAD = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
         '<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#14110d"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);'
@@ -42,6 +47,7 @@ def wrap_guide(html, build=None, app=None, slug=None, releases=None):
     if not html.lstrip().lower().startswith("<!doctype"):  # a full page is kept as it is
         t = re.search(r"<title>.*?</title>", html, re.S)
         html = HEAD.replace("@TITLE@", t.group(0) if t else "") + html + "</body></html>"
+    html = wa_treezoom.patch_guide(html)[0]  # passive tree map zoom, pan and tooltips (code refreshed; the node table is kept)
     return wa_nav.patch_guide(html)  # Home, Back, previous and next tab, Forward: the installed app has no browser buttons
 
 
@@ -63,6 +69,7 @@ def entry(build, slug):
 def write_sw(app):
     lib = json.load(open(os.path.join(app, "library.json"), encoding="utf-8"))
     files = ["./"] + STATIC + ["library.json"] + (["changelog.json"] if os.path.exists(os.path.join(app, "changelog.json")) else [])
+    files += wa_art.files_for(app)  # class portraits and gem icons (assets/), so guides show them offline
     for e in lib:
         files.append("guides/%s.html" % e["slug"])
         if e.get("filter") is not False:
@@ -100,19 +107,21 @@ def main(argv):
     for f in STATIC:  # create missing static files only; never overwrite the app's own copies
         dst = os.path.join(app, f)
         if refresh or not os.path.exists(dst) or (f == "index.html" and not all(
-                m in open(dst, encoding="utf-8").read() for m in (wa_credits.MARK, 'data-mark="%s"' % wa_auditlog.MARK))):
-            # an index.html without the Credits or Changelog view is replaced by the template, so the creators, the notice
-            # and the version audit log are always shown
+                m in open(dst, encoding="utf-8").read() for m in (wa_credits.MARK, 'data-mark="%s"' % wa_auditlog.MARK, GET_MARK))):
+            # an index.html without the Credits, Changelog or Get the app view is replaced by the template, so the creators, the notice,
+            # the version audit log and every install option are always shown
             shutil.copy(os.path.join(TEMPLATE, f), dst)
     ip = os.path.join(app, "index.html")
     page = open(ip, encoding="utf-8").read()  # read before opening for write, which empties the file
     open(ip, "w", encoding="utf-8").write(patch_index(page))
+    wa_art.sync(app)  # toolkit art/ -> APP/assets, before the guides are patched (they reference ../assets/)
     releases = wa_auditlog.from_git(app)  # None when the app folder is not a git clone
     for g in sorted(os.listdir(os.path.join(app, "guides"))):  # guides added before the bar or the Tips tab get them; an old Changelog tab is removed
         gp = os.path.join(app, "guides", g)
         if g.endswith(".html"):
             old = open(gp, encoding="utf-8").read()
-            new = wa_nav.patch_guide(wa_classid.patch_guide(wa_auditlog.strip_guide(old)))
+            mid = wa_classid.patch_guide(wa_auditlog.strip_guide(wa_credits.patch_guide(old)))
+            new = wa_nav.patch_guide(wa_treezoom.patch_guide(mid, wa_classid.page_build(mid))[0])  # node table rebuilt from the guide's own build (picks up new icons)
             if new != old:
                 open(gp, "w", encoding="utf-8").write(new)
     lp = os.path.join(app, "library.json")
@@ -136,6 +145,12 @@ def main(argv):
         else:
             shutil.copy(flt, os.path.join(app, "filters", slug + ".filter"))
         lib = [x for x in lib if x["slug"] != slug] + [e]
+    added = {json.load(open(bj, encoding="utf-8"))["meta"]["slug"]: bj for bj, _, _ in adds}
+    for e in lib:  # tier, sources, emblem and stripe for the home page's filters, refreshed for every guide on every run (wa_library.py)
+        b = wa_library.guide_build(os.path.join(app, "guides", e["slug"] + ".html"))
+        if b is None and e["slug"] in added:
+            b = json.load(open(added[e["slug"]], encoding="utf-8"))
+        wa_library.enrich(e, b, app)
     json.dump(lib, open(lp, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     log = wa_auditlog.write(app, TOOLKIT_CHANGELOG)  # history up to the last commit; the view fetches newer ones when online
     cache, n = write_sw(app)
