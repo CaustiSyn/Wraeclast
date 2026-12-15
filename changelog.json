@@ -1,31 +1,31 @@
 {
  "mark": "wa-changelog",
  "generated": "2026-12-15",
- "repo": "caustisyn/wraeclast",
- "head": "01e48c9de939c50d24e7703b5a7fe2daf44695c7",
+ "repo": "CaustiSyn/wraeclast",
+ "head": "17153c0024ac550a3f7dc0bbc5efe1a60fa5c1b4",
  "releases": [
   {
-   "type": "push",
+   "type": "pr",
    "pr": 0,
-   "sha": "01e48c9de939c50d24e7703b5a7fe2daf44695c7",
-   "date": "2026-12-14",
-   "title": "Passive tree map: zoom, pan and node tooltips (toolkit v5.22)",
+   "sha": "17153c0024ac550a3f7dc0bbc5efe1a60fa5c1b4",
+   "date": "2026-12-15",
+   "title": "Skill availability check (toolkit v5.24); four guides corrected",
    "branch": "",
    "kind": "Changed",
-   "merged_by": "Claude Code",
+   "merged_by": "Kevin Webb (RealCaustic)",
    "source": "claude",
-   "toolkit": "5.22",
+   "toolkit": "5.24",
    "commits": [
     {
-     "sha": "01e48c9de939c50d24e7703b5a7fe2daf44695c7",
-     "date": "2026-12-14",
-     "title": "Passive tree map: zoom, pan and node tooltips (toolkit v5.22)",
-     "body": "Mouse wheel and pinch zoom, drag pan, + / - / Reset buttons, tap on the overview map to move there. Hovering any node (tap on phones) shows its name and stats, plus step, leg and level for route nodes. Each guide gets a compact node table from the tree data for nodes off the route.\n\nNew scripts/wa_treezoom.py, run last by run_pipeline.py and refreshed by build_app.py. All 11 published guides patched. New regress check treezoom and tests/browser_tree.py.",
+     "sha": "95607207760fd1cc5f74c0abb99d9d72f310e50e",
+     "date": "2026-12-15",
+     "title": "Skill availability check: no skill named before the player has it (toolkit v5.24); four guides corrected",
+     "body": "",
      "kind": "Changed",
      "author": "Claude Code",
      "source": "claude",
-     "session": "https://claude.ai/code/session_01Wrr8RJs6S4TR5zUAoYZKwo",
-     "toolkit": "5.22",
+     "session": "",
+     "toolkit": "5.24",
      "files": [
       [
        "changed",
@@ -33,27 +33,123 @@
       ],
       [
        "changed",
-       "guides/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
+       "filters/poe2-ice-shot-deadeye-league-starter.filter"
       ],
       [
        "changed",
-       "guides/poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
+       "filters/poe2-spark-archmage-stormweaver-ssf.filter"
       ],
       [
        "changed",
-       "guides/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
+       "filters/poe2-stormweaver-arc-levelling.filter"
       ],
       [
        "changed",
-       "guides/poe1-tornado-shot-reliquarian-covens-of-umbra.html"
+       "filters/poe2-varashta-djinn-levelling.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-spark-archmage-stormweaver-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/gem_avail2.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/run_pipeline.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    }
+   ],
+   "release": 48
+  },
+  {
+   "type": "pr",
+   "pr": 0,
+   "sha": "91610ca348e594fce69ba30f27626a2649cdf631",
+   "date": "2026-12-14",
+   "title": "Support gem timing fixed in six PoE 2 guides (toolkit v5.23)",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "5.23",
+   "commits": [
+    {
+     "sha": "cca0ff05b2a3cc9515a965b68cf4f6b96ea51868",
+     "date": "2026-12-14",
+     "title": "Support gem timing fixed in six guides; Gems tab shows when a support joins (toolkit v5.23)",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "5.23",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-druid-shaman-totems.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-ice-shot-deadeye-league-starter.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-stormweaver-arc-levelling.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-varashta-djinn-levelling.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-viper-strike-poison-infiltrator-1-0.filter"
       ],
       [
        "changed",
        "guides/poe2-druid-shaman-totems.html"
-      ],
-      [
-       "changed",
-       "guides/poe2-galvanic-stormblast-tactician.html"
       ],
       [
        "changed",
@@ -77,19 +173,11 @@
       ],
       [
        "changed",
+       "library.json"
+      ],
+      [
+       "changed",
        "sw.js"
-      ],
-      [
-       "added",
-       "toolkit/screens/v5.22/tree-tap-phone-poe2.png"
-      ],
-      [
-       "added",
-       "toolkit/screens/v5.22/tree-tooltip-poe1.png"
-      ],
-      [
-       "added",
-       "toolkit/screens/v5.22/tree-zoomed-out-poe1.png"
       ],
       [
        "changed",
@@ -105,19 +193,83 @@
       ],
       [
        "changed",
-       "toolkit/wraeclast-architect/scripts/build_app.py"
+       "toolkit/wraeclast-architect/assets/template.html"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/references/build-schema.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/gem_avail2.py"
+      ]
+     ]
+    }
+   ],
+   "release": 47
+  },
+  {
+   "type": "pr",
+   "pr": 0,
+   "sha": "dde49ffeecb19f6f55c9685f42af292623a76780",
+   "date": "2026-12-14",
+   "title": "Spark Archmage v2: correct support gem timing; new gem timing check (toolkit v5.22)",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "5.22",
+   "commits": [
+    {
+     "sha": "bb0a48335d8f09f2d9b1b4a8c8d576ce7ea273f3",
+     "date": "2026-12-14",
+     "title": "Spark Archmage v2: support gems and sockets at the level they can drop; gem timing check (toolkit v5.22)",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "5.22",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-spark-archmage-stormweaver-ssf.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-spark-archmage-stormweaver-ssf.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/gem_avail2.py"
       ],
       [
        "changed",
        "toolkit/wraeclast-architect/scripts/run_pipeline.py"
-      ],
-      [
-       "added",
-       "toolkit/wraeclast-architect/scripts/wa_treezoom.py"
-      ],
-      [
-       "added",
-       "toolkit/wraeclast-architect/tests/browser_tree.py"
       ],
       [
        "changed",
@@ -3255,28 +3407,6 @@
   }
  ],
  "toolkit": [
-  {
-   "version": "5.26",
-   "title": "",
-   "items": [
-    {
-     "kind": "Added",
-     "text": "Passive Tree tab: the map can be explored. Mouse wheel zooms around the pointer, drag pans, double-click zooms in; on phones pinch zooms and one finger pans. New **+**, **-** and **Reset** buttons sit on the map (keyboard: + and -, arrow keys, 0 to reset), and a tap on the small overview map moves the big map there. After each zoom or pan the map is drawn again for the new view, so labels, line widths and node sizes stay readable; far out, the tree's own dots and links are drawn thicker so the shape stays visible. Reset, Close, All, the leg buttons and a level change that moves to another leg go back to the leg's own view."
-    },
-    {
-     "kind": "Added",
-     "text": "Node tooltips: hovering any node on the map (a tap on phones; tap again to close) shows its kind, name and stats, and for route nodes the step, leg and level (and whether you have taken it). They replace the browser's slow built-in titles. Every guide now carries a compact table of the tree's drawn nodes (name and stats, from GGG's tree export for PoE 1 and the PoE 2 game-data snapshot for PoE 2, matched by position to the dots already drawn), so nodes off the route have tooltips too; about 70 KB more per guide once compressed."
-    },
-    {
-     "kind": "Added",
-     "text": "New `scripts/wa_treezoom.py` (runs last in `run_pipeline.py`; `build_app.py` refreshes the code in every guide it wraps or finds, keeping the node table). All 11 published guides patched in place."
-    },
-    {
-     "kind": "Added",
-     "text": "Regression: new check `treezoom` (code once, node table matches the drawn tree and the route's names, no doubling when re-run or wrapped) and `tests/browser_tree.py` in `browser` (wheel zoom keeps the point under the pointer, drag pan, pinch, buttons, Reset and Close, tooltips on route and off-route nodes, tap on phones, no sideways scroll, no console errors)."
-    }
-   ]
-  },
   {
    "version": "5.25",
    "title": "",
