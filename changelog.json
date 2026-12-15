@@ -2,8 +2,104 @@
  "mark": "wa-changelog",
  "generated": "2026-12-15",
  "repo": "CaustiSyn/wraeclast",
- "head": "91610ca348e594fce69ba30f27626a2649cdf631",
+ "head": "17153c0024ac550a3f7dc0bbc5efe1a60fa5c1b4",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 0,
+   "sha": "17153c0024ac550a3f7dc0bbc5efe1a60fa5c1b4",
+   "date": "2026-12-15",
+   "title": "Skill availability check (toolkit v5.24); four guides corrected",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "5.24",
+   "commits": [
+    {
+     "sha": "95607207760fd1cc5f74c0abb99d9d72f310e50e",
+     "date": "2026-12-15",
+     "title": "Skill availability check: no skill named before the player has it (toolkit v5.24); four guides corrected",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "5.24",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-ice-shot-deadeye-league-starter.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-spark-archmage-stormweaver-ssf.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-stormweaver-arc-levelling.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-varashta-djinn-levelling.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-spark-archmage-stormweaver-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/gem_avail2.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/run_pipeline.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    }
+   ],
+   "release": 48
+  },
   {
    "type": "pr",
    "pr": 0,
@@ -3311,6 +3407,20 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "5.25",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "Equipment tab (PoE 2): the skills panel shows \"Lv N\" on a support that joins later and dims it until then, like the Gems tab; the off-hand slot reads \"None: two-handed weapon\" when the stage's weapon takes both hands."
+    },
+    {
+     "kind": "Added",
+     "text": "Spark Archmage Stormweaver version 5: clearing and boss setups with a one-gem swap (Unleash for Pierce I), the Voltaic Staff's Lightning Bolt with Controlled Destruction and Unleash, Frost Bomb as the boss opener from 2 to 51 with a retirement callout at 52, Lightning Conduit with damage supports, jewellery bases (Lazuli Ring, resistance ring, Azure Amulet; Pearl Ring and Invoking Belt from 32). Arcane Surge, Flame Wall, Shock Conduction I and Elemental Penetration removed. Plan from a simulation of the 1.0 game data."
+    }
+   ]
+  },
   {
    "version": "5.24",
    "title": "",
