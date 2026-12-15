@@ -3,6 +3,9 @@
 
   python wa_art.py gems GAME SRC_DIR [SRC_DIR ...]   # import gem pictures (any *.png) as 48 px WebP into toolkit art/gems/GAME
   python wa_art.py portraits GAME SRC_DIR            # import "<Name> portrait.png" files as 180 px WebP into art/portraits/GAME
+  (passives: art/passives/poe2.webp is Path of Building's passive icon sheet and poe2-nodes.json maps node id -> [x, y, size] on it; rebuild
+   both from a Path of Building PoE 2 TreeData/<ver>/ folder: tree.lua through pob2_tree_lua2json.py, then take skills.webp and match each
+   node's "icon" to spriteCoords["skills.webp"]. The tree tooltips use it via wa_treezoom.py.)
   python wa_art.py report                            # list what the manifest holds
 
 The art lives in toolkit art/ (source of truth, with art/manifest.json) and build_app.py copies it to the app's assets/ folder, which sw.js
@@ -101,6 +104,15 @@ def sync(app):
         shutil.copyfile(p, dst / rel)
         files.append("assets/" + rel.as_posix())
     return files
+
+
+def node_icons(game):
+    """{node id (str): [x, y, size]} of a passive's picture on the sprite sheet art/passives/GAME.webp (PoE 2 only), or {}.
+    The sheet and the map come from Path of Building's PoE 2 tree (TreeData/1_0/skills.webp and the spriteCoords and node icons in tree.lua)."""
+    try:
+        return json.loads((ART / "passives" / (game + "-nodes.json")).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
 
 
 def files_for(app):

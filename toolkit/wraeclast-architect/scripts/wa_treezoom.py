@@ -17,6 +17,8 @@ Without it (or when the tree data is not on this machine) only route nodes have 
 The script and style blocks are marked and replaced on every run, so build_app.py refreshes old guides; the node table is replaced too.
 """
 import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import wa_art
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -38,7 +40,7 @@ CSS = """<style id="wa-treezoom-css">
 .tz-hint{font-size:.85rem;margin:-2px 0 6px}
 .tz-tip{position:fixed;z-index:60;max-width:300px;pointer-events:none;background:var(--panel);color:var(--fg);border:1px solid var(--line2);
  border-radius:6px;padding:7px 10px;font-size:.85rem;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.45)}
-.tz-tip[hidden]{display:none}
+.tz-tip[hidden]{display:none}.tz-tip .tz-ic{float:right;margin:0 0 4px 8px;background-repeat:no-repeat;border-radius:4px}
 .tz-tip b{color:var(--head);display:block;margin-bottom:2px}.tz-tip .tz-k{color:var(--dim);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}
 .tz-tip ul{margin:3px 0 0;padding-left:16px}.tz-tip .tz-r{color:var(--accent);margin-top:4px}
 .tm .tz-hl{fill:none;stroke:var(--fg);pointer-events:none}
@@ -89,7 +91,7 @@ function zoomAt(s,f,cx,cy){
 function index(){
   if(TZ.grid)return;var W=walk(),g={},list=[],rs={};
   (W.steps||[]).forEach(function(x){rs[x.x+"|"+x.y]=x;});
-  if(ND&&ND.p){for(var i=0;i<ND.p.length;i+=3){var s=ND.s[ND.p[i+2]];list.push({x:ND.p[i],y:ND.p[i+1],name:s[0],stats:s[1],k:s[2]||""});}}
+  if(ND&&ND.p){for(var i=0;i<ND.p.length;i+=3){var s=ND.s[ND.p[i+2]];list.push({x:ND.p[i],y:ND.p[i+1],name:s[0],stats:s[1],k:s[2]||"",ic:s[3]||null});}}
   var have={};list.forEach(function(n){have[n.x+"|"+n.y]=1;});
   (W.steps||[]).forEach(function(x){if(!have[x.x+"|"+x.y])list.push({x:x.x,y:x.y,name:x.name,stats:x.stats||[],k:x.kind});});
   list.forEach(function(n){n.step=rs[n.x+"|"+n.y]||null;var k=Math.floor(n.x/400)+"|"+Math.floor(n.y/400);(g[k]=g[k]||[]).push(n);});
@@ -106,7 +108,8 @@ function kindName(k){return k==="keystone"||k==="K"?"Keystone":k==="notable"||k=
 function tipHtml(n){
   var st=n.stats&&n.stats.length?"<ul>"+n.stats.map(function(t){return"<li>"+esc(t)+"</li>";}).join("")+"</ul>":(n.k==="jewel"||n.k==="J"?"<div>Socket for a jewel</div>":"");
   var r=n.step?'<div class="tz-r">Route step '+n.step.n+" &middot; leg "+n.step.leg+" &middot; level "+n.step.level+(n.step.level<=S.level?" (taken)":"")+"</div>":"";
-  return'<span class="tz-k">'+kindName(n.k)+"</span><b>"+esc(n.name||"Passive")+"</b>"+st+r;
+  var pic=n.ic?'<span class="tz-ic" style="width:'+n.ic[2]+"px;height:"+n.ic[2]+"px;background:url(../assets/passives/poe2.webp) -"+n.ic[0]+"px -"+n.ic[1]+'px"></span>':"";
+  return pic+'<span class="tz-k">'+kindName(n.k)+"</span><b>"+esc(n.name||"Passive")+"</b>"+st+r;
 }
 function hideTip(){if(TZ.tip)TZ.tip.hidden=true;TZ.pin=null;var h=document.querySelector(".tm .tz-hl");if(h)h.parentNode.removeChild(h);}
 function showTip(s,n,cx,cy,touch){
@@ -208,6 +211,7 @@ def node_table(build):
     except Exception as e:  # tree data missing on this machine: tooltips fall back to the route nodes
         return None, "tree data not available (%s)" % e
     strs, si, flat, seen = [], {}, [], set()
+    icons = wa_art.node_icons("poe2") if game == "poe2" else {}
     for i, n in sorted(T.n.items()):
         if "group" not in n or n.get("ascendancyName") or n.get("isMastery"):
             continue
@@ -217,6 +221,9 @@ def node_table(build):
         seen.add((x, y))
         kind = "K" if n.get("isKeystone") else "N" if n.get("isNotable") else "J" if n.get("isJewelSocket") else ""
         row = [n.get("name", ""), list(n.get("stats", []) or [])] + ([kind] if kind else [])
+        ic = icons.get(str(i))
+        if ic:
+            row = row[:2] + [kind] + [ic]  # [name, stats, kind or "", [x, y, size] on the passive icon sheet]
         k = json.dumps(row)
         if k not in si:
             si[k] = len(strs)

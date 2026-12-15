@@ -120,7 +120,8 @@ def main(argv):
         gp = os.path.join(app, "guides", g)
         if g.endswith(".html"):
             old = open(gp, encoding="utf-8").read()
-            new = wa_nav.patch_guide(wa_treezoom.patch_guide(wa_classid.patch_guide(wa_auditlog.strip_guide(wa_credits.patch_guide(old))))[0])
+            mid = wa_classid.patch_guide(wa_auditlog.strip_guide(wa_credits.patch_guide(old)))
+            new = wa_nav.patch_guide(wa_treezoom.patch_guide(mid, wa_classid.page_build(mid))[0])  # node table rebuilt from the guide's own build (picks up new icons)
             if new != old:
                 open(gp, "w", encoding="utf-8").write(new)
     lp = os.path.join(app, "library.json")
