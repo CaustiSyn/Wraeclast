@@ -1148,6 +1148,55 @@ def check_library(ctx):
     shutil.rmtree(scratch, ignore_errors=True)
     return probs
 
+_SWUP_PROBS = None
+
+
+def check_swup(ctx):
+    """Static (runs once): the offline app's service worker fetches pages network-first, skips the HTTP cache on install, puts its
+    own code in the cache name, and every app guide carries the reload-after-update script exactly once; then tests/browser_sw.py
+    on an app built from this fixture (an updated guide shows on the next visit, an old saved copy reloads, offline still works)."""
+    global _SWUP_PROBS
+    if _SWUP_PROBS is not None:
+        return _SWUP_PROBS
+    import subprocess, shutil, build_app as A
+    probs = []
+    for need in ('mode==="navigate"', 'cache:"no-cache"', 'cache:"reload"', "skipWaiting", "clients.claim", "PAGE.test("):
+        if need not in A.SW_JS:
+            probs.append("sw.js: missing %r" % need)
+    if re.search(r"\.html", A.SW_JS) is None:
+        probs.append("sw.js: guides (.html) are not fetched network-first")
+    scratch = tempfile.mkdtemp(prefix="wa_swapp_")
+    flt = os.path.join(ctx["dir"], "out.filter")
+    r = subprocess.run([sys.executable, os.path.join(HERE, "..", "scripts", "build_app.py"), scratch, "--add", os.path.join(ctx["dir"], "build.json"),
+                        os.path.join(ctx["dir"], "guide.html"), flt if os.path.exists(flt) else "-"], capture_output=True, text=True)
+    if r.returncode:
+        _SWUP_PROBS = probs + ["build_app.py failed: %s" % (r.stderr or r.stdout)[-300:]]
+        return _SWUP_PROBS
+    sw = open(os.path.join(scratch, "sw.js"), encoding="utf-8").read()
+    if A.SW_JS not in sw:
+        probs.append("app sw.js is not the toolkit's SW_JS")
+    g = [f for f in os.listdir(os.path.join(scratch, "guides")) if f.endswith(".html")][0]
+    page = open(os.path.join(scratch, "guides", g), encoding="utf-8").read()
+    if page.count('<script id="wa-swup">') != 1 or A.patch_swup(page) != page:
+        probs.append("app guide: reload-after-update script missing, doubled or not stable on refresh")
+    try:
+        import playwright  # noqa: F401
+    except Exception:
+        print("    WARN playwright not installed: service worker browser test not run")
+    else:
+        r = subprocess.run([sys.executable, "-I", os.path.join(HERE, "browser_sw.py"), scratch], capture_output=True, text=True, timeout=400)
+        text = r.stdout + r.stderr
+        if "Executable doesn't exist" in text or "BrowserType.launch" in text:
+            print("    WARN chromium not installed for playwright: browser_sw.py not run")
+        else:
+            probs += ["browser_sw.py: %s" % l[5:] for l in r.stdout.splitlines() if l.startswith("FAIL")]
+            if r.returncode and not any(l.startswith("FAIL") for l in r.stdout.splitlines()):
+                probs.append("browser_sw.py exited %d: %s" % (r.returncode, text[-300:].strip()))
+    shutil.rmtree(scratch, ignore_errors=True)
+    _SWUP_PROBS = probs
+    return probs
+
+
 _VERSION_PROBS = None
 
 
@@ -1274,7 +1323,7 @@ def check_gemtiers(ctx):
 
 CHECKS = [("pipeline", check_pipeline), ("filter", check_filter), ("walk", check_walk), ("pob", check_pob),
           ("ascendancy", check_ascendancy), ("gems", check_gems), ("tokens", check_tokens), ("text", check_text), ("levels", check_levels), ("poe2", check_poe2),
-          ("tips2", check_tips2), ("filter2", check_filter2), ("tree2", check_tree2), ("pob2", check_pob2), ("vendor", check_vendor), ("bases", check_bases), ("xp", check_xp), ("tabs", check_tabs), ("browser", check_browser), ("treezoom", check_treezoom), ("credits", check_credits), ("nav", check_nav), ("library", check_library), ("guidelog", check_guidelog), ("changelog", check_changelog), ("classid", check_classid), ("patch10", check_patch10), ("campaign10", check_campaign10), ("version", check_version), ("gemtiers", check_gemtiers)]
+          ("tips2", check_tips2), ("filter2", check_filter2), ("tree2", check_tree2), ("pob2", check_pob2), ("vendor", check_vendor), ("bases", check_bases), ("xp", check_xp), ("tabs", check_tabs), ("browser", check_browser), ("treezoom", check_treezoom), ("credits", check_credits), ("nav", check_nav), ("library", check_library), ("swup", check_swup), ("guidelog", check_guidelog), ("changelog", check_changelog), ("classid", check_classid), ("patch10", check_patch10), ("campaign10", check_campaign10), ("version", check_version), ("gemtiers", check_gemtiers)]
 
 
 def run_build(path, keep=None, online=False):
