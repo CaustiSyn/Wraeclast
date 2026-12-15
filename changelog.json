@@ -1,9 +1,117 @@
 {
  "mark": "wa-changelog",
- "generated": "2026-12-14",
+ "generated": "2026-12-15",
  "repo": "CaustiSyn/wraeclast",
- "head": "dde49ffeecb19f6f55c9685f42af292623a76780",
+ "head": "91610ca348e594fce69ba30f27626a2649cdf631",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 0,
+   "sha": "91610ca348e594fce69ba30f27626a2649cdf631",
+   "date": "2026-12-14",
+   "title": "Support gem timing fixed in six PoE 2 guides (toolkit v5.23)",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "5.23",
+   "commits": [
+    {
+     "sha": "cca0ff05b2a3cc9515a965b68cf4f6b96ea51868",
+     "date": "2026-12-14",
+     "title": "Support gem timing fixed in six guides; Gems tab shows when a support joins (toolkit v5.23)",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "5.23",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-druid-shaman-totems.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-ice-shot-deadeye-league-starter.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-stormweaver-arc-levelling.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-varashta-djinn-levelling.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-viper-strike-poison-infiltrator-1-0.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-druid-shaman-totems.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-spark-archmage-stormweaver-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-viper-strike-poison-infiltrator-1-0.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/assets/template.html"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/references/build-schema.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/gem_avail2.py"
+      ]
+     ]
+    }
+   ],
+   "release": 47
+  },
   {
    "type": "pr",
    "pr": 0,
@@ -3203,6 +3311,24 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "5.24",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "`gem_avail2.py` now checks skill gems too: a Tier N skill gem must not be used before the character level a level N gem needs, and no level-tied text (level guide lines, progression, respecs, setup and support notes) may name a skill before the player has it. A line that itself says to cut or socket the skill counts as an optional early pick-up when its tier allows. The `gemtiers` regression check covers both, with synthetic cases."
+    },
+    {
+     "kind": "Added",
+     "text": "SKILL.md: the rule, and the skill gem level table."
+    },
+    {
+     "kind": "Added",
+     "text": "Guides corrected: Ice Shot Deadeye (Ice-Tipped Arrows is Tier 9 in 1.0: level 15 to 31), Arc Stormweaver (Arc 12 to 14, Mana Remnants 8 to 11), Varashta (Arctic Armour 8 to 11), Spark Archmage (Blink line reworded as an optional pick-up)."
+    }
+   ]
+  },
   {
    "version": "5.23",
    "title": "",

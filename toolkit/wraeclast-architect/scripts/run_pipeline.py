@@ -54,7 +54,7 @@ def run(build, out_dir, online=False):
         errs, warns = gem_avail2.audit(json.load(open(b, encoding="utf-8")))
         log += ["ERROR gem timing: " + e for e in errs] + ["WARN  gem timing: " + w for w in warns]
         if not errs:
-            log.append("OK    gem timing: every support gem and socket can drop by the level the guide uses it")
+            log.append("OK    gem timing: every skill, support gem and socket is available by the level the guide names it")
     return ok, "\n".join(log)
 
 

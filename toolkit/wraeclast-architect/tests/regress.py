@@ -36,7 +36,8 @@ Checks
   version     one VERSION file (wraeclast-architect/VERSION) matching CHANGELOG.md and SKILL.md; scripts/wa_version.py, run against
               a local copy of a newer release, reports it with its changes, says "up to date" on the same version, prints nothing when
               offline, and --install replaces the skill only from a well-formed zip (backup kept, path escapes and wrong folders refused)
-  gemtiers    PoE 2: every support gem and support socket can drop by the level the guide uses it (scripts/gem_avail2.py: support
+  gemtiers    PoE 2: every skill gem is cut no earlier than its tier allows and named in level-tied text only once the
+              player has it; every support gem and support socket can drop by the level the guide uses it (scripts/gem_avail2.py: support
               levels 1 to 5 first drop at area level 1, 16, 33, 45, 55; 3, 4 and 5 sockets need Jeweller's Orbs from 25, 45, 65);
               a build updated with toolkit 5.22 or later fails on an error, an older guide only gets WARN lines
   changelog   the app template has the Changelog view; wa_auditlog.py, run on a scratch git history, tags Claude Code and user commits
@@ -1218,6 +1219,19 @@ def check_gemtiers(ctx):
     e2, _ = gem_avail2.audit(fake)
     if not any("Mobility (tier 3)" in e for e in e2) or not any("Lesser Jeweller" in e for e in e2):
         out.append("gem_avail2 no longer catches a level 3 support or a third socket used too early")
+    fake2 = {"meta": {"game": "poe2"}, "gems": {"setups": [
+        {"name": "a", "skill": "Frost Bomb", "from_level": 1, "supports": [], "note": "Drop your {g:Orb of Storms} first."},
+        {"name": "b", "skill": "Orb of Storms", "from_level": 14, "supports": []},
+        {"name": "c", "skill": "Arc", "from_level": 12, "supports": []}]},
+        "level_guide": [{"level": 3, "gems": ["Place {g:Frost Bomb}, then {g:Orb of Storms}."]},
+                        {"level": 26, "gems": ["If you have the Spirit, socket {g:Blink} now."]}]}
+    e3, _ = gem_avail2.audit(fake2)
+    if not any("Orb of Storms, which the player only gets at level 14" in e for e in e3):
+        out.append("gem_avail2 no longer catches a skill named before the player has it")
+    if not any("Arc (Tier 5) is used from level 12" in e for e in e3):
+        out.append("gem_avail2 no longer catches a skill gem cut before its tier allows")
+    if any("Blink" in e for e in e3):
+        out.append("gem_avail2 flags an optional early pick-up that its tier allows")
     return out
 
 
