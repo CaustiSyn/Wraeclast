@@ -1,9 +1,73 @@
 {
  "mark": "wa-changelog",
  "generated": "2026-12-15",
- "repo": "CaustiSyn/wraeclast",
- "head": "17153c0024ac550a3f7dc0bbc5efe1a60fa5c1b4",
+ "repo": "CaustiSyn/Wraeclast",
+ "head": "07e9b12c13196faba2ef2f4f54ee335e5dfcaaf4",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 0,
+   "sha": "07e9b12c13196faba2ef2f4f54ee335e5dfcaaf4",
+   "date": "2026-12-15",
+   "title": "Spark Archmage v5: clearing and boss sets, Frost Bomb opener, Conduit fix (toolkit v5.25)",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "5.25",
+   "commits": [
+    {
+     "sha": "3ce1e96d1039d05283e49ceba0f862954712568d",
+     "date": "2026-12-15",
+     "title": "Spark Archmage v5: clear and boss sets, staff Lightning Bolt, Frost Bomb to 51, Conduit damage supports (toolkit v5.25)",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "5.25",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-spark-archmage-stormweaver-ssf.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-spark-archmage-stormweaver-ssf.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_tabs.py"
+      ]
+     ]
+    }
+   ],
+   "release": 49
+  },
   {
    "type": "pr",
    "pr": 0,
