@@ -1,10 +1,17 @@
 # Wraeclast Architect toolkit - changelog
 
-## v5.26
+## v5.27
 - Game art in guides (Syl, 2026-12-15: GGG is lenient for non-monetized fan projects; revisit if the app is ever monetized). New `scripts/wa_art.py` and toolkit `art/` folder (`art/manifest.json` plus WebP files): class/Ascendancy portraits replace the vector emblem in the guide header when one exists for the Ascendancy (else the class), and gem icons show before gems on the Gems tab. Both are shared files, not inlined: `build_app.py` copies `art/` to the app's `assets/` folder, adds every file to sw.js so guides work offline, and guides reference `../assets/...`. Every picture is optional: a missing file removes itself and the emblem or plain gem name stays. Guides gain no embedded image data.
 - Seeded art: 37 PoE 2 portraits (cut from a poe2wiki.net Character portraits screenshot, 96 px) and 340 PoE 1 gem icons (from the 2018 client art, 48 px). PoE 1 portraits and PoE 2 gem icons are not seeded yet (the wikis block automated fetching): add them with `python3 scripts/wa_art.py portraits GAME DIR` and `python3 scripts/wa_art.py gems GAME DIR`.
 - Credits notice now states that class portraits and gem icons are Grinding Gear Games artwork shown only to identify the class or gem, with the source wikis credited (wiki text CC BY-NC-SA 3.0). SKILL.md and `wa_classid.py` no longer forbid game art; the rule is now "identification only, through `wa_art.py`, nothing else".
 - `classid` regression check: raster art is allowed only as the shared `../assets/` WebP files, never as embedded image data.
+
+
+## v5.26
+- Passive Tree tab: the map can be explored. Mouse wheel zooms around the pointer, drag pans, double-click zooms in; on phones pinch zooms and one finger pans. New **+**, **-** and **Reset** buttons sit on the map (keyboard: + and -, arrow keys, 0 to reset), and a tap on the small overview map moves the big map there. After each zoom or pan the map is drawn again for the new view, so labels, line widths and node sizes stay readable; far out, the tree's own dots and links are drawn thicker so the shape stays visible. Reset, Close, All, the leg buttons and a level change that moves to another leg go back to the leg's own view.
+- Node tooltips: hovering any node on the map (a tap on phones; tap again to close) shows its kind, name and stats, and for route nodes the step, leg and level (and whether you have taken it). They replace the browser's slow built-in titles. Every guide now carries a compact table of the tree's drawn nodes (name and stats, from GGG's tree export for PoE 1 and the PoE 2 game-data snapshot for PoE 2, matched by position to the dots already drawn), so nodes off the route have tooltips too; about 70 KB more per guide once compressed.
+- New `scripts/wa_treezoom.py` (runs last in `run_pipeline.py`; `build_app.py` refreshes the code in every guide it wraps or finds, keeping the node table). All 11 published guides patched in place.
+- Regression: new check `treezoom` (code once, node table matches the drawn tree and the route's names, no doubling when re-run or wrapped) and `tests/browser_tree.py` in `browser` (wheel zoom keeps the point under the pointer, drag pan, pinch, buttons, Reset and Close, tooltips on route and off-route nodes, tap on phones, no sideways scroll, no console errors).
 
 ## v5.25
 - Equipment tab (PoE 2): the skills panel shows "Lv N" on a support that joins later and dims it until then, like the Gems tab; the off-hand slot reads "None: two-handed weapon" when the stage's weapon takes both hands.

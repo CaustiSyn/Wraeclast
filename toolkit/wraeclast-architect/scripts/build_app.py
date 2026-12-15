@@ -23,6 +23,7 @@ import wa_auditlog
 import wa_classid
 import wa_library
 import wa_art
+import wa_treezoom
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(HERE, "..", "app_template")
@@ -46,6 +47,7 @@ def wrap_guide(html, build=None, app=None, slug=None, releases=None):
     if not html.lstrip().lower().startswith("<!doctype"):  # a full page is kept as it is
         t = re.search(r"<title>.*?</title>", html, re.S)
         html = HEAD.replace("@TITLE@", t.group(0) if t else "") + html + "</body></html>"
+    html = wa_treezoom.patch_guide(html)[0]  # passive tree map zoom, pan and tooltips (code refreshed; the node table is kept)
     return wa_nav.patch_guide(html)  # Home, Back, previous and next tab, Forward: the installed app has no browser buttons
 
 
@@ -118,7 +120,7 @@ def main(argv):
         gp = os.path.join(app, "guides", g)
         if g.endswith(".html"):
             old = open(gp, encoding="utf-8").read()
-            new = wa_nav.patch_guide(wa_classid.patch_guide(wa_auditlog.strip_guide(wa_credits.patch_guide(old))))
+            new = wa_nav.patch_guide(wa_treezoom.patch_guide(wa_classid.patch_guide(wa_auditlog.strip_guide(wa_credits.patch_guide(old))))[0])
             if new != old:
                 open(gp, "w", encoding="utf-8").write(new)
     lp = os.path.join(app, "library.json")
