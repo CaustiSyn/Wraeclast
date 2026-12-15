@@ -1,5 +1,10 @@
 # Wraeclast Architect toolkit - changelog
 
+## v5.24
+- `gem_avail2.py` now checks skill gems too: a Tier N skill gem must not be used before the character level a level N gem needs, and no level-tied text (level guide lines, progression, respecs, setup and support notes) may name a skill before the player has it. A line that itself says to cut or socket the skill counts as an optional early pick-up when its tier allows. The `gemtiers` regression check covers both, with synthetic cases.
+- SKILL.md: the rule, and the skill gem level table.
+- Guides corrected: Ice Shot Deadeye (Ice-Tipped Arrows is Tier 9 in 1.0: level 15 to 31), Arc Stormweaver (Arc 12 to 14, Mana Remnants 8 to 11), Varashta (Arctic Armour 8 to 11), Spark Archmage (Blink line reworded as an optional pick-up).
+
 ## v5.23
 - Gems tab: a support with its own `from_level` (later than its setup's) shows "Lv N" and stays dimmed until the chosen level, so a skill's supports can join one socket at a time without splitting the setup. Schema documents `supports[].from_level`.
 - `gem_avail2.py --fix in.json out.json`: gives every setup support the first level it can be used (its support level has dropped and its socket exists; sockets open at the setup's level, then 25, 45 and 65), removes a support that only becomes possible after its setup retires, and prints each change. Level guide text is left for the writer.

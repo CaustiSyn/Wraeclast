@@ -13,6 +13,10 @@ Rules (poe2db item data, 1.0):
   and first drop at drop level 25, 45 and 65 (JEWELLER_DROP).
 - Since 0.3 the same support gem may be socketed in several skills at once, so sharing a support is not checked.
 
+Skill gems (not supports): a Tier N skill gem needs character level GEM_LEVEL_REQ[N]; a skill is in the player's
+hands from its earliest setup (or its first level guide gem line), and no level-tied text (level guide lines, respecs,
+progression, setup and support notes) may name a skill before that level. Untokenised names are not checked, so
+always write skills as {g:Name}.
 Checks every gems.setups entry (a support may carry its own from_level), and every {g:Support} named in a
 level_guide gems line. Prints ERROR and WARN lines and exits 1 on any error. Names that are not support gems in the
 game data are left to the other checks. --table prints the tier table with zones.
@@ -29,6 +33,9 @@ SUPPORT_DROP = {1: 1, 2: 16, 3: 33, 4: 45, 5: 55}
 JEWELLER_DROP = {3: 25, 4: 45, 5: 65}
 JEWELLER_NAME = {3: "Lesser Jeweller's Orb", 4: "Greater Jeweller's Orb", 5: "Perfect Jeweller's Orb"}
 BASE_SOCKETS = 2
+# character level a skill gem of each level (= its tier when cut) needs; the same table for every PoE 2 skill gem
+GEM_LEVEL_REQ = {1: 1, 2: 3, 3: 6, 4: 10, 5: 14, 6: 18, 7: 22, 8: 26, 9: 31, 10: 36, 11: 41, 12: 46, 13: 52, 14: 58,
+                 15: 64, 16: 66, 17: 72, 18: 78, 19: 84, 20: 90}
 
 
 def zones():
@@ -46,6 +53,74 @@ def first_zone(level, Z=None):
 def where(level, Z=None):
     z = first_zone(level, Z)
     return "%s, %s (area level %d)" % (z["act"], z["name"], z["area"]) if z else "Waystone maps (area level %d)" % level
+
+
+def skill_tier(name, S):
+    g = S["gems"].get(name)
+    if not g or g.get("type") == "Support":
+        return None
+    return g.get("tier")
+
+
+def level_texts(b):
+    """Every (level, where, text) the guide ties to a character level."""
+    out = []
+    for e in b.get("level_guide", []) or []:
+        for k in ("gems", "gear", "passives", "detour"):
+            for line in e.get(k, []) or []:
+                out.append((e["level"], "level %d %s" % (e["level"], k), line))
+        r = e.get("respec")
+        if r:
+            out.append((e["level"], "level %d respec" % e["level"], json.dumps(r)))
+    for p in b.get("progression", []) or []:
+        out.append((p.get("level", 1), "progression level %s" % p.get("level"), "%s %s" % (p.get("title", ""), p.get("detail", ""))))
+    for s in (b.get("gems") or {}).get("setups", []) or []:
+        lo = s.get("from_level", 1) or 1
+        out.append((lo, "setup %s note" % s.get("name"), s.get("note", "")))
+        for x in s.get("supports", []) or []:
+            if isinstance(x, dict):
+                out.append((max(lo, x.get("from_level") or lo), "setup %s support note" % s.get("name"), x.get("note", "")))
+    return out
+
+
+def skill_available(b, S):
+    """First level each skill gem is in the player's hands: its earliest setup, else its first level guide line."""
+    first = {}
+    for s in (b.get("gems") or {}).get("setups", []) or []:
+        k = s.get("skill")
+        if k and skill_tier(k, S) is not None:
+            first[k] = min(first.get(k, 999), s.get("from_level", 1) or 1)
+    for e in sorted(b.get("level_guide", []) or [], key=lambda e: e["level"]):
+        for line in e.get("gems", []) or []:
+            for n in re.findall(r"\{g:([^}]+)\}", line):
+                if skill_tier(n, S) is not None and n not in first:
+                    first[n] = e["level"]
+    return first
+
+
+def audit_skills(b, S=None):
+    """Skill gems: cut no earlier than their tier allows, and named in level-tied text only once they are cut."""
+    S = S or poe2_data.load()
+    errs = []
+    first = skill_available(b, S)
+    for n, lv in sorted(first.items(), key=lambda kv: kv[1]):
+        t = skill_tier(n, S)
+        if t and t in GEM_LEVEL_REQ and lv < GEM_LEVEL_REQ[t]:
+            errs.append("%s (Tier %d) is used from level %d, but a level %d gem needs character level %d"
+                        % (n, t, lv, t, GEM_LEVEL_REQ[t]))
+    seen = set()
+    for lv, where, text in level_texts(b):
+        for n in re.findall(r"\{g:([^}]+)\}", text or ""):
+            if n in first and lv < first[n] and (where, n) not in seen:
+                seen.add((where, n))
+                t = skill_tier(n, S)
+                # a line that itself tells the player to cut or socket the skill (an optional early pick-up) is fine
+                # as long as the gem's tier allows it at that level
+                intro = re.search(r"\b(cut|socket|use)\s+\{g:%s\}" % re.escape(n), text, re.I)
+                if intro and (not t or t not in GEM_LEVEL_REQ or lv >= GEM_LEVEL_REQ[t]):
+                    continue
+                errs.append("%s names %s, which the player only gets at level %d" % (where, n, first[n]))
+    return errs
 
 
 def support_tier(name, S):
@@ -97,6 +172,7 @@ def audit(b, S=None):
                 t = support_tier(n, S)
                 if t and e["level"] < SUPPORT_DROP[t]:
                     errs.append("level %d text names %s (tier %d), first found at %s" % (e["level"], n, t, where(SUPPORT_DROP[t], Z)))
+    errs += audit_skills(b, S)
     return errs, warns
 
 
@@ -165,5 +241,5 @@ if __name__ == "__main__":
         for w in warns:
             print("WARN ", w)
     if args and not bad:
-        print("OK    every support gem and socket is available by the level the guide uses it")
+        print("OK    every skill, support gem and socket is available by the level the guide names it")
     sys.exit(1 if bad else 0)
