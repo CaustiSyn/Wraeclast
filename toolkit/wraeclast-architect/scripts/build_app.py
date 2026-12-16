@@ -9,7 +9,7 @@ manifest and icons with the bundled template.
 APP_DIR is the app folder (for example a clone of the repository). Missing app files are created from app_template/.
 Each --add copies the guide (wrapped as a full web page, with the Home / Back / tab / Forward bar from wa_nav.py) and the filter, and adds or replaces the build's
 entry in library.json. Then sw.js is rewritten with every file to cache and a cache name derived from the file contents,
-so phones pick up changes without a manual version bump. Nothing here depends on a particular build or class.
+so phones pick up changes without a manual version bump; pages are fetched network-first, so an update shows on the next visit. Nothing here depends on a particular build or class.
 Every run also refreshes each library.json entry's tier, guide sources, class emblem and attribute stripe (wa_library.py),
 which the home page's build browser filters and sorts on. Every run also rewrites changelog.json (wa_auditlog.py) for the app's Changelog view: the version audit log built from the app
 folder's git history (who, what, when, which pull request, Claude Code or user commit) and the toolkit CHANGELOG.md.
@@ -48,7 +48,7 @@ def wrap_guide(html, build=None, app=None, slug=None, releases=None):
         t = re.search(r"<title>.*?</title>", html, re.S)
         html = HEAD.replace("@TITLE@", t.group(0) if t else "") + html + "</body></html>"
     html = wa_treezoom.patch_guide(html)[0]  # passive tree map zoom, pan and tooltips (code refreshed; the node table is kept)
-    return wa_nav.patch_guide(html)  # Home, Back, previous and next tab, Forward: the installed app has no browser buttons
+    return patch_swup(wa_nav.patch_guide(html))  # reload after an update; Home, Back, previous and next tab, Forward: the installed app has no browser buttons
 
 
 def patch_index(page):
@@ -66,6 +66,37 @@ def entry(build, slug):
                 verified=m["verified_on"], summary=plain(m["summary"]), ratings=[[r["vector"], r["grade"]] for r in build["ratings"]])
 
 
+# The service worker. Pages (the home page, guides, library.json, changelog.json, filters) are fetched from the network first and
+# only fall back to the saved copy offline, so an update shows on the next visit with no manual reload (before v5.29 everything was
+# cache-first and a guide could stay on an old copy after a deploy). Icons and art stay cache-first. Install and every network fetch
+# skip the browser's HTTP cache, so the saved copy is never an older page that the browser had kept.
+SW_JS = (
+    'self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))).then(()=>self.skipWaiting()));});\n'
+    'self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});\n'
+    'const PAGE=/(\\/|\\.html|\\.json|\\.filter|\\.webmanifest)$/;\n'
+    'function save(req,res){if(res&&res.ok&&res.type==="basic"){const cp=res.clone();caches.open(CACHE).then(c=>c.put(req,cp));}return res;}\n'
+    'self.addEventListener("fetch",e=>{\n  if(e.request.method!=="GET")return;\n  const u=new URL(e.request.url);\n'
+    '  if(u.origin!==location.origin)return; // other sites (web fonts): guides fall back to system fonts offline\n'
+    '  const offline=()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match("index.html"));\n'
+    '  if(e.request.mode==="navigate"||PAGE.test(u.pathname)){ // network first: always the deployed page when online\n'
+    '    e.respondWith(fetch(e.request.url,{cache:"no-cache",credentials:"same-origin"}).then(res=>res.ok?save(e.request,res):offline().then(r=>r||res),offline));return;}\n'
+    '  e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(res=>save(e.request,res))).catch(offline));\n});\n')
+
+# Guides: a page that was shown from an old saved copy reloads once when the new worker takes over just after it opened
+# (the first visit after an update). Later updates while reading are left alone; the next visit gets the new page anyway.
+SWUP = ('<script id="wa-swup">(function(){var S=navigator.serviceWorker;if(!S||!S.controller)return;var t0=Date.now();'
+        'S.addEventListener("controllerchange",function(){var k="wa-swup",l=+(sessionStorage.getItem(k)||0);'
+        'if(Date.now()-t0<20000&&Date.now()-l>60000){sessionStorage.setItem(k,Date.now());location.reload();}});})();</script>')
+SWUP_RE = re.compile(r'<script id="wa-swup">.*?</script>', re.S)
+
+
+def patch_swup(page):
+    """Add (or refresh) the reload-after-update script in a guide."""
+    page = SWUP_RE.sub("", page)
+    i = page.lower().rfind("</body>")
+    return page[:i] + SWUP + page[i:] if i >= 0 else page + SWUP
+
+
 def write_sw(app):
     lib = json.load(open(os.path.join(app, "library.json"), encoding="utf-8"))
     files = ["./"] + STATIC + ["library.json"] + (["changelog.json"] if os.path.exists(os.path.join(app, "changelog.json")) else [])
@@ -75,17 +106,12 @@ def write_sw(app):
         if e.get("filter") is not False:
             files.append("filters/%s.filter" % e["slug"])
     h = hashlib.sha256()
+    h.update(SW_JS.encode())  # a new worker also gets a new cache name, so stale copies are dropped
     for f in files[1:]:
         h.update(f.encode())
         h.update(open(os.path.join(app, f), "rb").read())
     cache = "wraeclast-" + h.hexdigest()[:10]
-    open(os.path.join(app, "sw.js"), "w").write(
-        'const CACHE=%s;\nconst FILES=%s;\n' % (json.dumps(cache), json.dumps(files)) +
-        'self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));});\n'
-        'self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});\n'
-        'self.addEventListener("fetch",e=>{\n  if(e.request.method!=="GET")return;\n  const u=new URL(e.request.url);\n'
-        '  if(u.origin!==location.origin)return; // other sites (web fonts): guides fall back to system fonts offline\n'
-        '  e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(res=>{const cp=res.clone();caches.open(CACHE).then(c=>c.put(e.request,cp));return res;}).catch(()=>caches.match("index.html"))));\n});\n')
+    open(os.path.join(app, "sw.js"), "w").write('const CACHE=%s;\nconst FILES=%s;\n' % (json.dumps(cache), json.dumps(files)) + SW_JS)
     return cache, len(lib)
 
 
@@ -121,7 +147,7 @@ def main(argv):
         if g.endswith(".html"):
             old = open(gp, encoding="utf-8").read()
             mid = wa_classid.patch_guide(wa_auditlog.strip_guide(wa_credits.patch_guide(old)))
-            new = wa_nav.patch_guide(wa_treezoom.patch_guide(mid, wa_classid.page_build(mid))[0])  # node table rebuilt from the guide's own build (picks up new icons)
+            new = patch_swup(wa_nav.patch_guide(wa_treezoom.patch_guide(mid, wa_classid.page_build(mid))[0]))  # node table rebuilt from the guide's own build (picks up new icons)
             if new != old:
                 open(gp, "w", encoding="utf-8").write(new)
     lp = os.path.join(app, "library.json")

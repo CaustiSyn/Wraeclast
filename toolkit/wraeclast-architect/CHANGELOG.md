@@ -1,5 +1,10 @@
 # Wraeclast Architect toolkit - changelog
 
+## v5.29
+- Offline app updates reach people without a manual reload (Syl, 2026-12-15: a guide still showed the passive tree without zoom and pan after v5.26 went live). The service worker from `build_app.py` was cache-first for everything, so a guide opened from the home screen or a bookmark kept showing the saved copy from before the update. Pages (home page, guides, library.json, changelog.json, filters, manifest) are now fetched from the network first and only fall back to the saved copy offline; icons and art stay cache-first. Install and network fetches skip the browser's HTTP cache, so the saved copy is never an older page the browser had kept. The worker's code is part of the cache name, so this change replaces every old cache.
+- Guides carry a small `wa-swup` script: a guide that was shown from an old saved copy reloads once when the new worker takes over right after it opened (the first visit after this update). `build_app.py` adds or refreshes it in every guide.
+- New regression check `swup` (static checks of sw.js and the guide script, plus `tests/browser_sw.py`: an app served over http shows an updated guide on the next visit and still opens offline).
+
 ## v5.28
 - Passive tree tooltips (PoE 2 guides) show the passive's own icon beside its name, for every node that has one (4,986 of 5,422). The icons are Path of Building's PoE 2 passive sheet (`art/passives/poe2.webp`, one 520 KB file cached by the app) and `art/passives/poe2-nodes.json` maps each node id to its place on it, so a guide's node table only grows by three small numbers per node (about 37 KB per guide) and no picture is embedded. PoE 1 guides keep text-only tooltips (the PoE 1 tree sprites are not in the toolkit).
 - `build_app.py` now rebuilds every guide's node table from the guide's own build data when it refreshes the app, so a change to the tree data or the icon map reaches all guides.
