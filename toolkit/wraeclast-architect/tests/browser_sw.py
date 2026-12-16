@@ -71,7 +71,7 @@ with sync_playwright() as p:
     pg.goto(BASE + "index.html"); pg.wait_for_load_state("load")
     chk("home page opens offline", pg.locator("#wa-nav").count() == 1)
     ctx.set_offline(False)
-    # 3. a guide served from the saved copy (cache-first worker of v5.27 and older) reloads once when the new worker takes over
+    # 3. a guide served from the saved copy (cache-first worker of v5.28 and older) reloads once when the new worker takes over
     old_sw = open(os.path.join(APP, "sw.js"), encoding="utf-8").read().replace(
         'if(e.request.mode==="navigate"||PAGE.test(u.pathname)){', 'if(false){').replace("const PAGE=", "const OLD=1,PAGE=")
     open(os.path.join(APP, "sw.js"), "w", encoding="utf-8").write(old_sw)

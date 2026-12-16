@@ -67,7 +67,7 @@ def entry(build, slug):
 
 
 # The service worker. Pages (the home page, guides, library.json, changelog.json, filters) are fetched from the network first and
-# only fall back to the saved copy offline, so an update shows on the next visit with no manual reload (before v5.28 everything was
+# only fall back to the saved copy offline, so an update shows on the next visit with no manual reload (before v5.29 everything was
 # cache-first and a guide could stay on an old copy after a deploy). Icons and art stay cache-first. Install and every network fetch
 # skip the browser's HTTP cache, so the saved copy is never an older page that the browser had kept.
 SW_JS = (
@@ -146,7 +146,8 @@ def main(argv):
         gp = os.path.join(app, "guides", g)
         if g.endswith(".html"):
             old = open(gp, encoding="utf-8").read()
-            new = patch_swup(wa_nav.patch_guide(wa_treezoom.patch_guide(wa_classid.patch_guide(wa_auditlog.strip_guide(wa_credits.patch_guide(old))))[0]))
+            mid = wa_classid.patch_guide(wa_auditlog.strip_guide(wa_credits.patch_guide(old)))
+            new = patch_swup(wa_nav.patch_guide(wa_treezoom.patch_guide(mid, wa_classid.page_build(mid))[0]))  # node table rebuilt from the guide's own build (picks up new icons)
             if new != old:
                 open(gp, "w", encoding="utf-8").write(new)
     lp = os.path.join(app, "library.json")
