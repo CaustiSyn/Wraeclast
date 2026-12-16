@@ -20,7 +20,7 @@ OLD_BACK = re.compile(r'<a href="\.\./" style="position:fixed;[^"]*">&larr; Libr
 
 CSS = (
     "#wa-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(8px,env(safe-area-inset-bottom,0px));z-index:70;"
-    "display:flex;gap:2px;padding:4px;background:#1b1712;border:1px solid #8a6d2b;border-radius:16px;"
+    "display:flex;gap:2px;padding:4px;background:#1b1712;border:2px solid #8a6d2b;border-radius:16px;"
     "box-shadow:0 6px 22px rgba(0,0,0,.45);font:600 11px/1.1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;max-width:calc(100vw - 16px)}"
     "#wa-nav a,#wa-nav button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;"
     "min-width:56px;min-height:44px;padding:4px 8px;border-radius:12px;color:#e8c872;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}"

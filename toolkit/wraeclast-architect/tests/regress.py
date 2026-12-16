@@ -1321,9 +1321,53 @@ def check_gemtiers(ctx):
     return out
 
 
+def check_theme(ctx):
+    """Theme picker (v5.30): every app guide and the home page carry the boot script, styles and picker exactly once, refreshing
+    is stable, no 1px border is left, then tests/browser_theme.py (Light / Dark / PoE theme / Follow system in a real browser)."""
+    import subprocess, wa_theme as T, build_app
+    probs = []
+    guide = open(os.path.join(ctx["dir"], "guide.html"), encoding="utf-8").read()
+    app = build_app.patch_index(open(os.path.join(HERE, "..", "app_template", "index.html"), encoding="utf-8").read())
+    wrapped = build_app.wrap_guide(guide)
+    for label, page in (("app home page", app), ("app guide", wrapped)):
+        for need in ('<script id="wa-theme-boot">', '<style id="wa-theme-css">', '<script id="wa-theme-js">'):
+            if page.count(need) != 1:
+                probs.append("%s: %s missing or doubled" % (label, need))
+        if page.find('<script id="wa-theme-boot">') > page.lower().find("<body"):
+            probs.append("%s: theme set after the page starts to paint" % label)
+        if T.THICK_RE.search(page):
+            probs.append("%s: still has 1px borders" % label)
+    if build_app.wrap_guide(wrapped) != wrapped or build_app.patch_index(app) != app:
+        probs.append("theme patch not stable on refresh")
+    for t in ("dark", "poe"):  # light is the home page's default :root palette
+        if ':root[data-theme=%s]' % t not in app:
+            probs.append("home page has no %s palette" % t)
+    if 'html:root[data-theme="poe"]' not in wrapped:
+        probs.append("app guide has no PoE theme palette")
+    try:
+        import playwright  # noqa: F401
+    except Exception:
+        print("    WARN playwright not installed: browser_theme.py not run")
+        return probs
+    d = tempfile.mkdtemp(prefix="wa_theme_")
+    os.makedirs(os.path.join(d, "guides"))
+    gp, ip = os.path.join(d, "guides", "g.html"), os.path.join(d, "index.html")
+    open(gp, "w", encoding="utf-8").write(wrapped)
+    open(ip, "w", encoding="utf-8").write(app)
+    r = subprocess.run([sys.executable, "-I", os.path.join(HERE, "browser_theme.py"), gp, ip], capture_output=True, text=True, timeout=300)
+    text = r.stdout + r.stderr
+    if "Executable doesn't exist" in text or "BrowserType.launch" in text:
+        print("    WARN chromium not installed for playwright: browser_theme.py not run")
+        return probs
+    probs += ["browser_theme.py: %s" % l[5:] for l in r.stdout.splitlines() if l.startswith("FAIL")]
+    if r.returncode and not any(l.startswith("FAIL") for l in r.stdout.splitlines()):
+        probs.append("browser_theme.py exited %d: %s" % (r.returncode, text[-300:].strip()))
+    return probs
+
+
 CHECKS = [("pipeline", check_pipeline), ("filter", check_filter), ("walk", check_walk), ("pob", check_pob),
           ("ascendancy", check_ascendancy), ("gems", check_gems), ("tokens", check_tokens), ("text", check_text), ("levels", check_levels), ("poe2", check_poe2),
-          ("tips2", check_tips2), ("filter2", check_filter2), ("tree2", check_tree2), ("pob2", check_pob2), ("vendor", check_vendor), ("bases", check_bases), ("xp", check_xp), ("tabs", check_tabs), ("browser", check_browser), ("treezoom", check_treezoom), ("credits", check_credits), ("nav", check_nav), ("library", check_library), ("swup", check_swup), ("guidelog", check_guidelog), ("changelog", check_changelog), ("classid", check_classid), ("patch10", check_patch10), ("campaign10", check_campaign10), ("version", check_version), ("gemtiers", check_gemtiers)]
+          ("tips2", check_tips2), ("filter2", check_filter2), ("tree2", check_tree2), ("pob2", check_pob2), ("vendor", check_vendor), ("bases", check_bases), ("xp", check_xp), ("tabs", check_tabs), ("browser", check_browser), ("treezoom", check_treezoom), ("credits", check_credits), ("nav", check_nav), ("library", check_library), ("swup", check_swup), ("guidelog", check_guidelog), ("changelog", check_changelog), ("classid", check_classid), ("patch10", check_patch10), ("campaign10", check_campaign10), ("version", check_version), ("gemtiers", check_gemtiers), ("theme", check_theme)]
 
 
 def run_build(path, keep=None, online=False):

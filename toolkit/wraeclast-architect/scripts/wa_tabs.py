@@ -16,25 +16,25 @@ MARK = "wa-tabs"
 
 CSS = """<style>/* wa-tabs */
 .wa-sub{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-.wa-sub a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--fg);text-decoration:none}
+.wa-sub a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--panel);color:var(--fg);text-decoration:none}
 .wa-sub a[aria-current=page]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
 .wa-sub a:focus-visible,.eq-skills button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .eq-extra{margin-top:12px}
 .eq-extra .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.eq-extra .chip{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);min-width:140px}
+.eq-extra .chip{padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--panel2);min-width:140px}
 .eq-extra .chip.on{border-color:var(--accent)}
 .eq-extra .chip .s{display:block;font-size:12px;color:var(--dim)}
 .eq-extra .chip.none{opacity:.6}
-pre.eq-rule{margin:6px 0 0;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;color:var(--dim);white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto;max-width:100%;box-sizing:border-box}
+pre.eq-rule{margin:6px 0 0;padding:10px 12px;background:var(--bg);border:2px solid var(--line);border-radius:8px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;color:var(--dim);white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto;max-width:100%;box-sizing:border-box}
 .eq-skills{margin-top:18px}
 .eq-skills .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
-.eq-skills button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font:inherit;cursor:pointer}
+.eq-skills button{min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--line);background:var(--panel2);color:var(--fg);font:inherit;cursor:pointer}
 .eq-skills button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:700}
-.eqf{margin-top:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 14px}
+.eqf{margin-top:18px;border:2px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 14px}
 .eqf .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .eqf .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .eqf .secs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.eqf .secs span{padding:4px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+.eqf .secs span{padding:4px 10px;border:2px solid var(--line);border-radius:8px;font-size:14px}
 details.eq-more summary::before{content:"+";display:inline-block;width:20px;color:var(--accent);font-weight:700}
 details.eq-more[open] summary::before{content:"-"}
 @media print{.wa-sub{display:none}}

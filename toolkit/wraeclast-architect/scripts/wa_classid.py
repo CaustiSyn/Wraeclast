@@ -387,7 +387,7 @@ CSS = ("body .hero{position:relative;background:@BANNER@,linear-gradient(180deg,
        ".wa-portrait figcaption small{display:block;font-family:var(--body);color:var(--dim);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}"
        "@media(max-width:640px){.wa-id{grid-template-columns:minmax(0,1fr) 84px;gap:10px;align-items:start}.wa-portrait{width:84px}"
        ".wa-portrait svg{width:76px;height:76px}.wa-portrait figcaption{font-size:.78rem}}"
-       ".wa-chk{display:inline-block;border:1px solid var(--warn);color:var(--warn);font-size:.72rem;padding:0 6px;margin-left:4px;white-space:nowrap}"
+       ".wa-chk{display:inline-block;border:2px solid var(--warn);color:var(--warn);font-size:.72rem;padding:0 6px;margin-left:4px;white-space:nowrap}"
        ".wa-tip-class{border-color:var(--accent)}"
        ".wa-items summary{cursor:pointer;list-style:none}.wa-items summary::-webkit-details-marker{display:none}"
        ".wa-items summary h3{display:inline}.wa-items summary::before{content:\"+ \";color:var(--accent)}.wa-items[open] summary::before{content:\"- \"}"

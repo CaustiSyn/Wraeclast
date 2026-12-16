@@ -293,21 +293,21 @@ def cross_check(b, items):
 
 CSS = r'''
 <style id="wa-tips-css">
-.has-tip{border-bottom:1px dotted currentColor;cursor:help}
+.has-tip{border-bottom:2px dotted currentColor;cursor:help}
 .t-g.no-tip,.tl-no{color:var(--notip)}
 :root{--notip:#9bb0c9}
 :root[data-theme="light"]{--notip:#46607f}
 :root[data-theme="dark"]{--notip:#9bb0c9}
 .tiplegend{display:block;margin-top:4px}
-#wa-tip{position:fixed;z-index:60;width:min(340px,calc(100vw - 24px));background:var(--panel);color:var(--fg);border:1px solid var(--accent);box-shadow:0 8px 28px rgba(0,0,0,.55);font-family:var(--body);font-size:.92rem;line-height:1.35;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;max-height:calc(100vh - 24px);overflow:auto}
+#wa-tip{position:fixed;z-index:60;width:min(340px,calc(100vw - 24px));background:var(--panel);color:var(--fg);border:2px solid var(--accent);box-shadow:0 8px 28px rgba(0,0,0,.55);font-family:var(--body);font-size:.92rem;line-height:1.35;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;max-height:calc(100vh - 24px);overflow:auto}
 #wa-tip.on{opacity:1;transform:none}
 #wa-tip.tap{pointer-events:auto}
-#wa-tip .th{padding:8px 12px;font-family:var(--display);font-size:1.05rem;text-align:center;border-bottom:1px solid var(--line2);background:var(--panel2);letter-spacing:.03em}
+#wa-tip .th{padding:8px 12px;font-family:var(--display);font-size:1.05rem;text-align:center;border-bottom:2px solid var(--line2);background:var(--panel2);letter-spacing:.03em}
 #wa-tip .th small{display:block;font-family:var(--body);font-size:.78rem;letter-spacing:.04em;color:var(--dim)}
 #wa-tip .th.gem{color:var(--gem)}#wa-tip .th.unique{color:var(--unique)}#wa-tip .th.passive{color:var(--key)}#wa-tip .th.base{color:var(--fg)}
 #wa-tip .tb{padding:8px 12px 10px;text-align:center}
 #wa-tip .tb div{margin:1px 0}
-#wa-tip hr{border:0;border-top:1px solid var(--line2);margin:7px 18%}
+#wa-tip hr{border:0;border-top:2px solid var(--line2);margin:7px 18%}
 #wa-tip .tags{color:var(--accent)}
 #wa-tip .kv,#wa-tip .req,#wa-tip .line,#wa-tip .q,#wa-tip .qh,#wa-tip .note{color:var(--dim)}
 #wa-tip .kv b{color:var(--fg);font-weight:600}
@@ -316,7 +316,7 @@ CSS = r'''
 :root[data-theme="light"] #wa-tip .imp,:root[data-theme="light"] #wa-tip .exp{color:#3a44a8}
 #wa-tip .fl{color:var(--unique);font-style:italic;font-size:.86rem}
 #wa-tip .note{font-style:italic;font-size:.85rem}
-#wa-tip .tf{color:var(--dim);font-size:.72rem;letter-spacing:.04em;margin-top:8px;border-top:1px dashed var(--line2);padding-top:6px}
+#wa-tip .tf{color:var(--dim);font-size:.72rem;letter-spacing:.04em;margin-top:8px;border-top:2px dashed var(--line2);padding-top:6px}
 #wa-tip .x{position:absolute;right:6px;top:4px;background:none;border:0;color:var(--dim);font-size:1.1rem;padding:6px 8px;cursor:pointer;display:none}
 #wa-tip.tap .x{display:block}
 </style>'''
@@ -370,7 +370,7 @@ function scan(root){if(!scanRe)return;var w=document.createTreeWalker(root,NodeF
 var q=0;function mark(){q=0;busy=true;
   var pg=document.getElementById("page");if(pg)scan(pg);
   var f=document.getElementById("foot");if(f&&!f.querySelector(".tiplegend")){var l=document.createElement("span");l.className="tiplegend";
-    l.innerHTML='Names with a <span style="border-bottom:1px dotted currentColor">dotted underline</span> show details when you hover or tap them. <span class="tl-no">Blue-grey gem names</span> have no details yet.';f.appendChild(l);}
+    l.innerHTML='Names with a <span style="border-bottom:2px dotted currentColor">dotted underline</span> show details when you hover or tap them. <span class="tl-no">Blue-grey gem names</span> have no details yet.';f.appendChild(l);}
   [].forEach.call(document.querySelectorAll(".t-g,.t-k,.t-u,.t-b,.sock"),function(el){
     if(el.classList.contains("has-tip")||el.dataset.tipNo||el.closest(".tiplegend"))return;
     if(find(el)){el.classList.add("has-tip");el.tabIndex=0;}else{el.dataset.tipNo="1";if(el.classList.contains("t-g")||el.classList.contains("sock"))el.classList.add("no-tip");}});

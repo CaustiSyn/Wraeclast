@@ -154,7 +154,7 @@ def figure_img(game, cls, asc, manifest=None):
             'onload="this.parentNode.classList.add(\'has-art\')" onerror="this.remove()">' % (src, (asc or cls).replace('"', "")))
 
 
-PORTRAIT_CSS = (".wa-portrait .wa-art{display:none;width:132px;height:auto;border-radius:6px;border:1px solid var(--line,#3a3228);"
+PORTRAIT_CSS = (".wa-portrait .wa-art{display:none;width:132px;height:auto;border-radius:6px;border:2px solid var(--line,#3a3228);"
                 "filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}.wa-portrait.has-art .wa-art{display:block}.wa-portrait.has-art svg{display:none}"
                 "@media(max-width:640px){.wa-portrait .wa-art{width:76px}}")
 

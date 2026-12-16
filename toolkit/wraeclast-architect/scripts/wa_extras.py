@@ -384,7 +384,7 @@ def check_filter(text):
 
 # ---------------------------------------------------------------- guide patching
 CSS = """<style id="wa-extras">
-.lg tr.here td{background:var(--panel2);border-bottom:1px solid var(--accent)}
+.lg tr.here td{background:var(--panel2);border-bottom:2px solid var(--accent)}
 .lg tr.later td{opacity:.55}
 .lg td:first-child{white-space:nowrap;font-family:var(--display);color:var(--head)}
 .lg ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
@@ -398,9 +398,9 @@ CSS = """<style id="wa-extras">
 .acts h4.m{color:var(--accent)}.acts h4.w{color:var(--head)}.acts h4.s{opacity:.7}
 .acts ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px}
 .labnote{margin:6px 0 0;padding:6px 8px;background:var(--panel2);border-left:3px solid var(--accent)}
-.dl{display:inline-block;margin-top:10px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:5px 14px;font-weight:500;text-decoration:none}
-textarea.lf{width:100%;min-height:340px;background:var(--panel2);color:var(--fg);border:1px solid var(--line);font:12px/1.4 ui-monospace,Consolas,monospace;padding:10px}
-.tm{width:100%;height:auto;display:block;background:var(--panel2);border:1px solid var(--line);margin:0}
+.dl{display:inline-block;margin-top:10px;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:5px 14px;font-weight:500;text-decoration:none}
+textarea.lf{width:100%;min-height:340px;background:var(--panel2);color:var(--fg);border:2px solid var(--line);font:12px/1.4 ui-monospace,Consolas,monospace;padding:10px}
+.tm{width:100%;height:auto;display:block;background:var(--panel2);border:2px solid var(--line);margin:0}
 .tm-e{stroke:var(--line2);stroke-width:7;fill:none;opacity:.5}
 .tm-d{stroke:var(--line2);stroke-width:30;stroke-linecap:round;fill:none;opacity:.6}
 .tm-n2{stroke:var(--cur);stroke-width:52;stroke-linecap:round;fill:none;opacity:.8}
@@ -417,13 +417,13 @@ text.tm-t.cur{fill:var(--fg);font-weight:700}text.tm-t.rt{fill:var(--head)}
 .tm-mini{position:absolute;width:28%;border-color:var(--line2);opacity:.96}.tm-mini.tm-tr{right:1.2%;top:1.2%}.tm-mini.tm-br{right:1.2%;bottom:1.2%}.tm-mini.tm-tl{left:1.2%;top:1.2%}.tm-mini.tm-bl{left:1.2%;bottom:1.2%}.tmcap{margin:-4px 0 10px;font-size:.85rem}
 .tmt .tmar{font-size:1.3rem;text-align:center;color:var(--accent)}
 #tm-leg{scroll-margin-top:140px}
-.acc{border:1px solid var(--line);background:var(--panel);margin:10px 0}
+.acc{border:2px solid var(--line);background:var(--panel);margin:10px 0}
 .acc summary{cursor:pointer;padding:10px 14px;font-family:var(--display);color:var(--head);list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
 .acc summary::-webkit-details-marker{display:none}
 .acc summary::after{content:"+";color:var(--accent);font-size:1.3rem}
 .acc[open] summary::after{content:"-"}
 .acc summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.acc .accb{padding:6px 14px 14px;border-top:1px solid var(--line)}
+.acc .accb{padding:6px 14px 14px;border-top:2px solid var(--line)}
 .acc .accb h4{margin:12px 0 4px}
 @media (max-width:600px){.tm-mini{width:38%!important}}
 .tmtitle{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 4px}.tmtitle h3{margin:0}.tmzoom{display:inline-flex}.tmzoom .btn{border-radius:0}.tmzoom .btn.on{background:var(--accent);color:var(--accent-ink)}
@@ -434,7 +434,7 @@ table.gsrc td,table.gsrc th{overflow-wrap:anywhere;word-break:normal;vertical-al
 @media(max-width:860px){
 .scroll table,.scroll table tbody,.scroll table tr,.scroll table td{display:block;width:100%}
 .scroll table thead{display:none}
-.scroll table tr{padding:8px 0;border-bottom:1px solid var(--line2)}
+.scroll table tr{padding:8px 0;border-bottom:2px solid var(--line2)}
 .scroll table td{border:0;padding:3px 0;white-space:normal;overflow-wrap:anywhere}
 .scroll table td[data-label]::before{content:attr(data-label);display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
 .scroll table td:first-child::before{content:none}
