@@ -24,6 +24,7 @@ import wa_classid
 import wa_library
 import wa_art
 import wa_treezoom
+import wa_theme
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(HERE, "..", "app_template")
@@ -48,16 +49,17 @@ def wrap_guide(html, build=None, app=None, slug=None, releases=None):
         t = re.search(r"<title>.*?</title>", html, re.S)
         html = HEAD.replace("@TITLE@", t.group(0) if t else "") + html + "</body></html>"
     html = wa_treezoom.patch_guide(html)[0]  # passive tree map zoom, pan and tooltips (code refreshed; the node table is kept)
-    return patch_swup(wa_nav.patch_guide(html))  # reload after an update; Home, Back, previous and next tab, Forward: the installed app has no browser buttons
+    html = wa_theme.patch_page(wa_nav.patch_guide(html))  # Home, Back, previous and next tab, Forward (the installed app has no browser buttons); Theme picker, 2px lines
+    return patch_swup(html)  # reload after an update (kept last in the page)
 
 
 def patch_index(page):
-    """Give an app index.html the same navigation bar (Prev/Next switch between its Builds and Credits views)."""
-    if "<!-- %s -->" % wa_nav.MARK in page:
-        return page
-    i = page.lower().rfind("</body>")
-    s = wa_nav.snippet("#", ".views a")
-    return page[:i] + s + page[i:] if i >= 0 else page + s
+    """Give an app index.html the same navigation bar (Prev/Next switch between its Builds and Credits views) and the theme picker."""
+    if "<!-- %s -->" % wa_nav.MARK not in page:
+        i = page.lower().rfind("</body>")
+        s = wa_nav.snippet("#", ".views a")
+        page = page[:i] + s + page[i:] if i >= 0 else page + s
+    return wa_theme.patch_page(page, guide=False)
 
 
 def entry(build, slug):
@@ -147,7 +149,7 @@ def main(argv):
         if g.endswith(".html"):
             old = open(gp, encoding="utf-8").read()
             mid = wa_classid.patch_guide(wa_auditlog.strip_guide(wa_credits.patch_guide(old)))
-            new = patch_swup(wa_nav.patch_guide(wa_treezoom.patch_guide(mid, wa_classid.page_build(mid))[0]))  # node table rebuilt from the guide's own build (picks up new icons)
+            new = patch_swup(wa_theme.patch_page(wa_nav.patch_guide(wa_treezoom.patch_guide(mid, wa_classid.page_build(mid))[0])))  # node table rebuilt from the guide's own build (picks up new icons)
             if new != old:
                 open(gp, "w", encoding="utf-8").write(new)
     lp = os.path.join(app, "library.json")

@@ -27,7 +27,7 @@ MARK = "wa-treezoom"
 JS_START, JS_END = "/* %s:start */" % MARK, "/* %s:end */" % MARK
 ROUTER = "/* ---------- routing and events ---------- */"
 DATA_RE = re.compile(r'<script id="tree-nodes" type="application/json">.*?</script>\n?', re.S)
-CSS_RE = re.compile(r'<style id="%s-css">.*?</style>\n?' % MARK, re.S)
+CSS_RE = re.compile(r'\n?<style id="%s-css">.*?</style>\n?' % MARK, re.S)
 
 CSS = """<style id="wa-treezoom-css">
 .tmwrap svg.tm:not(.tm-mini){touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
@@ -38,7 +38,7 @@ CSS = """<style id="wa-treezoom-css">
 .tz-ctl{position:absolute;left:8px;bottom:8px;display:flex;gap:4px;z-index:2}
 .tz-ctl .btn{min-width:36px;min-height:36px;padding:4px 10px;font-size:1.05rem;line-height:1;background:var(--panel);opacity:.95}
 .tz-hint{font-size:.85rem;margin:-2px 0 6px}
-.tz-tip{position:fixed;z-index:60;max-width:300px;pointer-events:none;background:var(--panel);color:var(--fg);border:1px solid var(--line2);
+.tz-tip{position:fixed;z-index:60;max-width:300px;pointer-events:none;background:var(--panel);color:var(--fg);border:2px solid var(--line2);
  border-radius:6px;padding:7px 10px;font-size:.85rem;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.45)}
 .tz-tip[hidden]{display:none}.tz-tip .tz-ic{float:right;margin:0 0 4px 8px;background-repeat:no-repeat;border-radius:4px}
 .tz-tip b{color:var(--head);display:block;margin-bottom:2px}.tz-tip .tz-k{color:var(--dim);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}

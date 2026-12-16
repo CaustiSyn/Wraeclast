@@ -19,19 +19,19 @@ ZONES = os.path.join(HERE, "poe2_zones.json")
 CSS = """<style id="wa-xp">
 .xp-card{display:flex;flex-direction:column;gap:12px}
 .xp-pick{display:flex;gap:8px;align-items:stretch}
-.xp-pick select{flex:1 1 0;min-width:0;min-height:44px;background:var(--panel2);color:var(--fg);border:1px solid var(--line);font:inherit;padding:0 8px}
-.xp-pick button,.xp-lv button{min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--panel2);color:var(--accent);font:inherit;font-size:1.4rem;cursor:pointer}
+.xp-pick select{flex:1 1 0;min-width:0;min-height:44px;background:var(--panel2);color:var(--fg);border:2px solid var(--line);font:inherit;padding:0 8px}
+.xp-pick button,.xp-lv button{min-width:44px;min-height:44px;border:2px solid var(--line);background:var(--panel2);color:var(--accent);font:inherit;font-size:1.4rem;cursor:pointer}
 .xp-pick button:focus-visible,.xp-lv button:focus-visible,.xp-list button:focus-visible,.xp-pick select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .xp-lv{display:flex;align-items:center;gap:8px}
 .xp-lv b{min-width:2.4em;text-align:center;font-family:var(--display);font-size:1.6rem;color:var(--head)}
 .xp-big{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .xp-pct{font-family:var(--display);font-size:3.4rem;line-height:1;min-width:2.6em}
 .xp-full{color:var(--ok)}.xp-warn{color:var(--warn)}.xp-bad{color:var(--bad)}
-.xp-facts{border:1px solid var(--line);background:var(--panel2)}
-.xp-facts div{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.xp-facts{border:2px solid var(--line);background:var(--panel2)}
+.xp-facts div{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:2px solid var(--line)}
 .xp-facts div:last-child{border-bottom:0}.xp-facts span:first-child{color:var(--dim)}.xp-facts span:last-child{text-align:right}
 .xp-list{display:flex;flex-direction:column;gap:6px}
-.xp-list button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 12px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+.xp-list button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 12px;border:2px solid var(--line);background:var(--panel2);color:var(--fg);font:inherit;text-align:left;cursor:pointer}
 .xp-list button.cur{border-color:var(--accent)}
 .xp-list .nm{flex:1;min-width:0}.xp-list .nm small{color:var(--dim)}.xp-list .gx{color:var(--accent);font-size:.8rem;width:2.4em;text-align:right}.xp-list .pc{width:3.2em;text-align:right;font-weight:700}
 </style>
