@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Browser test for the theme picker (scripts/wa_theme.py, v5.30) on a guide wrapped for the app and on the app's home page.
+"""Browser test for the theme picker and font size (scripts/wa_theme.py, v5.30 / v5.31) on a guide wrapped for the app and on the app's home page.
 
   python3 -I tests/browser_theme.py GUIDE.html INDEX.html
 
 Follow system is the default and follows the device (light and dark); the Theme button in the navigation bar opens a menu with
 Light, Dark, PoE theme and Follow system; a pick changes <html data-theme>, the page colours and the theme-color meta at once,
 is kept on reload and shared with the other page; keyboard arrows and Escape work in the menu; the PoE theme draws double brass
-frames; no 1px borders are left; no console errors. Prints FAIL lines; exit 1 on any.
+frames; no 1px borders are left; the same menu's Font size (v5.31: Small, Normal, Large) zooms the page by 15%, Large is bold,
+and it is kept on reload and shared too; no console errors. Prints FAIL lines; exit 1 on any.
 """
 import os, sys
 from pathlib import Path
@@ -50,7 +51,7 @@ with sync_playwright() as p:
     chk("Theme button sits in the navigation bar", pg.locator("#wa-nav #wa-theme-btn").count() == 1)
     chk("menu closed at start", pg.locator("#wa-theme-menu").is_hidden())
     pg.click("#wa-theme-btn")
-    labels = [t.replace("\u2713", "").strip() for t in pg.locator("#wa-theme-menu [role=menuitemradio]").all_text_contents()]
+    labels = [t.replace("\u2713", "").strip() for t in pg.locator("#wa-theme-menu [role=menuitemradio][data-v]").all_text_contents()]
     chk("menu lists Light, Dark, PoE theme, Follow system", labels == ["Light", "Dark", "PoE theme", "Follow system"], labels)
     chk("current choice is checked", pg.get_attribute('#wa-theme-menu [data-v="system"]', "aria-checked") == "true")
     bg0 = pg.evaluate(BG)
@@ -76,6 +77,35 @@ with sync_playwright() as p:
     pg.click("#wa-theme-btn"); pg.click('#wa-theme-menu [data-v="light"]')
     chk("home page Light on a light device", pg.evaluate(THEME) == ["light", "light"])
     chk("no 1px borders left on the home page", pg.evaluate(ONE_PX) == 0, pg.evaluate(ONE_PX))
+    # font size, in the same menu
+    FONT = "()=>[document.documentElement.getAttribute('data-font'),getComputedStyle(document.body).zoom,getComputedStyle(document.querySelector('h1,h2,p,div')).fontWeight]"
+    chk("Font size defaults to Normal", pg.evaluate(FONT)[:2] == ["normal", "1"], pg.evaluate(FONT))
+    NAVW = "()=>document.getElementById('wa-nav').getBoundingClientRect().width"
+    navw = pg.evaluate(NAVW)
+    pg.click("#wa-theme-btn")
+    fl = [t.replace("\u2713", "").strip()[1:] for t in pg.locator("#wa-theme-menu [role=menuitemradio][data-f]").all_text_contents()]
+    chk("menu lists Font size Small, Normal, Large", fl == ["Small", "Normal", "Large"] and "Font size" in pg.text_content("#wa-theme-menu"), fl)
+    chk("Normal is checked", pg.get_attribute('#wa-theme-menu [data-f="normal"]', "aria-checked") == "true")
+    pg.click('#wa-theme-menu [data-f="large"]')
+    f = pg.evaluate(FONT)
+    chk("Large: 15% bigger and bold", f[0] == "large" and abs(float(f[1]) - 1.15) < 0.001 and f[2] == "700", f)
+    chk("the navigation bar keeps its size at Large (bold labels aside)", abs(pg.evaluate(NAVW) - navw) < 6, [navw, pg.evaluate(NAVW)])
+    pg.click("#wa-theme-btn")
+    mb = pg.evaluate("()=>{var r=document.getElementById('wa-theme-menu').getBoundingClientRect(),b=document.getElementById('wa-theme-btn').getBoundingClientRect();return [r.top,r.bottom,r.left,r.right,innerHeight,innerWidth,b.top]}")
+    chk("the menu opens fully on screen above the button at Large", mb[0] >= 0 and mb[1] <= mb[6] and mb[2] >= 0 and mb[3] <= mb[5], mb)
+    pg.keyboard.press("Escape")
+    chk("the theme stays when the font size changes", pg.evaluate(THEME) == ["light", "light"], pg.evaluate(THEME))
+    chk("button says the font size", "font size: Large" in (pg.get_attribute("#wa-theme-btn", "aria-label") or ""), pg.get_attribute("#wa-theme-btn", "aria-label"))
+    pg.goto(guide); pg.wait_for_load_state("load")
+    chk("guide shares the font size", pg.evaluate(FONT)[0] == "large", pg.evaluate(FONT))
+    chk("no sideways scroll at Large", pg.evaluate("()=>document.documentElement.scrollWidth<=innerWidth+1"), pg.evaluate("()=>[document.documentElement.scrollWidth,innerWidth]"))
+    pg.click("#wa-theme-btn"); pg.click('#wa-theme-menu [data-f="small"]')
+    f = pg.evaluate(FONT)
+    chk("Small: 15% smaller, not bold", f[0] == "small" and abs(float(f[1]) - 0.85) < 0.001 and f[2] != "700", f)
+    pg.reload(); pg.wait_for_load_state("load")
+    chk("font size kept on reload", pg.evaluate(FONT)[0] == "small", pg.evaluate(FONT))
+    pg.evaluate("()=>waFont.set('normal')")
+    chk("Normal puts the designed size back", pg.evaluate(FONT)[:2] == ["normal", "1"], pg.evaluate(FONT))
     chk("no console errors", not errs, errs)
     b.close()
 sys.exit(1 if fails else 0)

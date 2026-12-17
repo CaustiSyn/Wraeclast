@@ -1,9 +1,233 @@
 {
  "mark": "wa-changelog",
- "generated": "2026-12-16",
+ "generated": "2026-12-17",
  "repo": "caustisyn/wraeclast",
- "head": "4c5f40a3f1ea2f11af9db9c5bf04c9fbc105465d",
+ "head": "22645b025313699ee37514737d790d4c2ae3e3f8",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 49,
+   "sha": "22645b025313699ee37514737d790d4c2ae3e3f8",
+   "date": "2026-12-16",
+   "title": "Theme picker: Light, Dark, PoE theme, Follow system; thicker lines (toolkit v5.30)",
+   "branch": "claude/project-thread-bviw1m",
+   "kind": "Changed",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "5.30",
+   "commits": [
+    {
+     "sha": "0c8185dae778a1fb8a95f9aad2b22481adb74eab",
+     "date": "2026-12-16",
+     "title": "Theme picker (Light, Dark, PoE theme, Follow system) and 2px lines (toolkit v5.30)",
+     "body": "New scripts/wa_theme.py: a Theme button in the bottom navigation bar of the home page and every guide. Follow system is the default and follows the device live; the choice is kept in localStorage wa:theme and shared across pages. A <head> script sets html[data-theme] before the first paint and the theme-color meta follows it. build_app.py refreshes it on every run.\n\nPoE theme: near-black warm panels, aged gold and brass double frames with gold corner brackets, gold small-caps headings with a soft glow, parchment text, life-red and mana-blue glows. CSS only, no game art.\n\nAll 1px borders are now 2px (toolkit sources; wa_theme.thicken() rewrites the styles baked into published guides). The home page palettes key off data-theme instead of prefers-color-scheme media queries.\n\nFix: wa_treezoom added a blank line per refresh, so build_app never left a guide unchanged; a refresh is now byte-stable.\n\nNew regress check \"theme\" with tests/browser_theme.py. All 10 fixtures pass. Screens in toolkit/screens/v5.30/. App rebuilt.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_01Wrr8RNUeBwa2SBhG1NjZ7p",
+     "toolkit": "5.30",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-tornado-shot-reliquarian-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-druid-shaman-totems.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-galvanic-stormblast-tactician.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-speedfarmer.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-soulrend-effigy-lich-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-spark-archmage-stormweaver-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-viper-strike-poison-infiltrator-1-0.html"
+      ],
+      [
+       "changed",
+       "index.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.30/guide-after-dark.png"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.30/guide-after-light.png"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.30/guide-after-poe.png"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.30/guide-before-dark.png"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.30/guide-gear-poe.png"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.30/guide-leveling-poe.png"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.30/home-after-dark.png"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.30/home-after-light.png"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.30/home-after-poe.png"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.30/home-before-dark.png"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.30/home-before-light.png"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.30/home-credits-poe.png"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.30/theme-menu.png"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/app_template/index.html"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/assets/template.html"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/build_app.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_art.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_classid.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_extras.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_nav.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_tabs.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/wa_theme.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_tips.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_treezoom.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_vendor.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_xp.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_zones.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/tests/browser_theme.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    }
+   ],
+   "release": 53
+  },
   {
    "type": "pr",
    "pr": 48,
@@ -106,7 +330,7 @@
      ]
     }
    ],
-   "release": 53
+   "release": 52
   },
   {
    "type": "push",
@@ -202,7 +426,7 @@
      ]
     }
    ],
-   "release": 52
+   "release": 51
   },
   {
    "type": "push",
@@ -342,7 +566,7 @@
      ]
     }
    ],
-   "release": 51
+   "release": 50
   },
   {
    "type": "push",
@@ -7386,7 +7610,7 @@
      ]
     }
    ],
-   "release": 50
+   "release": 49
   },
   {
    "type": "pr",
@@ -7434,7 +7658,7 @@
      ]
     }
    ],
-   "release": 49
+   "release": 48
   },
   {
    "type": "pr",
@@ -7579,7 +7803,7 @@
      ]
     }
    ],
-   "release": 48
+   "release": 47
   },
   {
    "type": "pr",
@@ -7643,7 +7867,7 @@
      ]
     }
    ],
-   "release": 47
+   "release": 46
   },
   {
    "type": "pr",
@@ -7739,7 +7963,7 @@
      ]
     }
    ],
-   "release": 46
+   "release": 45
   },
   {
    "type": "pr",
@@ -7847,7 +8071,7 @@
      ]
     }
    ],
-   "release": 45
+   "release": 44
   },
   {
    "type": "pr",
@@ -7919,7 +8143,7 @@
      ]
     }
    ],
-   "release": 44
+   "release": 43
   },
   {
    "type": "pr",
@@ -7987,7 +8211,7 @@
      ]
     }
    ],
-   "release": 43
+   "release": 42
   },
   {
    "type": "pr",
@@ -8051,7 +8275,7 @@
      ]
     }
    ],
-   "release": 42
+   "release": 41
   },
   {
    "type": "pr",
@@ -8180,7 +8404,7 @@
      ]
     }
    ],
-   "release": 41
+   "release": 40
   },
   {
    "type": "pr",
@@ -8386,7 +8610,7 @@
      ]
     }
    ],
-   "release": 40
+   "release": 39
   },
   {
    "type": "pr",
@@ -8434,7 +8658,7 @@
      ]
     }
    ],
-   "release": 39
+   "release": 38
   },
   {
    "type": "pr",
@@ -8742,7 +8966,7 @@
      ]
     }
    ],
-   "release": 38
+   "release": 37
   },
   {
    "type": "pr",
@@ -8774,7 +8998,7 @@
      ]
     }
    ],
-   "release": 37
+   "release": 36
   },
   {
    "type": "pr",
@@ -8822,7 +9046,7 @@
      ]
     }
    ],
-   "release": 36
+   "release": 35
   },
   {
    "type": "pr",
@@ -8953,7 +9177,7 @@
      ]
     }
    ],
-   "release": 35
+   "release": 34
   },
   {
    "type": "pr",
@@ -9013,7 +9237,7 @@
      ]
     }
    ],
-   "release": 34
+   "release": 33
   },
   {
    "type": "pr",
@@ -9093,7 +9317,7 @@
      ]
     }
    ],
-   "release": 33
+   "release": 32
   },
   {
    "type": "pr",
@@ -9133,7 +9357,7 @@
      ]
     }
    ],
-   "release": 32
+   "release": 31
   },
   {
    "type": "pr",
@@ -9181,7 +9405,7 @@
      ]
     }
    ],
-   "release": 31
+   "release": 30
   },
   {
    "type": "pr",
@@ -9245,7 +9469,7 @@
      ]
     }
    ],
-   "release": 30
+   "release": 29
   },
   {
    "type": "pr",
@@ -9293,7 +9517,7 @@
      ]
     }
    ],
-   "release": 29
+   "release": 28
   },
   {
    "type": "pr",
@@ -9357,7 +9581,7 @@
      ]
     }
    ],
-   "release": 28
+   "release": 27
   },
   {
    "type": "pr",
@@ -9579,7 +9803,7 @@
      ]
     }
    ],
-   "release": 27
+   "release": 26
   },
   {
    "type": "pr",
@@ -9619,7 +9843,7 @@
      ]
     }
    ],
-   "release": 26
+   "release": 25
   },
   {
    "type": "pr",
@@ -9688,7 +9912,7 @@
      ]
     }
    ],
-   "release": 25
+   "release": 24
   },
   {
    "type": "pr",
@@ -9740,7 +9964,7 @@
      ]
     }
    ],
-   "release": 24
+   "release": 23
   },
   {
    "type": "pr",
@@ -9804,7 +10028,7 @@
      ]
     }
    ],
-   "release": 23
+   "release": 22
   },
   {
    "type": "pr",
@@ -9868,7 +10092,7 @@
      ]
     }
    ],
-   "release": 22
+   "release": 21
   },
   {
    "type": "pr",
@@ -9932,7 +10156,7 @@
      ]
     }
    ],
-   "release": 21
+   "release": 20
   },
   {
    "type": "pr",
@@ -9996,7 +10220,7 @@
      ]
     }
    ],
-   "release": 20
+   "release": 19
   },
   {
    "type": "pr",
@@ -10040,7 +10264,7 @@
      ]
     }
    ],
-   "release": 19
+   "release": 18
   },
   {
    "type": "pr",
@@ -10104,7 +10328,7 @@
      ]
     }
    ],
-   "release": 18
+   "release": 17
   },
   {
    "type": "pr",
@@ -10168,7 +10392,7 @@
      ]
     }
    ],
-   "release": 17
+   "release": 16
   },
   {
    "type": "pr",
@@ -10212,7 +10436,7 @@
      ]
     }
    ],
-   "release": 16
+   "release": 15
   },
   {
    "type": "pr",
@@ -10256,7 +10480,7 @@
      ]
     }
    ],
-   "release": 15
+   "release": 14
   },
   {
    "type": "pr",
@@ -10292,7 +10516,7 @@
      ]
     }
    ],
-   "release": 14
+   "release": 13
   },
   {
    "type": "pr",
@@ -10370,7 +10594,7 @@
      ]
     }
    ],
-   "release": 13
+   "release": 12
   },
   {
    "type": "pr",
@@ -10410,7 +10634,7 @@
      ]
     }
    ],
-   "release": 12
+   "release": 11
   },
   {
    "type": "pr",
@@ -10446,7 +10670,7 @@
      ]
     }
    ],
-   "release": 11
+   "release": 10
   },
   {
    "type": "push",
@@ -10478,7 +10702,7 @@
      ]
     }
    ],
-   "release": 10
+   "release": 9
   },
   {
    "type": "push",
@@ -10510,7 +10734,7 @@
      ]
     }
    ],
-   "release": 9
+   "release": 8
   },
   {
    "type": "push",
@@ -10537,7 +10761,7 @@
      "files": []
     }
    ],
-   "release": 8
+   "release": 7
   },
   {
    "type": "pr",
@@ -10573,7 +10797,7 @@
      ]
     }
    ],
-   "release": 7
+   "release": 6
   },
   {
    "type": "pr",
@@ -10665,7 +10889,7 @@
      ]
     }
    ],
-   "release": 6
+   "release": 5
   },
   {
    "type": "push",
@@ -10692,7 +10916,7 @@
      "files": []
     }
    ],
-   "release": 5
+   "release": 4
   },
   {
    "type": "push",
@@ -10728,7 +10952,7 @@
      ]
     }
    ],
-   "release": 4
+   "release": 3
   },
   {
    "type": "push",
@@ -10764,7 +10988,7 @@
      ]
     }
    ],
-   "release": 3
+   "release": 2
   },
   {
    "type": "push",
@@ -10784,102 +11008,6 @@
      "title": "Add files via upload",
      "body": "",
      "kind": "Added",
-     "author": "Kevin Webb (RealCaustic)",
-     "source": "user",
-     "session": "",
-     "toolkit": "",
-     "files": [
-      [
-       "added",
-       "icon-192.png"
-      ],
-      [
-       "added",
-       "icon-512.png"
-      ],
-      [
-       "changed",
-       "index.html"
-      ],
-      [
-       "changed",
-       "library.json"
-      ],
-      [
-       "added",
-       "poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.filter"
-      ],
-      [
-       "added",
-       "poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
-      ],
-      [
-       "added",
-       "poe1-pyroclast-mine-saboteur-covens-of-umbra.filter"
-      ],
-      [
-       "added",
-       "poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
-      ],
-      [
-       "added",
-       "poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.filter"
-      ],
-      [
-       "added",
-       "poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
-      ],
-      [
-       "added",
-       "poe1-tornado-shot-reliquarian-covens-of-umbra.filter"
-      ],
-      [
-       "added",
-       "poe1-tornado-shot-reliquarian-covens-of-umbra.html"
-      ],
-      [
-       "added",
-       "poe2-stormweaver-arc-levelling.filter"
-      ],
-      [
-       "added",
-       "poe2-stormweaver-arc-levelling.html"
-      ],
-      [
-       "added",
-       "poe2-varashta-djinn-levelling.filter"
-      ],
-      [
-       "added",
-       "poe2-varashta-djinn-levelling.html"
-      ],
-      [
-       "changed",
-       "sw.js"
-      ]
-     ]
-    }
-   ],
-   "release": 2
-  },
-  {
-   "type": "push",
-   "pr": 0,
-   "sha": "1077a5f81e389734bfd2da27a57fdd75101cbb5f",
-   "date": "2026-11-20",
-   "title": "Merge pull request #1 from real-caustic/add-elemental-hit-deadeye",
-   "branch": "",
-   "kind": "Changed",
-   "merged_by": "Kevin Webb (RealCaustic)",
-   "source": "user",
-   "toolkit": "",
-   "commits": [
-    {
-     "sha": "1077a5f81e389734bfd2da27a57fdd75101cbb5f",
-     "date": "2026-11-20",
-     "title": "Merge pull request #1 from real-caustic/add-elemental-hit-deadeye",
-     "body": "Add Elemental Hit Deadeye 3.30 league starter",
-     "kind": "Changed",
      "author": "Kevin Webb (RealCaustic)",
      "source": "user",
      "session": "",
@@ -10931,6 +11059,14 @@
       ],
       [
        "added",
+       "icon-192.png"
+      ],
+      [
+       "added",
+       "icon-512.png"
+      ],
+      [
+       "added",
        "icons/icon-192.png"
       ],
       [
@@ -10951,6 +11087,54 @@
       ],
       [
        "added",
+       "poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.filter"
+      ],
+      [
+       "added",
+       "poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
+      ],
+      [
+       "added",
+       "poe1-pyroclast-mine-saboteur-covens-of-umbra.filter"
+      ],
+      [
+       "added",
+       "poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
+      ],
+      [
+       "added",
+       "poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.filter"
+      ],
+      [
+       "added",
+       "poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
+      ],
+      [
+       "added",
+       "poe1-tornado-shot-reliquarian-covens-of-umbra.filter"
+      ],
+      [
+       "added",
+       "poe1-tornado-shot-reliquarian-covens-of-umbra.html"
+      ],
+      [
+       "added",
+       "poe2-stormweaver-arc-levelling.filter"
+      ],
+      [
+       "added",
+       "poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "added",
+       "poe2-varashta-djinn-levelling.filter"
+      ],
+      [
+       "added",
+       "poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "added",
        "sw.js"
       ]
      ]
@@ -10960,6 +11144,20 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "5.31",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "Font size in the offline app and every guide (Syl, 2026-12-17): the Theme button's menu now has a **Font size** section with **Small** (15% smaller), **Normal** (the sizes as designed, the default) and **Large** (15% bigger and bold). The choice is kept in `localStorage` `wa:font` and shared by the home page and all guides, like the theme; the `<head>` boot script sets `<html data-font>` before the page paints. The size is a CSS zoom on the page, so layout, the passive tree map and pictures scale with the text and nothing overlaps; Large also makes every element bold. Printing keeps the designed size. The Theme button's label says the font size too."
+    },
+    {
+     "kind": "Added",
+     "text": "The passive tree map (zoom, pan and tooltips) is checked under Large and Small as well (`WA_FONT=large|small tests/browser_tree.py`); `tests/browser_theme.py` checks the menu, the zoom, bold, the choice kept on reload and shared with the home page, and no sideways scroll at Large."
+    }
+   ]
+  },
   {
    "version": "5.30",
    "title": "",

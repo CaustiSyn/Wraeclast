@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Theme picker for the app's home page and every guide: Light, Dark, PoE theme, Follow system.
+"""Theme and font size picker for the app's home page and every guide: Light, Dark, PoE theme, Follow system; Small, Normal, Large.
 
   python wa_theme.py page.html [page.html ...]   # adds (or refreshes) the picker in pages already in an app folder
 
@@ -11,6 +11,10 @@ added to the navigation bar (wa_nav.py), or a small floating button on a page wi
 
 Every theme draws lines thicker than before v5.30: thicken() turns 1px borders into 2px ones in a page's styles (guides keep the
 template CSS they were rendered with, so their styles are rewritten here; the toolkit's own sources already use 2px).
+Font size (v5.31) is in the same menu: Small (15% smaller), Normal (as designed, the default) and Large (15% bigger and bold),
+kept in localStorage "wa:font" and shared like the theme. The boot script sets <html data-font>; the size is a CSS zoom on <body>
+(the whole page scales, layout and pictures included, so nothing overlaps; the navigation bar and the menu keep their size)
+and Large also sets every element bold.
 The PoE theme (v5.30) follows the in-game panels: near-black warm panels, aged gold and brass borders drawn as double lines with
 gold corner brackets, small-caps serif headings, muted parchment text, and red and blue (life and mana) glows. No game art.
 """
@@ -21,6 +25,9 @@ from pathlib import Path
 MARK = "wa-theme"
 KEY = "wa:theme"
 THEMES = (("light", "Light"), ("dark", "Dark"), ("poe", "PoE theme"), ("system", "Follow system"))
+FONT_KEY = "wa:font"
+FONTS = (("small", "Small"), ("normal", "Normal"), ("large", "Large"))
+FONT_ZOOM = {"small": 0.85, "large": 1.15}  # Normal is the sizes as designed
 META = {"light": "#f4efe4", "dark": "#14110d", "poe": "#0b0907"}  # browser / installed app title bar colour
 
 # 1px solid|dashed|dotted borders (shorthand and per side) -> 2px. Leaves outlines, shadows and other widths alone.
@@ -43,8 +50,15 @@ BOOT = (
     'window.waTheme={get:function(){return p;},set:function(v){try{localStorage.setItem(K,v);}catch(e){}apply(v);}};'
     'if(mq){var f=function(){if(p==="system")apply("system");};if(mq.addEventListener)mq.addEventListener("change",f);else if(mq.addListener)mq.addListener(f);}'
     'window.addEventListener("storage",function(e){if(e.key===K)apply(e.newValue||"system");});'
-    'apply(p);})();'
-) % (KEY, META["light"], META["dark"], META["poe"])
+    'apply(p);'
+    # font size: html[data-font] = small | normal | large (zoom and bold in UI_CSS)
+    'var FK="%s",fz="normal";function fapply(v){if(v!=="small"&&v!=="large")v="normal";fz=v;d.setAttribute("data-font",v);'
+    'try{document.dispatchEvent(new CustomEvent("wa-font",{detail:{font:v}}));}catch(e){}}'
+    'try{fz=localStorage.getItem(FK)||"normal";}catch(e){}'
+    'window.waFont={get:function(){return fz;},set:function(v){try{localStorage.setItem(FK,v);}catch(e){}fapply(v);}};'
+    'window.addEventListener("storage",function(e){if(e.key===FK)fapply(e.newValue||"normal");});'
+    'fapply(fz);})();'
+) % (KEY, META["light"], META["dark"], META["poe"], FONT_KEY)
 
 # Light keeps the guide template's light palette (assets/template.html); dark is the template default. "system" before v5.30
 # was dark-only in guides, so a guide on a light-mode device now shows its light palette.
@@ -121,7 +135,14 @@ UI_CSS = (
     # the nav bar itself in the PoE theme: double brass frame with a life-to-mana glow underneath
     'html[data-theme="poe"] #wa-nav,html[data-theme="poe"] #wa-theme-fab,html[data-theme="poe"] #wa-theme-menu{background:linear-gradient(180deg,#221a12,#0f0b08);'
     'border:3px double #a07f43;box-shadow:0 6px 22px rgba(0,0,0,.6),0 4px 18px -6px rgba(200,57,43,.45),0 4px 18px -6px rgba(63,120,216,.45)}'
-    "@media print{#wa-theme-fab,#wa-theme-menu{display:none}}"
+    "#wa-theme-menu .hd{padding:8px 12px 2px;margin-top:4px;border-top:2px solid #3a3222;color:#b8a888;font-size:11px;letter-spacing:.08em;text-transform:uppercase}"
+    "#wa-theme-menu [data-f] .sw{display:grid;place-items:center;border-radius:6px;background:#2a2318;color:#e8c872;font:700 13px/1 Georgia,serif}"
+    # font size: the whole page zooms (so nothing overlaps), Large is bold too; printing keeps the designed size
+    + "".join('html[data-font="%s"] body{zoom:%s}' % (k, v) for k, v in FONT_ZOOM.items())
+    # the navigation bar and this menu keep their size (they are fixed to the screen, sized for a phone's width)
+    + "".join('html[data-font="%s"] :is(#wa-nav,#wa-nav-pad,#wa-theme-fab,#wa-theme-menu){zoom:%s}' % (k, round(1 / v, 4)) for k, v in FONT_ZOOM.items())
+    + 'html[data-font="large"] body *{font-weight:700!important}'
+    "@media print{#wa-theme-fab,#wa-theme-menu{display:none}html[data-font] body{zoom:1}}"
 )
 
 ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.9-.5-1.2-.3-.4-.5-.8-.5-1.2'
@@ -130,32 +151,34 @@ ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 
 
 UI_JS = r"""(function(){
 var T=window.waTheme;if(!T)return;
-var L=%s,nav=document.getElementById("wa-nav"),btn=document.createElement("button");
+var F=window.waFont,L=%s,FL=%s,nav=document.getElementById("wa-nav"),btn=document.createElement("button");
 btn.id="wa-theme-btn";btn.type="button";btn.setAttribute("aria-haspopup","menu");btn.setAttribute("aria-expanded","false");
 btn.innerHTML=%s+"<span>Theme</span>";
 if(nav){var s=document.createElement("span");s.className="sep";s.setAttribute("aria-hidden","true");nav.appendChild(s);nav.appendChild(btn);}
 else{var f=document.createElement("div");f.id="wa-theme-fab";f.appendChild(btn);document.body.appendChild(f);}
 var m=document.createElement("div");m.id="wa-theme-menu";m.setAttribute("role","menu");m.setAttribute("aria-label","Theme");m.hidden=true;
-m.innerHTML=L.map(function(x){return'<button type="button" role="menuitemradio" data-v="'+x[0]+'"><span class="sw" aria-hidden="true"></span>'+x[1]+'<span class="ck" aria-hidden="true"></span></button>';}).join("");
+m.innerHTML=L.map(function(x){return'<button type="button" role="menuitemradio" data-v="'+x[0]+'"><span class="sw" aria-hidden="true"></span>'+x[1]+'<span class="ck" aria-hidden="true"></span></button>';}).join("")
+  +(F?'<div class="hd" role="presentation">Font size</div>'+FL.map(function(x,i){return'<button type="button" role="menuitemradio" data-f="'+x[0]+'"><span class="sw" aria-hidden="true" style="font-size:'+(11+i*3)+'px">A</span>'+x[1]+'<span class="ck" aria-hidden="true"></span></button>';}).join(""):"");
 document.body.appendChild(m);
 var items=[].slice.call(m.querySelectorAll("button"));
-function sync(){var p=T.get(),n="";items.forEach(function(b){var on=b.getAttribute("data-v")===p;b.setAttribute("aria-checked",on?"true":"false");b.lastChild.textContent=on?"\u2713":"";if(on)n=b.textContent;});
-  btn.title="Theme: "+n;btn.setAttribute("aria-label","Theme: "+n);}
+function sync(){var p=T.get(),f=F?F.get():"",n="",fn="";items.forEach(function(b){var v=b.getAttribute("data-v"),on=v?v===p:b.getAttribute("data-f")===f;
+  b.setAttribute("aria-checked",on?"true":"false");b.lastChild.textContent=on?"\u2713":"";if(on){if(v)n=b.textContent.replace("\u2713","");else fn=b.textContent.replace(/\u2713|^A/g,"");}});
+  var t="Theme: "+n+(fn?", font size: "+fn:"");btn.title=t;btn.setAttribute("aria-label",t);}
 function place(){var r=btn.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight;
   m.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+"px";
   m.style.top=(r.top-h-8>8?r.top-h-8:r.bottom+8)+"px";}
 function open(){sync();m.hidden=false;place();btn.setAttribute("aria-expanded","true");var c=m.querySelector('[aria-checked="true"]')||items[0];c.focus();}
 function close(f){if(m.hidden)return;m.hidden=true;btn.setAttribute("aria-expanded","false");if(f)btn.focus();}
 btn.addEventListener("click",function(e){e.stopPropagation();m.hidden?open():close(true);});
-items.forEach(function(b,i){b.addEventListener("click",function(){T.set(b.getAttribute("data-v"));sync();close(true);});
+items.forEach(function(b,i){b.addEventListener("click",function(){var v=b.getAttribute("data-v");if(v)T.set(v);else F.set(b.getAttribute("data-f"));sync();close(true);});
   b.addEventListener("keydown",function(e){var k=e.key,j=-1;if(k==="ArrowDown")j=(i+1)%%items.length;else if(k==="ArrowUp")j=(i+items.length-1)%%items.length;
     else if(k==="Home")j=0;else if(k==="End")j=items.length-1;else if(k==="Escape"||k==="Tab"){close(k==="Escape");return;}
     if(j>=0){e.preventDefault();items[j].focus();}});});
 document.addEventListener("click",function(e){if(!m.contains(e.target))close(false);});
 window.addEventListener("resize",function(){if(!m.hidden)place();});
-document.addEventListener("wa-theme",sync);
+document.addEventListener("wa-theme",sync);document.addEventListener("wa-font",sync);
 sync();
-})();""" % ("[" + ",".join('["%s","%s"]' % t for t in THEMES) + "]", '"' + ICON.replace('"', '\\"') + '"')
+})();""" % ("[" + ",".join('["%s","%s"]' % t for t in THEMES) + "]", "[" + ",".join('["%s","%s"]' % t for t in FONTS) + "]", '"' + ICON.replace('"', '\\"') + '"')
 
 BLOCK_RE = re.compile(r'<!-- %s -->.*?<!-- /%s -->' % (MARK, MARK), re.S)
 TAIL_RE = re.compile(r'<!-- %s-ui -->.*?<!-- /%s-ui -->' % (MARK, MARK), re.S)
