@@ -19,6 +19,8 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     for name, vp, touch in (("desktop", {"width": 1280, "height": 900}, False), ("phone", {"width": 390, "height": 844}, True)):
         ctx = b.new_context(viewport=vp, device_scale_factor=1, has_touch=touch, is_mobile=touch)
+        if os.environ.get("WA_FONT"):  # the Font size choice (wa_theme.py): the map must still zoom, pan and hit nodes under a page zoom
+            ctx.add_init_script("try{localStorage.setItem('wa:font',%s)}catch(e){}" % json.dumps(os.environ["WA_FONT"]))
         pg = ctx.new_page(); errs = []
         pg.on("console", lambda m: errs.append(m.text) if m.type == "error" and "fonts.g" not in m.text and "ERR_" not in m.text else None)
         pg.on("pageerror", lambda e: errs.append(str(e)))

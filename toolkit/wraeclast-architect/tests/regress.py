@@ -1322,7 +1322,7 @@ def check_gemtiers(ctx):
 
 
 def check_theme(ctx):
-    """Theme picker (v5.30): every app guide and the home page carry the boot script, styles and picker exactly once, refreshing
+    """Theme picker (v5.30) and Font size (v5.31): every app guide and the home page carry the boot script, styles and picker exactly once, refreshing
     is stable, no 1px border is left, then tests/browser_theme.py (Light / Dark / PoE theme / Follow system in a real browser)."""
     import subprocess, wa_theme as T, build_app
     probs = []
@@ -1337,6 +1337,8 @@ def check_theme(ctx):
             probs.append("%s: theme set after the page starts to paint" % label)
         if T.THICK_RE.search(page):
             probs.append("%s: still has 1px borders" % label)
+        if 'window.waFont=' not in page or 'html[data-font="large"] body{zoom:1.15}' not in page:  # v5.31 Font size
+            probs.append("%s: no Font size (Small / Normal / Large)" % label)
     if build_app.wrap_guide(wrapped) != wrapped or build_app.patch_index(app) != app:
         probs.append("theme patch not stable on refresh")
     for t in ("dark", "poe"):  # light is the home page's default :root palette
