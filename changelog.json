@@ -1,9 +1,161 @@
 {
  "mark": "wa-changelog",
- "generated": "2026-12-17",
- "repo": "caustisyn/wraeclast",
- "head": "22645b025313699ee37514737d790d4c2ae3e3f8",
+ "generated": "2026-12-18",
+ "repo": "CaustiSyn/wraeclast",
+ "head": "8e004f87d1f9a34c5c158cc0362c456283d66319",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 50,
+   "sha": "8e004f87d1f9a34c5c158cc0362c456283d66319",
+   "date": "2026-12-17",
+   "title": "Font size option in the Theme menu (toolkit v5.31)",
+   "branch": "claude/project-thread-8tc0gn",
+   "kind": "Changed",
+   "merged_by": "Sylvain Duval (Syncrosys)",
+   "source": "claude",
+   "toolkit": "5.31",
+   "commits": [
+    {
+     "sha": "e4103ceeba4e5a34655ca18dd5add1ee3b3a82a7",
+     "date": "2026-12-17",
+     "title": "Font size (Small, Normal, Large) in the Theme menu (toolkit v5.31)",
+     "body": "Small is 15% smaller, Large 15% bigger and bold; kept in localStorage wa:font and shared by the home page and all guides. A CSS zoom on the page so layout and the tree map scale together; the nav bar and menu keep their size. Guides refreshed.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_01Wrr8RKHJxtPMq96AxfCdAB",
+     "toolkit": "5.31",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-tornado-shot-reliquarian-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-druid-shaman-totems.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-galvanic-stormblast-tactician.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-speedfarmer.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-soulrend-effigy-lich-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-spark-archmage-stormweaver-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-viper-strike-poison-infiltrator-1-0.html"
+      ],
+      [
+       "changed",
+       "index.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.31/guide-menu-font-size.png"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.31/guide-poe-large.png"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.31/guide-poe-normal.png"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.31/guide-poe-small.png"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.31/guide-tree-poe-large.png"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.31/home-light-large.png"
+      ],
+      [
+       "added",
+       "toolkit/screens/v5.31/phone-poe-large.png"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_theme.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/browser_theme.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/browser_tree.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    }
+   ],
+   "release": 57
+  },
   {
    "type": "pr",
    "pr": 49,
@@ -226,7 +378,7 @@
      ]
     }
    ],
-   "release": 53
+   "release": 56
   },
   {
    "type": "pr",
@@ -330,7 +482,7 @@
      ]
     }
    ],
-   "release": 52
+   "release": 55
   },
   {
    "type": "push",
@@ -426,7 +578,7 @@
      ]
     }
    ],
-   "release": 51
+   "release": 54
   },
   {
    "type": "push",
@@ -566,7 +718,7 @@
      ]
     }
    ],
-   "release": 50
+   "release": 53
   },
   {
    "type": "push",
@@ -7610,7 +7762,7 @@
      ]
     }
    ],
-   "release": 49
+   "release": 52
   },
   {
    "type": "pr",
@@ -7658,7 +7810,7 @@
      ]
     }
    ],
-   "release": 48
+   "release": 51
   },
   {
    "type": "pr",
@@ -7803,7 +7955,7 @@
      ]
     }
    ],
-   "release": 47
+   "release": 50
   },
   {
    "type": "pr",
@@ -7867,7 +8019,7 @@
      ]
     }
    ],
-   "release": 46
+   "release": 49
   },
   {
    "type": "pr",
@@ -7963,7 +8115,7 @@
      ]
     }
    ],
-   "release": 45
+   "release": 48
   },
   {
    "type": "pr",
@@ -8071,7 +8223,7 @@
      ]
     }
    ],
-   "release": 44
+   "release": 47
   },
   {
    "type": "pr",
@@ -8143,7 +8295,7 @@
      ]
     }
    ],
-   "release": 43
+   "release": 46
   },
   {
    "type": "pr",
@@ -8211,7 +8363,7 @@
      ]
     }
    ],
-   "release": 42
+   "release": 45
   },
   {
    "type": "pr",
@@ -8275,7 +8427,7 @@
      ]
     }
    ],
-   "release": 41
+   "release": 44
   },
   {
    "type": "pr",
@@ -8404,7 +8556,7 @@
      ]
     }
    ],
-   "release": 40
+   "release": 43
   },
   {
    "type": "pr",
@@ -8610,7 +8762,7 @@
      ]
     }
    ],
-   "release": 39
+   "release": 42
   },
   {
    "type": "pr",
@@ -8658,7 +8810,7 @@
      ]
     }
    ],
-   "release": 38
+   "release": 41
   },
   {
    "type": "pr",
@@ -8966,7 +9118,7 @@
      ]
     }
    ],
-   "release": 37
+   "release": 40
   },
   {
    "type": "pr",
@@ -8998,7 +9150,7 @@
      ]
     }
    ],
-   "release": 36
+   "release": 39
   },
   {
    "type": "pr",
@@ -9046,7 +9198,7 @@
      ]
     }
    ],
-   "release": 35
+   "release": 38
   },
   {
    "type": "pr",
@@ -9177,7 +9329,7 @@
      ]
     }
    ],
-   "release": 34
+   "release": 37
   },
   {
    "type": "pr",
@@ -9237,7 +9389,7 @@
      ]
     }
    ],
-   "release": 33
+   "release": 36
   },
   {
    "type": "pr",
@@ -9317,7 +9469,7 @@
      ]
     }
    ],
-   "release": 32
+   "release": 35
   },
   {
    "type": "pr",
@@ -9357,7 +9509,7 @@
      ]
     }
    ],
-   "release": 31
+   "release": 34
   },
   {
    "type": "pr",
@@ -9405,7 +9557,7 @@
      ]
     }
    ],
-   "release": 30
+   "release": 33
   },
   {
    "type": "pr",
@@ -9469,7 +9621,7 @@
      ]
     }
    ],
-   "release": 29
+   "release": 32
   },
   {
    "type": "pr",
@@ -9517,7 +9669,7 @@
      ]
     }
    ],
-   "release": 28
+   "release": 31
   },
   {
    "type": "pr",
@@ -9581,7 +9733,7 @@
      ]
     }
    ],
-   "release": 27
+   "release": 30
   },
   {
    "type": "pr",
@@ -9803,7 +9955,7 @@
      ]
     }
    ],
-   "release": 26
+   "release": 29
   },
   {
    "type": "pr",
@@ -9843,7 +9995,7 @@
      ]
     }
    ],
-   "release": 25
+   "release": 28
   },
   {
    "type": "pr",
@@ -9912,7 +10064,7 @@
      ]
     }
    ],
-   "release": 24
+   "release": 27
   },
   {
    "type": "pr",
@@ -9964,7 +10116,7 @@
      ]
     }
    ],
-   "release": 23
+   "release": 26
   },
   {
    "type": "pr",
@@ -10028,7 +10180,7 @@
      ]
     }
    ],
-   "release": 22
+   "release": 25
   },
   {
    "type": "pr",
@@ -10092,7 +10244,7 @@
      ]
     }
    ],
-   "release": 21
+   "release": 24
   },
   {
    "type": "pr",
@@ -10156,7 +10308,7 @@
      ]
     }
    ],
-   "release": 20
+   "release": 23
   },
   {
    "type": "pr",
@@ -10220,7 +10372,7 @@
      ]
     }
    ],
-   "release": 19
+   "release": 22
   },
   {
    "type": "pr",
@@ -10264,7 +10416,7 @@
      ]
     }
    ],
-   "release": 18
+   "release": 21
   },
   {
    "type": "pr",
@@ -10328,7 +10480,7 @@
      ]
     }
    ],
-   "release": 17
+   "release": 20
   },
   {
    "type": "pr",
@@ -10392,7 +10544,7 @@
      ]
     }
    ],
-   "release": 16
+   "release": 19
   },
   {
    "type": "pr",
@@ -10436,7 +10588,7 @@
      ]
     }
    ],
-   "release": 15
+   "release": 18
   },
   {
    "type": "pr",
@@ -10480,7 +10632,7 @@
      ]
     }
    ],
-   "release": 14
+   "release": 17
   },
   {
    "type": "pr",
@@ -10516,7 +10668,7 @@
      ]
     }
    ],
-   "release": 13
+   "release": 16
   },
   {
    "type": "pr",
@@ -10594,7 +10746,7 @@
      ]
     }
    ],
-   "release": 12
+   "release": 15
   },
   {
    "type": "pr",
@@ -10634,7 +10786,7 @@
      ]
     }
    ],
-   "release": 11
+   "release": 14
   },
   {
    "type": "pr",
@@ -10670,7 +10822,7 @@
      ]
     }
    ],
-   "release": 10
+   "release": 13
   },
   {
    "type": "push",
@@ -10702,7 +10854,7 @@
      ]
     }
    ],
-   "release": 9
+   "release": 12
   },
   {
    "type": "push",
@@ -10734,7 +10886,7 @@
      ]
     }
    ],
-   "release": 8
+   "release": 11
   },
   {
    "type": "push",
@@ -10761,7 +10913,7 @@
      "files": []
     }
    ],
-   "release": 7
+   "release": 10
   },
   {
    "type": "pr",
@@ -10797,7 +10949,7 @@
      ]
     }
    ],
-   "release": 6
+   "release": 9
   },
   {
    "type": "pr",
@@ -10889,7 +11041,7 @@
      ]
     }
    ],
-   "release": 5
+   "release": 8
   },
   {
    "type": "push",
@@ -10916,7 +11068,7 @@
      "files": []
     }
    ],
-   "release": 4
+   "release": 7
   },
   {
    "type": "push",
@@ -10952,7 +11104,7 @@
      ]
     }
    ],
-   "release": 3
+   "release": 6
   },
   {
    "type": "push",
@@ -10988,7 +11140,7 @@
      ]
     }
    ],
-   "release": 2
+   "release": 5
   },
   {
    "type": "push",
@@ -11015,50 +11167,6 @@
      "files": [
       [
        "added",
-       "README.txt"
-      ],
-      [
-       "added",
-       "filters/poe1-elemental-hit-deadeye-covens-of-umbra.filter"
-      ],
-      [
-       "added",
-       "filters/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.filter"
-      ],
-      [
-       "added",
-       "filters/poe1-pyroclast-mine-saboteur-covens-of-umbra.filter"
-      ],
-      [
-       "added",
-       "filters/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.filter"
-      ],
-      [
-       "added",
-       "filters/poe1-tornado-shot-reliquarian-covens-of-umbra.filter"
-      ],
-      [
-       "added",
-       "guides/poe1-elemental-hit-deadeye-covens-of-umbra.html"
-      ],
-      [
-       "added",
-       "guides/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
-      ],
-      [
-       "added",
-       "guides/poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
-      ],
-      [
-       "added",
-       "guides/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
-      ],
-      [
-       "added",
-       "guides/poe1-tornado-shot-reliquarian-covens-of-umbra.html"
-      ],
-      [
-       "added",
        "icon-192.png"
       ],
       [
@@ -11066,24 +11174,12 @@
        "icon-512.png"
       ],
       [
-       "added",
-       "icons/icon-192.png"
-      ],
-      [
-       "added",
-       "icons/icon-512.png"
-      ],
-      [
-       "added",
+       "changed",
        "index.html"
       ],
       [
-       "added",
+       "changed",
        "library.json"
-      ],
-      [
-       "added",
-       "manifest.webmanifest"
       ],
       [
        "added",
@@ -11132,6 +11228,190 @@
       [
        "added",
        "poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 4
+  },
+  {
+   "type": "pr",
+   "pr": 1,
+   "sha": "1077a5f81e389734bfd2da27a57fdd75101cbb5f",
+   "date": "2026-11-20",
+   "title": "Add Elemental Hit Deadeye 3.30 league starter",
+   "branch": "add-elemental-hit-deadeye",
+   "kind": "Added",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "c918d047490380a08f62627bce99c857701137f5",
+     "date": "2026-11-20",
+     "title": "Add Elemental Hit Deadeye 3.30 league starter",
+     "body": "New guide and loot filter for the Elemental Hit of the Spectrum Deadeye, an entry in library.json, and both files added to the offline cache in sw.js with a new cache name so installed copies update.",
+     "kind": "Added",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kmkQgiswpu8ogLUA9U",
+     "toolkit": "",
+     "files": [
+      [
+       "added",
+       "filters/poe1-elemental-hit-deadeye-covens-of-umbra.filter"
+      ],
+      [
+       "added",
+       "guides/poe1-elemental-hit-deadeye-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 3
+  },
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "063e3e7ec0b029a6082359be2094027b31223103",
+   "date": "2026-11-20",
+   "title": "Add files via upload",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "user",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "063e3e7ec0b029a6082359be2094027b31223103",
+     "date": "2026-11-20",
+     "title": "Add files via upload",
+     "body": "",
+     "kind": "Changed",
+     "author": "Kevin Webb (RealCaustic)",
+     "source": "user",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "README.txt"
+      ],
+      [
+       "changed",
+       "guides/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-tornado-shot-reliquarian-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 2
+  },
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "1afc4df3758738819a7fc273bb6835f6e06b84b4",
+   "date": "2026-11-20",
+   "title": "Add files via upload",
+   "branch": "",
+   "kind": "Added",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "user",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "1afc4df3758738819a7fc273bb6835f6e06b84b4",
+     "date": "2026-11-20",
+     "title": "Add files via upload",
+     "body": "",
+     "kind": "Added",
+     "author": "Kevin Webb (RealCaustic)",
+     "source": "user",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "added",
+       "README.txt"
+      ],
+      [
+       "added",
+       "filters/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.filter"
+      ],
+      [
+       "added",
+       "filters/poe1-pyroclast-mine-saboteur-covens-of-umbra.filter"
+      ],
+      [
+       "added",
+       "filters/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.filter"
+      ],
+      [
+       "added",
+       "filters/poe1-tornado-shot-reliquarian-covens-of-umbra.filter"
+      ],
+      [
+       "added",
+       "guides/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
+      ],
+      [
+       "added",
+       "guides/poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
+      ],
+      [
+       "added",
+       "guides/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
+      ],
+      [
+       "added",
+       "guides/poe1-tornado-shot-reliquarian-covens-of-umbra.html"
+      ],
+      [
+       "added",
+       "icons/icon-192.png"
+      ],
+      [
+       "added",
+       "icons/icon-512.png"
+      ],
+      [
+       "added",
+       "index.html"
+      ],
+      [
+       "added",
+       "library.json"
+      ],
+      [
+       "added",
+       "manifest.webmanifest"
       ],
       [
        "added",
