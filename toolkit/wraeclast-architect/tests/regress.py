@@ -351,6 +351,22 @@ def check_filter2(ctx):
     if b.get("meta", {}).get("game") != "poe2":
         return out
     pd, t2, tips, filt, ar = _poe2()
+    # off-build bases: an Energy Shield spell build hides Armour-only and Evasion-only armour and Strength, Dexterity
+    # and attack jewellery; checked on a synthetic build so it holds whatever the fixture wears
+    syn = {"meta": {"game": "poe2"}, "gems": {"setups": [{"skill": "Spark"}, {"skill": "Lightning Bolt"}]},
+           "gear": {"stages": [{"slots": {"body": {"base": "Silk Robe"}, "boots": {"base": "Silk Slippers"}}}]}}
+    try:
+        arm, jew = filt.off_build_bases(syn, pd.load(), [])
+        if not {"Juggernaut Plate", "Serpentscale Coat"} <= set(arm) or {"Silk Robe", "Goldcast Cuffs"} & set(arm):
+            out.append("filter2: off-build armour rule wrong for an Energy Shield build")
+        if not {"Amber Amulet", "Jade Amulet", "Iron Ring"} <= set(jew) or {"Lapis Amulet", "Lazuli Ring", "Stellar Amulet"} & set(jew):
+            out.append("filter2: off-build jewellery rule wrong for an Intelligence spell build")
+    except Exception as e:
+        out.append("filter2: off_build_bases failed: %s" % e)
+    if os.path.exists(os.path.join(ctx["dir"], "out.filter")):
+        ft = open(os.path.join(ctx["dir"], "out.filter"), encoding="utf-8").read()
+        if (b.get("loot_filter") or {}).get("maps_rares_need_quality", True) and "Quality < 1" not in ft:
+            out.append("filter2: no rule hiding map rares without quality or a top item level")
     f = os.path.join(ctx["dir"], "out.filter")
     if not os.path.exists(f):
         return ["out.filter was not written"]
