@@ -1,5 +1,9 @@
 # Wraeclast Architect toolkit - changelog
 
+## v5.32
+- PoE 2 loot filter: hides armour whose defence type the build never wears and jewellery whose built-in mod it cannot use, at every rarity except unique. The armour defence is the type every armour base in the guide shares (Energy Shield for the Spark Archmage, so Armour-only and Evasion-only pieces go; hybrids with Energy Shield stay). Rings and amulets go when their built-in mod is a single attribute the build's skill gems barely need (Amber and Jade Amulets on an Intelligence build) or attack damage or accuracy on a build with no attack skill (Iron, Kinetic and Emerald Rings). New `loot_filter` keys: `armour_defence`, `hide_bases`, `keep_bases`. Regression check `filter2` covers both rules on a synthetic build. Found in playtesting: rare Juggernaut Plates and Corsair Vests were showing for an Energy Shield Sorceress.
+- Spark Archmage filter rebuilt.
+
 ## v5.31
 - Font size in the offline app and every guide (Syl, 2026-12-17): the Theme button's menu now has a **Font size** section with **Small** (15% smaller), **Normal** (the sizes as designed, the default) and **Large** (15% bigger and bold). The choice is kept in `localStorage` `wa:font` and shared by the home page and all guides, like the theme; the `<head>` boot script sets `<html data-font>` before the page paints. The size is a CSS zoom on the page, so layout, the passive tree map and pictures scale with the text and nothing overlaps; Large also makes every element bold. Printing keeps the designed size. The Theme button's label says the font size too.
 - The passive tree map (zoom, pan and tooltips) is checked under Large and Small as well (`WA_FONT=large|small tests/browser_tree.py`); `tests/browser_theme.py` checks the menu, the zoom, bold, the choice kept on reload and shared with the home page, and no sideways scroll at Large.

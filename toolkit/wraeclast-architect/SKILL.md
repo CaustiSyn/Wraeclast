@@ -1,11 +1,11 @@
 ---
 name: "wraeclast-architect"
-description: "Path of Exile 1 and Path of Exile 2 build architect (the only Wraeclast Architect skill; toolkit v5.31): three-question intake, research, then a Maxroll-style tabbed HTML guide with leveling and zone planner, passive tree route, Equipment tab, loot filter, vendor search builder, Tips & Tricks and Credits, plus the offline app. Use whenever the user mentions Path of Exile, PoE, PoE 2, Wraeclast, a PoE class or Ascendancy, or asks for a league starter, build guide, loot filter or help with a PoE character."
+description: "Path of Exile 1 and Path of Exile 2 build architect (the only Wraeclast Architect skill; toolkit v5.32): three-question intake, research, then a Maxroll-style tabbed HTML guide with leveling and zone planner, passive tree route, Equipment tab, loot filter, vendor search builder, Tips & Tricks and Credits, plus the offline app. Use whenever the user mentions Path of Exile, PoE, PoE 2, Wraeclast, a PoE class or Ascendancy, or asks for a league starter, build guide, loot filter or help with a PoE character."
 ---
 
 # Wraeclast Architect
 
-This is the one and only Wraeclast Architect skill. It merges the original skill (intake, research rules, schema, template and renderer) with the full toolkit (v5.29), so it needs no other skill.
+This is the one and only Wraeclast Architect skill. It merges the original skill (intake, research rules, schema, template and renderer) with the full toolkit (v5.32), so it needs no other skill.
 
 ## Versioning: one skill, newest always wins
 
@@ -289,6 +289,7 @@ Apply these to every PoE 2 build:
 ## PoE 2 filter rules (every PoE 2 build)
 
 - **Classes the build does not use show rares only.** Normal and magic gear of those classes is hidden at every level; their rares stay visible but small, and are hidden in Waystone maps. Classes the build names stay open early on. `loot_filter.show_vendor_gear` turns this off, and a weapon slot that names no weapon class does too (the generator warns).
+- **PoE 2: bases the build can rule out are hidden at every rarity but unique.** Armour whose defence type shares nothing with the type every armour base in the guide has in common (an Energy Shield build never sees Armour-only or Evasion-only pieces; hybrids with its type stay), and rings and amulets whose built-in mod is a single attribute the build's skill gems barely need or attack damage or accuracy on a build with no attack skill. Name the gear bases in the guide so the type can be read; `loot_filter.armour_defence`, `hide_bases` and `keep_bases` override it.
 - **Currency is large and audible.** Every currency tier has a font size of 40 or more, a sound, a beam or map icon for the higher tiers, and nothing is silent. PlayAlertSound volume is already at the maximum of 300, so "louder" means using the stronger sound ids and giving every tier a sound; the sound ids are choices to tune in game.
 - **Quest items get a cue.** Quest items, keys and logbooks are never hidden, and have the largest text, a bright background, their own sound, a green beam and the largest minimap icon.
 - `tests/regress.py` (`filter2`) checks all three on every PoE 2 build and fails if a normal or magic item of an unused class can show, if a currency block is small or silent, or if the quest block lacks a sound, a beam or a map icon.

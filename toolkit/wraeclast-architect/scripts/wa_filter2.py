@@ -172,11 +172,66 @@ def used_classes(b, S, warns):
     return classes, bases, uniq
 
 
+ARMOUR_TYPES = ("Helmet", "Body Armour", "Gloves", "Boots")
+ATTR_WORDS = {"str": "Strength", "dex": "Dexterity", "int": "Intelligence"}
+
+
+def off_build_bases(b, S, warns):
+    """Bases a build can rule out by what they are, not by class:
+    - armour pieces whose defence type shares nothing with every armour base the guide names (an Energy Shield build
+      never wears Armour-only or Evasion-only pieces); loot_filter.armour_defence overrides the inferred type;
+    - rings and amulets whose built-in mod is a single attribute the build's gems barely need (from the gems' attribute
+      weights), or attack damage and accuracy when the build has no attack skill.
+    loot_filter.hide_bases adds names, loot_filter.keep_bases removes them. Returns (armour bases, jewellery bases)."""
+    lf = b.get("loot_filter", {}) or {}
+    bases = S["bases"]
+    comps = lambda sub: set((sub or "").split("/")) - {""}
+    named = []
+    for st in (b.get("gear") or {}).get("stages", []) or []:
+        for k, it in (st.get("slots") or {}).items():
+            bb = bases.get((it or {}).get("base") or "")
+            if bb and bb["type"] in ARMOUR_TYPES and bb.get("sub"):
+                named.append(comps(bb["sub"]))
+    need = set(lf.get("armour_defence") or []) or (set.intersection(*named) if named else set())
+    armour = []
+    if need:
+        for n, bb in bases.items():
+            if bb["type"] in ARMOUR_TYPES and bb.get("sub") and not (comps(bb["sub"]) & need) and "Unique" not in n:
+                armour.append(n)
+    # attribute weights of the skill gems the build uses
+    w = {"str": 0, "dex": 0, "int": 0}; attacks = False
+    for s in (b.get("gems") or {}).get("setups", []) or []:
+        g = S["gems"].get(s.get("skill") or "")
+        if not g or g.get("type") == "Support":
+            continue
+        for a in w:
+            w[a] += g.get(a) or 0
+        attacks |= "Attack" in (g.get("tags") or [])
+    tot = sum(w.values())
+    used = {a for a, v in w.items() if tot and v / tot >= 0.25} if tot else {"str", "dex", "int"}
+    jew = []
+    for n, bb in bases.items():
+        if bb["type"] not in ("Ring", "Amulet"):
+            continue
+        imp = (bb.get("implicit") or "").split("\n")[0]
+        single = re.fullmatch(r"\+\([\d-]+\) to (Strength|Dexterity|Intelligence)", imp)
+        if single and [a for a, word in ATTR_WORDS.items() if word == single.group(1)][0] not in used:
+            jew.append(n)
+        elif not attacks and re.search(r"to Attacks|Accuracy Rating", imp):
+            jew.append(n)
+    extra = [x for x in lf.get("hide_bases", []) or [] if x in bases]
+    keep = set(lf.get("keep_bases", []) or [])
+    armour = sorted(x for x in set(armour) | {x for x in extra if bases[x]["type"] in ARMOUR_TYPES} if x not in keep)
+    jew = sorted(x for x in set(jew) | {x for x in extra if bases[x]["type"] in ("Ring", "Amulet")} if x not in keep)
+    return armour, jew
+
+
 def build_filter(b, S=None):
     S = S or poe2_data.load()
     m, lf = b["meta"], b.get("loot_filter", {}) or {}
     warns = []
     names = valid_names(S)
+    vocab = names
     lvl_max = int(lf.get("leveling_area_max", 64))      # AreaLevel 65 and up are Waystone maps
     top_ilvl = int(lf.get("top_item_level", 82))
     classes, bases, uniq = used_classes(b, S, warns)
@@ -277,6 +332,15 @@ def build_filter(b, S=None):
         names = "BaseType == " + " ".join(q(n) for n in only(allbases))
         for label, conds, size, text, border, bg, sound, effect, icon in BASE_TIERS:
             O.append(block("Show", f"build bases, {label}: the bases the guide names", conds + [names], size, text, border, bg, sound, effect, icon))
+    off_arm, off_jew = off_build_bases(b, S, warns)
+    off_arm = [x for x in off_arm if x in vocab and x not in allbases]
+    off_jew = [x for x in off_jew if x in vocab and x not in allbases]
+    for i in range(0, len(off_arm), 80):   # several blocks keep each BaseType line short
+        O.append(block("Hide", "armour with no defence type the build wears (for example Armour-only and Evasion-only pieces on an Energy Shield build): every rarity but unique, part %d" % (i // 80 + 1),
+                       ["Rarity Normal Magic Rare", "BaseType == " + " ".join(q(n) for n in off_arm[i:i + 80])]))
+    if off_jew:
+        O.append(block("Hide", "rings and amulets whose built-in mod the build cannot use (an attribute its gems barely need, or attack damage on a spell build): every rarity but unique",
+                       ["Rarity Normal Magic Rare", "BaseType == " + " ".join(q(n) for n in off_jew)]))
     if classes:
         cl = sorted(classes)
         O.append(block("Show", f"top item level rares of the classes the build uses (item level {top_ilvl}+)",

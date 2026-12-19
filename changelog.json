@@ -2,8 +2,56 @@
  "mark": "wa-changelog",
  "generated": "2026-12-18",
  "repo": "CaustiSyn/wraeclast",
- "head": "8e004f87d1f9a34c5c158cc0362c456283d66319",
+ "head": "fc3591e83051f8d91248366cf2c401589a7918f0",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 0,
+   "sha": "fc3591e83051f8d91248366cf2c401589a7918f0",
+   "date": "2026-12-18",
+   "title": "Spark Archmage v6: playtested to level 43",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "04e63faf37a417fcf49631f63900910bd85801b3",
+     "date": "2026-12-18",
+     "title": "Spark Archmage v6: playtest note to level 43, staff item-level and spell-level gear tips",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-spark-archmage-stormweaver-ssf.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-spark-archmage-stormweaver-ssf.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 58
+  },
   {
    "type": "pr",
    "pr": 50,
@@ -11424,6 +11472,20 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "5.32",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "PoE 2 loot filter: hides armour whose defence type the build never wears and jewellery whose built-in mod it cannot use, at every rarity except unique. The armour defence is the type every armour base in the guide shares (Energy Shield for the Spark Archmage, so Armour-only and Evasion-only pieces go; hybrids with Energy Shield stay). Rings and amulets go when their built-in mod is a single attribute the build's skill gems barely need (Amber and Jade Amulets on an Intelligence build) or attack damage or accuracy on a build with no attack skill (Iron, Kinetic and Emerald Rings). New `loot_filter` keys: `armour_defence`, `hide_bases`, `keep_bases`. Regression check `filter2` covers both rules on a synthetic build. Found in playtesting: rare Juggernaut Plates and Corsair Vests were showing for an Energy Shield Sorceress."
+    },
+    {
+     "kind": "Added",
+     "text": "Spark Archmage filter rebuilt."
+    }
+   ]
+  },
   {
    "version": "5.31",
    "title": "",
