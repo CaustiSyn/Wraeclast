@@ -341,6 +341,14 @@ def build_filter(b, S=None):
     if off_jew:
         O.append(block("Hide", "rings and amulets whose built-in mod the build cannot use (an attribute its gems barely need, or attack damage on a spell build): every rarity but unique",
                        ["Rarity Normal Magic Rare", "BaseType == " + " ".join(q(n) for n in off_jew)]))
+    if classes and lf.get("maps_rares_need_quality", True):
+        # in Waystone maps a rare of the build's gear types must earn its place: quality (the Superior prefix) or a top
+        # item level; the guide's named bases and uniques were shown above, so they are not affected
+        # rings, amulets and belts do not drop with quality, so they are left out
+        qcl = sorted(c for c in classes if c not in ("Rings", "Amulets", "Belts"))
+        if qcl:
+            O.append(block("Hide", f"armour and weapon rares in Waystone maps with no quality and item level below {top_ilvl} (named build bases and uniques were shown above)",
+                           [f"AreaLevel >= {lvl_max + 1}", "Rarity Rare", "Quality < 1", f"ItemLevel < {top_ilvl}", "Class == " + " ".join(q(c) for c in qcl)]))
     if classes:
         cl = sorted(classes)
         O.append(block("Show", f"top item level rares of the classes the build uses (item level {top_ilvl}+)",

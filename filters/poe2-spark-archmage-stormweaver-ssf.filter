@@ -379,6 +379,12 @@ Hide # armour with no defence type the build wears (for example Armour-only and 
 Hide # rings and amulets whose built-in mod the build cannot use (an attribute its gems barely need, or attack damage on a spell build): every rarity but unique
 	Rarity Normal Magic Rare
 	BaseType == "Amber Amulet" "Emerald Ring" "Iron Ring" "Jade Amulet" "Kinetic Ring"
+Hide # armour and weapon rares in Waystone maps with no quality and item level below 82 (named build bases and uniques were shown above)
+	AreaLevel >= 65
+	Rarity Rare
+	Quality < 1
+	ItemLevel < 82
+	Class == "Body Armours" "Boots" "Gloves" "Helmets" "Staves"
 Show # top item level rares of the classes the build uses (item level 82+)
 	Rarity Rare
 	ItemLevel >= 82

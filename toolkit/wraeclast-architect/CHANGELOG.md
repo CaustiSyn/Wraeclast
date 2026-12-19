@@ -2,6 +2,7 @@
 
 ## v5.32
 - PoE 2 loot filter: hides armour whose defence type the build never wears and jewellery whose built-in mod it cannot use, at every rarity except unique. The armour defence is the type every armour base in the guide shares (Energy Shield for the Spark Archmage, so Armour-only and Evasion-only pieces go; hybrids with Energy Shield stay). Rings and amulets go when their built-in mod is a single attribute the build's skill gems barely need (Amber and Jade Amulets on an Intelligence build) or attack damage or accuracy on a build with no attack skill (Iron, Kinetic and Emerald Rings). New `loot_filter` keys: `armour_defence`, `hide_bases`, `keep_bases`. Regression check `filter2` covers both rules on a synthetic build. Found in playtesting: rare Juggernaut Plates and Corsair Vests were showing for an Energy Shield Sorceress.
+- PoE 2 loot filter: in Waystone maps a rare armour piece or weapon of the build's types only shows with quality (the Superior prefix) or at the top item level (82 by default). The guide's named bases and uniques are shown before this rule and are unaffected; rings, amulets and belts are left out because they do not drop with quality. `loot_filter.maps_rares_need_quality: false` turns it off.
 - Spark Archmage filter rebuilt.
 
 ## v5.31

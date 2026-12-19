@@ -2,8 +2,76 @@
  "mark": "wa-changelog",
  "generated": "2026-12-18",
  "repo": "CaustiSyn/wraeclast",
- "head": "fc3591e83051f8d91248366cf2c401589a7918f0",
+ "head": "203d9e2b3debe592e8e4e5a5f8527335a7632422",
  "releases": [
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "203d9e2b3debe592e8e4e5a5f8527335a7632422",
+   "date": "2026-12-18",
+   "title": "Filter hides off-defence armour and unusable jewellery bases (toolkit v5.32); Spark filter rebuilt",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "5.32",
+   "commits": [
+    {
+     "sha": "203d9e2b3debe592e8e4e5a5f8527335a7632422",
+     "date": "2026-12-18",
+     "title": "Filter hides off-defence armour and unusable jewellery bases (toolkit v5.32); Spark filter rebuilt",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "5.32",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-spark-archmage-stormweaver-ssf.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-spark-archmage-stormweaver-ssf.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_filter2.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    }
+   ],
+   "release": 59
+  },
   {
    "type": "pr",
    "pr": 0,
@@ -11479,6 +11547,10 @@
     {
      "kind": "Added",
      "text": "PoE 2 loot filter: hides armour whose defence type the build never wears and jewellery whose built-in mod it cannot use, at every rarity except unique. The armour defence is the type every armour base in the guide shares (Energy Shield for the Spark Archmage, so Armour-only and Evasion-only pieces go; hybrids with Energy Shield stay). Rings and amulets go when their built-in mod is a single attribute the build's skill gems barely need (Amber and Jade Amulets on an Intelligence build) or attack damage or accuracy on a build with no attack skill (Iron, Kinetic and Emerald Rings). New `loot_filter` keys: `armour_defence`, `hide_bases`, `keep_bases`. Regression check `filter2` covers both rules on a synthetic build. Found in playtesting: rare Juggernaut Plates and Corsair Vests were showing for an Energy Shield Sorceress."
+    },
+    {
+     "kind": "Added",
+     "text": "PoE 2 loot filter: in Waystone maps a rare armour piece or weapon of the build's types only shows with quality (the Superior prefix) or at the top item level (82 by default). The guide's named bases and uniques are shown before this rule and are unaffected; rings, amulets and belts are left out because they do not drop with quality. `loot_filter.maps_rares_need_quality: false` turns it off."
     },
     {
      "kind": "Added",

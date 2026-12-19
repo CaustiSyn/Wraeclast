@@ -363,6 +363,10 @@ def check_filter2(ctx):
             out.append("filter2: off-build jewellery rule wrong for an Intelligence spell build")
     except Exception as e:
         out.append("filter2: off_build_bases failed: %s" % e)
+    if os.path.exists(os.path.join(ctx["dir"], "out.filter")):
+        ft = open(os.path.join(ctx["dir"], "out.filter"), encoding="utf-8").read()
+        if (b.get("loot_filter") or {}).get("maps_rares_need_quality", True) and "Quality < 1" not in ft:
+            out.append("filter2: no rule hiding map rares without quality or a top item level")
     f = os.path.join(ctx["dir"], "out.filter")
     if not os.path.exists(f):
         return ["out.filter was not written"]
