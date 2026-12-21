@@ -2,8 +2,80 @@
  "mark": "wa-changelog",
  "generated": "2026-12-21",
  "repo": "CaustiSyn/wraeclast",
- "head": "71423e16982a90dc69c6e1c20d2e1b7beae91da3",
+ "head": "15d284202480fc2fee00363400fadb5d4debd325",
  "releases": [
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "15d284202480fc2fee00363400fadb5d4debd325",
+   "date": "2026-12-21",
+   "title": "New guide: Poison Assassin Daggers (Two-Button); filter keeps attack rings and Strength amulets (toolkit v5.33)",
+   "branch": "",
+   "kind": "Added",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "5.33",
+   "commits": [
+    {
+     "sha": "15d284202480fc2fee00363400fadb5d4debd325",
+     "date": "2026-12-21",
+     "title": "New guide: Poison Assassin Daggers (Two-Button); filter keeps attack rings and Strength amulets (toolkit v5.33)",
+     "body": "",
+     "kind": "Added",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "5.33",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "added",
+       "filters/poe2-poison-assassin-daggers-two-button.filter"
+      ],
+      [
+       "added",
+       "guides/poe2-poison-assassin-daggers-two-button.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_filter2.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/browser_sw.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    }
+   ],
+   "release": 60
+  },
   {
    "type": "pr",
    "pr": 0,

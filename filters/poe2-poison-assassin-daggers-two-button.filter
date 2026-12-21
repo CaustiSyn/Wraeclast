@@ -129,7 +129,7 @@ Show # any other uncut gem
 # ---- BUILD GEMS (cut skill and support gems the build uses)
 Show # gems this build uses
 	Class == "Skill Gems" "Support Gems"
-	BaseType == "Viper Strike" "Escalating Poison" "Brutality I" "Deadly Poison I" "Swift Affliction I" "Deadly Poison II" "Swift Affliction II" "Brutality II" "Rapid Attacks II" "Shroud" "Cobra Lash" "Corrosion" "Viper's Bite" "Culmination I" "Culmination II" "Close Combat II" "Withering Presence" "Herald of Plague"
+	BaseType == "Viper Strike" "Escalating Poison" "Brutality I" "Deadly Poison I" "Swift Affliction I" "Deadly Poison II" "Swift Affliction II" "Brutality II" "Rapid Attacks II" "Dagger Stab" "Lightning Attunement" "Innervate" "Shroud" "Cobra Lash" "Corrosion" "Viper's Bite" "Culmination I" "Culmination II" "Close Combat II" "Withering Presence" "Herald of Plague"
 	SetFontSize 45
 	SetTextColor 0 0 0 255
 	SetBorderColor 255 255 255 255
