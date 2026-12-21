@@ -13,6 +13,17 @@ SRC = os.path.abspath(sys.argv[1])
 APP = os.path.join(tempfile.mkdtemp(prefix="wa_sw_"), "app")
 shutil.copytree(SRC, APP)
 res = []
+
+def ev(pg, *a):
+    """page.evaluate that survives the page reloading underneath it (the reload-after-update script does that on purpose)."""
+    for i in range(4):
+        try:
+            return pg.evaluate(*a)
+        except Exception as e:
+            if "Execution context was destroyed" not in str(e) or i == 3:
+                raise
+            pg.wait_for_load_state("load")
+
 def chk(n, ok, d=""): res.append(bool(ok)); print(("PASS " if ok else "FAIL ") + n + (("  - " + str(d)) if d else ""))
 
 
@@ -41,7 +52,7 @@ def deploy(mark):
 
 
 def mark(pg):
-    return pg.evaluate("()=>{var m=[].slice.call(document.querySelectorAll('#wa-deploy-mark'));return m.length?m[m.length-1].textContent:''}")
+    return ev(pg, "()=>{var m=[].slice.call(document.querySelectorAll('#wa-deploy-mark'));return m.length?m[m.length-1].textContent:''}")
 
 
 with sync_playwright() as p:
@@ -50,19 +61,19 @@ with sync_playwright() as p:
     pg = ctx.new_page(); errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.goto(BASE + "index.html")
-    ok = pg.evaluate("()=>navigator.serviceWorker.ready.then(()=>true)")
+    ok = ev(pg, "()=>navigator.serviceWorker.ready.then(()=>true)")
     pg.wait_for_function("()=>!!navigator.serviceWorker.controller", timeout=60000)
     chk("service worker installed and controls the home page", ok)
     pg.goto(BASE + G); pg.wait_for_load_state("load")
     chk("guide carries the reload-after-update script", pg.locator("script#wa-swup").count() == 1)
-    chk("guide served by the worker", pg.evaluate("()=>!!navigator.serviceWorker.controller"))
+    chk("guide served by the worker", ev(pg, "()=>!!navigator.serviceWorker.controller"))
     # 1. a new release: the next visit shows it (the old worker is still in charge when the page is requested)
     deploy("v2")
     pg.goto(BASE + G); pg.wait_for_load_state("load"); pg.wait_for_timeout(1500)
     chk("next visit after an update shows the new guide", mark(pg) == "v2", mark(pg))
     # wait for the new worker to take over, then check the cache it built holds the new guide, not a browser-cached old one
     pg.wait_for_timeout(3000)
-    cached = pg.evaluate("""(g)=>caches.keys().then(ks=>Promise.all(ks.map(k=>caches.open(k).then(c=>c.match(new URL(g,location.origin+'/').href)).then(r=>r?r.text():'')))).then(a=>a.map(t=>(t.match(/wa-deploy-mark[^>]*>([^<]*)/g)||[]).pop()||''))""", G)
+    cached = ev(pg, """(g)=>caches.keys().then(ks=>Promise.all(ks.map(k=>caches.open(k).then(c=>c.match(new URL(g,location.origin+'/').href)).then(r=>r?r.text():'')))).then(a=>a.map(t=>(t.match(/wa-deploy-mark[^>]*>([^<]*)/g)||[]).pop()||''))""", G)
     chk("saved copies of the guide are the new version", cached and all("v2" in c for c in cached), cached)
     # 2. offline: the guide and the home page still open from the saved copy
     ctx.set_offline(True)
@@ -77,10 +88,14 @@ with sync_playwright() as p:
     open(os.path.join(APP, "sw.js"), "w", encoding="utf-8").write(old_sw)
     pg.goto(BASE + "index.html"); pg.wait_for_timeout(4000)
     pg.goto(BASE + G); pg.wait_for_load_state("load")
-    pg.evaluate("()=>sessionStorage.removeItem('wa-swup')")  # the reload guard of step 1 (one reload a minute)
+    ev(pg, "()=>sessionStorage.removeItem('wa-swup')")  # the reload guard of step 1 (one reload a minute)
     deploy("v3")
     chk("old cache-first worker shows the saved guide", mark(pg) == "v2", mark(pg))
-    pg.evaluate("()=>{var t=Date.now();return navigator.serviceWorker.getRegistration().then(r=>r.update().then(()=>new Promise(ok=>{var w=r.installing;if(!w)return ok('none');w.onstatechange=()=>{if(w.state==='activated')ok(Date.now()-t)}})))}")
+    try:  # the page may reload while this waits for the new worker: that reload is the behaviour under test, not an error
+        ev(pg, "()=>{var t=Date.now();return navigator.serviceWorker.getRegistration().then(r=>r.update().then(()=>new Promise(ok=>{var w=r.installing;if(!w)return ok('none');w.onstatechange=()=>{if(w.state==='activated')ok(Date.now()-t)}})))}")
+    except Exception as e:
+        if "Execution context was destroyed" not in str(e):
+            raise
     try:
         pg.wait_for_function("()=>{var m=document.querySelectorAll('#wa-deploy-mark');return m.length&&m[m.length-1].textContent==='v3'}", timeout=20000)
     except Exception:

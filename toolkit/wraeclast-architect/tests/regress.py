@@ -361,6 +361,14 @@ def check_filter2(ctx):
             out.append("filter2: off-build armour rule wrong for an Energy Shield build")
         if not {"Amber Amulet", "Jade Amulet", "Iron Ring"} <= set(jew) or {"Lapis Amulet", "Lazuli Ring", "Stellar Amulet"} & set(jew):
             out.append("filter2: off-build jewellery rule wrong for an Intelligence spell build")
+        # an attack build on Dexterity and Intelligence gems that wears Strength gear keeps attack rings and Strength amulets
+        syn2 = {"meta": {"game": "poe2"}, "gems": {"setups": [{"skill": "Viper Strike"}, {"skill": "Viper's Bite"}]},
+                "gear": {"stages": [{"slots": {"body": {"base": "Dastard Armour"}}}]}}
+        arm2, jew2 = filt.off_build_bases(syn2, pd.load(), [])
+        if {"Iron Ring", "Kinetic Ring", "Emerald Ring", "Amber Amulet"} & set(jew2):
+            out.append("filter2: off-build jewellery rule hides attack rings or a Strength amulet on an attack build wearing Strength gear")
+        if "Dastard Armour" in arm2 or "Silk Robe" not in arm2:
+            out.append("filter2: off-build armour rule wrong for an Armour and Evasion build")
     except Exception as e:
         out.append("filter2: off_build_bases failed: %s" % e)
     if os.path.exists(os.path.join(ctx["dir"], "out.filter")):

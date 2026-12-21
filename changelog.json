@@ -1,18 +1,90 @@
 {
  "mark": "wa-changelog",
- "generated": "2026-12-18",
+ "generated": "2026-12-21",
  "repo": "CaustiSyn/wraeclast",
- "head": "203d9e2b3debe592e8e4e5a5f8527335a7632422",
+ "head": "15d284202480fc2fee00363400fadb5d4debd325",
  "releases": [
   {
    "type": "push",
    "pr": 0,
-   "sha": "203d9e2b3debe592e8e4e5a5f8527335a7632422",
+   "sha": "15d284202480fc2fee00363400fadb5d4debd325",
+   "date": "2026-12-21",
+   "title": "New guide: Poison Assassin Daggers (Two-Button); filter keeps attack rings and Strength amulets (toolkit v5.33)",
+   "branch": "",
+   "kind": "Added",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "5.33",
+   "commits": [
+    {
+     "sha": "15d284202480fc2fee00363400fadb5d4debd325",
+     "date": "2026-12-21",
+     "title": "New guide: Poison Assassin Daggers (Two-Button); filter keeps attack rings and Strength amulets (toolkit v5.33)",
+     "body": "",
+     "kind": "Added",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "5.33",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "added",
+       "filters/poe2-poison-assassin-daggers-two-button.filter"
+      ],
+      [
+       "added",
+       "guides/poe2-poison-assassin-daggers-two-button.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_filter2.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/browser_sw.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    }
+   ],
+   "release": 60
+  },
+  {
+   "type": "pr",
+   "pr": 0,
+   "sha": "71423e16982a90dc69c6e1c20d2e1b7beae91da3",
    "date": "2026-12-18",
-   "title": "Filter hides off-defence armour and unusable jewellery bases (toolkit v5.32); Spark filter rebuilt",
+   "title": "Filter: hide armour without the build's defence and unusable jewellery (toolkit v5.32)",
    "branch": "",
    "kind": "Changed",
-   "merged_by": "Claude Code",
+   "merged_by": "Kevin Webb (RealCaustic)",
    "source": "claude",
    "toolkit": "5.32",
    "commits": [
@@ -58,6 +130,55 @@
       [
        "changed",
        "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_filter2.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    },
+    {
+     "sha": "d2196b738ea0cf7366e410a930e140dbdcc1bf35",
+     "date": "2026-12-18",
+     "title": "Filter: in Waystone maps, rare armour and weapons need quality or item level 82+",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-spark-archmage-stormweaver-ssf.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-spark-archmage-stormweaver-ssf.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
       ],
       [
        "changed",
@@ -11540,6 +11661,32 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "5.33",
+   "title": "",
+   "items": [
+    {
+     "kind": "Fixed",
+     "text": "PoE 2 loot filter fix: the off-build jewellery rule missed every attack build, because the game data marks attacks in the gem type, not its tags, so Iron, Kinetic and Emerald Rings were hidden on attack builds. It now reads both."
+    },
+    {
+     "kind": "Added",
+     "text": "PoE 2 loot filter: an attribute that the guide's own gear needs is never treated as off-build, so a Dexterity and Intelligence build in armour-and-evasion gear keeps Strength amulets (Amber Amulet)."
+    },
+    {
+     "kind": "Added",
+     "text": "Regression check `filter2` adds a synthetic attack build in Strength gear."
+    },
+    {
+     "kind": "Added",
+     "text": "`tests/browser_sw.py`: the page reloading while the test waits for the new service worker is the behaviour under test, so it no longer fails the run."
+    },
+    {
+     "kind": "Added",
+     "text": "New guide: Poison Assassin Daggers (Two-Button)."
+    }
+   ]
+  },
   {
    "version": "5.32",
    "title": "",

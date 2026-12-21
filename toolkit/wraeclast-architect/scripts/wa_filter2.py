@@ -206,9 +206,14 @@ def off_build_bases(b, S, warns):
             continue
         for a in w:
             w[a] += g.get(a) or 0
-        attacks |= "Attack" in (g.get("tags") or [])
+        attacks |= "Attack" in (g.get("tags") or []) or g.get("type") == "Attack"
     tot = sum(w.values())
     used = {a for a, v in w.items() if tot and v / tot >= 0.25} if tot else {"str", "dex", "int"}
+    # an attribute the guide's own gear needs (Strength for armour and evasion bases on a Dexterity build) is never off-build
+    for st in (b.get("gear") or {}).get("stages", []) or []:
+        for it in (st.get("slots") or {}).values():
+            req = (bases.get((it or {}).get("base") or "") or {}).get("req") or {}
+            used |= {a for a in ("str", "dex", "int") if req.get(a)}
     jew = []
     for n, bb in bases.items():
         if bb["type"] not in ("Ring", "Amulet"):
