@@ -1,18 +1,18 @@
 {
  "mark": "wa-changelog",
- "generated": "2026-12-21",
+ "generated": "2026-12-22",
  "repo": "CaustiSyn/wraeclast",
- "head": "15d284202480fc2fee00363400fadb5d4debd325",
+ "head": "f27f9381d4e6cdb09e473898456a69ad2b153eaf",
  "releases": [
   {
-   "type": "push",
+   "type": "pr",
    "pr": 0,
-   "sha": "15d284202480fc2fee00363400fadb5d4debd325",
+   "sha": "f27f9381d4e6cdb09e473898456a69ad2b153eaf",
    "date": "2026-12-21",
-   "title": "New guide: Poison Assassin Daggers (Two-Button); filter keeps attack rings and Strength amulets (toolkit v5.33)",
+   "title": "New guide: Poison Assassin Daggers (Two-Button) + filter fix (toolkit v5.33)",
    "branch": "",
    "kind": "Added",
-   "merged_by": "Claude Code",
+   "merged_by": "Kevin Webb (RealCaustic)",
    "source": "claude",
    "toolkit": "5.33",
    "commits": [
@@ -70,6 +70,39 @@
       [
        "changed",
        "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    },
+    {
+     "sha": "82f9a4aac58add1d673f7c880c74e716da984270",
+     "date": "2026-12-21",
+     "title": "Poison Assassin v2: Dagger Stab with Lightning Attunement and Innervate as the Act 1 second button; Shroud optional",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-poison-assassin-daggers-two-button.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-poison-assassin-daggers-two-button.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
       ]
      ]
     }
