@@ -129,7 +129,7 @@ Show # any other uncut gem
 # ---- BUILD GEMS (cut skill and support gems the build uses)
 Show # gems this build uses
 	Class == "Skill Gems" "Support Gems"
-	BaseType == "Spark" "Pierce I" "Controlled Destruction" "Zenith I" "Unleash" "Mobility" "Lightning Attunement" "Lightning Bolt" "Frost Bomb" "Orb of Storms" "Overabundance I" "Concentrated Area" "Compressed Duration II" "Lightning Conduit" "Rapid Casting II" "Lightning Exposure" "Considered Casting" "Mana Remnants" "Harmonic Remnants I" "Blink" "Archmage" "Lightning Mastery" "Clarity I" "Atmospheric Mana"
+	BaseType == "Spark" "Pierce I" "Controlled Destruction" "Zenith I" "Unleash" "Mobility" "Lightning Attunement" "Lightning Bolt" "Frost Bomb" "Flame Wall" "Spell Cascade" "Orb of Storms" "Overabundance I" "Concentrated Area" "Compressed Duration II" "Lightning Conduit" "Rapid Casting II" "Lightning Exposure" "Considered Casting" "Mana Remnants" "Harmonic Remnants I" "Blink" "Archmage" "Lightning Mastery" "Clarity I" "Atmospheric Mana"
 	SetFontSize 45
 	SetTextColor 0 0 0 255
 	SetBorderColor 255 255 255 255

@@ -2,8 +2,56 @@
  "mark": "wa-changelog",
  "generated": "2026-12-22",
  "repo": "CaustiSyn/wraeclast",
- "head": "f27f9381d4e6cdb09e473898456a69ad2b153eaf",
+ "head": "7c5668abebb73a0f4604c43c034f6fe4c088949d",
  "releases": [
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "7c5668abebb73a0f4604c43c034f6fe4c088949d",
+   "date": "2026-12-22",
+   "title": "Spark Archmage v8: damage-first leveling route, Elemental Equilibrium infusion loop, Storm's Recollection, PoB loadouts per act",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "7c5668abebb73a0f4604c43c034f6fe4c088949d",
+     "date": "2026-12-22",
+     "title": "Spark Archmage v8: damage-first leveling route, Elemental Equilibrium infusion loop, Storm's Recollection, PoB loadouts per act",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-spark-archmage-stormweaver-ssf.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-spark-archmage-stormweaver-ssf.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 61
+  },
   {
    "type": "pr",
    "pr": 0,
