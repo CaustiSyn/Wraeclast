@@ -1,9 +1,57 @@
 {
  "mark": "wa-changelog",
- "generated": "2026-12-22",
+ "generated": "2026-12-23",
  "repo": "CaustiSyn/wraeclast",
- "head": "7c5668abebb73a0f4604c43c034f6fe4c088949d",
+ "head": "e7ce4eeaebebebd6478cb4a603765f819630510f",
  "releases": [
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "e7ce4eeaebebebd6478cb4a603765f819630510f",
+   "date": "2026-12-22",
+   "title": "Spark v8: Flame Wall with Spell Cascade from level 3 (playtest find)",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "e7ce4eeaebebebd6478cb4a603765f819630510f",
+     "date": "2026-12-22",
+     "title": "Spark v8: Flame Wall with Spell Cascade from level 3 (playtest find)",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-spark-archmage-stormweaver-ssf.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-spark-archmage-stormweaver-ssf.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 62
+  },
   {
    "type": "push",
    "pr": 0,
@@ -11742,6 +11790,24 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "5.34",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "PoE 2 loot filter: during the campaign (area level 64 and below) every white and magic base of the main weapon's class is shown and highlighted, whatever the base, because crafting on a fresh drop is how a self-found character replaces the weapon. Found in playtesting: the Spark guide hid every white staff except Voltaic Staffs after area level 14. `loot_filter.campaign_weapon_bases: false` turns it off."
+    },
+    {
+     "kind": "Added",
+     "text": "Regression check `filter2`: the main weapon class comes from the weapon slot's base, and a guide with one gets the campaign rule."
+    },
+    {
+     "kind": "Added",
+     "text": "Spark Archmage v8: Flame Wall, and a staff plan for self-found players."
+    }
+   ]
+  },
   {
    "version": "5.33",
    "title": "",

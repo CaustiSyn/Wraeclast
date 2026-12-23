@@ -763,6 +763,16 @@ Show # rares of the classes the build uses
 	SetTextColor 255 255 119 255
 	SetBorderColor 255 255 119 255
 	SetBackgroundColor 0 0 0 255
+Show # every white or magic base of the main weapon class (Daggers) during the campaign (area level 64 and below): fresh crafting bases for the main weapon
+	AreaLevel <= 64
+	Rarity Normal Magic
+	Class == "Daggers"
+	SetFontSize 38
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 170 60 255
+	SetBackgroundColor 60 35 0 255
+	PlayAlertSound 2 150
+	MinimapIcon 2 Orange Diamond
 Hide # normal gear after area level 14 (the build's named bases were shown above)
 	AreaLevel >= 15
 	Rarity Normal
