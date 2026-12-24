@@ -2,8 +2,84 @@
  "mark": "wa-changelog",
  "generated": "2026-12-23",
  "repo": "CaustiSyn/wraeclast",
- "head": "e7ce4eeaebebebd6478cb4a603765f819630510f",
+ "head": "aa58ef1811a966d10d38065f68ff8059f6725e3e",
  "releases": [
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "aa58ef1811a966d10d38065f68ff8059f6725e3e",
+   "date": "2026-12-23",
+   "title": "Toolkit v5.34: campaign filter shows every base of the main weapon class; Spark v8 staff plan; Assassin filter rebuilt",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "5.34",
+   "commits": [
+    {
+     "sha": "aa58ef1811a966d10d38065f68ff8059f6725e3e",
+     "date": "2026-12-23",
+     "title": "Toolkit v5.34: campaign filter shows every base of the main weapon class; Spark v8 staff plan; Assassin filter rebuilt",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "5.34",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-poison-assassin-daggers-two-button.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-spark-archmage-stormweaver-ssf.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-poison-assassin-daggers-two-button.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-spark-archmage-stormweaver-ssf.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_filter2.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    }
+   ],
+   "release": 63
+  },
   {
    "type": "push",
    "pr": 0,
