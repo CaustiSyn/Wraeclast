@@ -367,12 +367,17 @@ def check_filter2(ctx):
         arm2, jew2 = filt.off_build_bases(syn2, pd.load(), [])
         if {"Iron Ring", "Kinetic Ring", "Emerald Ring", "Amber Amulet"} & set(jew2):
             out.append("filter2: off-build jewellery rule hides attack rings or a Strength amulet on an attack build wearing Strength gear")
+        wc = filt.main_weapon_classes({"gear": {"stages": [{"slots": {"weapon": {"base": "Voltaic Staff"}}}]}}, pd.load())
+        if wc != ["Staves"]:
+            out.append("filter2: main weapon class not found from the weapon slot's base (%s)" % wc)
         if "Dastard Armour" in arm2 or "Silk Robe" not in arm2:
             out.append("filter2: off-build armour rule wrong for an Armour and Evasion build")
     except Exception as e:
         out.append("filter2: off_build_bases failed: %s" % e)
     if os.path.exists(os.path.join(ctx["dir"], "out.filter")):
         ft = open(os.path.join(ctx["dir"], "out.filter"), encoding="utf-8").read()
+        if (b.get("loot_filter") or {}).get("campaign_weapon_bases", True) and filt.main_weapon_classes(b, pd.load()) and "fresh crafting bases for the main weapon" not in ft:
+            out.append("filter2: no campaign rule showing white and magic bases of the main weapon class")
         if (b.get("loot_filter") or {}).get("maps_rares_need_quality", True) and "Quality < 1" not in ft:
             out.append("filter2: no rule hiding map rares without quality or a top item level")
     f = os.path.join(ctx["dir"], "out.filter")

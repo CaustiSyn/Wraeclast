@@ -231,6 +231,18 @@ def off_build_bases(b, S, warns):
     return armour, jew
 
 
+def main_weapon_classes(b, S):
+    """weapon classes named in the gear stages' main-hand slot (from their bases)."""
+    out = []
+    for st in (b.get("gear") or {}).get("stages", []) or []:
+        it = (st.get("slots") or {}).get("weapon")
+        if isinstance(it, dict) and it.get("base") in S["bases"]:
+            cl = class_of_base(it["base"], S)
+            if cl in WEAPONS and cl not in out:
+                out.append(cl)
+    return out
+
+
 def build_filter(b, S=None):
     S = S or poe2_data.load()
     m, lf = b["meta"], b.get("loot_filter", {}) or {}
@@ -359,6 +371,12 @@ def build_filter(b, S=None):
         O.append(block("Show", f"top item level rares of the classes the build uses (item level {top_ilvl}+)",
                        ["Rarity Rare", f"ItemLevel >= {top_ilvl}", "Class == " + " ".join(q(c) for c in cl)], 42, BLACK, BLACK, (255, 255, 120), 3, "Yellow", "1 Yellow Square"))
         O.append(block("Show", "rares of the classes the build uses", ["Rarity Rare", "Class == " + " ".join(q(c) for c in cl)], 36, (255, 255, 119), (255, 255, 119), (0, 0, 0)))
+    # the main weapon is the item a self-found character most needs to replace in the campaign, and the usual way is to
+    # craft on a fresh drop: every base and rarity of the guide's main-hand weapon class stays visible until the maps
+    wcl = main_weapon_classes(b, S)
+    if wcl and lf.get("campaign_weapon_bases", True):
+        O.append(block("Show", f"every white or magic base of the main weapon class ({', '.join(wcl)}) during the campaign (area level {lvl_max} and below): fresh crafting bases for the main weapon",
+                       [f"AreaLevel <= {lvl_max}", "Rarity Normal Magic", "Class == " + " ".join(q(c) for c in wcl)], 38, (255, 255, 255), (255, 170, 60), (60, 35, 0), "2 150", None, "2 Orange Diamond"))
     show_all = lf.get("show_vendor_gear") or weapon_unknown
     unused = [c for c in GEAR if c not in classes]
     # normal items: never needed once past the opening areas, except the named build bases (shown above)

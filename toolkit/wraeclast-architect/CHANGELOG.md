@@ -1,5 +1,10 @@
 # Wraeclast Architect toolkit - changelog
 
+## v5.34
+- PoE 2 loot filter: during the campaign (area level 64 and below) every white and magic base of the main weapon's class is shown and highlighted, whatever the base, because crafting on a fresh drop is how a self-found character replaces the weapon. Found in playtesting: the Spark guide hid every white staff except Voltaic Staffs after area level 14. `loot_filter.campaign_weapon_bases: false` turns it off.
+- Regression check `filter2`: the main weapon class comes from the weapon slot's base, and a guide with one gets the campaign rule.
+- Spark Archmage v8: Flame Wall, and a staff plan for self-found players.
+
 ## v5.33
 - PoE 2 loot filter fix: the off-build jewellery rule missed every attack build, because the game data marks attacks in the gem type, not its tags, so Iron, Kinetic and Emerald Rings were hidden on attack builds. It now reads both.
 - PoE 2 loot filter: an attribute that the guide's own gear needs is never treated as off-build, so a Dexterity and Intelligence build in armour-and-evasion gear keeps Strength amulets (Amber Amulet).

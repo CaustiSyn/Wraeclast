@@ -601,6 +601,54 @@
   "banner": "linear-gradient(100deg, rgba(58,156,76,0.55) 0%, rgba(58,156,76,0.24750000000000003) 40%, transparent 85%)"
  },
  {
+  "slug": "poe2-poison-assassin-daggers-two-button",
+  "game": "poe2",
+  "title": "Poison Assassin Daggers (Two-Button)",
+  "cls": "Shadow",
+  "asc": "Assassin",
+  "objective": "League starter to endgame, two buttons, no uniques",
+  "patch": "1.0.0",
+  "verified": "2026-12-21",
+  "summary": "A dual-dagger Shadow who melts bosses with stacked Poison, on two buttons from start to finish. Viper Strike lays the poisons, and your second button cashes them in: Dagger Stab in Act 1, Cobra Lash from level 14, then Viper's Bite from level 31, which turns every poison into Necrotic Poison, refreshes it and calls a giant serpent on heavily poisoned bosses. Herald of Plague and Withering Presence run on their own and spread the damage through packs. Nothing needs a unique, and the endgame keeps the same two skills, the same armour and evasion gear and the same passive tree with no respec.",
+  "ratings": [
+   [
+    "League Start",
+    "A"
+   ],
+   [
+    "Clear Speed",
+    "B+"
+   ],
+   [
+    "Bossing",
+    "A"
+   ],
+   [
+    "Survivability",
+    "B"
+   ]
+  ],
+  "tier": "A",
+  "grade": "A-",
+  "focus": [
+   "League Starter",
+   "Bossing"
+  ],
+  "sources": [
+   "Mobalytics"
+  ],
+  "league": "Conquerors of Wraeclast",
+  "by": "Real-Caustic",
+  "updated_by": "Claude",
+  "emblem": "<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Shadow Assassin emblem\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"e37367dg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"rgb(58,156,76)\"/><stop offset=\"100%\" stop-color=\"rgb(60,112,204)\"/></linearGradient><radialGradient id=\"e37367ds\" cx=\"50%\" cy=\"35%\" r=\"65%\"><stop offset=\"0%\" stop-color=\"#fff\" stop-opacity=\".22\"/><stop offset=\"100%\" stop-color=\"#000\" stop-opacity=\".35\"/></radialGradient></defs><path d=\"M32 6 L68 6 L94 32 L94 68 L68 94 L32 94 L6 68 L6 32 Z\" fill=\"url(#e37367dg)\" stroke=\"#e8d5a8\" stroke-width=\"2.5\"/><path d=\"M32 6 L68 6 L94 32 L94 68 L68 94 L32 94 L6 68 L6 32 Z\" fill=\"url(#e37367ds)\"/><path d=\"M32 6 L68 6 L94 32 L94 68 L68 94 L32 94 L6 68 L6 32 Z\" fill=\"none\" stroke=\"#1a1206\" stroke-opacity=\".55\" stroke-width=\"1\" transform=\"translate(50 50) scale(.86) translate(-50 -50)\"/><path d=\"M50 26 L55 34 L54 56 H46 L45 34 Z M42 56 H58 M50 56 V66 M47 70 H53\" fill=\"none\" stroke=\"#f1dfb0\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
+  "stripe": "linear-gradient(90deg,rgb(58,156,76),rgb(60,112,204),transparent)",
+  "colors": [
+   "#3a9c4c",
+   "#3c70cc"
+  ],
+  "banner": "linear-gradient(100deg, rgba(58,156,76,0.55) 0%, rgba(60,112,204,0.44000000000000006) 45%, transparent 88%)"
+ },
+ {
   "slug": "poe2-spark-archmage-stormweaver-ssf",
   "game": "poe2",
   "title": "Spark Archmage Stormweaver (SSF)",
@@ -643,60 +691,12 @@
   ],
   "league": "Conquerors of Wraeclast",
   "by": "Real-Caustic",
-  "updated_by": "Real-Caustic",
+  "updated_by": "Claude",
   "emblem": "<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Sorceress Stormweaver emblem\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"ec51b50g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"rgb(60,112,204)\"/><stop offset=\"100%\" stop-color=\"rgb(60,112,204)\"/></linearGradient><radialGradient id=\"ec51b50s\" cx=\"50%\" cy=\"35%\" r=\"65%\"><stop offset=\"0%\" stop-color=\"#fff\" stop-opacity=\".22\"/><stop offset=\"100%\" stop-color=\"#000\" stop-opacity=\".35\"/></radialGradient></defs><path d=\"M50 6 A44 44 0 1 1 49.9 6 Z\" fill=\"url(#ec51b50g)\" stroke=\"#e8d5a8\" stroke-width=\"2.5\"/><path d=\"M50 6 A44 44 0 1 1 49.9 6 Z\" fill=\"url(#ec51b50s)\"/><path d=\"M50 6 A44 44 0 1 1 49.9 6 Z\" fill=\"none\" stroke=\"#1a1206\" stroke-opacity=\".55\" stroke-width=\"1\" transform=\"translate(50 50) scale(.86) translate(-50 -50)\"/><path d=\"M56 28 L38 52 H50 L44 72 L64 46 H52 Z\" fill=\"none\" stroke=\"#f1dfb0\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
   "stripe": "linear-gradient(90deg,rgb(60,112,204),transparent)",
   "colors": [
    "#3c70cc"
   ],
   "banner": "linear-gradient(100deg, rgba(60,112,204,0.55) 0%, rgba(60,112,204,0.24750000000000003) 40%, transparent 85%)"
- },
- {
-  "slug": "poe2-poison-assassin-daggers-two-button",
-  "game": "poe2",
-  "title": "Poison Assassin Daggers (Two-Button)",
-  "cls": "Shadow",
-  "asc": "Assassin",
-  "objective": "League starter to endgame, two buttons, no uniques",
-  "patch": "1.0.0",
-  "verified": "2026-12-21",
-  "summary": "A dual-dagger Shadow who melts bosses with stacked Poison, on two buttons from start to finish. Viper Strike lays the poisons, and your second button cashes them in: Dagger Stab in Act 1, Cobra Lash from level 14, then Viper's Bite from level 31, which turns every poison into Necrotic Poison, refreshes it and calls a giant serpent on heavily poisoned bosses. Herald of Plague and Withering Presence run on their own and spread the damage through packs. Nothing needs a unique, and the endgame keeps the same two skills, the same armour and evasion gear and the same passive tree with no respec.",
-  "ratings": [
-   [
-    "League Start",
-    "A"
-   ],
-   [
-    "Clear Speed",
-    "B+"
-   ],
-   [
-    "Bossing",
-    "A"
-   ],
-   [
-    "Survivability",
-    "B"
-   ]
-  ],
-  "tier": "A",
-  "grade": "A-",
-  "focus": [
-   "League Starter",
-   "Bossing"
-  ],
-  "sources": [
-   "Mobalytics"
-  ],
-  "league": "Conquerors of Wraeclast",
-  "by": "Claude",
-  "updated_by": "Claude",
-  "emblem": "<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Shadow Assassin emblem\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"e37367dg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"rgb(58,156,76)\"/><stop offset=\"100%\" stop-color=\"rgb(60,112,204)\"/></linearGradient><radialGradient id=\"e37367ds\" cx=\"50%\" cy=\"35%\" r=\"65%\"><stop offset=\"0%\" stop-color=\"#fff\" stop-opacity=\".22\"/><stop offset=\"100%\" stop-color=\"#000\" stop-opacity=\".35\"/></radialGradient></defs><path d=\"M32 6 L68 6 L94 32 L94 68 L68 94 L32 94 L6 68 L6 32 Z\" fill=\"url(#e37367dg)\" stroke=\"#e8d5a8\" stroke-width=\"2.5\"/><path d=\"M32 6 L68 6 L94 32 L94 68 L68 94 L32 94 L6 68 L6 32 Z\" fill=\"url(#e37367ds)\"/><path d=\"M32 6 L68 6 L94 32 L94 68 L68 94 L32 94 L6 68 L6 32 Z\" fill=\"none\" stroke=\"#1a1206\" stroke-opacity=\".55\" stroke-width=\"1\" transform=\"translate(50 50) scale(.86) translate(-50 -50)\"/><path d=\"M50 26 L55 34 L54 56 H46 L45 34 Z M42 56 H58 M50 56 V66 M47 70 H53\" fill=\"none\" stroke=\"#f1dfb0\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
-  "stripe": "linear-gradient(90deg,rgb(58,156,76),rgb(60,112,204),transparent)",
-  "colors": [
-   "#3a9c4c",
-   "#3c70cc"
-  ],
-  "banner": "linear-gradient(100deg, rgba(58,156,76,0.55) 0%, rgba(60,112,204,0.44000000000000006) 45%, transparent 88%)"
  }
 ]
