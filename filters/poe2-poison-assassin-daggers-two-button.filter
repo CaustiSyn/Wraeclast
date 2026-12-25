@@ -302,7 +302,7 @@ Show # any unique
 Show # build bases, rare with quality (superior): the bases the guide names
 	Rarity Rare
 	Quality >= 1
-	BaseType == "Crimson Amulet" "Solar Amulet" "Iron Ring" "Amethyst Ring" "Kinetic Ring" "Oneiric Ring" "Obsidian Dagger" "Mail Breaker" "Honed Dagger" "Shielded Helm" "Warded Helm" "Champion Helm" "Explorer Armour" "Dastard Armour" "Death Mail" "Doubled Gauntlets" "Steelmail Gauntlets" "Cultist Gauntlets" "Stacked Sabatons" "Veteran Sabatons" "Fortress Sabatons" "Plate Belt"
+	BaseType == "Crimson Amulet" "Solar Amulet" "Iron Ring" "Amethyst Ring" "Kinetic Ring" "Obsidian Dagger" "Mail Breaker" "Honed Dagger" "Shielded Helm" "Warded Helm" "Champion Helm" "Explorer Armour" "Dastard Armour" "Death Mail" "Doubled Gauntlets" "Steelmail Gauntlets" "Cultist Gauntlets" "Stacked Sabatons" "Veteran Sabatons" "Fortress Sabatons" "Plate Belt"
 	SetFontSize 45
 	SetTextColor 0 0 0 255
 	SetBorderColor 255 255 255 255
@@ -312,7 +312,7 @@ Show # build bases, rare with quality (superior): the bases the guide names
 	MinimapIcon 0 Yellow Star
 Show # build bases, rare: the bases the guide names
 	Rarity Rare
-	BaseType == "Crimson Amulet" "Solar Amulet" "Iron Ring" "Amethyst Ring" "Kinetic Ring" "Oneiric Ring" "Obsidian Dagger" "Mail Breaker" "Honed Dagger" "Shielded Helm" "Warded Helm" "Champion Helm" "Explorer Armour" "Dastard Armour" "Death Mail" "Doubled Gauntlets" "Steelmail Gauntlets" "Cultist Gauntlets" "Stacked Sabatons" "Veteran Sabatons" "Fortress Sabatons" "Plate Belt"
+	BaseType == "Crimson Amulet" "Solar Amulet" "Iron Ring" "Amethyst Ring" "Kinetic Ring" "Obsidian Dagger" "Mail Breaker" "Honed Dagger" "Shielded Helm" "Warded Helm" "Champion Helm" "Explorer Armour" "Dastard Armour" "Death Mail" "Doubled Gauntlets" "Steelmail Gauntlets" "Cultist Gauntlets" "Stacked Sabatons" "Veteran Sabatons" "Fortress Sabatons" "Plate Belt"
 	SetFontSize 42
 	SetTextColor 0 0 0 255
 	SetBorderColor 255 200 60 255
@@ -323,7 +323,7 @@ Show # build bases, rare: the bases the guide names
 Show # build bases, magic with quality (superior): the bases the guide names
 	Rarity Magic
 	Quality >= 1
-	BaseType == "Crimson Amulet" "Solar Amulet" "Iron Ring" "Amethyst Ring" "Kinetic Ring" "Oneiric Ring" "Obsidian Dagger" "Mail Breaker" "Honed Dagger" "Shielded Helm" "Warded Helm" "Champion Helm" "Explorer Armour" "Dastard Armour" "Death Mail" "Doubled Gauntlets" "Steelmail Gauntlets" "Cultist Gauntlets" "Stacked Sabatons" "Veteran Sabatons" "Fortress Sabatons" "Plate Belt"
+	BaseType == "Crimson Amulet" "Solar Amulet" "Iron Ring" "Amethyst Ring" "Kinetic Ring" "Obsidian Dagger" "Mail Breaker" "Honed Dagger" "Shielded Helm" "Warded Helm" "Champion Helm" "Explorer Armour" "Dastard Armour" "Death Mail" "Doubled Gauntlets" "Steelmail Gauntlets" "Cultist Gauntlets" "Stacked Sabatons" "Veteran Sabatons" "Fortress Sabatons" "Plate Belt"
 	SetFontSize 40
 	SetTextColor 255 255 255 255
 	SetBorderColor 136 136 255 255
@@ -333,7 +333,7 @@ Show # build bases, magic with quality (superior): the bases the guide names
 	MinimapIcon 1 Blue Diamond
 Show # build bases, magic: the bases the guide names
 	Rarity Magic
-	BaseType == "Crimson Amulet" "Solar Amulet" "Iron Ring" "Amethyst Ring" "Kinetic Ring" "Oneiric Ring" "Obsidian Dagger" "Mail Breaker" "Honed Dagger" "Shielded Helm" "Warded Helm" "Champion Helm" "Explorer Armour" "Dastard Armour" "Death Mail" "Doubled Gauntlets" "Steelmail Gauntlets" "Cultist Gauntlets" "Stacked Sabatons" "Veteran Sabatons" "Fortress Sabatons" "Plate Belt"
+	BaseType == "Crimson Amulet" "Solar Amulet" "Iron Ring" "Amethyst Ring" "Kinetic Ring" "Obsidian Dagger" "Mail Breaker" "Honed Dagger" "Shielded Helm" "Warded Helm" "Champion Helm" "Explorer Armour" "Dastard Armour" "Death Mail" "Doubled Gauntlets" "Steelmail Gauntlets" "Cultist Gauntlets" "Stacked Sabatons" "Veteran Sabatons" "Fortress Sabatons" "Plate Belt"
 	SetFontSize 38
 	SetTextColor 136 136 255 255
 	SetBorderColor 136 136 255 255
@@ -342,7 +342,7 @@ Show # build bases, magic: the bases the guide names
 Show # build bases, white with quality (superior): the bases the guide names
 	Rarity Normal
 	Quality >= 1
-	BaseType == "Crimson Amulet" "Solar Amulet" "Iron Ring" "Amethyst Ring" "Kinetic Ring" "Oneiric Ring" "Obsidian Dagger" "Mail Breaker" "Honed Dagger" "Shielded Helm" "Warded Helm" "Champion Helm" "Explorer Armour" "Dastard Armour" "Death Mail" "Doubled Gauntlets" "Steelmail Gauntlets" "Cultist Gauntlets" "Stacked Sabatons" "Veteran Sabatons" "Fortress Sabatons" "Plate Belt"
+	BaseType == "Crimson Amulet" "Solar Amulet" "Iron Ring" "Amethyst Ring" "Kinetic Ring" "Obsidian Dagger" "Mail Breaker" "Honed Dagger" "Shielded Helm" "Warded Helm" "Champion Helm" "Explorer Armour" "Dastard Armour" "Death Mail" "Doubled Gauntlets" "Steelmail Gauntlets" "Cultist Gauntlets" "Stacked Sabatons" "Veteran Sabatons" "Fortress Sabatons" "Plate Belt"
 	SetFontSize 36
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
@@ -350,7 +350,7 @@ Show # build bases, white with quality (superior): the bases the guide names
 	MinimapIcon 2 White Circle
 Show # build bases, white: the bases the guide names
 	Rarity Normal
-	BaseType == "Crimson Amulet" "Solar Amulet" "Iron Ring" "Amethyst Ring" "Kinetic Ring" "Oneiric Ring" "Obsidian Dagger" "Mail Breaker" "Honed Dagger" "Shielded Helm" "Warded Helm" "Champion Helm" "Explorer Armour" "Dastard Armour" "Death Mail" "Doubled Gauntlets" "Steelmail Gauntlets" "Cultist Gauntlets" "Stacked Sabatons" "Veteran Sabatons" "Fortress Sabatons" "Plate Belt"
+	BaseType == "Crimson Amulet" "Solar Amulet" "Iron Ring" "Amethyst Ring" "Kinetic Ring" "Obsidian Dagger" "Mail Breaker" "Honed Dagger" "Shielded Helm" "Warded Helm" "Champion Helm" "Explorer Armour" "Dastard Armour" "Death Mail" "Doubled Gauntlets" "Steelmail Gauntlets" "Cultist Gauntlets" "Stacked Sabatons" "Veteran Sabatons" "Fortress Sabatons" "Plate Belt"
 	SetFontSize 32
 	SetTextColor 200 200 200 255
 	SetBorderColor 130 130 130 255

@@ -1396,9 +1396,44 @@ def check_theme(ctx):
     return probs
 
 
+def check_dmgfit(ctx):
+    """PoE 2: gear lines and route notables the guide recommends must scale the damage its main skill deals (dmg_fit.py,
+    references/damage-mechanics.md). Builds made or updated with toolkit 5.35 or later must pass; older guides get WARN lines."""
+    b = ctx["build"]
+    if b.get("meta", {}).get("game") != "poe2":
+        return []
+    import dmg_fit
+    errs, warns = dmg_fit.audit(b)
+    ctx["warn"].extend("damage fit: " + w for w in warns)
+    def ver(v):
+        try:
+            return tuple(int(x) for x in str(v).split("."))
+        except ValueError:
+            return (0,)
+    newest = max([ver(c.get("toolkit", "0")) for c in b.get("meta", {}).get("changelog", []) or []] or [(0,)])
+    out = list(errs) if newest >= (5, 35) else []
+    if newest < (5, 35):
+        ctx["warn"].extend("damage fit (guide older than toolkit 5.35): " + e for e in errs)
+    # the rules themselves, on synthetic guides
+    import poe2_data
+    S = poe2_data.load()
+    spell = {"meta": {"game": "poe2"}, "gems": {"setups": [{"skill": "Spark", "role": "Main skill", "from_level": 1}]},
+             "gear": {"stages": [{"name": "s", "from_level": 1, "slots": {"ring1": {"prefixes": ["Adds lightning damage to Attacks"], "suffixes": ["Cast speed"]}}}]}}
+    e, _ = dmg_fit.audit(spell, S)
+    if len(e) != 1 or "to Attacks" not in e[0]:
+        out.append("dmgfit: a spell guide recommending added damage to attacks was not caught exactly once (%s)" % e)
+    atk = {"meta": {"game": "poe2"}, "gems": {"setups": [{"skill": "Viper Strike", "role": "Main skill", "from_level": 1}]},
+           "gear": {"stages": [{"name": "s", "from_level": 1, "slots": {"ring2": {"prefixes": ["Increased chaos damage"], "suffixes": ["Attack speed"]},
+                                                                      "amulet": {"prefixes": ["Spell damage"]}}}]}}
+    e, _ = dmg_fit.audit(atk, S)
+    if len(e) != 2:
+        out.append("dmgfit: a weapon-hit poison guide recommending chaos and spell damage was not caught (%s)" % e)
+    return out
+
+
 CHECKS = [("pipeline", check_pipeline), ("filter", check_filter), ("walk", check_walk), ("pob", check_pob),
           ("ascendancy", check_ascendancy), ("gems", check_gems), ("tokens", check_tokens), ("text", check_text), ("levels", check_levels), ("poe2", check_poe2),
-          ("tips2", check_tips2), ("filter2", check_filter2), ("tree2", check_tree2), ("pob2", check_pob2), ("vendor", check_vendor), ("bases", check_bases), ("xp", check_xp), ("tabs", check_tabs), ("browser", check_browser), ("treezoom", check_treezoom), ("credits", check_credits), ("nav", check_nav), ("library", check_library), ("swup", check_swup), ("guidelog", check_guidelog), ("changelog", check_changelog), ("classid", check_classid), ("patch10", check_patch10), ("campaign10", check_campaign10), ("version", check_version), ("gemtiers", check_gemtiers), ("theme", check_theme)]
+          ("tips2", check_tips2), ("filter2", check_filter2), ("tree2", check_tree2), ("pob2", check_pob2), ("vendor", check_vendor), ("bases", check_bases), ("xp", check_xp), ("tabs", check_tabs), ("browser", check_browser), ("treezoom", check_treezoom), ("credits", check_credits), ("nav", check_nav), ("library", check_library), ("swup", check_swup), ("guidelog", check_guidelog), ("changelog", check_changelog), ("classid", check_classid), ("patch10", check_patch10), ("campaign10", check_campaign10), ("version", check_version), ("gemtiers", check_gemtiers), ("dmgfit", check_dmgfit), ("theme", check_theme)]
 
 
 def run_build(path, keep=None, online=False):
