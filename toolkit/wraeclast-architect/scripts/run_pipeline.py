@@ -56,6 +56,11 @@ def run(build, out_dir, online=False):
         log += ["ERROR gem timing: " + e for e in errs] + ["WARN  gem timing: " + w for w in warns]
         if not errs:
             log.append("OK    gem timing: every skill, support gem and socket is available by the level the guide names it")
+        import dmg_fit   # gear lines and route notables against the main skill's damage (references/damage-mechanics.md)
+        errs, warns = dmg_fit.audit(json.load(open(b, encoding="utf-8")))
+        log += ["ERROR damage fit: " + e for e in errs] + ["WARN  damage fit: " + w for w in warns]
+        if not errs:
+            log.append("OK    damage fit: every recommended damage line and route notable scales the main skill")
     if ok:           # passive tree map: wheel and pinch zoom, drag pan, tooltips for every node (node table from the tree data)
         ok = step(["-I", os.path.join(HERE, "wa_treezoom.py"), g, b], log)
     return ok, "\n".join(log)

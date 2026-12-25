@@ -1,9 +1,57 @@
 {
  "mark": "wa-changelog",
- "generated": "2026-12-23",
+ "generated": "2026-12-24",
  "repo": "CaustiSyn/wraeclast",
- "head": "aa58ef1811a966d10d38065f68ff8059f6725e3e",
+ "head": "fbf98bcdce63b14bad549548777dcf5ba21823d5",
  "releases": [
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "fbf98bcdce63b14bad549548777dcf5ba21823d5",
+   "date": "2026-12-23",
+   "title": "Spark v8 continuity pass: Zenith stays from 25, Mobility at 45; consistent Spirit stages with Siphon Elements; clearer Orb/Compressed Duration wording; any staff early",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "fbf98bcdce63b14bad549548777dcf5ba21823d5",
+     "date": "2026-12-23",
+     "title": "Spark v8 continuity pass: Zenith stays from 25, Mobility at 45; consistent Spirit stages with Siphon Elements; clearer Orb/Compressed Duration wording; any staff early",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-spark-archmage-stormweaver-ssf.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-spark-archmage-stormweaver-ssf.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 64
+  },
   {
    "type": "push",
    "pr": 0,
@@ -11866,6 +11914,28 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "5.35",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "New `references/damage-mechanics.md`: hit order (base, added, conversion and gain, increased, more, crit, resistances and damage taken), how Poison, Ignite and Bleed are built from the hit (magnitude only on top; \"less damage with hits\" shrinks the source; increased chaos damage only scales the chaos part of a hit), poison stack cap and duration, and a gear-chasing table for spell, melee and poison builds. Checked against Path of Building 2's calculation code."
+    },
+    {
+     "kind": "Added",
+     "text": "New `scripts/dmg_fit.py`, run by the pipeline and by the new regression check `dmgfit`: gear lines and route notables must scale the main skill's damage (per gear stage, so a guide that changes main skill is judged by the skill of each stage). Guides built with toolkit 5.35 or later must pass; older ones get warnings."
+    },
+    {
+     "kind": "Added",
+     "text": "SKILL.md: damage-fit rule and what each gear stage must say about the damage slot."
+    },
+    {
+     "kind": "Added",
+     "text": "Spark Archmage v8 and Poison Assassin v3 rebuilt on these rules."
+    }
+   ]
+  },
   {
    "version": "5.34",
    "title": "",

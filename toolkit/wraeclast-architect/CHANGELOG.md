@@ -1,5 +1,11 @@
 # Wraeclast Architect toolkit - changelog
 
+## v5.35
+- New `references/damage-mechanics.md`: hit order (base, added, conversion and gain, increased, more, crit, resistances and damage taken), how Poison, Ignite and Bleed are built from the hit (magnitude only on top; "less damage with hits" shrinks the source; increased chaos damage only scales the chaos part of a hit), poison stack cap and duration, and a gear-chasing table for spell, melee and poison builds. Checked against Path of Building 2's calculation code.
+- New `scripts/dmg_fit.py`, run by the pipeline and by the new regression check `dmgfit`: gear lines and route notables must scale the main skill's damage (per gear stage, so a guide that changes main skill is judged by the skill of each stage). Guides built with toolkit 5.35 or later must pass; older ones get warnings.
+- SKILL.md: damage-fit rule and what each gear stage must say about the damage slot.
+- Spark Archmage v8 and Poison Assassin v3 rebuilt on these rules.
+
 ## v5.34
 - PoE 2 loot filter: during the campaign (area level 64 and below) every white and magic base of the main weapon's class is shown and highlighted, whatever the base, because crafting on a fresh drop is how a self-found character replaces the weapon. Found in playtesting: the Spark guide hid every white staff except Voltaic Staffs after area level 14. `loot_filter.campaign_weapon_bases: false` turns it off.
 - Regression check `filter2`: the main weapon class comes from the weapon slot's base, and a guide with one gets the campaign rule.
