@@ -1,25 +1,105 @@
 {
  "mark": "wa-changelog",
- "generated": "2026-12-24",
+ "generated": "2026-12-26",
  "repo": "CaustiSyn/wraeclast",
- "head": "fbf98bcdce63b14bad549548777dcf5ba21823d5",
+ "head": "72dcda10a5cdeaf6515b69ded37b46d20ee107f7",
  "releases": [
   {
-   "type": "push",
-   "pr": 0,
-   "sha": "fbf98bcdce63b14bad549548777dcf5ba21823d5",
-   "date": "2026-12-23",
-   "title": "Spark v8 continuity pass: Zenith stays from 25, Mobility at 45; consistent Spirit stages with Siphon Elements; clearer Orb/Compressed Duration wording; any staff early",
-   "branch": "",
+   "type": "pr",
+   "pr": 56,
+   "sha": "72dcda10a5cdeaf6515b69ded37b46d20ee107f7",
+   "date": "2026-12-24",
+   "title": "Toolkit v5.35 damage-fit check; Spark v8 gear and Freeze/Shock nodes; Poison Assassin v3 for 1.0.1",
+   "branch": "guide/damage-fit-535",
    "kind": "Changed",
-   "merged_by": "Claude Code",
+   "merged_by": "Kevin Webb (RealCaustic)",
    "source": "claude",
-   "toolkit": "",
+   "toolkit": "5.35",
    "commits": [
     {
-     "sha": "fbf98bcdce63b14bad549548777dcf5ba21823d5",
-     "date": "2026-12-23",
-     "title": "Spark v8 continuity pass: Zenith stays from 25, Mobility at 45; consistent Spirit stages with Siphon Elements; clearer Orb/Compressed Duration wording; any staff early",
+     "sha": "9eccef92cc2d3625b19aa1ebd68bc8aa574a5f3e",
+     "date": "2026-12-24",
+     "title": "Toolkit v5.35: damage-mechanics reference and dmg_fit check; Spark v8 gear chasing and Freeze/Shock nodes; Poison Assassin v3 (patch 1.0.1, attack-damage route, no chaos-damage gear)",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "5.35",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-poison-assassin-daggers-two-button.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-poison-assassin-daggers-two-button.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-spark-archmage-stormweaver-ssf.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/references/damage-mechanics.md"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/dmg_fit.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/run_pipeline.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    }
+   ],
+   "release": 62
+  },
+  {
+   "type": "pr",
+   "pr": 54,
+   "sha": "9ed59f770a980d1afe1f6e2576540799bad5d9cc",
+   "date": "2026-12-24",
+   "title": "Spark Archmage v8: damage-first leveling, infusion loop, PoB loadouts per act (playtest first)",
+   "branch": "guide/spark-v8",
+   "kind": "Changed",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "5.34",
+   "commits": [
+    {
+     "sha": "7c5668abebb73a0f4604c43c034f6fe4c088949d",
+     "date": "2026-12-22",
+     "title": "Spark Archmage v8: damage-first leveling route, Elemental Equilibrium infusion loop, Storm's Recollection, PoB loadouts per act",
      "body": "",
      "kind": "Changed",
      "author": "Claude Code",
@@ -48,22 +128,40 @@
        "sw.js"
       ]
      ]
-    }
-   ],
-   "release": 64
-  },
-  {
-   "type": "push",
-   "pr": 0,
-   "sha": "aa58ef1811a966d10d38065f68ff8059f6725e3e",
-   "date": "2026-12-23",
-   "title": "Toolkit v5.34: campaign filter shows every base of the main weapon class; Spark v8 staff plan; Assassin filter rebuilt",
-   "branch": "",
-   "kind": "Changed",
-   "merged_by": "Claude Code",
-   "source": "claude",
-   "toolkit": "5.34",
-   "commits": [
+    },
+    {
+     "sha": "e7ce4eeaebebebd6478cb4a603765f819630510f",
+     "date": "2026-12-22",
+     "title": "Spark v8: Flame Wall with Spell Cascade from level 3 (playtest find)",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-spark-archmage-stormweaver-ssf.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-spark-archmage-stormweaver-ssf.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    },
     {
      "sha": "aa58ef1811a966d10d38065f68ff8059f6725e3e",
      "date": "2026-12-23",
@@ -124,74 +222,11 @@
        "toolkit/wraeclast-architect/tests/regress.py"
       ]
      ]
-    }
-   ],
-   "release": 63
-  },
-  {
-   "type": "push",
-   "pr": 0,
-   "sha": "e7ce4eeaebebebd6478cb4a603765f819630510f",
-   "date": "2026-12-22",
-   "title": "Spark v8: Flame Wall with Spell Cascade from level 3 (playtest find)",
-   "branch": "",
-   "kind": "Changed",
-   "merged_by": "Claude Code",
-   "source": "claude",
-   "toolkit": "",
-   "commits": [
+    },
     {
-     "sha": "e7ce4eeaebebebd6478cb4a603765f819630510f",
-     "date": "2026-12-22",
-     "title": "Spark v8: Flame Wall with Spell Cascade from level 3 (playtest find)",
-     "body": "",
-     "kind": "Changed",
-     "author": "Claude Code",
-     "source": "claude",
-     "session": "",
-     "toolkit": "",
-     "files": [
-      [
-       "changed",
-       "changelog.json"
-      ],
-      [
-       "changed",
-       "filters/poe2-spark-archmage-stormweaver-ssf.filter"
-      ],
-      [
-       "changed",
-       "guides/poe2-spark-archmage-stormweaver-ssf.html"
-      ],
-      [
-       "changed",
-       "library.json"
-      ],
-      [
-       "changed",
-       "sw.js"
-      ]
-     ]
-    }
-   ],
-   "release": 62
-  },
-  {
-   "type": "push",
-   "pr": 0,
-   "sha": "7c5668abebb73a0f4604c43c034f6fe4c088949d",
-   "date": "2026-12-22",
-   "title": "Spark Archmage v8: damage-first leveling route, Elemental Equilibrium infusion loop, Storm's Recollection, PoB loadouts per act",
-   "branch": "",
-   "kind": "Changed",
-   "merged_by": "Claude Code",
-   "source": "claude",
-   "toolkit": "",
-   "commits": [
-    {
-     "sha": "7c5668abebb73a0f4604c43c034f6fe4c088949d",
-     "date": "2026-12-22",
-     "title": "Spark Archmage v8: damage-first leveling route, Elemental Equilibrium infusion loop, Storm's Recollection, PoB loadouts per act",
+     "sha": "fbf98bcdce63b14bad549548777dcf5ba21823d5",
+     "date": "2026-12-23",
+     "title": "Spark v8 continuity pass: Zenith stays from 25, Mobility at 45; consistent Spirit stages with Siphon Elements; clearer Orb/Compressed Duration wording; any staff early",
      "body": "",
      "kind": "Changed",
      "author": "Claude Code",
@@ -11914,6 +11949,24 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "5.36",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "`scripts/dmg_fit.py` also fails supports that wait for an ailment their skill can never inflict (found in the Spark guide: Lightning Exposure on Lightning Conduit, which never shocks). Regression check `dmgfit` covers it."
+    },
+    {
+     "kind": "Added",
+     "text": "`references/damage-mechanics.md`: ailment and condition traps (Exposure supports, shock chance on bosses, Zenith). SKILL.md rule extended."
+    },
+    {
+     "kind": "Added",
+     "text": "Spark Archmage v9: boss setups rebuilt after the Act 4 playtest."
+    }
+   ]
+  },
   {
    "version": "5.35",
    "title": "",

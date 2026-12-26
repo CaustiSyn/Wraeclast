@@ -1428,6 +1428,13 @@ def check_dmgfit(ctx):
     e, _ = dmg_fit.audit(atk, S)
     if len(e) != 2:
         out.append("dmgfit: a weapon-hit poison guide recommending chaos and spell damage was not caught (%s)" % e)
+    dead = {"meta": {"game": "poe2"}, "gems": {"setups": [
+        {"name": "x", "skill": "Lightning Conduit", "role": "Main skill", "from_level": 52, "supports": [{"name": "Lightning Exposure"}]},
+        {"name": "y", "skill": "Spark", "role": "Boss", "from_level": 52, "supports": [{"name": "Lightning Exposure"}, {"name": "Elemental Focus"}]},
+        {"name": "z", "skill": "Lightning Bolt", "role": "Boss", "from_level": 52, "supports": [{"name": "Lightning Exposure"}]}]}}
+    e, _ = dmg_fit.audit(dead, S)
+    if len(e) != 2:
+        out.append("dmgfit: a support waiting for an ailment its skill never inflicts was not caught exactly twice (%s)" % e)
     return out
 
 

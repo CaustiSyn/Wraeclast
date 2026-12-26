@@ -86,12 +86,41 @@ def gear_lines(b):
 NEG = re.compile(r"\b(no|not|never|nothing|useless|skip|ignore|wasted|does nothing|don't|do not|instead of|rather than)\b", re.I)
 
 
+# Supports that only act when the supported skill inflicts an ailment, and skills and supports that can never inflict it
+# (Path of Building 2 skill data: never_shock, never_ignite, never_freeze, cannot_inflict_elemental_ailments).
+NEEDS = {"Lightning Exposure": "shock", "Shock Conduction I": "shock", "Shock Conduction II": "shock", "Static Shocks": "shock",
+         "Fire Exposure": "ignite"}
+NEVER = {"shock": {"Lightning Conduit", "Primal Strikes", "Shockchain Arrow", "Siphoning Strike", "Galvanic Field", "Voltaic Barrier",
+                   "Herald of Thunder", "Snap", "Shockburst Shards", "Charged Slash", "Electrocution Trap"},
+         "ignite": {"Snap", "Explosive Shot", "Concussive Trap"}}
+BLOCKS = {"Elemental Focus": {"shock", "ignite"}, "Stormchain": {"shock"}, "Eonyr's Thunder": {"shock"}, "Immolate": {"ignite"},
+          "Elemental Confluence": {"shock", "ignite"}}
+
+
+def ailment_supports(b):
+    """Supports that wait for an ailment their skill can never inflict, so they do nothing."""
+    errs = []
+    for s in (b.get("gems") or {}).get("setups", []) or []:
+        names = [x.get("name") if isinstance(x, dict) else x for x in s.get("supports", []) or []]
+        for n in names:
+            a = NEEDS.get(n)
+            if not a:
+                continue
+            by = [x for x in names if a in BLOCKS.get(x, ())]
+            if s.get("skill") in NEVER[a]:
+                errs.append("setup '%s': %s needs %s to %s, and it never does" % (s.get("name"), n, s.get("skill"), a))
+            elif by:
+                errs.append("setup '%s': %s needs %s to %s, and %s stops that" % (s.get("name"), n, s.get("skill"), a, by[0]))
+    return errs
+
+
 def audit(b, S=None):
     import poe2_data
     S = S or poe2_data.load()
     errs, warns = [], []
     if (b.get("meta") or {}).get("game") != "poe2":
         return errs, warns
+    errs += ailment_supports(b)
     p = profile(b, S)
     if not p:
         return errs, ["dmg_fit: no main skill found in gems.setups"]
