@@ -129,7 +129,7 @@ Show # any other uncut gem
 # ---- BUILD GEMS (cut skill and support gems the build uses)
 Show # gems this build uses
 	Class == "Skill Gems" "Support Gems"
-	BaseType == "Lightning Arrow" "Lightning Attunement" "Chain I" "Lightning Rod" "Shock" "Poisonburst Arrow" "Deadly Poison I" "Brutality II" "Bursting Plague" "Deadly Poison II" "Swift Affliction II" "Fork" "Heft" "Stormcaller Arrow" "Toxic Growth" "Concentrated Area" "Efficiency I" "Escalating Poison" "Efficiency II" "Gas Arrow" "Persistent Ground I" "Swift Affliction I" "Magnified Area I" "Persistent Ground II" "Encroaching Ground" "Herald of Thunder" "Plague Bearer" "Herald of Plague" "Wind Dancer"
+	BaseType == "Lightning Arrow" "Lightning Attunement" "Chain I" "Lightning Rod" "Shock" "Poisonburst Arrow" "Deadly Poison I" "Brutality II" "Escalating Poison" "Deadly Poison II" "Swift Affliction II" "Fork" "Heft" "Stormcaller Arrow" "Toxic Growth" "Concentrated Area" "Efficiency I" "Efficiency II" "Gas Arrow" "Persistent Ground I" "Swift Affliction I" "Magnified Area I" "Persistent Ground II" "Encroaching Ground" "Herald of Thunder" "Plague Bearer" "Herald of Plague" "Clarity I" "Chaos Mastery" "Wind Dancer"
 	SetFontSize 45
 	SetTextColor 0 0 0 255
 	SetBorderColor 255 255 255 255
