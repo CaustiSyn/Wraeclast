@@ -1,9 +1,77 @@
 {
  "mark": "wa-changelog",
  "generated": "2026-12-27",
- "repo": "real-caustic/wraeclast",
- "head": "84670faea2fe92d90ff601249bd66c7a1196d41f",
+ "repo": "CaustiSyn/wraeclast",
+ "head": "fc80ffe229bc7a0e25b6dc470a479c06c1c71742",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 58,
+   "sha": "fc80ffe229bc7a0e25b6dc470a479c06c1c71742",
+   "date": "2026-12-27",
+   "title": "Ice Shot Deadeye v10 (patch 1.0.1); toolkit v5.37: skill zip uploads to claude.ai",
+   "branch": "guide/ice-shot-1.0.1",
+   "kind": "Changed",
+   "merged_by": "Sylvain Duval (Syncrosys)",
+   "source": "claude",
+   "toolkit": "5.37",
+   "commits": [
+    {
+     "sha": "6f3d8d1ceac3825ad754d143053503892928cdb5",
+     "date": "2026-12-27",
+     "title": "Ice Shot Deadeye League Starter v10 for patch 1.0.1; toolkit v5.37 skill zip uploads to claude.ai",
+     "body": "- Guide and filter rebuilt; skill swap moved to level 16.\n- package.py ships art/ as art.json (no inner archive, under the 200-file limit).",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_01Wrr8RMyeRGCjTu7CX2FSs2",
+     "toolkit": "5.37",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-ice-shot-deadeye-league-starter.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/package.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_art.py"
+      ]
+     ]
+    }
+   ],
+   "release": 64
+  },
   {
    "type": "pr",
    "pr": 57,
@@ -12117,7 +12185,7 @@
    "items": [
     {
      "kind": "Fixed",
-     "text": "Fix: the release zip could not be uploaded to claude.ai, which accepts at most 200 files in a skill. `package.py` now ships the `art/` folder as one inner `art.zip` (unpacked at run time by `scripts/wa_art.py`) and refuses to build a zip over the limit."
+     "text": "Fix: the release zip could not be uploaded to claude.ai, which accepts at most 200 files in a skill and no archive inside it. `package.py` now ships the `art/` folder as one data file, `art.json` (unpacked at run time by `scripts/wa_art.py`), and refuses to build a zip over the limit or with an inner archive."
     },
     {
      "kind": "Changed",
