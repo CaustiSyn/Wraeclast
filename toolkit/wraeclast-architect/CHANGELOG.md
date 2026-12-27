@@ -1,5 +1,9 @@
 # Wraeclast Architect toolkit - changelog
 
+## v5.37
+- Fix: the release zip could not be uploaded to claude.ai, which accepts at most 200 files in a skill and no archive inside it. `package.py` now ships the `art/` folder as one data file, `art.json` (unpacked at run time by `scripts/wa_art.py`), and refuses to build a zip over the limit or with an inner archive.
+- Ice Shot Deadeye League Starter updated to patch 1.0.1 (v10).
+
 ## v5.36
 - `scripts/dmg_fit.py` also fails supports that wait for an ailment their skill can never inflict (found in the Spark guide: Lightning Exposure on Lightning Conduit, which never shocks). Regression check `dmgfit` covers it.
 - `references/damage-mechanics.md`: ailment and condition traps (Exposure supports, shock chance on bosses, Zenith). SKILL.md rule extended.

@@ -10,7 +10,7 @@ uploaded), leaves out caches and is byte-for-byte reproducible: same source, sam
 It refuses to build when the pinned version (wraeclast-architect/VERSION, the only version file), the CHANGELOG and SKILL.md disagree, or when the
 hard-coded Credits (Sylvain Duval, Kevin Webb) or the copyright notice are missing.
 """
-import re, sys, zipfile
+import base64, json, re, sys, zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -19,6 +19,16 @@ SRC = HERE / NAME
 SKIP_DIRS = {"__pycache__", ".in_use", "backup-pre-v5"}
 SKIP_FILES = {".DS_Store"}
 STAMP = (2026, 1, 1, 0, 0, 0)
+MAX_FILES = 200  # claude.ai refuses a skill upload with more files than this
+PACK = "art"  # this folder ships as one art.json (path to base64), unpacked at run time by scripts/wa_art.py
+ARCHIVES = (".zip", ".skill", ".gz", ".tgz", ".tar", ".7z", ".rar")  # claude.ai refuses an archive inside the zip
+
+
+def add(z, name, data, method):
+    info = zipfile.ZipInfo(name, STAMP)
+    info.compress_type = method
+    info.external_attr = 0o644 << 16
+    z.writestr(info, data)
 
 
 def check(version):
@@ -53,15 +63,25 @@ def main(argv):
         return
     out = Path(argv[0]) if argv else HERE / "dist" / f"{NAME}-v{version}.zip"
     out.parent.mkdir(parents=True, exist_ok=True)
+    art = {}
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for p in sorted(SRC.rglob("*")):
             rel = p.relative_to(SRC)
             if any(part in SKIP_DIRS for part in rel.parts) or p.name in SKIP_FILES or not p.is_file():
                 continue
-            info = zipfile.ZipInfo(f"{NAME}/{rel.as_posix()}", STAMP)
-            info.compress_type = zipfile.ZIP_DEFLATED
-            info.external_attr = 0o644 << 16
-            z.writestr(info, p.read_bytes())
+            if rel.parts[0] == PACK:
+                art[rel.as_posix()] = base64.b64encode(p.read_bytes()).decode("ascii")
+            else:
+                add(z, f"{NAME}/{rel.as_posix()}", p.read_bytes(), zipfile.ZIP_DEFLATED)
+        add(z, f"{NAME}/{PACK}.json", json.dumps(art, sort_keys=True).encode("ascii"), zipfile.ZIP_DEFLATED)
+        count = len(z.namelist())
+        nested = [n for n in z.namelist() if n.lower().endswith(ARCHIVES)]
+    if nested:
+        out.unlink()
+        sys.exit(f"claude.ai refuses an archive inside the zip: {nested[0]}")
+    if count > MAX_FILES:
+        out.unlink()
+        sys.exit(f"the zip holds {count} files; claude.ai accepts at most {MAX_FILES}")
     print(out)
 
 
