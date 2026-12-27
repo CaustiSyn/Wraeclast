@@ -355,55 +355,6 @@
   "banner": "linear-gradient(100deg, rgba(58,156,76,0.55) 0%, rgba(60,112,204,0.44000000000000006) 45%, transparent 88%)"
  },
  {
-  "slug": "poe2-ice-shot-deadeye-league-starter",
-  "game": "poe2",
-  "title": "Ice Shot Deadeye League Starter",
-  "cls": "Ranger",
-  "asc": "Deadeye",
-  "objective": "League Starter",
-  "patch": "1.0.0",
-  "verified": "2026-12-15",
-  "summary": "A Ranger who levels on Lightning Arrow and Lightning Rod, adds Snipe as a boss nuke at level 24, and becomes a freeze-and-shatter archer with Ice Shot and Herald of Ice at level 31. It runs on campaign drops and cheap rare bows, with no required unique. Updated for 1.0 on the launch-day game data.",
-  "ratings": [
-   [
-    "League Start",
-    "S"
-   ],
-   [
-    "Clear Speed",
-    "A"
-   ],
-   [
-    "Bossing",
-    "A"
-   ],
-   [
-    "Survivability",
-    "C"
-   ]
-  ],
-  "tier": "A",
-  "grade": "A-",
-  "focus": [
-   "League Starter",
-   "Mapping",
-   "Bossing"
-  ],
-  "sources": [
-   "Mobalytics",
-   "Timesaver"
-  ],
-  "league": "Conquerors of Wraeclast",
-  "by": "Syncrosys",
-  "updated_by": "Syncrosys",
-  "emblem": "<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Ranger Deadeye emblem\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"e29378dg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"rgb(58,156,76)\"/><stop offset=\"100%\" stop-color=\"rgb(58,156,76)\"/></linearGradient><radialGradient id=\"e29378ds\" cx=\"50%\" cy=\"35%\" r=\"65%\"><stop offset=\"0%\" stop-color=\"#fff\" stop-opacity=\".22\"/><stop offset=\"100%\" stop-color=\"#000\" stop-opacity=\".35\"/></radialGradient></defs><path d=\"M50 4 L92 50 L50 96 L8 50 Z\" fill=\"url(#e29378dg)\" stroke=\"#e8d5a8\" stroke-width=\"2.5\"/><path d=\"M50 4 L92 50 L50 96 L8 50 Z\" fill=\"url(#e29378ds)\"/><path d=\"M50 4 L92 50 L50 96 L8 50 Z\" fill=\"none\" stroke=\"#1a1206\" stroke-opacity=\".55\" stroke-width=\"1\" transform=\"translate(50 50) scale(.86) translate(-50 -50)\"/><path d=\"M50 30 V42 M50 58 V70 M30 50 H42 M58 50 H70 M50 36 A14 14 0 1 1 49.9 36 Z M50 48 V52\" fill=\"none\" stroke=\"#f1dfb0\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
-  "stripe": "linear-gradient(90deg,rgb(58,156,76),transparent)",
-  "colors": [
-   "#3a9c4c"
-  ],
-  "banner": "linear-gradient(100deg, rgba(58,156,76,0.55) 0%, rgba(58,156,76,0.24750000000000003) 40%, transparent 85%)"
- },
- {
   "slug": "poe2-soulrend-effigy-lich-ssf",
   "game": "poe2",
   "title": "Soulrend Effigy Lich (SSF)",
@@ -587,9 +538,59 @@
    "Original"
   ],
   "league": "Conquerors of Wraeclast",
-  "by": "Claude",
-  "updated_by": "Claude",
+  "by": "Real-Caustic",
+  "updated_by": "Real-Caustic",
   "emblem": "<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Ranger Pathfinder emblem\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"ecf4a77g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"rgb(58,156,76)\"/><stop offset=\"100%\" stop-color=\"rgb(58,156,76)\"/></linearGradient><radialGradient id=\"ecf4a77s\" cx=\"50%\" cy=\"35%\" r=\"65%\"><stop offset=\"0%\" stop-color=\"#fff\" stop-opacity=\".22\"/><stop offset=\"100%\" stop-color=\"#000\" stop-opacity=\".35\"/></radialGradient></defs><path d=\"M50 4 L92 50 L50 96 L8 50 Z\" fill=\"url(#ecf4a77g)\" stroke=\"#e8d5a8\" stroke-width=\"2.5\"/><path d=\"M50 4 L92 50 L50 96 L8 50 Z\" fill=\"url(#ecf4a77s)\"/><path d=\"M50 4 L92 50 L50 96 L8 50 Z\" fill=\"none\" stroke=\"#1a1206\" stroke-opacity=\".55\" stroke-width=\"1\" transform=\"translate(50 50) scale(.86) translate(-50 -50)\"/><path d=\"M34 68 Q32 34 66 30 Q68 62 34 68 Z M34 68 L58 40\" fill=\"none\" stroke=\"#f1dfb0\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
+  "stripe": "linear-gradient(90deg,rgb(58,156,76),transparent)",
+  "colors": [
+   "#3a9c4c"
+  ],
+  "banner": "linear-gradient(100deg, rgba(58,156,76,0.55) 0%, rgba(58,156,76,0.24750000000000003) 40%, transparent 85%)"
+ },
+ {
+  "slug": "poe2-ice-shot-deadeye-league-starter",
+  "game": "poe2",
+  "title": "Ice Shot Deadeye League Starter",
+  "cls": "Ranger",
+  "asc": "Deadeye",
+  "objective": "League Starter",
+  "patch": "1.0.1",
+  "verified": "2026-12-27",
+  "summary": "A Ranger who levels on Lightning Arrow and Lightning Rod through Act 1, then turns into a freeze-and-shatter archer at level 16 with Ice Shot, Snipe and Herald of Ice. It runs on campaign drops and cheap rare bows, with no required unique. Checked against patch 1.0.1.",
+  "ratings": [
+   [
+    "League Start",
+    "S"
+   ],
+   [
+    "Clear Speed",
+    "A"
+   ],
+   [
+    "Bossing",
+    "A"
+   ],
+   [
+    "Survivability",
+    "C"
+   ]
+  ],
+  "tier": "A",
+  "grade": "A-",
+  "focus": [
+   "League Starter",
+   "Mapping",
+   "Bossing"
+  ],
+  "sources": [
+   "Raiddex",
+   "Timesaver",
+   "Mobalytics"
+  ],
+  "league": "Conquerors of Wraeclast",
+  "by": "Syncrosys",
+  "updated_by": "Syncrosys",
+  "emblem": "<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Ranger Deadeye emblem\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"e29378dg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"rgb(58,156,76)\"/><stop offset=\"100%\" stop-color=\"rgb(58,156,76)\"/></linearGradient><radialGradient id=\"e29378ds\" cx=\"50%\" cy=\"35%\" r=\"65%\"><stop offset=\"0%\" stop-color=\"#fff\" stop-opacity=\".22\"/><stop offset=\"100%\" stop-color=\"#000\" stop-opacity=\".35\"/></radialGradient></defs><path d=\"M50 4 L92 50 L50 96 L8 50 Z\" fill=\"url(#e29378dg)\" stroke=\"#e8d5a8\" stroke-width=\"2.5\"/><path d=\"M50 4 L92 50 L50 96 L8 50 Z\" fill=\"url(#e29378ds)\"/><path d=\"M50 4 L92 50 L50 96 L8 50 Z\" fill=\"none\" stroke=\"#1a1206\" stroke-opacity=\".55\" stroke-width=\"1\" transform=\"translate(50 50) scale(.86) translate(-50 -50)\"/><path d=\"M50 30 V42 M50 58 V70 M30 50 H42 M58 50 H70 M50 36 A14 14 0 1 1 49.9 36 Z M50 48 V52\" fill=\"none\" stroke=\"#f1dfb0\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
   "stripe": "linear-gradient(90deg,rgb(58,156,76),transparent)",
   "colors": [
    "#3a9c4c"

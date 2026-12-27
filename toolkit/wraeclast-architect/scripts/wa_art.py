@@ -25,6 +25,25 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ART = HERE.parent / "art"
+PACKED = not ART.exists() and (HERE.parent / "art.json").is_file()
+
+
+def _unpack():
+    """claude.ai accepts at most 200 files and no inner archive, so the release zip carries the art as art.json: unpack it to a temp folder."""
+    import atexit, base64, shutil, tempfile
+    dest = Path(tempfile.mkdtemp(prefix="wa-art-"))
+    atexit.register(shutil.rmtree, dest, ignore_errors=True)
+    for name, data in json.loads((HERE.parent / "art.json").read_text(encoding="ascii")).items():
+        out = (dest / name).resolve()
+        if dest.resolve() not in out.parents:
+            raise ValueError("art.json: path outside the art folder: " + name)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(base64.b64decode(data))
+    return dest / "art"
+
+
+if PACKED:
+    ART = _unpack()
 MANIFEST = ART / "manifest.json"
 MARK = "wa-art"
 GEM_PX, PORTRAIT_W = 48, 180
@@ -166,6 +185,8 @@ def gem_patch(page, game):
 
 
 def main(argv):
+    if PACKED and argv[:1] != ["report"]:
+        sys.exit("art is packed in this install: import art from a repository checkout")
     if len(argv) >= 3 and argv[0] == "gems":
         print("OK    %d gem icons" % import_gems(argv[1], argv[2:]))
     elif len(argv) == 3 and argv[0] == "portraits":
