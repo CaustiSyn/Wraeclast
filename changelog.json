@@ -2,8 +2,80 @@
  "mark": "wa-changelog",
  "generated": "2026-12-26",
  "repo": "CaustiSyn/wraeclast",
- "head": "4afb83e5cc250376e5765a95d75e613ba9ca8933",
+ "head": "78eaaf68fad3e9d5470a7d997b12f8db9f11e5cb",
  "releases": [
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "78eaaf68fad3e9d5470a7d997b12f8db9f11e5cb",
+   "date": "2026-12-26",
+   "title": "Remove the three Sorceress guides; record the Lightning Conduit lesson in the toolkit reference",
+   "branch": "",
+   "kind": "Removed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "78eaaf68fad3e9d5470a7d997b12f8db9f11e5cb",
+     "date": "2026-12-26",
+     "title": "Remove the three Sorceress guides; record the Lightning Conduit lesson in the toolkit reference",
+     "body": "",
+     "kind": "Removed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "removed",
+       "filters/poe2-spark-archmage-stormweaver-ssf.filter"
+      ],
+      [
+       "removed",
+       "filters/poe2-stormweaver-arc-levelling.filter"
+      ],
+      [
+       "removed",
+       "filters/poe2-varashta-djinn-levelling.filter"
+      ],
+      [
+       "removed",
+       "guides/poe2-spark-archmage-stormweaver-ssf.html"
+      ],
+      [
+       "removed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "removed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/references/damage-mechanics.md"
+      ]
+     ]
+    }
+   ],
+   "release": 64
+  },
   {
    "type": "push",
    "pr": 0,
