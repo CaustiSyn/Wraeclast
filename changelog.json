@@ -2,8 +2,80 @@
  "mark": "wa-changelog",
  "generated": "2026-12-26",
  "repo": "CaustiSyn/wraeclast",
- "head": "72dcda10a5cdeaf6515b69ded37b46d20ee107f7",
+ "head": "4afb83e5cc250376e5765a95d75e613ba9ca8933",
  "releases": [
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "4afb83e5cc250376e5765a95d75e613ba9ca8933",
+   "date": "2026-12-26",
+   "title": "Spark Archmage v9: boss setups rebuilt after the Act 4 playtest; toolkit v5.36 catches supports that can never trigger",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "5.36",
+   "commits": [
+    {
+     "sha": "4afb83e5cc250376e5765a95d75e613ba9ca8933",
+     "date": "2026-12-26",
+     "title": "Spark Archmage v9: boss setups rebuilt after the Act 4 playtest; toolkit v5.36 catches supports that can never trigger",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "5.36",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-spark-archmage-stormweaver-ssf.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-spark-archmage-stormweaver-ssf.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/references/damage-mechanics.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/dmg_fit.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    }
+   ],
+   "release": 63
+  },
   {
    "type": "pr",
    "pr": 56,
@@ -11963,7 +12035,11 @@
     },
     {
      "kind": "Added",
-     "text": "Spark Archmage v9: boss setups rebuilt after the Act 4 playtest."
+     "text": "Lightning Conduit (1.0): does not use up the shock, has no cooldown, and adds two bolts on a shocked target; noted in the reference after a guide got it wrong."
+    },
+    {
+     "kind": "Added",
+     "text": "The three Sorceress guides were removed from the app after the Act 5 playtest."
     }
    ]
   },

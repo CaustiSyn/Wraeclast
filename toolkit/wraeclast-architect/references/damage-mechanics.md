@@ -55,3 +55,7 @@ guide never uses ("while affected by Herald of Blood").
   with its own shock bonus (a Voltaic Staff's Lightning Bolt has 200% more chance to Shock).
 - Path of Building 2 does not apply Zenith's "above 90% of maximum mana" bonus and does not count Lightning Conduit's extra
   bolts, so compare those by hand.
+- Read a skill's current text and its newest patch entry before writing a rotation. Lightning Conduit used up the shock in 0.2,
+  got a cooldown in 0.3, and since 1.0 has neither: it is cast repeatedly while the shock lasts.
+- Archmage adds mana cost to every spell, also to free staff skills. Compare each boss skill's mana per second with regeneration.
+- Before a guide ships, check its main boss skill at the end of every act in Path of Building with ordinary dropped gear.

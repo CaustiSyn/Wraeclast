@@ -3,7 +3,8 @@
 ## v5.36
 - `scripts/dmg_fit.py` also fails supports that wait for an ailment their skill can never inflict (found in the Spark guide: Lightning Exposure on Lightning Conduit, which never shocks). Regression check `dmgfit` covers it.
 - `references/damage-mechanics.md`: ailment and condition traps (Exposure supports, shock chance on bosses, Zenith). SKILL.md rule extended.
-- Spark Archmage v9: boss setups rebuilt after the Act 4 playtest.
+- Lightning Conduit (1.0): does not use up the shock, has no cooldown, and adds two bolts on a shocked target; noted in the reference after a guide got it wrong.
+- The three Sorceress guides were removed from the app after the Act 5 playtest.
 
 ## v5.35
 - New `references/damage-mechanics.md`: hit order (base, added, conversion and gain, increased, more, crit, resistances and damage taken), how Poison, Ignite and Bleed are built from the hit (magnitude only on top; "less damage with hits" shrinks the source; increased chaos damage only scales the chaos part of a hit), poison stack cap and duration, and a gear-chasing table for spell, melee and poison builds. Checked against Path of Building 2's calculation code.
