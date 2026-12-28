@@ -1,9 +1,49 @@
 {
  "mark": "wa-changelog",
- "generated": "2026-12-27",
+ "generated": "2026-12-28",
  "repo": "CaustiSyn/wraeclast",
- "head": "6a05137e30e231e24ffff0dbf92f7d21439a0595",
+ "head": "88426b766c6eb80391515542445ff5a3862221bd",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 60,
+   "sha": "88426b766c6eb80391515542445ff5a3862221bd",
+   "date": "2026-12-28",
+   "title": "Stormvenom Pathfinder v3: Act 3 gear plan",
+   "branch": "guide/stormvenom-v3",
+   "kind": "Changed",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "fb8e4ff586106616e10738ab6699a010d12bf4dd",
+     "date": "2026-12-27",
+     "title": "Stormvenom Pathfinder v3: Act 3 gear plan and Trial of Chaos Soul Cores",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormvenom-pathfinder-ssf.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 66
+  },
   {
    "type": "pr",
    "pr": 59,
