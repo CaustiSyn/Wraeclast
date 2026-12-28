@@ -2,8 +2,56 @@
  "mark": "wa-changelog",
  "generated": "2026-12-27",
  "repo": "CaustiSyn/wraeclast",
- "head": "fc80ffe229bc7a0e25b6dc470a479c06c1c71742",
+ "head": "6a05137e30e231e24ffff0dbf92f7d21439a0595",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 59,
+   "sha": "6a05137e30e231e24ffff0dbf92f7d21439a0595",
+   "date": "2026-12-27",
+   "title": "Stormvenom Pathfinder v2: Act 2 playtest changes",
+   "branch": "guide/stormvenom-v2",
+   "kind": "Changed",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "9e893e8bbe5d7918e478ba0823aae182770cecb0",
+     "date": "2026-12-27",
+     "title": "Stormvenom Pathfinder v2: Act 2 playtest changes and Herald of Plague supports",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-stormvenom-pathfinder-ssf.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormvenom-pathfinder-ssf.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 65
+  },
   {
    "type": "pr",
    "pr": 58,
