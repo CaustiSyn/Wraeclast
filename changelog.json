@@ -1,9 +1,53 @@
 {
  "mark": "wa-changelog",
- "generated": "2026-12-28",
+ "generated": "2026-12-29",
  "repo": "CaustiSyn/wraeclast",
- "head": "88426b766c6eb80391515542445ff5a3862221bd",
+ "head": "ae0efc18f83da62a91d056e9bf5c154a401f9f44",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 61,
+   "sha": "ae0efc18f83da62a91d056e9bf5c154a401f9f44",
+   "date": "2026-12-28",
+   "title": "Stormvenom Pathfinder v4: Act 4 survival plan",
+   "branch": "guide/stormvenom-v4",
+   "kind": "Changed",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "d227c152209f2c0599b803c49963423006995333",
+     "date": "2026-12-28",
+     "title": "Stormvenom Pathfinder v4: Act 4 survival plan",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormvenom-pathfinder-ssf.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 67
+  },
   {
    "type": "pr",
    "pr": 60,
