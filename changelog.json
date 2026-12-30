@@ -2,17 +2,17 @@
  "mark": "wa-changelog",
  "generated": "2026-12-30",
  "repo": "CaustiSyn/wraeclast",
- "head": "0dd29d459148c5b528e05b9e845141feff67caab",
+ "head": "9f4f796ca7df7d93ebc2b72393f9058672c53850",
  "releases": [
   {
-   "type": "push",
-   "pr": 0,
-   "sha": "0dd29d459148c5b528e05b9e845141feff67caab",
+   "type": "pr",
+   "pr": 67,
+   "sha": "9f4f796ca7df7d93ebc2b72393f9058672c53850",
    "date": "2026-12-30",
-   "title": "Add Bloodcyclone Master at Arms guide (PoE 2 Duelist bleed, SSF); toolkit 6.3 class-specific passives",
-   "branch": "",
+   "title": "Add Bloodcyclone Master at Arms guide (toolkit 6.3)",
+   "branch": "guide/duelist-bleed",
    "kind": "Added",
-   "merged_by": "Claude Code",
+   "merged_by": "Kevin Webb (RealCaustic)",
    "source": "claude",
    "toolkit": "",
    "commits": [
@@ -82,6 +82,43 @@
       [
        "changed",
        "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    },
+    {
+     "sha": "3994e1555df806d8ff40d374cc1d9491473f37ce",
+     "date": "2026-12-30",
+     "title": "Lich and Viper Strike guides: class-specific passive names and stats",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe2-bloodcyclone-master-at-arms-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-soulrend-effigy-lich-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-viper-strike-poison-infiltrator-1-0.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
       ]
      ]
     }
