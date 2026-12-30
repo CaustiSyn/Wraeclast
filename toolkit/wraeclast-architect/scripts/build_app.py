@@ -23,6 +23,7 @@ import wa_auditlog
 import wa_classid
 import wa_library
 import wa_art
+import wa_treepob
 import wa_treezoom
 import wa_theme
 
@@ -49,6 +50,7 @@ def wrap_guide(html, build=None, app=None, slug=None, releases=None):
         t = re.search(r"<title>.*?</title>", html, re.S)
         html = HEAD.replace("@TITLE@", t.group(0) if t else "") + html + "</body></html>"
     html = wa_treezoom.patch_guide(html)[0]  # passive tree map zoom, pan and tooltips (code refreshed; the node table is kept)
+    html = wa_treepob.patch_code(html)  # full tree view (guides with tree.view "full"; code refreshed, its data is kept)
     html = wa_theme.patch_page(wa_nav.patch_guide(html))  # Home, Back, previous and next tab, Forward (the installed app has no browser buttons); Theme picker, 2px lines
     return patch_swup(html)  # reload after an update (kept last in the page)
 
@@ -149,7 +151,7 @@ def main(argv):
         if g.endswith(".html"):
             old = open(gp, encoding="utf-8").read()
             mid = wa_classid.patch_guide(wa_auditlog.strip_guide(wa_credits.patch_guide(old)))
-            new = patch_swup(wa_theme.patch_page(wa_nav.patch_guide(wa_treezoom.patch_guide(mid, wa_classid.page_build(mid))[0])))  # node table rebuilt from the guide's own build (picks up new icons)
+            new = patch_swup(wa_theme.patch_page(wa_nav.patch_guide(wa_treepob.refresh(wa_treezoom.patch_guide(mid, wa_classid.page_build(mid))[0], wa_classid.page_build(mid)))))  # node table rebuilt from the guide's own build (picks up new icons)
             if new != old:
                 open(gp, "w", encoding="utf-8").write(new)
     lp = os.path.join(app, "library.json")

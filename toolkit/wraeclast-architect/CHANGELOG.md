@@ -1,5 +1,11 @@
 # Wraeclast Architect toolkit - changelog
 
+## v6.0
+- MAJOR UPDATE: new Passive Tree view for PoE 2 guides (`tree.view: "full"`, `scripts/wa_treepob.py`): the whole tree as in Path of Building, the guide's Ascendancy in the centre (automatic from class and Ascendancy, nodes spread out), the route in gold up to the Character Level, numbered stops and lettered trials matching a list beside the tree (under it on phones), names and stats as tooltips only. Symbols are our own.
+- `scripts/poe2_tree_art.json`: connection curves and Ascendancy centres. `build_app.py` keeps the view and refreshes its code.
+- Regression check `treepob` and `tests/browser_treepob.py` (desktop and phone).
+- First guide with it: Stormvenom Pathfinder. Guides without `tree.view` are unchanged.
+
 ## v5.37
 - Fix: the release zip could not be uploaded to claude.ai, which accepts at most 200 files in a skill and no archive inside it. `package.py` now ships the `art/` folder as one data file, `art.json` (unpacked at run time by `scripts/wa_art.py`), and refuses to build a zip over the limit or with an inner archive.
 - Ice Shot Deadeye League Starter updated to patch 1.0.1 (v10).
