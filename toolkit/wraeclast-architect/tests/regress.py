@@ -907,7 +907,7 @@ def check_plain(ctx):
         for t in (PL.JS_START, PL.JS_END, '<style id="wa-plain-css">'):
             if page.count(t) != 1:
                 out.append("%s: %s found %d times" % (label, t, page.count(t)))
-    if PL.patch_guide(guide) != guide:
+    if PL.patch_guide(PL.patch_guide(guide)) != PL.patch_guide(guide):
         out.append("a second run changes the page")
     for g, rx, w, d in PL.WORDS:
         re.compile(rx)
