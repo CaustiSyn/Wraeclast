@@ -36,7 +36,7 @@ Checks
               playwright, tests/browser_home.py checks wildcard, partial, typo and field searches and every filter on a scratch app
   treezoom    the tree map has the zoom, pan and tooltip code once, a node table that matches the drawn tree (names and stats, positions
               of drawn nodes only), and re-running wa_treezoom.py or build_app.py's wrap does not duplicate it
-  treepob     full tree view (tree.view "full", PoE 2): added once, kept by build_app.py, Ascendancy nodes apart and inside the centre
+  treepob     full tree view (every PoE 2 guide unless tree.view is "legs"): added once, kept by build_app.py, Ascendancy nodes apart and inside the centre
               circle; tests/browser_treepob.py checks zoom, drag, pinch, list, trials, level, tooltips and speed on desktop and phone
   version     one VERSION file (wraeclast-architect/VERSION) matching CHANGELOG.md and SKILL.md; scripts/wa_version.py, run against
               a local copy of a newer release, reports it with its changes, says "up to date" on the same version, prints nothing when
@@ -863,18 +863,25 @@ def check_treezoom(ctx):
 
 
 def check_treepob(ctx):
-    """Full tree view (tree.view "full"): route and Ascendancy present, nodes apart, everything inside its circle, no doubled code."""
+    """Full tree view (every PoE 2 guide unless tree.view is "legs"): route and Ascendancy present, nodes apart, everything inside its circle, no doubled code."""
     import wa_treepob as TP, build_app, math
     b = ctx["build"]
     guide = open(os.path.join(ctx["dir"], "guide.html"), encoding="utf-8").read()
-    full = b["meta"].get("game") == "poe2" and (b.get("tree") or {}).get("view") == "full" and (b.get("tree") or {}).get("walk")
+    full = TP.wanted(b)
     m = TP.DATA_RE.search(guide)
     if not full:
-        return ["the guide has the full tree view but tree.view is not \"full\""] if m else []
+        return ["the guide has the full tree view but its build does not ask for it"] if m else []
     if not m:
-        return ["tree.view is \"full\" but the guide has no full tree view"]
+        return ["a PoE 2 guide with a route, but it has no full tree view"]
     out = []
-    for label, page in (("guide", guide), ("guide patched again", TP.patch_guide(guide, b)[0]), ("app guide", build_app.wrap_guide(guide))):
+    import wa_theme
+    app = build_app.wrap_guide(guide)
+    again = wa_theme.patch_page(TP.refresh(app, b))
+    th = re.search(r"<!-- wa-theme -->.*?<!-- /wa-theme -->", app, re.S)
+    front = wa_theme.patch_page(TP.refresh(app.replace(th.group(0), "", 1).replace("<head>", "<head>" + th.group(0), 1), b)) if th else app
+    if len(again) != len(wa_theme.patch_page(TP.refresh(again, b))):
+        out.append("the page changes size each time the app is built")
+    for label, page in (("guide", guide), ("guide patched again", TP.patch_guide(guide, b)[0]), ("app guide", app), ("app guide patched again", again), ("page that starts with the theme", front)):
         for t in ('id="tree-pob"', 'id="wa-treepob-css"', "/* wa-treepob:start"):
             if page.count(t) != 1:
                 out.append("%s: %s found %d times" % (label, t, page.count(t)))

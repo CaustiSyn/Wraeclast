@@ -33,6 +33,10 @@ with sync_playwright() as p:
         def shot(k): pg.screenshot(path=os.path.join(OUT, "treepob_%s_%s.png" % (name, k)))
         level(30)
         chk(name + ": one map, one list", pg.locator(C).count() == 1 and pg.locator(".tp-list").count() == 1)
+        m, l = pg.locator(".tp-map").bounding_box(), pg.locator(".tp-list").bounding_box()
+        chk(name + (": the list is under the tree" if touch else ": the list is beside the tree"), l["y"] >= m["y"] + m["height"] - 3 if touch else l["x"] >= m["x"] + m["width"] - 3 and abs(l["y"] - m["y"]) < 3)
+        ph = pg.evaluate("document.documentElement.scrollHeight"); wait(300)
+        chk(name + ": the page keeps its height", pg.evaluate("document.documentElement.scrollHeight") == ph)
         n30 = pg.locator(".tp-it.done").count(); level(60); n60 = pg.locator(".tp-it.done").count()
         chk(name + ": more stops are done at level 60 than at 30", n60 > n30, (n30, n60)); shot("next")
         # nothing outside the edges in the whole-tree and route views
@@ -63,12 +67,16 @@ with sync_playwright() as p:
             if touch: chk(name + ": the page moves back to the map after picking from the list", r["y"] > -r["height"] * 0.35 and r["y"] < vp["height"] * 0.6, round(r["y"]))
             shot("trial")
         # tooltips: every stop of the route view
-        pg.locator('[data-tp-mode="route"]').click(); wait(); pg.evaluate("document.querySelector('.tp-map').scrollIntoView({block:'center'})"); wait(200); bad = []; seen = 0
+        pg.locator('[data-tp-mode="route"]').click(); wait(); pg.evaluate("document.querySelector('.tp-map').scrollIntoView({block:'center',behavior:'instant'})"); wait(200); bad = []; seen = 0
         for n in pg.evaluate("()=>{var w=__tp.size()[0],h=__tp.size()[1];return __tp.nodes.filter(function(n){return n&&n.kind==='N'||n&&n.k==='N';}).filter(function(n){return n.sx>12&&n.sy>12&&n.sx<w-12&&n.sy<h-12;}).filter(function(n,i){return i%%%d===0;}).slice(0,14).map(function(n){return[n.sx,n.sy,n.name];});}" % (9 if touch else 14)):
             r = pg.locator(C).bounding_box(); x, y = r["x"] + n[0], r["y"] + n[1]
             pg.touchscreen.tap(x, y) if touch else pg.mouse.move(x, y); wait(90)
+            if pg.evaluate("([x,y])=>!document.elementFromPoint(x,y).matches('.tp-map canvas')", [x, y]): continue  # under the zoom buttons
+            for _ in range(20):  # a slow machine draws late
+                if pg.evaluate("(n)=>__tp.st.tip&&(__tp.st.tip.name===n||__tp.st.tip.sx!==undefined)", n[2]) and pg.locator(".tp-tip").is_visible(): break
+                wait(50)
             t = pg.locator(".tp-tip"); q = t.bounding_box() if t.is_visible() else None
-            if not q: bad.append((n[2], "no tooltip")); continue
+            if not q: bad.append((n[2], "no tooltip", pg.evaluate("([x,y])=>{var e=document.elementFromPoint(x,y),r=document.querySelector('.tp-map').getBoundingClientRect();return [e&&(e.id||e.className||e.tagName),Math.round(x),Math.round(y),Math.round(r.top),Math.round(r.bottom),__tp.st.v.s]}", [x, y]))); continue
             seen += 1; m = pg.locator(".tp-map").bounding_box()
             if q["x"] < m["x"] or q["y"] < m["y"] or q["x"] + q["width"] > m["x"] + m["width"] + 1 or q["y"] + q["height"] > m["y"] + m["height"] + 1: bad.append((n[2], "outside the map"))
             if q["x"] < x < q["x"] + q["width"] and q["y"] < y < q["y"] + q["height"]: bad.append((n[2], "covers its node"))

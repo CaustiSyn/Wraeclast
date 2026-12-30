@@ -2,17 +2,17 @@
  "mark": "wa-changelog",
  "generated": "2026-12-29",
  "repo": "CaustiSyn/wraeclast",
- "head": "7c4a9c30933913799294789ac4c4215dc6d41fec",
+ "head": "5ff96b3f0f775ccdfdcc1178355d98401efd9918",
  "releases": [
   {
-   "type": "push",
-   "pr": 0,
-   "sha": "7c4a9c30933913799294789ac4c4215dc6d41fec",
+   "type": "pr",
+   "pr": 64,
+   "sha": "5ff96b3f0f775ccdfdcc1178355d98401efd9918",
    "date": "2026-12-29",
-   "title": "Passive Tree tab in the style of Path of Building (toolkit 5.38), first on Stormvenom Pathfinder",
-   "branch": "",
-   "kind": "Changed",
-   "merged_by": "Claude Code",
+   "title": "Toolkit 6.0: Passive Tree tab in the style of Path of Building (Stormvenom first)",
+   "branch": "feature/pob-tree",
+   "kind": "Added",
+   "merged_by": "Kevin Webb (RealCaustic)",
    "source": "claude",
    "toolkit": "",
    "commits": [
@@ -74,6 +74,47 @@
       [
        "changed",
        "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    },
+    {
+     "sha": "7a604a3a84016740c38d561862bdaa4c8969cd65",
+     "date": "2026-12-29",
+     "title": "Toolkit 6.0 (major update): Passive Tree tab in the style of Path of Building",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormvenom-pathfinder-ssf.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
       ]
      ]
     }
@@ -12479,6 +12520,28 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "6.1",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "The Path of Building style Passive Tree view is now the default for every PoE 2 guide (`tree.view: \"legs\"` keeps the old map). `build_app.py` adds it to guides already in the app."
+    },
+    {
+     "kind": "Changed",
+     "text": "Updated: Druid Shaman Totems, Galvanic Stormblast Tactician, both Ice Shot Deadeyes, Poison Assassin, Soulrend and Effigy Lich, Viper Strike Infiltrator."
+    },
+    {
+     "kind": "Fixed",
+     "text": "Fix: in a page that starts with the theme block, the view lost its styling when the app was built (found on the Lich guide). The style now sits next to the view's data, and `treepob` checks that page order."
+    },
+    {
+     "kind": "Added",
+     "text": "Trial text in the stop list no longer repeats the point count."
+    }
+   ]
+  },
   {
    "version": "6.0",
    "title": "",

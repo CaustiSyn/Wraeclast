@@ -3,7 +3,7 @@
 
   python wa_treepob.py guide.html build.json
 
-PoE 2 guides whose build has tree.view == "full" get this view in place of the leg-by-leg map (wa_extras.py, wa_treezoom.py):
+PoE 2 guides (unless the build has tree.view == "legs") get this view in place of the leg-by-leg map (wa_extras.py, wa_treezoom.py):
   * the full tree on a canvas (zoom, pan, pinch, keys), the route in gold up to the Character Level, dashed after it;
   * the Ascendancy of the build in the empty centre, with its trials lit by level. Class and Ascendancy come from the build;
   * numbered stops (trials get letters) that match the list beside the map (under it on phones). Names are only in tooltips;
@@ -360,7 +360,7 @@ function listHtml(){
     var dn=s.lv<=S.level,h='<button type="button" class="tp-it'+(dn?" done":"")+(q===nx&&!dn?" next":"")+(q===sel?" sel":"")+'" data-tp="'+q+'" aria-expanded="'+(q===sel)+'"><span class="tp-n">'+s.b+"</span><span>"+esc(s.name)+'</span><span class="tp-lv">'+(s.asc?"Trial, ":"")+"Lv "+s.lv+"</span></button>";
     if(q!==sel)return h;
     h+='<div class="tp-d"><p>'+s.stats.map(function(x){return esc(x);}).join("<br>")+"</p>";
-    if(s.asc)h+="<p>"+esc(s.asc.when)+": 2 points.</p><p>"+fmt(s.asc.why)+"</p>";
+    if(s.asc)h+="<p>"+esc(s.asc.when)+(/points? \d/i.test(s.asc.when)?".":": "+s.asc.n.length+(s.asc.n.length===1?" point.":" points."))+"</p><p>"+fmt(s.asc.why)+"</p>";
     else if(s.leg.steps.length>1)h+="<p>"+s.leg.steps.length+" points, levels "+s.l0+" to "+s.lv+". Click in this order:</p><ol>"+s.leg.steps.map(function(k){var t=W.steps[k-1];return"<li>"+esc(t.name)+(t.pn===s.t?"":t.stats&&t.stats.length?': <span class="muted">'+esc(t.stats.join("; "))+"</span>":"")+"</li>";}).join("")+"</ol>";
     else h+="<p>1 point.</p>";
     if(!dn||q<nx-1)h+='<button type="button" class="btn" data-tp-lv="'+s.lv+'">Set level to '+s.lv+"</button>";
@@ -392,7 +392,7 @@ P.tree=function(){
   var about=(T.route_note?"<p>"+fmt(T.route_note)+"</p>":"")+list(T.notes);if(about)h+=acc("about","About this route",about);
   return h;
 };
-function size(){var m=cv.parentNode;cw=m.clientWidth;ch=m.clientHeight;var d=Math.min(2.5,(window.devicePixelRatio||1)*1.0);cv.width=Math.round(cw*d);cv.height=Math.round(ch*d);minS=fit(N.filter(Boolean),1,16).s*0.8;}
+function size(){var m=cv.parentNode;cw=m.clientWidth;ch=m.clientHeight;var d=Math.min(2.5,(window.devicePixelRatio||1)*1.0);cv.width=Math.round(cw*d);cv.height=Math.round(ch*d);minS=Math.max(0.004,fit(N.filter(Boolean),1,16).s*0.8);}
 function mount(){
   var c=document.querySelector(".tp-map canvas");if(!c||c.dataset.on)return;c.dataset.on="1";cv=c;cx=c.getContext("2d");tipEl=c.parentNode.querySelector(".tp-tip");TP.tip=null;TP.pin=false;size();
   if(TP.v&&TP.free)draw();else go(target(),!TP.v);paintList(true);wire(c);
@@ -458,16 +458,20 @@ def _add(page, blob):
     if page.count(TZ.ROUTER) != 1:
         raise ValueError("guide template changed: expected one routing marker, found %d" % page.count(TZ.ROUTER))
     page = page.replace(TZ.ROUTER, JS + TZ.ROUTER)
-    i = page.find("</style>")
-    page = page[:i + 8] + "\n" + CSS + page[i + 8:]
-    j = page.find('<script id="build-data"')
-    return page[:j] + (blob if blob.endswith("\n") else blob + "\n") + page[j:]
+    j = page.find('<script id="build-data"')          # not next to another <style>: wa_theme.py replaces its own block, which can come first in a page
+    return page[:j] + CSS.strip() + "\n" + blob.strip() + "\n" + page[j:]
+
+
+def wanted(build):
+    """Every PoE 2 guide with a route gets the view; tree.view "legs" keeps the old leg-by-leg map."""
+    t = build.get("tree") or {}
+    return (build.get("meta") or {}).get("game") == "poe2" and t.get("view") != "legs" and bool(t.get("walk"))
 
 
 def patch_guide(page, build):
     page = strip(page)
     t = build.get("tree") or {}
-    if (build.get("meta") or {}).get("game") != "poe2" or t.get("view") != "full" or not t.get("walk"):
+    if not wanted(build):
         return page, None
     m = TZ.DATA_RE.search(page)
     if not m:
@@ -482,7 +486,7 @@ def patch_guide(page, build):
 
 def refresh(page, build):
     """build_app.py's loop: data rebuilt from the guide's own build and node table; if that fails, the old data with the current code."""
-    if not DATA_RE.search(page) and ((build or {}).get("tree") or {}).get("view") != "full":
+    if not DATA_RE.search(page) and not wanted(build or {}):
         return page
     new, note = patch_guide(page, build or {})
     if DATA_RE.search(new):
@@ -500,7 +504,7 @@ def main():
     except ValueError as e:
         sys.exit("ERROR " + str(e))
     open(sys.argv[1], "w", encoding="utf-8").write(page)
-    print(note if note and note.startswith("WARN") else "OK    " + (note or "leg-by-leg tree map kept (tree.view is not full)"))
+    print(note if note and note.startswith("WARN") else "OK    " + (note or "leg-by-leg tree map kept (not a PoE 2 guide with a route, or tree.view is legs)"))
 
 
 if __name__ == "__main__":

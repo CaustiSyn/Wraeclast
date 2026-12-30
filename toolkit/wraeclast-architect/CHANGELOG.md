@@ -1,5 +1,11 @@
 # Wraeclast Architect toolkit - changelog
 
+## v6.1
+- The Path of Building style Passive Tree view is now the default for every PoE 2 guide (`tree.view: "legs"` keeps the old map). `build_app.py` adds it to guides already in the app.
+- Updated: Druid Shaman Totems, Galvanic Stormblast Tactician, both Ice Shot Deadeyes, Poison Assassin, Soulrend and Effigy Lich, Viper Strike Infiltrator.
+- Fix: in a page that starts with the theme block, the view lost its styling when the app was built (found on the Lich guide). The style now sits next to the view's data, and `treepob` checks that page order.
+- Trial text in the stop list no longer repeats the point count.
+
 ## v6.0
 - MAJOR UPDATE: new Passive Tree view for PoE 2 guides (`tree.view: "full"`, `scripts/wa_treepob.py`): the whole tree as in Path of Building, the guide's Ascendancy in the centre (automatic from class and Ascendancy, nodes spread out), the route in gold up to the Character Level, numbered stops and lettered trials matching a list beside the tree (under it on phones), names and stats as tooltips only. Symbols are our own.
 - `scripts/poe2_tree_art.json`: connection curves and Ascendancy centres. `build_app.py` keeps the view and refreshes its code.
