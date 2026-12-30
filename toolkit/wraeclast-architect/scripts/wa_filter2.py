@@ -63,12 +63,22 @@ def q(s):
     return '"' + str(s).replace('"', "") + '"'
 
 
+RUNIC = ("Runeforged ", "Runemastered ")
+RUNIC_OK = set(json.load(open(os.path.join(HERE, "poe2_runic_checked.json"), encoding="utf-8"))["names"])
+
+
+def runic_ok(n):
+    """The Path of Building data lists some Runeforged and Runemastered items the game does not have ("Runemastered Torment
+    Jacket"), and one unknown name makes the game refuse the whole filter: only names the game has accepted are written."""
+    return not n.startswith(RUNIC) or n in RUNIC_OK
+
+
 def valid_names(S):
     v = set(VOCAB["all_basetypes"]) | set(S["bases"]) | set(S["gems"])
     for us in S["uniques"].values():
         for u in us:
             v.add(u["base"])
-    return v
+    return {n for n in v if runic_ok(n)}
 
 
 def col(rgb, a=255):

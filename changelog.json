@@ -1,205 +1,82 @@
 {
  "mark": "wa-changelog",
  "generated": "2026-12-30",
- "repo": "caustisyn/wraeclast",
- "head": "f7dc498186047c8062d8c0cdca313e84b613b4eb",
+ "repo": "CaustiSyn/wraeclast",
+ "head": "4a8f2da018bf154ede3d74a7e359998fbf0b9338",
  "releases": [
   {
    "type": "pr",
-   "pr": 0,
-   "sha": "f7dc498186047c8062d8c0cdca313e84b613b4eb",
+   "pr": 69,
+   "sha": "4a8f2da018bf154ede3d74a7e359998fbf0b9338",
    "date": "2026-12-30",
-   "title": "Add Thunderblood Ritualist guide (PoE 2 Huntress, AI theorycraft; toolkit 6.3)",
-   "branch": "",
-   "kind": "Added",
-   "merged_by": "Claude Code",
-   "source": "claude",
-   "toolkit": "",
-   "commits": [
-    {
-     "sha": "5249f7051643564d5661cc4e2af41aa199953b0f",
-     "date": "2026-12-30",
-     "title": "Add Thunderblood Ritualist guide (PoE 2 Huntress, AI theorycraft; toolkit 6.3)",
-     "body": "",
-     "kind": "Added",
-     "author": "Claude Code",
-     "source": "claude",
-     "session": "",
-     "toolkit": "",
-     "files": [
-      [
-       "changed",
-       "changelog.json"
-      ],
-      [
-       "added",
-       "filters/poe2-thunderblood-ritualist.filter"
-      ],
-      [
-       "changed",
-       "guides/poe2-shield-wall-warbringer-theorycraft.html"
-      ],
-      [
-       "added",
-       "guides/poe2-thunderblood-ritualist.html"
-      ],
-      [
-       "changed",
-       "library.json"
-      ],
-      [
-       "changed",
-       "sw.js"
-      ]
-     ]
-    }
-   ],
-   "release": 59
-  },
-  {
-   "type": "push",
-   "pr": 0,
-   "sha": "807e1962d5301d6aa85807b5fa9ca99e4da810a4",
-   "date": "2026-12-30",
-   "title": "App: rebuilt with the tree fix",
-   "branch": "",
+   "title": "Plain-language Leveling page and green points on the tree (toolkit 6.4)",
+   "branch": "claude/project-thread-gj6d67",
    "kind": "Changed",
-   "merged_by": "Claude Code",
+   "merged_by": "Sylvain Duval (Syncrosys)",
    "source": "claude",
    "toolkit": "",
    "commits": [
     {
-     "sha": "807e1962d5301d6aa85807b5fa9ca99e4da810a4",
+     "sha": "3e333b18b0e6bd3b8f126868181bdc777964937f",
      "date": "2026-12-30",
-     "title": "App: rebuilt with the tree fix",
-     "body": "",
+     "title": "Toolkit 6.4: plain-language Leveling page, green points on the tree",
+     "body": "Leveling opens with one \"do this now\" card per level, explains the game words it uses, and names the passive points of every level. The points to spend now glow green on the tree. Bloodcyclone steps rewritten as the model.",
      "kind": "Changed",
      "author": "Claude Code",
      "source": "claude",
      "session": "https://claude.ai/code/session_01Wrr8RKE2WxGvrxnf33u448",
      "toolkit": "",
      "files": [
-      [
-       "changed",
-       "changelog.json"
-      ],
-      [
-       "changed",
-       "guides/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
-      ],
-      [
-       "changed",
-       "guides/poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
-      ],
-      [
-       "changed",
-       "guides/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
-      ],
-      [
-       "changed",
-       "guides/poe1-tornado-shot-reliquarian-covens-of-umbra.html"
-      ],
       [
        "changed",
        "guides/poe2-bloodcyclone-master-at-arms-ssf.html"
       ],
       [
        "changed",
-       "guides/poe2-druid-shaman-totems.html"
-      ],
-      [
-       "changed",
-       "guides/poe2-galvanic-stormblast-tactician.html"
-      ],
-      [
-       "changed",
-       "guides/poe2-ice-shot-deadeye-league-starter.html"
-      ],
-      [
-       "changed",
-       "guides/poe2-ice-shot-deadeye-speedfarmer.html"
-      ],
-      [
-       "changed",
-       "guides/poe2-poison-assassin-daggers-two-button.html"
-      ],
-      [
-       "changed",
-       "guides/poe2-shield-wall-warbringer-theorycraft.html"
-      ],
-      [
-       "changed",
-       "guides/poe2-soulrend-effigy-lich-ssf.html"
-      ],
-      [
-       "changed",
-       "guides/poe2-stormvenom-pathfinder-ssf.html"
-      ],
-      [
-       "changed",
-       "guides/poe2-viper-strike-poison-infiltrator-1-0.html"
-      ],
-      [
-       "changed",
-       "sw.js"
-      ]
-     ]
-    }
-   ],
-   "release": 58
-  },
-  {
-   "type": "push",
-   "pr": 0,
-   "sha": "b83dd9987ebf3e3a2cf0d7ac88e0617bcbad8b6b",
-   "date": "2026-12-30",
-   "title": "Tree view: forget the screen position of passives that are not drawn",
-   "branch": "",
-   "kind": "Changed",
-   "merged_by": "Claude Code",
-   "source": "claude",
-   "toolkit": "",
-   "commits": [
-    {
-     "sha": "b83dd9987ebf3e3a2cf0d7ac88e0617bcbad8b6b",
-     "date": "2026-12-30",
-     "title": "Tree view: forget the screen position of passives that are not drawn",
-     "body": "",
-     "kind": "Changed",
-     "author": "Claude Code",
-     "source": "claude",
-     "session": "https://claude.ai/code/session_01Wrr8RKE2WxGvrxnf33u448",
-     "toolkit": "",
-     "files": [
-      [
-       "changed",
        "toolkit/wraeclast-architect/CHANGELOG.md"
       ],
       [
        "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/build_app.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/run_pipeline.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/wa_plain.py"
+      ],
+      [
+       "changed",
        "toolkit/wraeclast-architect/scripts/wa_treepob.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/tests/browser_plain.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/browser_zones.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
       ]
      ]
-    }
-   ],
-   "release": 57
-  },
-  {
-   "type": "push",
-   "pr": 0,
-   "sha": "25ba0c7bc5a09dfe77fa7b17305259dcbc0348e7",
-   "date": "2026-12-30",
-   "title": "App: rebuilt with toolkit 6.4, Shield Wall Warbringer included",
-   "branch": "",
-   "kind": "Changed",
-   "merged_by": "Claude Code",
-   "source": "claude",
-   "toolkit": "",
-   "commits": [
+    },
     {
-     "sha": "25ba0c7bc5a09dfe77fa7b17305259dcbc0348e7",
+     "sha": "4ee7ec9f37ce44c4f6ea382f725323455499eb0e",
      "date": "2026-12-30",
-     "title": "App: rebuilt with toolkit 6.4, Shield Wall Warbringer included",
+     "title": "Regression check: Leveling block is stable across runs",
      "body": "",
      "kind": "Changed",
      "author": "Claude Code",
@@ -209,85 +86,10 @@
      "files": [
       [
        "changed",
-       "changelog.json"
-      ],
-      [
-       "changed",
-       "guides/poe2-shield-wall-warbringer-theorycraft.html"
-      ],
-      [
-       "changed",
-       "library.json"
-      ],
-      [
-       "changed",
-       "sw.js"
+       "toolkit/wraeclast-architect/tests/regress.py"
       ]
      ]
-    }
-   ],
-   "release": 56
-  },
-  {
-   "type": "pr",
-   "pr": 0,
-   "sha": "250d4e381804857104562a9e34d26f8d9279e03e",
-   "date": "2026-12-30",
-   "title": "Add Shield Wall Warbringer guide (PoE 2, AI theorycraft, toolkit 6.3)",
-   "branch": "",
-   "kind": "Added",
-   "merged_by": "Claude Code",
-   "source": "claude",
-   "toolkit": "",
-   "commits": [
-    {
-     "sha": "5d363fddc0b7642bd0cc80284b8fda40df4d0700",
-     "date": "2026-12-30",
-     "title": "Add Shield Wall Warbringer guide (PoE 2, AI theorycraft, toolkit 6.3)",
-     "body": "New guide with its own passive route, gem plan, gear stages, vendor strings and loot filter. Not playtested; loot filter not loaded in game; passive data is from 1.0.",
-     "kind": "Added",
-     "author": "Claude Code",
-     "source": "claude",
-     "session": "",
-     "toolkit": "",
-     "files": [
-      [
-       "changed",
-       "changelog.json"
-      ],
-      [
-       "added",
-       "filters/poe2-shield-wall-warbringer-theorycraft.filter"
-      ],
-      [
-       "added",
-       "guides/poe2-shield-wall-warbringer-theorycraft.html"
-      ],
-      [
-       "changed",
-       "library.json"
-      ],
-      [
-       "changed",
-       "sw.js"
-      ]
-     ]
-    }
-   ],
-   "release": 55
-  },
-  {
-   "type": "push",
-   "pr": 0,
-   "sha": "556b6322981c13105b5d5c3e36cffeb4a58b15f4",
-   "date": "2026-12-30",
-   "title": "App: all 13 guides rebuilt with toolkit 6.4",
-   "branch": "",
-   "kind": "Changed",
-   "merged_by": "Claude Code",
-   "source": "claude",
-   "toolkit": "",
-   "commits": [
+    },
     {
      "sha": "556b6322981c13105b5d5c3e36cffeb4a58b15f4",
      "date": "2026-12-30",
@@ -376,26 +178,11 @@
        "toolkit/wraeclast-architect/scripts/wa_plain.py"
       ]
      ]
-    }
-   ],
-   "release": 54
-  },
-  {
-   "type": "push",
-   "pr": 0,
-   "sha": "4ee7ec9f37ce44c4f6ea382f725323455499eb0e",
-   "date": "2026-12-30",
-   "title": "Regression check: Leveling block is stable across runs",
-   "branch": "",
-   "kind": "Changed",
-   "merged_by": "Claude Code",
-   "source": "claude",
-   "toolkit": "",
-   "commits": [
+    },
     {
-     "sha": "4ee7ec9f37ce44c4f6ea382f725323455499eb0e",
+     "sha": "25ba0c7bc5a09dfe77fa7b17305259dcbc0348e7",
      "date": "2026-12-30",
-     "title": "Regression check: Leveling block is stable across runs",
+     "title": "App: rebuilt with toolkit 6.4, Shield Wall Warbringer included",
      "body": "",
      "kind": "Changed",
      "author": "Claude Code",
@@ -405,30 +192,27 @@
      "files": [
       [
        "changed",
-       "toolkit/wraeclast-architect/tests/regress.py"
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe2-shield-wall-warbringer-theorycraft.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
       ]
      ]
-    }
-   ],
-   "release": 53
-  },
-  {
-   "type": "push",
-   "pr": 0,
-   "sha": "3e333b18b0e6bd3b8f126868181bdc777964937f",
-   "date": "2026-12-30",
-   "title": "Toolkit 6.4: plain-language Leveling page, green points on the tree",
-   "branch": "",
-   "kind": "Changed",
-   "merged_by": "Claude Code",
-   "source": "claude",
-   "toolkit": "",
-   "commits": [
+    },
     {
-     "sha": "3e333b18b0e6bd3b8f126868181bdc777964937f",
+     "sha": "b83dd9987ebf3e3a2cf0d7ac88e0617bcbad8b6b",
      "date": "2026-12-30",
-     "title": "Toolkit 6.4: plain-language Leveling page, green points on the tree",
-     "body": "Leveling opens with one \"do this now\" card per level, explains the game words it uses, and names the passive points of every level. The points to spend now glow green on the tree. Bloodcyclone steps rewritten as the model.",
+     "title": "Tree view: forget the screen position of passives that are not drawn",
+     "body": "",
      "kind": "Changed",
      "author": "Claude Code",
      "source": "claude",
@@ -437,52 +221,226 @@
      "files": [
       [
        "changed",
-       "guides/poe2-bloodcyclone-master-at-arms-ssf.html"
-      ],
-      [
-       "changed",
        "toolkit/wraeclast-architect/CHANGELOG.md"
       ],
       [
        "changed",
-       "toolkit/wraeclast-architect/SKILL.md"
-      ],
-      [
-       "changed",
-       "toolkit/wraeclast-architect/VERSION"
-      ],
-      [
-       "changed",
-       "toolkit/wraeclast-architect/scripts/build_app.py"
-      ],
-      [
-       "changed",
-       "toolkit/wraeclast-architect/scripts/run_pipeline.py"
-      ],
-      [
-       "added",
-       "toolkit/wraeclast-architect/scripts/wa_plain.py"
-      ],
-      [
-       "changed",
        "toolkit/wraeclast-architect/scripts/wa_treepob.py"
-      ],
+      ]
+     ]
+    },
+    {
+     "sha": "807e1962d5301d6aa85807b5fa9ca99e4da810a4",
+     "date": "2026-12-30",
+     "title": "App: rebuilt with the tree fix",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_01Wrr8RKE2WxGvrxnf33u448",
+     "toolkit": "",
+     "files": [
       [
-       "added",
-       "toolkit/wraeclast-architect/tests/browser_plain.py"
+       "changed",
+       "changelog.json"
       ],
       [
        "changed",
-       "toolkit/wraeclast-architect/tests/browser_zones.py"
+       "guides/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
       ],
       [
        "changed",
-       "toolkit/wraeclast-architect/tests/regress.py"
+       "guides/poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-tornado-shot-reliquarian-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-bloodcyclone-master-at-arms-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-druid-shaman-totems.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-galvanic-stormblast-tactician.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-speedfarmer.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-poison-assassin-daggers-two-button.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-shield-wall-warbringer-theorycraft.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-soulrend-effigy-lich-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormvenom-pathfinder-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-viper-strike-poison-infiltrator-1-0.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    },
+    {
+     "sha": "5055349ee261a9d42818773f7f637aa95d33857e",
+     "date": "2026-12-30",
+     "title": "App: rebuilt with toolkit 6.4, Thunderblood Ritualist included",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_01Wrr8RKE2WxGvrxnf33u448",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe2-shield-wall-warbringer-theorycraft.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-thunderblood-ritualist.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
       ]
      ]
     }
    ],
-   "release": 52
+   "release": 76
+  },
+  {
+   "type": "pr",
+   "pr": 70,
+   "sha": "628841ae3f9564c2397ab1456d621c1568ce45cf",
+   "date": "2026-12-30",
+   "title": "Add Thunderblood Ritualist guide (toolkit 6.3)",
+   "branch": "guide/thunderblood-ritualist",
+   "kind": "Added",
+   "merged_by": "Sylvain Duval (Syncrosys)",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "5249f7051643564d5661cc4e2af41aa199953b0f",
+     "date": "2026-12-30",
+     "title": "Add Thunderblood Ritualist guide (PoE 2 Huntress, AI theorycraft; toolkit 6.3)",
+     "body": "",
+     "kind": "Added",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "added",
+       "filters/poe2-thunderblood-ritualist.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-shield-wall-warbringer-theorycraft.html"
+      ],
+      [
+       "added",
+       "guides/poe2-thunderblood-ritualist.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 75
+  },
+  {
+   "type": "pr",
+   "pr": 68,
+   "sha": "ba83d1c078ecda2bc441010e558eca426d9f6ea4",
+   "date": "2026-12-30",
+   "title": "Add Shield Wall Warbringer guide (PoE 2, AI theorycraft)",
+   "branch": "guide/shield-wall-warbringer",
+   "kind": "Added",
+   "merged_by": "Sylvain Duval (Syncrosys)",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "5d363fddc0b7642bd0cc80284b8fda40df4d0700",
+     "date": "2026-12-30",
+     "title": "Add Shield Wall Warbringer guide (PoE 2, AI theorycraft, toolkit 6.3)",
+     "body": "New guide with its own passive route, gem plan, gear stages, vendor strings and loot filter. Not playtested; loot filter not loaded in game; passive data is from 1.0.",
+     "kind": "Added",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "added",
+       "filters/poe2-shield-wall-warbringer-theorycraft.filter"
+      ],
+      [
+       "added",
+       "guides/poe2-shield-wall-warbringer-theorycraft.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 74
   },
   {
    "type": "pr",
@@ -603,7 +561,7 @@
      ]
     }
    ],
-   "release": 51
+   "release": 73
   },
   {
    "type": "pr",
@@ -732,7 +690,7 @@
      ]
     }
    ],
-   "release": 50
+   "release": 72
   },
   {
    "type": "pr",
@@ -828,7 +786,7 @@
      ]
     }
    ],
-   "release": 49
+   "release": 71
   },
   {
    "type": "pr",
@@ -945,7 +903,7 @@
      ]
     }
    ],
-   "release": 48
+   "release": 70
   },
   {
    "type": "pr",
@@ -993,7 +951,7 @@
      ]
     }
    ],
-   "release": 47
+   "release": 69
   },
   {
    "type": "pr",
@@ -1037,7 +995,7 @@
      ]
     }
    ],
-   "release": 46
+   "release": 68
   },
   {
    "type": "pr",
@@ -1081,7 +1039,7 @@
      ]
     }
    ],
-   "release": 45
+   "release": 67
   },
   {
    "type": "pr",
@@ -1121,7 +1079,7 @@
      ]
     }
    ],
-   "release": 44
+   "release": 66
   },
   {
    "type": "pr",
@@ -1169,7 +1127,7 @@
      ]
     }
    ],
-   "release": 43
+   "release": 65
   },
   {
    "type": "pr",
@@ -1237,7 +1195,7 @@
      ]
     }
    ],
-   "release": 42
+   "release": 64
   },
   {
    "type": "pr",
@@ -1399,7 +1357,7 @@
      ]
     }
    ],
-   "release": 41
+   "release": 63
   },
   {
    "type": "pr",
@@ -1479,7 +1437,7 @@
      ]
     }
    ],
-   "release": 40
+   "release": 62
   },
   {
    "type": "pr",
@@ -1654,7 +1612,7 @@
      ]
     }
    ],
-   "release": 39
+   "release": 61
   },
   {
    "type": "pr",
@@ -1759,7 +1717,7 @@
      ]
     }
    ],
-   "release": 38
+   "release": 60
   },
   {
    "type": "pr",
@@ -1876,7 +1834,7 @@
      ]
     }
    ],
-   "release": 37
+   "release": 59
   },
   {
    "type": "pr",
@@ -1924,7 +1882,7 @@
      ]
     }
    ],
-   "release": 36
+   "release": 58
   },
   {
    "type": "pr",
@@ -2076,7 +2034,7 @@
      ]
     }
    ],
-   "release": 35
+   "release": 57
   },
   {
    "type": "pr",
@@ -2300,7 +2258,7 @@
      ]
     }
    ],
-   "release": 34
+   "release": 56
   },
   {
    "type": "pr",
@@ -2404,7 +2362,7 @@
      ]
     }
    ],
-   "release": 33
+   "release": 55
   },
   {
    "type": "push",
@@ -2500,7 +2458,7 @@
      ]
     }
    ],
-   "release": 32
+   "release": 54
   },
   {
    "type": "push",
@@ -2640,7 +2598,7 @@
      ]
     }
    ],
-   "release": 31
+   "release": 53
   },
   {
    "type": "push",
@@ -9684,7 +9642,7 @@
      ]
     }
    ],
-   "release": 30
+   "release": 52
   },
   {
    "type": "pr",
@@ -9732,7 +9690,7 @@
      ]
     }
    ],
-   "release": 29
+   "release": 51
   },
   {
    "type": "pr",
@@ -9877,7 +9835,7 @@
      ]
     }
    ],
-   "release": 28
+   "release": 50
   },
   {
    "type": "pr",
@@ -9941,7 +9899,7 @@
      ]
     }
    ],
-   "release": 27
+   "release": 49
   },
   {
    "type": "pr",
@@ -10037,7 +9995,7 @@
      ]
     }
    ],
-   "release": 26
+   "release": 48
   },
   {
    "type": "pr",
@@ -10145,7 +10103,7 @@
      ]
     }
    ],
-   "release": 25
+   "release": 47
   },
   {
    "type": "pr",
@@ -10217,7 +10175,7 @@
      ]
     }
    ],
-   "release": 24
+   "release": 46
   },
   {
    "type": "pr",
@@ -10285,7 +10243,7 @@
      ]
     }
    ],
-   "release": 23
+   "release": 45
   },
   {
    "type": "pr",
@@ -10349,7 +10307,7 @@
      ]
     }
    ],
-   "release": 22
+   "release": 44
   },
   {
    "type": "pr",
@@ -10478,7 +10436,7 @@
      ]
     }
    ],
-   "release": 21
+   "release": 43
   },
   {
    "type": "pr",
@@ -10684,7 +10642,7 @@
      ]
     }
    ],
-   "release": 20
+   "release": 42
   },
   {
    "type": "pr",
@@ -10732,7 +10690,7 @@
      ]
     }
    ],
-   "release": 19
+   "release": 41
   },
   {
    "type": "pr",
@@ -11040,7 +10998,7 @@
      ]
     }
    ],
-   "release": 18
+   "release": 40
   },
   {
    "type": "pr",
@@ -11072,7 +11030,7 @@
      ]
     }
    ],
-   "release": 17
+   "release": 39
   },
   {
    "type": "pr",
@@ -11120,7 +11078,7 @@
      ]
     }
    ],
-   "release": 16
+   "release": 38
   },
   {
    "type": "pr",
@@ -11251,7 +11209,7 @@
      ]
     }
    ],
-   "release": 15
+   "release": 37
   },
   {
    "type": "pr",
@@ -11311,7 +11269,7 @@
      ]
     }
    ],
-   "release": 14
+   "release": 36
   },
   {
    "type": "pr",
@@ -11391,7 +11349,7 @@
      ]
     }
    ],
-   "release": 13
+   "release": 35
   },
   {
    "type": "pr",
@@ -11431,7 +11389,7 @@
      ]
     }
    ],
-   "release": 12
+   "release": 34
   },
   {
    "type": "pr",
@@ -11479,7 +11437,7 @@
      ]
     }
    ],
-   "release": 11
+   "release": 33
   },
   {
    "type": "pr",
@@ -11543,7 +11501,7 @@
      ]
     }
    ],
-   "release": 10
+   "release": 32
   },
   {
    "type": "pr",
@@ -11591,7 +11549,7 @@
      ]
     }
    ],
-   "release": 9
+   "release": 31
   },
   {
    "type": "pr",
@@ -11655,7 +11613,7 @@
      ]
     }
    ],
-   "release": 8
+   "release": 30
   },
   {
    "type": "pr",
@@ -11670,6 +11628,35 @@
    "toolkit": "5.13",
    "commits": [
     {
+     "sha": "a535b28891330f34616a0ae0cc83de50dacf7bfa",
+     "date": "2026-12-06",
+     "title": "PoE 2 guides: zone-aware XP planner tab (toolkit v5.9)",
+     "body": "Adds an \"XP planner\" tab to every PoE 2 guide: pick the zone you are in, see the experience multiplier at your level (poe2wiki formula), the full-XP window, the recommended level, what to do, and the next seven zones. Starts at the guide's level dial and remembers the zone. Rebuilt Stormweaver and Varashta guides, changelog and service worker cache.\n\nZone data from P4wny PoE2 Companion (MIT); guide levels credit GuyThatDies (permission not yet asked).",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
+     "toolkit": "5.9",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    },
+    {
      "sha": "015b455eaba201ae1422fd10e94f98d6cca32b02",
      "date": "2026-12-06",
      "title": "PoE 2 guides: grouped tab bar and Equipment tab (toolkit v5.10)",
@@ -11681,91 +11668,19 @@
      "toolkit": "5.10",
      "files": [
       [
-       "added",
-       "README.txt"
-      ],
-      [
-       "added",
+       "changed",
        "changelog.json"
       ],
       [
-       "added",
-       "filters/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.filter"
-      ],
-      [
-       "added",
-       "filters/poe1-pyroclast-mine-saboteur-covens-of-umbra.filter"
-      ],
-      [
-       "added",
-       "filters/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.filter"
-      ],
-      [
-       "added",
-       "filters/poe1-tornado-shot-reliquarian-covens-of-umbra.filter"
-      ],
-      [
-       "added",
-       "filters/poe2-ice-shot-deadeye-league-starter.filter"
-      ],
-      [
-       "added",
-       "filters/poe2-stormweaver-arc-levelling.filter"
-      ],
-      [
-       "added",
-       "filters/poe2-varashta-djinn-levelling.filter"
-      ],
-      [
-       "added",
-       "guides/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
-      ],
-      [
-       "added",
-       "guides/poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
-      ],
-      [
-       "added",
-       "guides/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
-      ],
-      [
-       "added",
-       "guides/poe1-tornado-shot-reliquarian-covens-of-umbra.html"
-      ],
-      [
-       "added",
-       "guides/poe2-ice-shot-deadeye-league-starter.html"
-      ],
-      [
-       "added",
+       "changed",
        "guides/poe2-stormweaver-arc-levelling.html"
       ],
       [
-       "added",
+       "changed",
        "guides/poe2-varashta-djinn-levelling.html"
       ],
       [
-       "added",
-       "icons/icon-192.png"
-      ],
-      [
-       "added",
-       "icons/icon-512.png"
-      ],
-      [
-       "added",
-       "index.html"
-      ],
-      [
-       "added",
-       "library.json"
-      ],
-      [
-       "added",
-       "manifest.webmanifest"
-      ],
-      [
-       "added",
+       "changed",
        "sw.js"
       ]
      ]
@@ -11920,7 +11835,7 @@
      ]
     }
    ],
-   "release": 7
+   "release": 29
   },
   {
    "type": "pr",
@@ -11960,7 +11875,7 @@
      ]
     }
    ],
-   "release": 6
+   "release": 28
   },
   {
    "type": "pr",
@@ -12029,7 +11944,7 @@
      ]
     }
    ],
-   "release": 5
+   "release": 27
   },
   {
    "type": "pr",
@@ -12081,7 +11996,7 @@
      ]
     }
    ],
-   "release": 4
+   "release": 26
   },
   {
    "type": "pr",
@@ -12145,7 +12060,7 @@
      ]
     }
    ],
-   "release": 3
+   "release": 25
   },
   {
    "type": "pr",
@@ -12171,7 +12086,199 @@
      "toolkit": "5.5",
      "files": [
       [
-       "added",
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-tornado-shot-reliquarian-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 24
+  },
+  {
+   "type": "pr",
+   "pr": 16,
+   "sha": "0c40bd6a3892244277da2953e785d1ff78895cad",
+   "date": "2026-11-28",
+   "title": "Add class emblems, attribute-coloured banners and a Tips & Tricks tab",
+   "branch": "feature/class-portraits-tips",
+   "kind": "Added",
+   "merged_by": "Sylvain Duval (Syncrosys)",
+   "source": "claude",
+   "toolkit": "5.5",
+   "commits": [
+    {
+     "sha": "32e52b3443783e3dec10d01481cbbfca4c338454",
+     "date": "2026-11-28",
+     "title": "Add class emblems, attribute-coloured banners and a Tips & Tricks tab (toolkit v5.5)",
+     "body": "Every guide header now shows an original class emblem (vector art, no game art) right of the title and blurb, and the banner fades from the class's attribute colours: Strength red, Dexterity green, Intelligence blue, Scion prismatic, mapped per game. Every guide gets a Tips & Tricks tab for its own game: a section for the build's class and Ascendancy, UI and controls, inventory and vendors, early-game loot, campaign tips and a collapsible Items section. The per-guide Changelog tab from PR 15 stays on every guide.",
+     "kind": "Added",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_01Wrr8RNAYG5natQp6f3Fba5",
+     "toolkit": "5.5",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-tornado-shot-reliquarian-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 23
+  },
+  {
+   "type": "pr",
+   "pr": 15,
+   "sha": "9bbea0b1e5157de98a59e7c7e693767cf79acdfe",
+   "date": "2026-11-28",
+   "title": "Add a Changelog tab to every guide (toolkit v5.4)",
+   "branch": "feature/guide-changelog-tab",
+   "kind": "Added",
+   "merged_by": "Sylvain Duval (Syncrosys)",
+   "source": "claude",
+   "toolkit": "5.4",
+   "commits": [
+    {
+     "sha": "d4b0f5d36b36b5cb27a7e38636ed943cd4210a4c",
+     "date": "2026-11-28",
+     "title": "Add a Changelog tab to every guide (toolkit v5.4)",
+     "body": "Each guide gets a Changelog tab between Sources and Credits, from wa_auditlog.py --guide:\n- This guide: the build's own revisions from meta.changelog (date, who   asked, Claude Code or user, what was added, changed, fixed or removed).   These seven guides predate revision notes, so the tab says so.\n- In the app: every commit that touched the guide or its loot filter,   tagged Claude Code or user commit, with its PR and who merged it.\n- Builder versions: the toolkit CHANGELOG, with the version that built   the guide marked when it is known.\n\nbuild_app.py refreshes the tab on every guide in the app on each run. changelog.json and sw.js are regenerated. No build content changes.",
+     "kind": "Added",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_01Wrr8RHq5Mjs2UC3KjWmkDR",
+     "toolkit": "5.4",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-tornado-shot-reliquarian-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 22
+  },
+  {
+   "type": "pr",
+   "pr": 14,
+   "sha": "02b28b4aa8d6ec882bc13962b7d1fb9badfe91fa",
+   "date": "2026-11-28",
+   "title": "Add a Changelog view: version audit log with Claude Code / user tags",
+   "branch": "feature/version-audit-log",
+   "kind": "Added",
+   "merged_by": "Sylvain Duval (Syncrosys)",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "876ac777ca3c79aa3dc5b05fe927d02ed1b3869e",
+     "date": "2026-11-28",
+     "title": "Add a Changelog view: version audit log with Claude Code / user tags",
+     "body": "The app gains a third view next to Builds and Credits. One card per release (merged pull request or direct push) shows its date, PR number, toolkit version and who merged or pushed it, then every commit in it: what it added, changed, fixed or removed, its files and its message.\n\nEach change is tagged Claude Code (Co-Authored-By: Claude or Claude-Session trailer, or Claude as author) or User commit, with filter chips for each. Syncrosys shows as Sylvain Duval and RealCaustic as Kevin Webb; no email addresses are written. A second section lists what each toolkit version added or fixed.\n\nchangelog.json is generated by build_app.py / wa_auditlog.py (toolkit v5.3) from this repository's git history and the toolkit CHANGELOG, and is cached for offline use. When online, the view also fetches commits newer than the file from GitHub, so the latest merge shows right away. Credits and the navigation bar are unchanged (Prev/Next now step through Builds, Changelog and Credits).",
+     "kind": "Added",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_01Wrr8RHq5Mjs2UC3KjWmkDR",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
        "README.txt"
       ],
       [
@@ -12179,53 +12286,693 @@
        "changelog.json"
       ],
       [
-       "added",
-       "filters/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.filter"
+       "changed",
+       "index.html"
       ],
       [
-       "added",
-       "filters/poe1-pyroclast-mine-saboteur-covens-of-umbra.filter"
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 21
+  },
+  {
+   "type": "pr",
+   "pr": 13,
+   "sha": "98fde1785be368af836e92e3a2a8ef7e71172ffa",
+   "date": "2026-11-28",
+   "title": "Add Home and navigation buttons to the app",
+   "branch": "feature/home-and-nav-buttons",
+   "kind": "Added",
+   "merged_by": "Sylvain Duval (Syncrosys)",
+   "source": "claude",
+   "toolkit": "5.2",
+   "commits": [
+    {
+     "sha": "b5f760e0665d532b80a80d081b72ffd77dfb6ced",
+     "date": "2026-11-28",
+     "title": "Add Home, Back, Forward and prev/next tab navigation bar to the app",
+     "body": "Every guide and the app's index page get a fixed bottom bar: Home (builds list), Back, Prev tab, Next tab, Forward. The installed app runs in standalone mode with no browser buttons, so this is the way home from a guide; the Ice Shot Deadeye guide had no way back at all before. Replaces the old floating Library link. Generated by build_app.py / wa_nav.py from the skill toolkit (v5.2).",
+     "kind": "Added",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_01Wrr8RKQGAjXGjF6oeXLhZc",
+     "toolkit": "5.2",
+     "files": [
+      [
+       "changed",
+       "guides/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
       ],
       [
-       "added",
-       "filters/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.filter"
+       "changed",
+       "guides/poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
       ],
       [
-       "added",
-       "filters/poe1-tornado-shot-reliquarian-covens-of-umbra.filter"
+       "changed",
+       "guides/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
       ],
+      [
+       "changed",
+       "guides/poe1-tornado-shot-reliquarian-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "index.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 20
+  },
+  {
+   "type": "pr",
+   "pr": 12,
+   "sha": "9786c56c7801af817ef4824f5e69cc8ecbddd417",
+   "date": "2026-11-28",
+   "title": "Add Credits tab to the app and every guide (toolkit v5.1)",
+   "branch": "feature/credits-v5-1",
+   "kind": "Added",
+   "merged_by": "Sylvain Duval (Syncrosys)",
+   "source": "claude",
+   "toolkit": "5.1",
+   "commits": [
+    {
+     "sha": "d4bf428b5d0b49811a6575c29d04258da853cc82",
+     "date": "2026-11-28",
+     "title": "Add Credits tab to the app and every guide (toolkit v5.1)",
+     "body": "The app home page gains a Builds / Credits switch, and all seven guides gain a Credits tab naming the creators, Sylvain Duval and Kevin Webb, with the copyright notice and the Grinding Gear Games disclaimer. The Ice Shot Deadeye guide is re-rendered with toolkit v5.1 (regression suite: 17 of 17 checks pass). sw.js gets a new cache name so installed apps update.\n\nNo build content changes.",
+     "kind": "Added",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_01Wrr8RJKwwgdLtWe7gn8jqG",
+     "toolkit": "5.1",
+     "files": [
+      [
+       "changed",
+       "guides/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-tornado-shot-reliquarian-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "index.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 19
+  },
+  {
+   "type": "pr",
+   "pr": 11,
+   "sha": "d89c86dc02b80ef4c2ad712ca6cbaaaa9cdda2b9",
+   "date": "2026-11-28",
+   "title": "Add Ice Shot Deadeye league starter (PoE 2, 0.5.5)",
+   "branch": "feature/ice-shot-deadeye",
+   "kind": "Added",
+   "merged_by": "Sylvain Duval (Syncrosys)",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "393751965c99079e860793425ee5eac9a22e07d2",
+     "date": "2026-11-28",
+     "title": "Add Ice Shot Deadeye league starter (PoE 2, 0.5.5)",
+     "body": "Ranger Deadeye that levels on Lightning Arrow and Lightning Rod, adds Snipe at 24 and switches to Ice Shot and Herald of Ice at 31. Adds the guide, its PoE 2 loot filter, a library entry, and regenerates sw.js so installed copies pick up the new files.\n\nBuilt with build_app.py after the regression suite passed (16 of 16 checks).",
+     "kind": "Added",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_01Wrr8RJKwwgdLtWe7gn8jqG",
+     "toolkit": "",
+     "files": [
       [
        "added",
        "filters/poe2-ice-shot-deadeye-league-starter.filter"
       ],
       [
        "added",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 18
+  },
+  {
+   "type": "pr",
+   "pr": 10,
+   "sha": "c98078f3625fbeff573699c2e00baa9c17848b75",
+   "date": "2026-11-28",
+   "title": "Stormweaver guide: staff prefixes, Spirit prefix, Solar Amulet, vendor search",
+   "branch": "feature/stormweaver-staff-spirit-vendor",
+   "kind": "Added",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "ac05f52d09389bd54fd4126fe7e067a4c9d941dc",
+     "date": "2026-11-28",
+     "title": "Stormweaver guide: lightning damage prefixes first, Spirit as a prefix, Solar Amulet, vendor search tab",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
        "filters/poe2-stormweaver-arc-levelling.filter"
       ],
       [
-       "added",
+       "changed",
+       "guides/poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 17
+  },
+  {
+   "type": "pr",
+   "pr": 9,
+   "sha": "e5632e427ab089c908ae00e3cea89f38e8898f69",
+   "date": "2026-11-28",
+   "title": "Varashta vendor search: body armour Spirit",
+   "branch": "feature/varashta-body-armour-spirit",
+   "kind": "Added",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "9d1757c58ff402d9348e6df216594be6076e2b3a",
+     "date": "2026-11-28",
+     "title": "Varashta vendor search: add body armour Spirit search and body armour to the end phase",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 16
+  },
+  {
+   "type": "pr",
+   "pr": 6,
+   "sha": "8b31bc61648acca8564e985f024b6ec20014f08e",
+   "date": "2026-11-28",
+   "title": "Varashta guide: Vendor search tab",
+   "branch": "feature/varashta-vendor-search",
+   "kind": "Added",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "3ea7a6d4c9acbfb2f31568141508442d0cfc2332",
+     "date": "2026-11-28",
+     "title": "Varashta guide: add Vendor search tab with poe2.re-format strings",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    },
+    {
+     "sha": "48ded193a7d47d362eefc9e15a64e6da686faec1",
+     "date": "2026-11-28",
+     "title": "Vendor search: one combined string per phase (campaign, early, mid, end)",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    },
+    {
+     "sha": "932f310ece91b01081e24a5544bee14d6036316d",
+     "date": "2026-11-28",
+     "title": "Vendor search: only ask for rolls that can exist at the player's level",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 15
+  },
+  {
+   "type": "pr",
+   "pr": 5,
+   "sha": "8b584aaa05c22d1f2669846f5182b9ea13e255d9",
+   "date": "2026-11-27",
+   "title": "Varashta guide: staff with chaos/spell damage prefixes instead of sceptre",
+   "branch": "fix/varashta-staff-weapon",
+   "kind": "Fixed",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "6c965119cc8ba72b61fef5c4d9d52d554cb2120c",
+     "date": "2026-11-27",
+     "title": "Varashta guide: use a staff with chaos or spell damage prefixes, not a sceptre",
+     "body": "Staff bases add no damage and a sceptre cannot roll spell or chaos damage.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
        "filters/poe2-varashta-djinn-levelling.filter"
       ],
       [
-       "added",
-       "guides/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
       ],
       [
-       "added",
-       "guides/poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 14
+  },
+  {
+   "type": "pr",
+   "pr": 4,
+   "sha": "5d9c79eb2b9d8b48d9c7de76e3ebcfcaac7172cd",
+   "date": "2026-11-26",
+   "title": "Varashta guide: replace passive nodes that are not in the live game",
+   "branch": "fix/varashta-route-live-nodes",
+   "kind": "Fixed",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "c4de0d19f94e70153c5dddc5125f1202922eac29",
+     "date": "2026-11-26",
+     "title": "Varashta guide: replace passive nodes that are not in the live game",
+     "body": "Night's Bite and Mentorship (and five small nodes on their paths) are 'planned' nodes in the Path of Building data and are not in the live tree. The route now uses Empowering Remains, At your Command, Archon of Undeath and Pure Chaos. The service worker cache name is bumped.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
       ],
       [
-       "added",
-       "guides/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 13
+  },
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "9b3363a8fe68ee7107b97b362692d670d7d6fc7f",
+   "date": "2026-11-26",
+   "title": "Add files via upload",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "user",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "9b3363a8fe68ee7107b97b362692d670d7d6fc7f",
+     "date": "2026-11-26",
+     "title": "Add files via upload",
+     "body": "",
+     "kind": "Changed",
+     "author": "Kevin Webb (RealCaustic)",
+     "source": "user",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 12
+  },
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "04deaf6c44cc2b4fe6f83d36001049a6665deb9b",
+   "date": "2026-11-26",
+   "title": "Add files via upload",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "user",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "04deaf6c44cc2b4fe6f83d36001049a6665deb9b",
+     "date": "2026-11-26",
+     "title": "Add files via upload",
+     "body": "",
+     "kind": "Changed",
+     "author": "Kevin Webb (RealCaustic)",
+     "source": "user",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "guides/poe2-varashta-djinn-levelling.html"
+      ]
+     ]
+    }
+   ],
+   "release": 11
+  },
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "bb9fe35e1e2f23e43538318e9b55a07afab87fd9",
+   "date": "2026-11-26",
+   "title": "Add files via upload",
+   "branch": "",
+   "kind": "Added",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "user",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "bb9fe35e1e2f23e43538318e9b55a07afab87fd9",
+     "date": "2026-11-26",
+     "title": "Add files via upload",
+     "body": "",
+     "kind": "Added",
+     "author": "Kevin Webb (RealCaustic)",
+     "source": "user",
+     "session": "",
+     "toolkit": "",
+     "files": []
+    }
+   ],
+   "release": 10
+  },
+  {
+   "type": "pr",
+   "pr": 3,
+   "sha": "7425ab6d3a30c881e5a1519b3170a7ad6fbb6a5b",
+   "date": "2026-11-26",
+   "title": "Tell PoE 1 and PoE 2 builds apart on the home page",
+   "branch": "feature/game-filter-and-badges",
+   "kind": "Added",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "70521924ed262e7a0233cebdc9d9827c82421744",
+     "date": "2026-11-26",
+     "title": "Tell PoE 1 and PoE 2 builds apart on the home page",
+     "body": "Adds All / PoE 1 / PoE 2 filter chips with counts (the choice is remembered on the device), a PoE 1 or PoE 2 badge on every card, and a gold or blue stripe on the card's left edge. The service worker cache name is bumped so installed copies pick up the new page.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "index.html"
       ],
       [
-       "added",
-       "guides/poe1-tornado-shot-reliquarian-covens-of-umbra.html"
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 9
+  },
+  {
+   "type": "pr",
+   "pr": 2,
+   "sha": "9be1895a6c121b887f4c1964d519c19ed6e396dc",
+   "date": "2026-11-26",
+   "title": "Remove duplicate root files and the unused Deadeye build",
+   "branch": "cleanup/remove-duplicate-and-unused-files",
+   "kind": "Removed",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "7a40ccccbb38f372ce9a33f82f82beb4360e5893",
+     "date": "2026-11-26",
+     "title": "Remove duplicate root files and the unused Deadeye build",
+     "body": "The four PoE 2 and eight PoE 1 guide/filter copies at the repo root and the two root icons are byte-identical to the files in guides/, filters/ and icons/, and nothing refers to them. The Deadeye guide and filter are not listed in library.json.",
+     "kind": "Removed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kkC2VG5Ftdsa3cEHqC",
+     "toolkit": "",
+     "files": [
+      [
+       "removed",
+       "filters/poe1-elemental-hit-deadeye-covens-of-umbra.filter"
       ],
       [
-       "added",
-       "guides/poe2-ice-shot-deadeye-league-starter.html"
+       "removed",
+       "guides/poe1-elemental-hit-deadeye-covens-of-umbra.html"
       ],
+      [
+       "removed",
+       "icon-192.png"
+      ],
+      [
+       "removed",
+       "icon-512.png"
+      ],
+      [
+       "removed",
+       "poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.filter"
+      ],
+      [
+       "removed",
+       "poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
+      ],
+      [
+       "removed",
+       "poe1-pyroclast-mine-saboteur-covens-of-umbra.filter"
+      ],
+      [
+       "removed",
+       "poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
+      ],
+      [
+       "removed",
+       "poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.filter"
+      ],
+      [
+       "removed",
+       "poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
+      ],
+      [
+       "removed",
+       "poe1-tornado-shot-reliquarian-covens-of-umbra.filter"
+      ],
+      [
+       "removed",
+       "poe1-tornado-shot-reliquarian-covens-of-umbra.html"
+      ],
+      [
+       "removed",
+       "poe2-stormweaver-arc-levelling.filter"
+      ],
+      [
+       "removed",
+       "poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "removed",
+       "poe2-varashta-djinn-levelling.filter"
+      ],
+      [
+       "removed",
+       "poe2-varashta-djinn-levelling.html"
+      ]
+     ]
+    }
+   ],
+   "release": 8
+  },
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "1a7733c42c49fb57f3e6c7fa21cde15fbbc69aa9",
+   "date": "2026-11-26",
+   "title": "Add files via upload",
+   "branch": "",
+   "kind": "Added",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "user",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "1a7733c42c49fb57f3e6c7fa21cde15fbbc69aa9",
+     "date": "2026-11-26",
+     "title": "Add files via upload",
+     "body": "",
+     "kind": "Added",
+     "author": "Kevin Webb (RealCaustic)",
+     "source": "user",
+     "session": "",
+     "toolkit": "",
+     "files": []
+    }
+   ],
+   "release": 7
+  },
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "9f5d50314c1157ab09fdc95f5dbcbb0c5e909400",
+   "date": "2026-11-26",
+   "title": "Add files via upload",
+   "branch": "",
+   "kind": "Added",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "user",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "9f5d50314c1157ab09fdc95f5dbcbb0c5e909400",
+     "date": "2026-11-26",
+     "title": "Add files via upload",
+     "body": "",
+     "kind": "Added",
+     "author": "Kevin Webb (RealCaustic)",
+     "source": "user",
+     "session": "",
+     "toolkit": "",
+     "files": [
       [
        "added",
        "guides/poe2-stormweaver-arc-levelling.html"
@@ -12233,29 +12980,233 @@
       [
        "added",
        "guides/poe2-varashta-djinn-levelling.html"
+      ]
+     ]
+    }
+   ],
+   "release": 6
+  },
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "1b4c2d194bd9d162ac9f8517e3bd612b366ecaba",
+   "date": "2026-11-26",
+   "title": "Add files via upload",
+   "branch": "",
+   "kind": "Added",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "user",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "1b4c2d194bd9d162ac9f8517e3bd612b366ecaba",
+     "date": "2026-11-26",
+     "title": "Add files via upload",
+     "body": "",
+     "kind": "Added",
+     "author": "Kevin Webb (RealCaustic)",
+     "source": "user",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "added",
+       "filters/poe2-stormweaver-arc-levelling.filter"
       ],
       [
        "added",
-       "icons/icon-192.png"
+       "filters/poe2-varashta-djinn-levelling.filter"
+      ]
+     ]
+    }
+   ],
+   "release": 5
+  },
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "86b72227d1ed3e994bf76efe0f19a01fdfc82c0b",
+   "date": "2026-11-26",
+   "title": "Add files via upload",
+   "branch": "",
+   "kind": "Added",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "user",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "86b72227d1ed3e994bf76efe0f19a01fdfc82c0b",
+     "date": "2026-11-26",
+     "title": "Add files via upload",
+     "body": "",
+     "kind": "Added",
+     "author": "Kevin Webb (RealCaustic)",
+     "source": "user",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "added",
+       "icon-192.png"
       ],
       [
        "added",
-       "icons/icon-512.png"
+       "icon-512.png"
       ],
       [
-       "added",
+       "changed",
        "index.html"
       ],
       [
-       "added",
+       "changed",
        "library.json"
       ],
       [
        "added",
-       "manifest.webmanifest"
+       "poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.filter"
       ],
       [
        "added",
+       "poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
+      ],
+      [
+       "added",
+       "poe1-pyroclast-mine-saboteur-covens-of-umbra.filter"
+      ],
+      [
+       "added",
+       "poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
+      ],
+      [
+       "added",
+       "poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.filter"
+      ],
+      [
+       "added",
+       "poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
+      ],
+      [
+       "added",
+       "poe1-tornado-shot-reliquarian-covens-of-umbra.filter"
+      ],
+      [
+       "added",
+       "poe1-tornado-shot-reliquarian-covens-of-umbra.html"
+      ],
+      [
+       "added",
+       "poe2-stormweaver-arc-levelling.filter"
+      ],
+      [
+       "added",
+       "poe2-stormweaver-arc-levelling.html"
+      ],
+      [
+       "added",
+       "poe2-varashta-djinn-levelling.filter"
+      ],
+      [
+       "added",
+       "poe2-varashta-djinn-levelling.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 4
+  },
+  {
+   "type": "pr",
+   "pr": 1,
+   "sha": "1077a5f81e389734bfd2da27a57fdd75101cbb5f",
+   "date": "2026-11-20",
+   "title": "Add Elemental Hit Deadeye 3.30 league starter",
+   "branch": "add-elemental-hit-deadeye",
+   "kind": "Added",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "c918d047490380a08f62627bce99c857701137f5",
+     "date": "2026-11-20",
+     "title": "Add Elemental Hit Deadeye 3.30 league starter",
+     "body": "New guide and loot filter for the Elemental Hit of the Spectrum Deadeye, an entry in library.json, and both files added to the offline cache in sw.js with a new cache name so installed copies update.",
+     "kind": "Added",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_014kg1kmkQgiswpu8ogLUA9U",
+     "toolkit": "",
+     "files": [
+      [
+       "added",
+       "filters/poe1-elemental-hit-deadeye-covens-of-umbra.filter"
+      ],
+      [
+       "added",
+       "guides/poe1-elemental-hit-deadeye-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 3
+  },
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "063e3e7ec0b029a6082359be2094027b31223103",
+   "date": "2026-11-20",
+   "title": "Add files via upload",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "user",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "063e3e7ec0b029a6082359be2094027b31223103",
+     "date": "2026-11-20",
+     "title": "Add files via upload",
+     "body": "",
+     "kind": "Changed",
+     "author": "Kevin Webb (RealCaustic)",
+     "source": "user",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "README.txt"
+      ],
+      [
+       "changed",
+       "guides/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-tornado-shot-reliquarian-covens-of-umbra.html"
+      ],
+      [
+       "changed",
        "sw.js"
       ]
      ]
@@ -12266,22 +13217,22 @@
   {
    "type": "push",
    "pr": 0,
-   "sha": "0c40bd6a3892244277da2953e785d1ff78895cad",
-   "date": "2026-11-28",
-   "title": "Merge pull request #16 from real-caustic/feature/class-portraits-tips",
+   "sha": "1afc4df3758738819a7fc273bb6835f6e06b84b4",
+   "date": "2026-11-20",
+   "title": "Add files via upload",
    "branch": "",
-   "kind": "Changed",
-   "merged_by": "Sylvain Duval (Syncrosys)",
+   "kind": "Added",
+   "merged_by": "Kevin Webb (RealCaustic)",
    "source": "user",
    "toolkit": "",
    "commits": [
     {
-     "sha": "0c40bd6a3892244277da2953e785d1ff78895cad",
-     "date": "2026-11-28",
-     "title": "Merge pull request #16 from real-caustic/feature/class-portraits-tips",
-     "body": "Add class emblems, attribute-coloured banners and a Tips & Tricks tab",
-     "kind": "Changed",
-     "author": "Sylvain Duval (Syncrosys)",
+     "sha": "1afc4df3758738819a7fc273bb6835f6e06b84b4",
+     "date": "2026-11-20",
+     "title": "Add files via upload",
+     "body": "",
+     "kind": "Added",
+     "author": "Kevin Webb (RealCaustic)",
      "source": "user",
      "session": "",
      "toolkit": "",
@@ -12289,10 +13240,6 @@
       [
        "added",
        "README.txt"
-      ],
-      [
-       "added",
-       "changelog.json"
       ],
       [
        "added",
@@ -12312,18 +13259,6 @@
       ],
       [
        "added",
-       "filters/poe2-ice-shot-deadeye-league-starter.filter"
-      ],
-      [
-       "added",
-       "filters/poe2-stormweaver-arc-levelling.filter"
-      ],
-      [
-       "added",
-       "filters/poe2-varashta-djinn-levelling.filter"
-      ],
-      [
-       "added",
        "guides/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
       ],
       [
@@ -12337,18 +13272,6 @@
       [
        "added",
        "guides/poe1-tornado-shot-reliquarian-covens-of-umbra.html"
-      ],
-      [
-       "added",
-       "guides/poe2-ice-shot-deadeye-league-starter.html"
-      ],
-      [
-       "added",
-       "guides/poe2-stormweaver-arc-levelling.html"
-      ],
-      [
-       "added",
-       "guides/poe2-varashta-djinn-levelling.html"
       ],
       [
        "added",
@@ -12381,6 +13304,16 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "6.4.1",
+   "title": "",
+   "items": [
+    {
+     "kind": "Fixed",
+     "text": "Fix: the game refused the Bloodcyclone loot filter because of one item name that exists only in the Path of Building data (Runemastered Torment Jacket); the Shield Wall Warbringer filter had it too. PoE 2 filters now write Runeforged and Runemastered names only if the game has accepted them (`poe2_runic_checked.json`); the rest stay visible. A regression check covers it."
+    }
+   ]
+  },
   {
    "version": "6.4",
    "title": "",
