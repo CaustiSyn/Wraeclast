@@ -1,5 +1,11 @@
 # Wraeclast Architect toolkit - changelog
 
+## v6.2
+- The Path of Building style Passive Tree view now covers PoE 1 guides too. The PoE 1 tree has nodes in its middle, so node groups move outward to make room for the Ascendancy; every node and connection stays. Labyrinths are lettered A to D, and options of a multiple-choice Ascendancy node (Reliquarian) cost no point.
+- Updated: Storm Burst Hierophant, Pyroclast Mine Saboteur, Poison SRS Necromancer, Tornado Shot Reliquarian.
+- Fix: Shaman Totems' second trial is at level 38 on the tree, as in the rest of the guide.
+- Fix: picking a trial lit connections that belong to other trials.
+
 ## v6.1
 - The Path of Building style Passive Tree view is now the default for every PoE 2 guide (`tree.view: "legs"` keeps the old map). `build_app.py` adds it to guides already in the app.
 - Updated: Druid Shaman Totems, Galvanic Stormblast Tactician, both Ice Shot Deadeyes, Poison Assassin, Soulrend and Effigy Lich, Viper Strike Infiltrator.

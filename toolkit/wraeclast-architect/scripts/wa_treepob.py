@@ -3,9 +3,9 @@
 
   python wa_treepob.py guide.html build.json
 
-PoE 2 guides (unless the build has tree.view == "legs") get this view in place of the leg-by-leg map (wa_extras.py, wa_treezoom.py):
+Guides with a route (unless the build has tree.view == "legs") get this view in place of the leg-by-leg map (wa_extras.py, wa_treezoom.py):
   * the full tree on a canvas (zoom, pan, pinch, keys), the route in gold up to the Character Level, dashed after it;
-  * the Ascendancy of the build in the empty centre, with its trials lit by level. Class and Ascendancy come from the build;
+  * the Ascendancy of the build in the centre (empty in PoE 2; in PoE 1 open_centre() moves the node groups outward to make room), with its trials lit by level. Class and Ascendancy come from the build;
   * numbered stops (trials get letters) that match the list beside the map (under it on phones). Names are only in tooltips;
   * nodes that sit too close together are moved apart (spread()), and the views keep a margin, so nothing touches an edge.
 
@@ -159,7 +159,7 @@ def ascendancy_picks(T, build, N, root):
     return out
 
 
-def data(build, table, place="centre"):
+def data(build, table):
     """Everything the view needs beyond the node table, or (None, why)."""
     one = build["meta"].get("game") != "poe2"
     if one:
@@ -192,7 +192,7 @@ def data(build, table, place="centre"):
     starts = {i for i in idx if T.n[i].get("classesStart")}
     big = {"K": 72, "N": 56, "J": 52, "": 36}
     R = {i: 78 if i in starts else big[kind(T.n[i])] for i in idx}
-    P = {i: T.pos(i) for i in idx} if not one or place != "centre" else open_centre(T, idx, starts)
+    P = {i: T.pos(i) for i in idx} if not one else open_centre(T, idx, starts)
     Q = spread(P, lambda i, k: (R[i] + R[k]) * 1.3 + 22, fixed=starts)
     edges = []
     for i in idx:
@@ -237,23 +237,8 @@ def data(build, table, place="centre"):
         if one:        # the named node is not always the last one, and options of a multiple-choice node cost nothing
             picks[-1]["t"] = ai[next((i for i in path if T.n[i]["name"] == p["name"]), path[-1])]
             picks[-1]["c"] = sum(not T.n[i].get("isMultipleChoiceOption") for i in path)
-    off = (0, 0)
-    if one and place == "beside":
-        best = None
-        t0 = math.atan2(sy, sx)
-        for q in range(72):
-            t = q * math.pi / 36
-            if math.hypot(sx, sy) > 100 and abs((t - t0 + math.pi) % (2 * math.pi) - math.pi) > 0.5:
-                continue
-            for d in range(3000, 16000, 100):
-                x, y = d * math.cos(t), d * math.sin(t)
-                if all(math.hypot(x - a, y - b) > RING + 260 for a, b in Q.values()):
-                    if best is None or d < best[0]:
-                        best = (d, x, y)
-                    break
-        off = best[1:]
     return {"q": pos, "e": edges, "st": idx[st], "cs": sorted(idx[i] for i in starts), "w": [idx[s["id"]] for s in W["steps"]], "ring": RING,
-            "o": [round(off[0]), round(off[1])], "a": {"name": name, "root": ai[root], "e": aedge, "p": picks,
+            "a": {"name": name, "root": ai[root], "e": aedge, "p": picks,
                   "n": [[round(AQ[i][0]), round(AQ[i][1]), T.n[i].get("name", ""), [clean(x) for x in T.n[i].get("stats", [])], kind(T.n[i])] for i in N]}}, \
         "%d nodes, %s in the centre" % (len(idx), name)
 
@@ -554,12 +539,12 @@ def _add(page, blob):
 
 
 def wanted(build):
-    """Every PoE 2 guide with a route gets the view; tree.view "legs" keeps the old leg-by-leg map."""
+    """Every guide with a route gets the view; tree.view "legs" keeps the old leg-by-leg map."""
     t = build.get("tree") or {}
     return t.get("view") != "legs" and bool(t.get("walk"))
 
 
-def patch_guide(page, build, place="centre"):
+def patch_guide(page, build):
     page = strip(page)
     t = build.get("tree") or {}
     if not wanted(build):
@@ -568,7 +553,7 @@ def patch_guide(page, build, place="centre"):
     if not m:
         return page, "WARN  full tree view not added: the guide has no node table"
     table = json.loads(m.group(0).split(">", 1)[1].rsplit("</script>", 1)[0])
-    d, note = data(build, table, place)
+    d, note = data(build, table)
     if not d:
         return page, "WARN  full tree view not added: " + note
     blob = json.dumps(d, separators=(",", ":")).replace("</", "<\\/")
@@ -595,7 +580,7 @@ def main():
     except ValueError as e:
         sys.exit("ERROR " + str(e))
     open(sys.argv[1], "w", encoding="utf-8").write(page)
-    print(note if note and note.startswith("WARN") else "OK    " + (note or "leg-by-leg tree map kept (not a PoE 2 guide with a route, or tree.view is legs)"))
+    print(note if note and note.startswith("WARN") else "OK    " + (note or "leg-by-leg tree map kept (no route, or tree.view is legs)"))
 
 
 if __name__ == "__main__":

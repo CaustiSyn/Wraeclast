@@ -36,7 +36,7 @@ Checks
               playwright, tests/browser_home.py checks wildcard, partial, typo and field searches and every filter on a scratch app
   treezoom    the tree map has the zoom, pan and tooltip code once, a node table that matches the drawn tree (names and stats, positions
               of drawn nodes only), and re-running wa_treezoom.py or build_app.py's wrap does not duplicate it
-  treepob     full tree view (every PoE 2 guide unless tree.view is "legs"): added once, kept by build_app.py, Ascendancy nodes apart and inside the centre
+  treepob     full tree view (every guide with a route unless tree.view is "legs"): added once, kept by build_app.py, Ascendancy nodes apart and inside the centre
               circle; tests/browser_treepob.py checks zoom, drag, pinch, list, trials, level, tooltips and speed on desktop and phone
   version     one VERSION file (wraeclast-architect/VERSION) matching CHANGELOG.md and SKILL.md; scripts/wa_version.py, run against
               a local copy of a newer release, reports it with its changes, says "up to date" on the same version, prints nothing when
@@ -863,7 +863,7 @@ def check_treezoom(ctx):
 
 
 def check_treepob(ctx):
-    """Full tree view (every PoE 2 guide unless tree.view is "legs"): route and Ascendancy present, nodes apart, everything inside its circle, no doubled code."""
+    """Full tree view (every guide with a route unless tree.view is "legs"): route and Ascendancy present, nodes apart, everything inside its circle, no doubled code."""
     import wa_treepob as TP, build_app, math
     b = ctx["build"]
     guide = open(os.path.join(ctx["dir"], "guide.html"), encoding="utf-8").read()
@@ -872,7 +872,7 @@ def check_treepob(ctx):
     if not full:
         return ["the guide has the full tree view but its build does not ask for it"] if m else []
     if not m:
-        return ["a PoE 2 guide with a route, but it has no full tree view"]
+        return ["a guide with a route, but it has no full tree view"]
     out = []
     import wa_theme
     app = build_app.wrap_guide(guide)
