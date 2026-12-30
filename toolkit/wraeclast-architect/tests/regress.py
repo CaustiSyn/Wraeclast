@@ -814,7 +814,7 @@ def check_browser(ctx):
     shots = tempfile.mkdtemp(prefix="wa_shots_")
     poe2 = ctx["build"].get("meta", {}).get("game") == "poe2"
     full_tree = 'id="tree-pob"' in open(guide, encoding="utf-8").read()
-    jobs = [("browser_equipment.py", [guide, shots, build]), ("browser_treepob.py" if full_tree else "browser_tree.py", [guide, shots])] + ([("browser_zones.py", [guide, shots]), ("browser_vendor.py", [guide, shots])] if poe2 else [])
+    jobs = [("browser_equipment.py", [guide, shots, build]), ("browser_plain.py", [guide, shots]), ("browser_treepob.py" if full_tree else "browser_tree.py", [guide, shots])] + ([("browser_zones.py", [guide, shots]), ("browser_vendor.py", [guide, shots])] if poe2 else [])
     out = []
     for name, args in jobs:
         r = subprocess.run([sys.executable, "-I", os.path.join(HERE, name)] + args, capture_output=True, text=True, timeout=400)
@@ -894,6 +894,25 @@ def check_treepob(ctx):
     gap = min(math.hypot(p[0] - q[0], p[1] - q[1]) - r(p) - r(q) for i, p in enumerate(N) for q in N[:i])
     if gap < 100:
         out.append("two Ascendancy nodes are only %d apart" % gap)
+    return out
+
+
+def check_plain(ctx):
+    """Plain-language Leveling page (wa_plain.py): there once, unchanged by a second run, and every word pattern compiles and is explained."""
+    import wa_plain as PL, build_app
+    guide = open(os.path.join(ctx["dir"], "guide.html"), encoding="utf-8").read()
+    app = build_app.wrap_guide(guide)
+    out = []
+    for label, page in (("guide", guide), ("app guide", app), ("patched again", PL.patch_guide(app))):
+        for t in (PL.JS_START, PL.JS_END, '<style id="wa-plain-css">'):
+            if page.count(t) != 1:
+                out.append("%s: %s found %d times" % (label, t, page.count(t)))
+    if PL.patch_guide(PL.patch_guide(guide)) != PL.patch_guide(guide):
+        out.append("a second run changes the page")
+    for g, rx, w, d in PL.WORDS:
+        re.compile(rx)
+        if g not in (0, 1, 2) or d is not None and not 10 < len(d) < 200:
+            out.append("word %r: bad game or meaning" % w)
     return out
 
 
@@ -1478,7 +1497,7 @@ def check_dmgfit(ctx):
 
 CHECKS = [("pipeline", check_pipeline), ("filter", check_filter), ("walk", check_walk), ("pob", check_pob),
           ("ascendancy", check_ascendancy), ("gems", check_gems), ("tokens", check_tokens), ("text", check_text), ("levels", check_levels), ("poe2", check_poe2),
-          ("tips2", check_tips2), ("filter2", check_filter2), ("tree2", check_tree2), ("pob2", check_pob2), ("vendor", check_vendor), ("bases", check_bases), ("xp", check_xp), ("tabs", check_tabs), ("browser", check_browser), ("treezoom", check_treezoom), ("treepob", check_treepob), ("credits", check_credits), ("nav", check_nav), ("library", check_library), ("swup", check_swup), ("guidelog", check_guidelog), ("changelog", check_changelog), ("classid", check_classid), ("patch10", check_patch10), ("campaign10", check_campaign10), ("version", check_version), ("gemtiers", check_gemtiers), ("dmgfit", check_dmgfit), ("theme", check_theme)]
+          ("tips2", check_tips2), ("filter2", check_filter2), ("tree2", check_tree2), ("pob2", check_pob2), ("vendor", check_vendor), ("bases", check_bases), ("xp", check_xp), ("tabs", check_tabs), ("browser", check_browser), ("treezoom", check_treezoom), ("treepob", check_treepob), ("plain", check_plain), ("credits", check_credits), ("nav", check_nav), ("library", check_library), ("swup", check_swup), ("guidelog", check_guidelog), ("changelog", check_changelog), ("classid", check_classid), ("patch10", check_patch10), ("campaign10", check_campaign10), ("version", check_version), ("gemtiers", check_gemtiers), ("dmgfit", check_dmgfit), ("theme", check_theme)]
 
 
 def run_build(path, keep=None, online=False):

@@ -1,6 +1,6 @@
 ---
 name: "wraeclast-architect"
-description: "Path of Exile 1 and Path of Exile 2 build architect (the only Wraeclast Architect skill; toolkit v6.3): three-question intake, research, then a Maxroll-style tabbed HTML guide with leveling and zone planner, passive tree route, Equipment tab, loot filter, vendor search builder, Tips & Tricks and Credits, plus the offline app. Use whenever the user mentions Path of Exile, PoE, PoE 2, Wraeclast, a PoE class or Ascendancy, or asks for a league starter, build guide, loot filter or help with a PoE character."
+description: "Path of Exile 1 and Path of Exile 2 build architect (the only Wraeclast Architect skill; toolkit v6.4): three-question intake, research, then a Maxroll-style tabbed HTML guide with leveling and zone planner, passive tree route, Equipment tab, loot filter, vendor search builder, Tips & Tricks and Credits, plus the offline app. Use whenever the user mentions Path of Exile, PoE, PoE 2, Wraeclast, a PoE class or Ascendancy, or asks for a league starter, build guide, loot filter or help with a PoE character."
 ---
 
 # Wraeclast Architect
@@ -167,6 +167,16 @@ Add these while writing the build JSON, from the same research as the rest.
 - **Socket and link limits.** Per poedb, items need item level 1 for 2 sockets, 2 for 3 sockets, 25 for 4 sockets, 35 for 5 sockets and 50 for 6 sockets, and item level does not change how many sockets are linked. Until the player can find items of item level 25 or higher (late Act 2 and Act 3), no setup may need more than three linked gems. Do not call for a 4-link, 5-link or 6-link before the level at which such an item can drop, except for uniques with fixed sockets such as Tabula Rasa.
 - **Keep gem text short.** Player-facing gem and gear lines say only what to take, where, and what to link it to, for example "Buy {g:Fireball} and {g:Elemental Proliferation} from Nessa and link them." Do not tell the player that a gem is missing from poedb, that class access was or was not confirmed, or how a check was done. When a gem is not available to the class, leave it out of the plan and use what is. Only when a gem's availability truly cannot be settled, write a short "Check in game" in the confidence column.
 - Add a line to `confidence_notes` saying which of these checks were done and that the level at which each Act 1 quest finishes is an estimate.
+
+**Plain-language rule (applies to every `level_guide`, `progression`, setup note and detour line).** Write for someone who has never played Path of Exile. The Leveling page (`scripts/wa_plain.py`) opens with one "do this now" card built from these lines, so each must make sense alone, without the line before it.
+- Start with what to do: "Make", "Put X in Y", "Replace X with Y", "Wear", "Kill", "Finish the quest". One action per line; split a line that holds two.
+- Full sentences. No shorthand such as "Cut X (level 5 gem) with Y", "Drop X", "Bind X to Set II", "Packs now:" or "do Crowbell". Write "Make {g:X} from an Uncut Skill Gem of level 5 or higher. Put {g:Y} in it.", "Stop using {g:X}.", "In the skill window, set X to use weapon set II.", "Groups of monsters:", "kill the boss Crowbell".
+- Say what a new item or orb does the first time it matters ("Each one lets a skill hold a third support"), then in which order to use it. Say where a quest item comes from before the step that needs it.
+- Say which item or skill you mean, never "it", "the opener" or "the combination" on its own.
+- One short reason at most, with a number only when it changes a decision. Longer reasoning goes in Equipment, Play or Tips.
+- Checklist titles (`progression[].title`) are actions too: "Put {g:Haemocrystals} in {g:Engage}", not "Haemocrystals in Engage".
+- Passive lines keep the exact form "Leg N: path P points to {k:Name} (stats)." at the level where the leg ends. The page turns them into per-level steps from `tree.walk`.
+- A game word that new players will not know belongs in `WORDS` in `scripts/wa_plain.py`, which explains it beside the step. The Bloodcyclone Master at Arms guide is the model for this wording.
 
 **Self-contained strategy rule (applies to every player-facing string).** The finished guide must stand on its own. Use Maxroll, Mobalytics, IcyVeins, poedb and similar sites only as research references and inspiration, then write the strategy yourself: say what to do, where, at which level and why. Never write "as the guide says", "per Maxroll", "see the planner" or any phrase that sends the player back to another guide. Name sources only in the Sources tab and in `confidence_notes`, never in instructions.
 
