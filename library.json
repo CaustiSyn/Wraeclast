@@ -688,12 +688,61 @@
   ],
   "league": "Conquerors of Wraeclast",
   "by": "Syncrosys (Sylvain Duval)",
-  "updated_by": "Syncrosys (Sylvain Duval)",
+  "updated_by": "Syncrosys",
   "emblem": "<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Warrior Warbringer emblem\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"e7aae02g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"rgb(196,58,46)\"/><stop offset=\"100%\" stop-color=\"rgb(196,58,46)\"/></linearGradient><radialGradient id=\"e7aae02s\" cx=\"50%\" cy=\"35%\" r=\"65%\"><stop offset=\"0%\" stop-color=\"#fff\" stop-opacity=\".22\"/><stop offset=\"100%\" stop-color=\"#000\" stop-opacity=\".35\"/></radialGradient></defs><path d=\"M50 6 L88 18 L84 58 Q78 82 50 95 Q22 82 16 58 L12 18 Z\" fill=\"url(#e7aae02g)\" stroke=\"#e8d5a8\" stroke-width=\"2.5\"/><path d=\"M50 6 L88 18 L84 58 Q78 82 50 95 Q22 82 16 58 L12 18 Z\" fill=\"url(#e7aae02s)\"/><path d=\"M50 6 L88 18 L84 58 Q78 82 50 95 Q22 82 16 58 L12 18 Z\" fill=\"none\" stroke=\"#1a1206\" stroke-opacity=\".55\" stroke-width=\"1\" transform=\"translate(50 50) scale(.86) translate(-50 -50)\"/><path d=\"M32 62 Q36 36 62 30 Q58 36 60 42 Q46 44 42 62 Z M44 56 L50 58 M48 48 L54 50\" fill=\"none\" stroke=\"#f1dfb0\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
   "stripe": "linear-gradient(90deg,rgb(196,58,46),transparent)",
   "colors": [
    "#c43a2e"
   ],
   "banner": "linear-gradient(100deg, rgba(196,58,46,0.55) 0%, rgba(196,58,46,0.24750000000000003) 40%, transparent 85%)"
+ },
+ {
+  "slug": "poe2-thunderblood-ritualist",
+  "game": "poe2",
+  "title": "Thunderblood Ritualist",
+  "cls": "Huntress",
+  "asc": "Ritualist",
+  "objective": "League Starter",
+  "patch": "1.0.1",
+  "verified": "2026-12-30",
+  "summary": "An AI theorycraft: stab a spearhead into the boss with Rapid Assault, Thunderous Leap onto it, and watch it explode into a huge Bleed boosted by Wildwood Persistence. Lightning Spear clears.",
+  "ratings": [
+   [
+    "League Start",
+    "A-"
+   ],
+   [
+    "Clear Speed",
+    "S"
+   ],
+   [
+    "Bossing",
+    "A"
+   ],
+   [
+    "Survivability",
+    "A-"
+   ]
+  ],
+  "tier": "A",
+  "grade": "A",
+  "focus": [
+   "League Starter",
+   "Mapping",
+   "Bossing"
+  ],
+  "sources": [
+   "Mobalytics",
+   "Metabot"
+  ],
+  "league": "Conquerors of Wraeclast",
+  "by": "Syncrosys",
+  "updated_by": "Syncrosys",
+  "emblem": "<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Huntress Ritualist emblem\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"e79b6a0g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"rgb(58,156,76)\"/><stop offset=\"100%\" stop-color=\"rgb(58,156,76)\"/></linearGradient><radialGradient id=\"e79b6a0s\" cx=\"50%\" cy=\"35%\" r=\"65%\"><stop offset=\"0%\" stop-color=\"#fff\" stop-opacity=\".22\"/><stop offset=\"100%\" stop-color=\"#000\" stop-opacity=\".35\"/></radialGradient></defs><path d=\"M50 4 L92 50 L50 96 L8 50 Z\" fill=\"url(#e79b6a0g)\" stroke=\"#e8d5a8\" stroke-width=\"2.5\"/><path d=\"M50 4 L92 50 L50 96 L8 50 Z\" fill=\"url(#e79b6a0s)\"/><path d=\"M50 4 L92 50 L50 96 L8 50 Z\" fill=\"none\" stroke=\"#1a1206\" stroke-opacity=\".55\" stroke-width=\"1\" transform=\"translate(50 50) scale(.86) translate(-50 -50)\"/><path d=\"M58 30 A20 20 0 1 0 58 70 A15 15 0 1 1 58 30 Z\" fill=\"none\" stroke=\"#f1dfb0\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
+  "stripe": "linear-gradient(90deg,rgb(58,156,76),transparent)",
+  "colors": [
+   "#3a9c4c"
+  ],
+  "banner": "linear-gradient(100deg, rgba(58,156,76,0.55) 0%, rgba(58,156,76,0.24750000000000003) 40%, transparent 85%)"
  }
 ]
