@@ -125,7 +125,18 @@ def base_card(name, S):
     return {"name": name, "sub": b["type"], "kind": "base", "blocks": blocks}
 
 
+def class_view(b, S):
+    """S with the passives as the guide's class sees them (tree.class_nodes; see tree_ref2.Tree)."""
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "poe2_class_nodes.json")
+    if not (b.get("tree") or {}).get("class_nodes") or not os.path.exists(f):
+        return S
+    own = json.load(open(f, encoding="utf-8")).get(b["meta"]["class"], {})
+    N = {k: dict(n, n=own[k][0], st=own[k][1]) if k in own else n for k, n in S["tree"]["nodes"].items()}
+    return dict(S, tree=dict(S["tree"], nodes=N))
+
+
 def build_data(b, S, today=None):
+    S = class_view(b, S)
     want = wa_tips.collect(b)
     asc = {a for a in ((b.get("tree") or {}).get("ascendancy_names") or [])}
     for c in S["tree"]["classes"]:

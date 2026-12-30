@@ -6,14 +6,20 @@ Same interface as tree_ref.Tree (PoE 1) so treewalk, the route map and the ring 
 plus T.pos(i) for true node positions.
 Connections in the data are one-directional; adjacency is made undirected. Ascendancy nodes only connect to their own ring.
 """
-import collections, math, os, sys
+import collections, json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import poe2_data
 import tree_ref as R1
 
 
+def for_build(b):
+    """The tree for a guide: class versions of the passives when its route was planned with them (tree.class_nodes)."""
+    return Tree(cls=b["meta"]["class"] if (b.get("tree") or {}).get("class_nodes") else None)
+
+
 class Tree(R1.Tree):
-    def __init__(s, snapshot=None):
+    def __init__(s, snapshot=None, cls=None):
+        """cls: show the passives as that class sees them (some nodes near a start have another name and stats per class)"""
         S = poe2_data.load(snapshot)
         t = S["tree"]
         s.version = S.get("tree_version")
@@ -32,6 +38,12 @@ class Tree(R1.Tree):
             if d.get("asc"): n["ascendancyName"] = d["asc"]
             if d.get("cs"): n["classesStart"] = d["cs"]
             s.n[int(k)] = n
+        if cls:
+            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "poe2_class_nodes.json"), encoding="utf-8") as f:
+                own = json.load(f).get(cls[:1].upper() + cls[1:].lower(), {})
+            for i, (name, stats) in own.items():
+                if int(i) in s.n:
+                    s.n[int(i)].update(name=name, stats=stats)
         s._groups, s._radii, s._angles = t["groups"], t["orbitRadii"], t["orbitAngles"]
         for n in s.n.values():                      # nodes whose group has no position are not drawn
             if not (1 <= n["group"] <= len(s._groups) and s._groups[n["group"] - 1]):     # group ids are 1-based

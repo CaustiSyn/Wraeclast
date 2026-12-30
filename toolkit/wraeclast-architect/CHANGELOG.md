@@ -1,5 +1,9 @@
 # Wraeclast Architect toolkit - changelog
 
+## v6.3
+- New guide: Bloodcyclone Master at Arms (PoE 2 Duelist, bleed, self-found).
+- PoE 2 passives that differ per class: `poe2_class_nodes.json`, `tree_ref2.Tree(cls=...)` and `tree.class_nodes`. Tree map, tooltips and regression checks follow it. Soulrend Effigy Lich and Viper Strike Infiltrator now show the right names and stats for five passives near the class start; other guides are unchanged.
+
 ## v6.2
 - The Path of Building style Passive Tree view now covers PoE 1 guides too. The PoE 1 tree has nodes in its middle, so node groups move outward to make room for the Ascendancy; every node and connection stays. Labyrinths are lettered A to D, and options of a multiple-choice Ascendancy node (Reliquarian) cost no point.
 - Updated: Storm Burst Hierophant, Pyroclast Mine Saboteur, Poison SRS Necromancer, Tornado Shot Reliquarian.
