@@ -2,8 +2,92 @@
  "mark": "wa-changelog",
  "generated": "2026-12-30",
  "repo": "CaustiSyn/wraeclast",
- "head": "84ba629b67b98b6688f797c953af925187710902",
+ "head": "0dd29d459148c5b528e05b9e845141feff67caab",
  "releases": [
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "0dd29d459148c5b528e05b9e845141feff67caab",
+   "date": "2026-12-30",
+   "title": "Add Bloodcyclone Master at Arms guide (PoE 2 Duelist bleed, SSF); toolkit 6.3 class-specific passives",
+   "branch": "",
+   "kind": "Added",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "0dd29d459148c5b528e05b9e845141feff67caab",
+     "date": "2026-12-30",
+     "title": "Add Bloodcyclone Master at Arms guide (PoE 2 Duelist bleed, SSF); toolkit 6.3 class-specific passives",
+     "body": "",
+     "kind": "Added",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "added",
+       "filters/poe2-bloodcyclone-master-at-arms-ssf.filter"
+      ],
+      [
+       "added",
+       "guides/poe2-bloodcyclone-master-at-arms-ssf.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/poe2_class_nodes.json"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/tree_ref2.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_tips2.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_treepob.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_treezoom.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    }
+   ],
+   "release": 73
+  },
   {
    "type": "pr",
    "pr": 66,
@@ -12755,7 +12839,7 @@
     },
     {
      "kind": "Added",
-     "text": "PoE 2 passives that differ per class: `poe2_class_nodes.json`, `tree_ref2.Tree(cls=...)` and `tree.class_nodes`. Tree map, tooltips and regression checks follow it. Guides without the setting are unchanged."
+     "text": "PoE 2 passives that differ per class: `poe2_class_nodes.json`, `tree_ref2.Tree(cls=...)` and `tree.class_nodes`. Tree map, tooltips and regression checks follow it. Soulrend Effigy Lich and Viper Strike Infiltrator now show the right names and stats for five passives near the class start; other guides are unchanged."
     }
    ]
   },
