@@ -557,7 +557,7 @@
   "asc": "Pathfinder",
   "objective": "Campaign to endgame, self-found, no uniques",
   "patch": "1.0.1",
-  "verified": "2026-12-26",
+  "verified": "2026-12-29",
   "summary": "A bow Ranger who shocks bosses with lightning and kills them with poison. Poisonburst Arrow poisons a whole pack with one shot. On bosses Stormcaller Arrow lands a Shock, Gas Arrow lays a poison cloud, and Toxic Growth drops pods into it that burst for up to four times their damage. One bow with physical damage powers both halves, nothing needs a unique, and the passive route never needs a respec.",
   "ratings": [
    [
@@ -574,7 +574,7 @@
    ],
    [
     "Survivability",
-    "C+"
+    "B-"
    ]
   ],
   "tier": "A",

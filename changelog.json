@@ -2,8 +2,52 @@
  "mark": "wa-changelog",
  "generated": "2026-12-29",
  "repo": "CaustiSyn/wraeclast",
- "head": "ae0efc18f83da62a91d056e9bf5c154a401f9f44",
+ "head": "a213e1201fa68f7f6a2ff1063f361016f9e96be3",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 62,
+   "sha": "a213e1201fa68f7f6a2ff1063f361016f9e96be3",
+   "date": "2026-12-29",
+   "title": "Stormvenom Pathfinder v5: corrected damage figures and Act 5 gear",
+   "branch": "guide/stormvenom-v5",
+   "kind": "Changed",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "93e679fd021a101a99f99843155efe6798cd53cb",
+     "date": "2026-12-29",
+     "title": "Stormvenom Pathfinder v5: corrected damage figures and Act 5 gear",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-stormvenom-pathfinder-ssf.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormvenom-pathfinder-ssf.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 68
+  },
   {
    "type": "pr",
    "pr": 61,
