@@ -36,6 +36,8 @@ Checks
               playwright, tests/browser_home.py checks wildcard, partial, typo and field searches and every filter on a scratch app
   treezoom    the tree map has the zoom, pan and tooltip code once, a node table that matches the drawn tree (names and stats, positions
               of drawn nodes only), and re-running wa_treezoom.py or build_app.py's wrap does not duplicate it
+  treepob     full tree view (tree.view "full", PoE 2): added once, kept by build_app.py, Ascendancy nodes apart and inside the centre
+              circle; tests/browser_treepob.py checks zoom, drag, pinch, list, trials, level, tooltips and speed on desktop and phone
   version     one VERSION file (wraeclast-architect/VERSION) matching CHANGELOG.md and SKILL.md; scripts/wa_version.py, run against
               a local copy of a newer release, reports it with its changes, says "up to date" on the same version, prints nothing when
               offline, and --install replaces the skill only from a well-formed zip (backup kept, path escapes and wrong folders refused)
@@ -811,7 +813,8 @@ def check_browser(ctx):
     build = os.path.abspath(os.path.join(ctx["dir"], "build.json"))
     shots = tempfile.mkdtemp(prefix="wa_shots_")
     poe2 = ctx["build"].get("meta", {}).get("game") == "poe2"
-    jobs = [("browser_equipment.py", [guide, shots, build]), ("browser_tree.py", [guide, shots])] + ([("browser_zones.py", [guide, shots]), ("browser_vendor.py", [guide, shots])] if poe2 else [])
+    full_tree = 'id="tree-pob"' in open(guide, encoding="utf-8").read()
+    jobs = [("browser_equipment.py", [guide, shots, build]), ("browser_treepob.py" if full_tree else "browser_tree.py", [guide, shots])] + ([("browser_zones.py", [guide, shots]), ("browser_vendor.py", [guide, shots])] if poe2 else [])
     out = []
     for name, args in jobs:
         r = subprocess.run([sys.executable, "-I", os.path.join(HERE, name)] + args, capture_output=True, text=True, timeout=400)
@@ -856,6 +859,34 @@ def check_treezoom(ctx):
         if i is None or D["s"][D["p"][i + 2]][0] != st["name"]:
             out.append("route step %s %s: the node table has %s there" % (st["n"], st["name"], "nothing" if i is None else repr(D["s"][D["p"][i + 2]][0])))
             break
+    return out
+
+
+def check_treepob(ctx):
+    """Full tree view (tree.view "full"): route and Ascendancy present, nodes apart, everything inside its circle, no doubled code."""
+    import wa_treepob as TP, build_app, math
+    b = ctx["build"]
+    guide = open(os.path.join(ctx["dir"], "guide.html"), encoding="utf-8").read()
+    full = b["meta"].get("game") == "poe2" and (b.get("tree") or {}).get("view") == "full" and (b.get("tree") or {}).get("walk")
+    m = TP.DATA_RE.search(guide)
+    if not full:
+        return ["the guide has the full tree view but tree.view is not \"full\""] if m else []
+    if not m:
+        return ["tree.view is \"full\" but the guide has no full tree view"]
+    out = []
+    for label, page in (("guide", guide), ("guide patched again", TP.patch_guide(guide, b)[0]), ("app guide", build_app.wrap_guide(guide))):
+        for t in ('id="tree-pob"', 'id="wa-treepob-css"', "/* wa-treepob:start"):
+            if page.count(t) != 1:
+                out.append("%s: %s found %d times" % (label, t, page.count(t)))
+    d = json.loads(m.group(0).split(">", 1)[1].rsplit("</script>", 1)[0])
+    N = d["a"]["n"]
+    r = lambda n: 86 if n[4] else 52
+    far = max(math.hypot(n[0], n[1]) + r(n) for n in N)
+    if far > TP.RING:
+        out.append("an Ascendancy node reaches %d, outside the circle (%d)" % (far, TP.RING))
+    gap = min(math.hypot(p[0] - q[0], p[1] - q[1]) - r(p) - r(q) for i, p in enumerate(N) for q in N[:i])
+    if gap < 100:
+        out.append("two Ascendancy nodes are only %d apart" % gap)
     return out
 
 
@@ -1440,7 +1471,7 @@ def check_dmgfit(ctx):
 
 CHECKS = [("pipeline", check_pipeline), ("filter", check_filter), ("walk", check_walk), ("pob", check_pob),
           ("ascendancy", check_ascendancy), ("gems", check_gems), ("tokens", check_tokens), ("text", check_text), ("levels", check_levels), ("poe2", check_poe2),
-          ("tips2", check_tips2), ("filter2", check_filter2), ("tree2", check_tree2), ("pob2", check_pob2), ("vendor", check_vendor), ("bases", check_bases), ("xp", check_xp), ("tabs", check_tabs), ("browser", check_browser), ("treezoom", check_treezoom), ("credits", check_credits), ("nav", check_nav), ("library", check_library), ("swup", check_swup), ("guidelog", check_guidelog), ("changelog", check_changelog), ("classid", check_classid), ("patch10", check_patch10), ("campaign10", check_campaign10), ("version", check_version), ("gemtiers", check_gemtiers), ("dmgfit", check_dmgfit), ("theme", check_theme)]
+          ("tips2", check_tips2), ("filter2", check_filter2), ("tree2", check_tree2), ("pob2", check_pob2), ("vendor", check_vendor), ("bases", check_bases), ("xp", check_xp), ("tabs", check_tabs), ("browser", check_browser), ("treezoom", check_treezoom), ("treepob", check_treepob), ("credits", check_credits), ("nav", check_nav), ("library", check_library), ("swup", check_swup), ("guidelog", check_guidelog), ("changelog", check_changelog), ("classid", check_classid), ("patch10", check_patch10), ("campaign10", check_campaign10), ("version", check_version), ("gemtiers", check_gemtiers), ("dmgfit", check_dmgfit), ("theme", check_theme)]
 
 
 def run_build(path, keep=None, online=False):

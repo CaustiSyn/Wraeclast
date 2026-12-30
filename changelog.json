@@ -2,8 +2,56 @@
  "mark": "wa-changelog",
  "generated": "2026-12-29",
  "repo": "CaustiSyn/wraeclast",
- "head": "a213e1201fa68f7f6a2ff1063f361016f9e96be3",
+ "head": "b41ddd7720d723e09822e74e97606d1df6f2e4f0",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 63,
+   "sha": "b41ddd7720d723e09822e74e97606d1df6f2e4f0",
+   "date": "2026-12-29",
+   "title": "Finalize the Stormvenom Pathfinder guide, levels 1 to maps",
+   "branch": "guide/stormvenom-final",
+   "kind": "Changed",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "befd8857730c4436391aedf587f2fe00d12ff621",
+     "date": "2026-12-29",
+     "title": "Finalize the Stormvenom Pathfinder guide, levels 1 to maps",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-stormvenom-pathfinder-ssf.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormvenom-pathfinder-ssf.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 69
+  },
   {
    "type": "pr",
    "pr": 62,
@@ -12355,6 +12403,28 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "5.38",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "New Passive Tree view for PoE 2 guides (`tree.view: \"full\"`, `scripts/wa_treepob.py`): the whole tree as in Path of Building, the guide's Ascendancy in the centre (automatic from class and Ascendancy, nodes spread out), the route in gold up to the Character Level, numbered stops and lettered trials matching a list beside the tree (under it on phones), names and stats as tooltips only. Symbols are our own."
+    },
+    {
+     "kind": "Added",
+     "text": "`scripts/poe2_tree_art.json`: connection curves and Ascendancy centres. `build_app.py` keeps the view and refreshes its code."
+    },
+    {
+     "kind": "Added",
+     "text": "Regression check `treepob` and `tests/browser_treepob.py` (desktop and phone)."
+    },
+    {
+     "kind": "Added",
+     "text": "First guide with it: Stormvenom Pathfinder. Guides without `tree.view` are unchanged."
+    }
+   ]
+  },
   {
    "version": "5.37",
    "title": "",

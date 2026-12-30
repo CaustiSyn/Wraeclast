@@ -63,6 +63,8 @@ def run(build, out_dir, online=False):
             log.append("OK    damage fit: every recommended damage line and route notable scales the main skill")
     if ok:           # passive tree map: wheel and pinch zoom, drag pan, tooltips for every node (node table from the tree data)
         ok = step(["-I", os.path.join(HERE, "wa_treezoom.py"), g, b], log)
+    if ok:           # tree.view "full": the whole tree with the Ascendancy in the centre and a step list, in place of the leg map
+        ok = step(["-I", os.path.join(HERE, "wa_treepob.py"), g, b], log)
     return ok, "\n".join(log)
 
 
