@@ -435,7 +435,7 @@ def filter2_rules(text, b, filt):
             out.append("filter: no rule hides normal and magic gear of classes the build does not use")
         else:
             for bl in blocks[:hide_i]:
-                if bl[1] == filt.START_NOTE:   # the starting weapon must be visible (limited to the first areas)
+                if bl[1] == filt.START_NOTE or bl[1].startswith(filt.EARLY_NOTE.split("(")[0]):   # the starting weapon must be visible (limited to the first areas)
                     continue
                 cls = " ".join(bl[2].get("Class", []))
                 rar = " ".join(bl[2].get("Rarity", []))
@@ -895,6 +895,9 @@ def check_treepob(ctx):
                 out.append("%s: %s found %d times" % (label, t, page.count(t)))
     d = json.loads(m.group(0).split(">", 1)[1].rsplit("</script>", 1)[0])
     N = d["a"]["n"]
+    shown = {d["a"]["root"]} | {i for p in d["a"]["p"] for i in p["n"]}
+    if shown != set(range(len(N))):
+        out.append("the Ascendancy shows points this guide does not take: " + ", ".join(N[i][2] for i in set(range(len(N))) - shown)[:200])
     r = lambda n: 86 if n[4] else 52
     far = max(math.hypot(n[0], n[1]) + r(n) for n in N)
     if far > TP.RING:

@@ -73,6 +73,7 @@ def runic_ok(n):
     return not n.startswith(RUNIC) or n in RUNIC_OK
 
 
+EARLY_NOTE = "weapons the build uses only early (area level %d and below)"
 START_AREA = 3     # The Riverbank, Clearfell, Mud Burrow
 START_NOTE = "the first areas (area level %d and below): all gear is shown, so the starting weapon can be picked up" % START_AREA
 
@@ -252,7 +253,7 @@ def main_weapon_classes(b, S):
         it = (st.get("slots") or {}).get("weapon")
         if isinstance(it, dict) and it.get("base") in S["bases"]:
             cl = class_of_base(it["base"], S)
-            if cl in WEAPONS and cl not in out:
+            if cl in WEAPONS and cl not in out and cl not in ((b.get("loot_filter") or {}).get("early_weapons") or {}).get("classes", []):
                 out.append(cl)
     return out
 
@@ -266,6 +267,12 @@ def build_filter(b, S=None):
     lvl_max = int(lf.get("leveling_area_max", 64))      # AreaLevel 65 and up are Waystone maps
     top_ilvl = int(lf.get("top_item_level", 82))
     classes, bases, uniq = used_classes(b, S, warns)
+    # weapons used only while levelling (loot_filter.early_weapons {classes, to_area}): shown up to that area, then treated as unused
+    early = lf.get("early_weapons") or {}
+    ecl = [c for c in early.get("classes", []) if c in GEAR]
+    classes = set(classes) - set(ecl)
+    enames = sorted({n for c in ecl for n in bases.get(c, [])})
+    bases = {c: v for c, v in bases.items() if c not in ecl}
     weapon_unknown = any("names no weapon class" in w for w in warns)
 
     # gems the build uses (cut gem names), checked against the game data
@@ -366,6 +373,9 @@ def build_filter(b, S=None):
     # a new character has nothing: the starting weapon on the beach is often not the build's own type (a Duelist gets a
     # Shortsword), so no gear is hidden in the first areas. Must stay above every Hide block.
     O.append(block("Show", START_NOTE, ["AreaLevel <= %d" % START_AREA, "Class == " + " ".join(q(c) for c in GEAR)], 36, WHITE, WHITE, (40, 40, 40)))
+    if ecl:
+        O.append(block("Show", EARLY_NOTE % int(early["to_area"]) + ("; the guide names: " + ", ".join(enames) if enames else ""), ["AreaLevel <= %d" % int(early["to_area"]), "Rarity Normal Magic Rare", "Class == " + " ".join(q(c) for c in ecl)],
+                       38, (255, 255, 255), (255, 170, 60), (60, 35, 0), "2 150", None, "2 Orange Diamond"))
     off_arm, off_jew = off_build_bases(b, S, warns)
     off_arm = [x for x in off_arm if x in vocab and x not in allbases]
     off_jew = [x for x in off_jew if x in vocab and x not in allbases]

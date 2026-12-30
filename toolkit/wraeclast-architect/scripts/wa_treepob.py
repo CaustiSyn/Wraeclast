@@ -159,6 +159,58 @@ def ascendancy_picks(T, build, N, root):
     return out
 
 
+def chosen_options(T, p, t, inn):
+    """The options of a choice node that the guide picks: free nodes next to the pick whose name stands in its text ("Choose Ruin" for
+    "Weapon Mastery: Ruin")."""
+    if t is None:
+        return []
+    out = []
+    for j in sorted(T.adj[t]):
+        nm = T.n[j].get("name", "").split(": ")[-1]
+        # a paid notable always has a small node before it, so a dead end right next to the pick is an option
+        free = T.n[j].get("isMultipleChoiceOption") or T.n[t].get("isNotable") and set(T.adj[j]) <= {t}
+        if j in inn and free and nm and re.search(r"\b%s\b" % re.escape(nm), p.get("why", "")):
+            out.append(j)
+    return out
+
+
+def spread_out(base, root):
+    """Fewer points than the full Ascendancy: use the room of the circle, with the start kept at its edge."""
+    pts = [v for i, v in base.items() if i != root]
+    if not pts:
+        return base
+    x0, x1 = min(p[0] for p in pts), max(p[0] for p in pts)
+    y0, y1 = min(p[1] for p in pts), max(p[1] for p in pts)
+    k = min(1.7, 1.15 * ASC_R / max(x1 - x0, y1 - y0, 1))
+    mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+    return {i: v if i == root else ((v[0] - mx) * k, (v[1] - my) * k) for i, v in base.items()}
+
+
+def off_lines(base, links, root, room=190):
+    """Move a point aside when the line between two other points runs through it."""
+    P = dict(base)
+    for _ in range(60):
+        moved = False
+        for a, b in links:
+            (x1, y1), (x2, y2) = P[a], P[b]
+            d = math.hypot(x2 - x1, y2 - y1)
+            if d < 1:
+                continue
+            for i in P:
+                if i in (a, b, root):
+                    continue
+                x, y = P[i]
+                t = ((x - x1) * (x2 - x1) + (y - y1) * (y2 - y1)) / (d * d)
+                off = ((x - x1) * (y2 - y1) - (y - y1) * (x2 - x1)) / d
+                if 0.02 < t < 0.98 and abs(off) < room:
+                    k = (1 if off >= 0 else -1) * 12
+                    P[i] = (x + (y2 - y1) / d * k, y - (x2 - x1) / d * k)
+                    moved = True
+        if not moved:
+            break
+    return P
+
+
 def data(build, table):
     """Everything the view needs beyond the node table, or (None, why)."""
     one = build["meta"].get("game") != "poe2"
@@ -206,11 +258,23 @@ def data(build, table):
     # the Ascendancy, moved to the middle of the tree and spread out inside its circle
     N = [i for i, n in T.n.items() if n.get("ascendancyName") == name and "group" in n]
     root = next(i for i in N if T.n[i].get("isAscendancyStart"))
+    # only the points this guide takes are shown: the rest of the Ascendancy is noise for the player
+    try:
+        got = ascendancy_picks(T, build, N, root)
+    except LookupError as e:
+        return None, str(e)
+    full, inn, extra = N, set(N), {}
+    taken = {root} | {i for _, path in got for i in path}
+    for q, (p, path) in enumerate(got):
+        t = next((i for i in N if T.n[i]["name"] == p["name"]), None)
+        extra[q] = [j for j in chosen_options(T, p, t, inn) if j not in taken]
+        taken |= set(extra[q])
+    N = [i for i in N if i in taken]
     sx, sy = P[st]
     if one:
-        box = [f(T.pos(i)[q] for i in N) for q in (0, 1) for f in (min, max)]
+        box = [f(T.pos(i)[q] for i in full) for q in (0, 1) for f in (min, max)]
         cx, cy = (box[0] + box[1]) / 2, (box[2] + box[3]) / 2
-        z = ASC_R / max(math.hypot(T.pos(i)[0] - cx, T.pos(i)[1] - cy) for i in N)
+        z = ASC_R / max(math.hypot(T.pos(i)[0] - cx, T.pos(i)[1] - cy) for i in full)
     else:
         cx, cy = art["asc"][name]
         z = 0.82
@@ -218,6 +282,8 @@ def data(build, table):
     if math.hypot(sx, sy) > 100:
         k = ASC_R / math.hypot(sx, sy)
         base[root] = (sx * k, sy * k)
+    base = spread_out(base, root)
+    base = off_lines(base, [(i, j) for i in N for j in T.adj[i] if i < j and j in base], root)
     rad = {i: 95 if i == root else 86 if kind(T.n[i]) else 52 for i in N}
     AQ = spread(base, lambda i, j: (rad[i] + rad[j]) * 1.45 + 105, fixed={root}, rounds=600, keep=0.006, limit=ASC_R)
     ai = {i: q for q, i in enumerate(N)}
@@ -227,14 +293,10 @@ def data(build, table):
             if i < j and j in ai:
                 aedge += [ai[i], ai[j], round(curve(T, A, i, j, z))]
     picks = []
-    try:
-        got = ascendancy_picks(T, build, N, root)
-    except LookupError as e:
-        return None, str(e)
-    for p, path in got:
+    for q, (p, path) in enumerate(got):
         lv = next((n.get("level", 1) for n in build["tree"].get("nodes", []) if n.get("kind") == "ascendancy" and n["name"] == p["name"]), 1)
-        picks.append({"name": p["name"], "when": p.get("when", ""), "why": p.get("why", ""), "lv": lv, "n": [ai[i] for i in path]})
-        if one:        # the named node is not always the last one, and options of a multiple-choice node cost nothing
+        picks.append({"name": p["name"], "when": p.get("when", ""), "why": p.get("why", ""), "lv": lv, "n": [ai[i] for i in path + extra[q]]})
+        if one or extra[q]:        # the named node is not always the last one, and options of a multiple-choice node cost nothing
             picks[-1]["t"] = ai[next((i for i in path if T.n[i]["name"] == p["name"]), path[-1])]
             picks[-1]["c"] = sum(not T.n[i].get("isMultipleChoiceOption") for i in path)
     return {"q": pos, "e": edges, "st": idx[st], "cs": sorted(idx[i] for i in starts), "w": [idx[s["id"]] for s in W["steps"]], "ring": RING,

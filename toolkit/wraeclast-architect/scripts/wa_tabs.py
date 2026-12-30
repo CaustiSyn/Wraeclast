@@ -59,7 +59,7 @@ function eqRule(base){
     if(!/^(Show|Hide)\b/.test(ls[i])){i++;continue;}
     var j=i+1;while(j<ls.length&&/^\s+\S/.test(ls[j]))j++;
     var blk=ls.slice(i,j);
-    if(blk.some(function(l){return/^\s*BaseType\b/.test(l)&&l.indexOf('"'+base+'"')>=0;}))hits.push(blk);
+    if(blk.some(function(l){return/^\s*BaseType\b/.test(l)&&l.indexOf('"'+base+'"')>=0;})||/uses only early/.test(blk[0])&&blk[0].indexOf("the guide names: ")>0&&blk[0].split("the guide names: ")[1].split(", ").indexOf(base)>=0)hits.push(blk);
     i=j;
   }
   if(!hits.length)return null;

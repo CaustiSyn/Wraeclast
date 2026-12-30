@@ -116,17 +116,17 @@ def ailment_supports(b):
 
 def two_weapon_skills(b, S):
     """Skills that need a weapon in each hand ("Dual Swords") in a guide whose gear never has a second weapon: they cannot be used."""
-    bases, second = S["bases"], False
-    for st in (b.get("gear") or {}).get("stages", []) or []:
-        for k, it in (st.get("slots") or {}).items():
-            t = (bases.get((it or {}).get("base") or "") or {}).get("type") or "" if isinstance(it, dict) else ""
-            if k in ("offhand", "weapon2") and re.search(r"sword|dagger|claw|mace|axe|spear|flail", t, re.I):
-                second = True
+    bases, stages = S["bases"], (b.get("gear") or {}).get("stages", []) or []
+    pair = lambda it: re.search(r"sword|dagger|claw|mace|axe|spear|flail", (bases.get((it or {}).get("base") or "") or {}).get("type") or "", re.I) if isinstance(it, dict) else None
     out = []
     for s in (b.get("gems") or {}).get("setups", []) or []:
         need = [x.strip() for x in ((S["gems"].get(s.get("skill") or "") or {}).get("weapons") or "").split(",") if x.strip()]
-        if need and all(x.startswith("Dual ") for x in need) and not second:
-            out.append("setup '%s': %s needs %s, and no gear stage has a second weapon" % (s.get("name"), s.get("skill"), " or ".join(need)))
+        if not need or not all(x.startswith("Dual ") for x in need):
+            continue
+        lo, hi = s.get("from_level", 1), s.get("to_level") or 999      # the gear stages worn while the skill is in use
+        worn = [st for k, st in enumerate(stages) if st.get("from_level", 1) <= hi and (k + 1 == len(stages) or stages[k + 1].get("from_level", 1) > lo)]
+        if not worn or not all(pair((st.get("slots") or {}).get("offhand") or (st.get("slots") or {}).get("weapon2")) for st in worn):
+            out.append("setup '%s': %s needs %s, but a gear stage worn at that level has no second weapon" % (s.get("name"), s.get("skill"), " or ".join(need)))
     return out
 
 

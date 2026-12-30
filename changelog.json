@@ -2,8 +2,160 @@
  "mark": "wa-changelog",
  "generated": "2026-12-30",
  "repo": "CaustiSyn/wraeclast",
- "head": "6576b8f98dbd89ee8d0709394f545cfa59eec7db",
+ "head": "aeb5544c146d02af71e46ce5fbba62fd6b4195fb",
  "releases": [
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "aeb5544c146d02af71e46ce5fbba62fd6b4195fb",
+   "date": "2026-12-30",
+   "title": "Show starting gear in all PoE 2 filters; Bloodcyclone keeps Bloodied Blade as opener (toolkit 6.4.2)",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "aeb5544c146d02af71e46ce5fbba62fd6b4195fb",
+     "date": "2026-12-30",
+     "title": "Show starting gear in all PoE 2 filters; Bloodcyclone keeps Bloodied Blade as opener (toolkit 6.4.2)",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-bloodcyclone-master-at-arms-ssf.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-druid-shaman-totems.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-galvanic-stormblast-tactician.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-ice-shot-deadeye-league-starter.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-ice-shot-deadeye-speedfarmer.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-poison-assassin-daggers-two-button.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-shield-wall-warbringer-theorycraft.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-soulrend-effigy-lich-ssf.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-stormvenom-pathfinder-ssf.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-thunderblood-ritualist.filter"
+      ],
+      [
+       "changed",
+       "filters/poe2-viper-strike-poison-infiltrator-1-0.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-bloodcyclone-master-at-arms-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-druid-shaman-totems.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-galvanic-stormblast-tactician.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-speedfarmer.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-poison-assassin-daggers-two-button.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-shield-wall-warbringer-theorycraft.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-soulrend-effigy-lich-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormvenom-pathfinder-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-thunderblood-ritualist.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-viper-strike-poison-infiltrator-1-0.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/dmg_fit.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_filter2.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    }
+   ],
+   "release": 78
+  },
   {
    "type": "pr",
    "pr": 71,
@@ -13388,6 +13540,28 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "6.5",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "Passive Tree tab, all guides: the Ascendancy circle shows only the points the guide takes, with the chosen option of each choice (for example Weapon Mastery: Ruin). A regression check covers it."
+    },
+    {
+     "kind": "Added",
+     "text": "Bloodcyclone: early plan with Parry and two one-handed swords, no Intelligence before level 40, attribute points by level, Redbeak tip."
+    },
+    {
+     "kind": "Added",
+     "text": "`loot_filter.early_weapons` {classes, to_area}: weapons used only while levelling are highlighted up to that area, then treated as unused."
+    },
+    {
+     "kind": "Added",
+     "text": "The two-weapon skill check looks at the gear worn at the skill's level."
+    }
+   ]
+  },
   {
    "version": "6.4.2",
    "title": "",

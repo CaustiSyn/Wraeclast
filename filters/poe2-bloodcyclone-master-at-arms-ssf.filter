@@ -129,7 +129,7 @@ Show # any other uncut gem
 # ---- BUILD GEMS (cut skill and support gems the build uses)
 Show # gems this build uses
 	Class == "Skill Gems" "Support Gems"
-	BaseType == "Bloodied Blade" "Brutality I" "Perpetual Charge" "Defensive Stance" "Cleaving Stance" "Magnified Area II" "Charged Slash" "Lightning Attunement" "Magnified Area I" "Engage" "Haemocrystals" "Perforate" "Open Wound" "Brutality II" "Deep Cuts I" "Heavy Swing" "Open Wound II" "Deep Cuts II" "Heft" "Rending Dash" "Rapid Attacks I" "Cyclone" "Rage I" "Mana Leech" "Rage II" "Culling Strike I" "Sandblast" "Eroding Sands" "Prolonged Duration II" "Herald of Blood" "Time of Need" "Alchemist's Boon"
+	BaseType == "Bloodied Blade" "Brutality I" "Rapid Attacks I" "Defensive Stance" "Cleaving Stance" "Perpetual Charge" "Charged Slash" "Lightning Attunement" "Magnified Area I" "Engage" "Haemocrystals" "Perforate" "Open Wound" "Brutality II" "Deep Cuts I" "Heavy Swing" "Open Wound II" "Deep Cuts II" "Heft" "Rending Dash" "Cyclone" "Rage I" "Mana Leech" "Rage II" "Magnified Area II" "Culling Strike I" "Sandblast" "Eroding Sands" "Prolonged Duration II" "Herald of Blood" "Time of Need" "Alchemist's Boon"
 	SetFontSize 45
 	SetTextColor 0 0 0 255
 	SetBorderColor 255 255 255 255
@@ -362,6 +362,16 @@ Show # the first areas (area level 3 and below): all gear is shown, so the start
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 40 40 40 255
+Show # weapons the build uses only early (area level 15 and below); the guide names: Broadsword
+	AreaLevel <= 15
+	Rarity Normal Magic Rare
+	Class == "One Hand Swords" "Targes"
+	SetFontSize 38
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 170 60 255
+	SetBackgroundColor 60 35 0 255
+	PlayAlertSound 2 150
+	MinimapIcon 2 Orange Diamond
 Hide # armour with no defence type the build wears (for example Armour-only and Evasion-only pieces on an Energy Shield build): every rarity but unique, part 1
 	Rarity Normal Magic Rare
 	BaseType == "Adherent's Raiment" "Adorned Coat" "Adorned Gloves" "Adorned Wraps" "Altar Robe" "Ancestral Tiara" "Anchorite Garb" "Arcane Raiment" "Ascetic Garb" "Assassin Garb" "Austere Garb" "Avian Mask" "Avian Robe" "Avian Tiara" "Bandage Wraps" "Bandit Mask" "Bangled Sandals" "Barbed Bracers" "Baroque Gloves" "Beaded Circlet" "Belted Coat" "Bladed Shoes" "Bone Raiment" "Bound Boots" "Bound Bracers" "Bound Sandals" "Brigand Mask" "Buckled Wraps" "Cambric Wraps" "Cavalry Boots" "Ceremonial Robe" "Chain Tiara" "Charmed Shoes" "Cinched Boots" "Clandestine Jacket" "Corsair Cap" "Corsair Coat" "Corsair Vest" "Covert Hood" "Cursespeaker's Robe" "Daggerfoot Shoes" "Death Mask" "Deerstalker Hood" "Desert Cap" "Desert Circlet" "Dragonscale Boots" "Drakeskin Boots" "Druidic Circlet" "Dunerunner Sandals" "Elaborate Sandals" "Elegant Slippers" "Elegant Wraps" "Elementalist Robe" "Embellished Gloves" "Embossed Boots" "Embroidered Boots" "Embroidered Gloves" "Engraved Bracers" "Enlightened Robe" "Evangelist Garb" "Exquisite Vest" "Face Mask" "Falconer's Jacket" "Faridun Mask" "Feathered Raiment" "Feathered Robe" "Feathered Sandals" "Feathered Tiara" "Featherweight Boots" "Felt Cap" "Fine Bracers" "Firm Bracers" "Flared Boots" "Flax Sandals" "Flowing Raiment" "Frayed Shoes" "Freebooter Cap" "Furtive Wraps" "Gauze Wraps" "Gold Circlet"

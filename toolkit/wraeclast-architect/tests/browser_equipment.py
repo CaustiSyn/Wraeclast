@@ -48,7 +48,7 @@ with sync_playwright() as p:
             st.nth(0).click(); pg.wait_for_timeout(150); pg.click("button.slot[data-slot=weapon]"); pg.wait_for_timeout(150)
             if first.get("base"):
                 rule = pg.inner_text("pre.eq-rule") if pg.locator("pre.eq-rule").count() else ""
-                chk(name + ": weapon filter rule is the guide's own block", first["base"] in rule and rule.lstrip().startswith(("Show", "Hide", "#", "BaseType")) and (not poe2 or "rare with quality" in rule), rule[:60])
+                chk(name + ": weapon filter rule is the guide's own block", first["base"] in rule and rule.lstrip().startswith(("Show", "Hide", "#", "BaseType")) and (not poe2 or "rare with quality" in rule or "uses only early" in rule), rule[:60])
         st.nth(st.count() - 1).click(); pg.wait_for_timeout(150)
         chk(name + ": stage button switches the stage", pg.locator("button[data-stage][aria-pressed=true]").count() == 1 and pg.locator("button[data-stage]").nth(st.count() - 1).get_attribute("aria-pressed") == "true")
         sk = pg.locator("button[data-eq-skill]"); chk(name + ": skills listed for the stage", sk.count() >= 1, sk.count())
