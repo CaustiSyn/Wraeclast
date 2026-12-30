@@ -638,8 +638,8 @@
    "OutputLag"
   ],
   "league": "Conquerors of Wraeclast",
-  "by": "Claude",
-  "updated_by": "Claude",
+  "by": "Real-Caustic",
+  "updated_by": "Real-Caustic",
   "emblem": "<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Duelist Master at Arms emblem\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"ed5eb67g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"rgb(196,58,46)\"/><stop offset=\"100%\" stop-color=\"rgb(58,156,76)\"/></linearGradient><radialGradient id=\"ed5eb67s\" cx=\"50%\" cy=\"35%\" r=\"65%\"><stop offset=\"0%\" stop-color=\"#fff\" stop-opacity=\".22\"/><stop offset=\"100%\" stop-color=\"#000\" stop-opacity=\".35\"/></radialGradient></defs><path d=\"M50 5 L89 27 L89 73 L50 95 L11 73 L11 27 Z\" fill=\"url(#ed5eb67g)\" stroke=\"#e8d5a8\" stroke-width=\"2.5\"/><path d=\"M50 5 L89 27 L89 73 L50 95 L11 73 L11 27 Z\" fill=\"url(#ed5eb67s)\"/><path d=\"M50 5 L89 27 L89 73 L50 95 L11 73 L11 27 Z\" fill=\"none\" stroke=\"#1a1206\" stroke-opacity=\".55\" stroke-width=\"1\" transform=\"translate(50 50) scale(.86) translate(-50 -50)\"/><text x=\"50\" y=\"60\" text-anchor=\"middle\" font-size=\"28\" fill=\"#f1dfb0\" font-family=\"Georgia,serif\">MA</text></svg>",
   "stripe": "linear-gradient(90deg,rgb(196,58,46),rgb(58,156,76),transparent)",
   "colors": [
@@ -647,5 +647,53 @@
    "#3a9c4c"
   ],
   "banner": "linear-gradient(100deg, rgba(196,58,46,0.55) 0%, rgba(58,156,76,0.44000000000000006) 45%, transparent 88%)"
+ },
+ {
+  "slug": "poe2-shield-wall-warbringer-theorycraft",
+  "game": "poe2",
+  "title": "Shield Wall Warbringer (AI Theorycraft)",
+  "cls": "Warrior",
+  "asc": "Warbringer",
+  "objective": "Strongest Meta build",
+  "patch": "1.0.1",
+  "verified": "2026-12-30",
+  "summary": "A Warrior who raises walls with his shield and blows them up with warcries. Warcaller's Bellow removes warcry cooldowns the moment Shield Wall unlocks, and block turns into damage.",
+  "ratings": [
+   [
+    "League Start",
+    "A"
+   ],
+   [
+    "Clear Speed",
+    "A-"
+   ],
+   [
+    "Bossing",
+    "A+"
+   ],
+   [
+    "Survivability",
+    "S"
+   ]
+  ],
+  "tier": "A",
+  "grade": "A+",
+  "focus": [
+   "League Starter",
+   "Bossing",
+   "Tanky"
+  ],
+  "sources": [
+   "ConquestCapped"
+  ],
+  "league": "Conquerors of Wraeclast",
+  "by": "Syncrosys (Sylvain Duval)",
+  "updated_by": "Syncrosys (Sylvain Duval)",
+  "emblem": "<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Warrior Warbringer emblem\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"e7aae02g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"rgb(196,58,46)\"/><stop offset=\"100%\" stop-color=\"rgb(196,58,46)\"/></linearGradient><radialGradient id=\"e7aae02s\" cx=\"50%\" cy=\"35%\" r=\"65%\"><stop offset=\"0%\" stop-color=\"#fff\" stop-opacity=\".22\"/><stop offset=\"100%\" stop-color=\"#000\" stop-opacity=\".35\"/></radialGradient></defs><path d=\"M50 6 L88 18 L84 58 Q78 82 50 95 Q22 82 16 58 L12 18 Z\" fill=\"url(#e7aae02g)\" stroke=\"#e8d5a8\" stroke-width=\"2.5\"/><path d=\"M50 6 L88 18 L84 58 Q78 82 50 95 Q22 82 16 58 L12 18 Z\" fill=\"url(#e7aae02s)\"/><path d=\"M50 6 L88 18 L84 58 Q78 82 50 95 Q22 82 16 58 L12 18 Z\" fill=\"none\" stroke=\"#1a1206\" stroke-opacity=\".55\" stroke-width=\"1\" transform=\"translate(50 50) scale(.86) translate(-50 -50)\"/><path d=\"M32 62 Q36 36 62 30 Q58 36 60 42 Q46 44 42 62 Z M44 56 L50 58 M48 48 L54 50\" fill=\"none\" stroke=\"#f1dfb0\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
+  "stripe": "linear-gradient(90deg,rgb(196,58,46),transparent)",
+  "colors": [
+   "#c43a2e"
+  ],
+  "banner": "linear-gradient(100deg, rgba(196,58,46,0.55) 0%, rgba(196,58,46,0.24750000000000003) 40%, transparent 85%)"
  }
 ]
