@@ -27,7 +27,7 @@ ROUTER = "/* ---------- routing and events ---------- */"
 # [game (0 both, 1 PoE 1, 2 PoE 2), pattern looked for in the card's text, word shown, meaning]. The first six that match are shown, so the
 # words a new player needs most come first. Keep each meaning to one or two short sentences with no other game word left unexplained.
 WORDS = [
-    [2, r"\b[Cc]ut\b|Uncut (Skill|Support) Gem", "Cut a gem", "Right-click an Uncut Gem in your bag and choose the skill or support you want it to become."],
+    [2, r"\b[Cc]ut\b|Uncut (Skill|Support) Gem", "Uncut Gem", "Right-click it in your bag and choose the skill or support it becomes. Some steps call this cutting a gem."],
     [2, r"[Ll]evel [2-5] supports?\b|Uncut Support Gem", "Support level", "Support gems come in levels 1 to 5. You need an Uncut Support Gem of that level or higher, and higher ones only drop later in the game."],
     [0, r"[Ss]upports?\b|[Ll]ink(ed)?\b|linked with", "Support gem", None],
     [2, r"\bSpirit\b", "Spirit", "A fixed pool that pays for skills that stay switched on. You get it from a few bosses and from some gear."],
