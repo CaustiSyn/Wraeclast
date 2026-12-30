@@ -2,8 +2,56 @@
  "mark": "wa-changelog",
  "generated": "2026-12-30",
  "repo": "CaustiSyn/wraeclast",
- "head": "9f4f796ca7df7d93ebc2b72393f9058672c53850",
+ "head": "ba83d1c078ecda2bc441010e558eca426d9f6ea4",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 68,
+   "sha": "ba83d1c078ecda2bc441010e558eca426d9f6ea4",
+   "date": "2026-12-30",
+   "title": "Add Shield Wall Warbringer guide (PoE 2, AI theorycraft)",
+   "branch": "guide/shield-wall-warbringer",
+   "kind": "Added",
+   "merged_by": "Sylvain Duval (Syncrosys)",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "5d363fddc0b7642bd0cc80284b8fda40df4d0700",
+     "date": "2026-12-30",
+     "title": "Add Shield Wall Warbringer guide (PoE 2, AI theorycraft, toolkit 6.3)",
+     "body": "New guide with its own passive route, gem plan, gear stages, vendor strings and loot filter. Not playtested; loot filter not loaded in game; passive data is from 1.0.",
+     "kind": "Added",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "added",
+       "filters/poe2-shield-wall-warbringer-theorycraft.filter"
+      ],
+      [
+       "added",
+       "guides/poe2-shield-wall-warbringer-theorycraft.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 74
+  },
   {
    "type": "pr",
    "pr": 67,
