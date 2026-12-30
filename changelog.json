@@ -2,17 +2,17 @@
  "mark": "wa-changelog",
  "generated": "2026-12-30",
  "repo": "CaustiSyn/wraeclast",
- "head": "7c0b9d37fc3daa34105cbd21c030032bfaf0adbf",
+ "head": "84ba629b67b98b6688f797c953af925187710902",
  "releases": [
   {
-   "type": "push",
-   "pr": 0,
-   "sha": "7c0b9d37fc3daa34105cbd21c030032bfaf0adbf",
+   "type": "pr",
+   "pr": 66,
+   "sha": "84ba629b67b98b6688f797c953af925187710902",
    "date": "2026-12-30",
-   "title": "WIP: Passive Tree view for PoE 1 (Ascendancy in the opened centre); Shaman second trial at level 38 on the tree",
-   "branch": "",
-   "kind": "Changed",
-   "merged_by": "Claude Code",
+   "title": "Toolkit 6.2: new Passive Tree view on every PoE 1 guide",
+   "branch": "feature/pob-tree-poe1",
+   "kind": "Added",
+   "merged_by": "Kevin Webb (RealCaustic)",
    "source": "claude",
    "toolkit": "",
    "commits": [
@@ -34,6 +34,99 @@
       [
        "changed",
        "toolkit/wraeclast-architect/scripts/wa_treepob.py"
+      ]
+     ]
+    },
+    {
+     "sha": "64807f29b5cf712eeb5b459acd73825feb76579e",
+     "date": "2026-12-30",
+     "title": "Toolkit 6.2: new Passive Tree view on every PoE 1 guide; Shaman second trial at level 38 on the tree",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-tornado-shot-reliquarian-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-druid-shaman-totems.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-galvanic-stormblast-tactician.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-speedfarmer.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-poison-assassin-daggers-two-button.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-soulrend-effigy-lich-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormvenom-pathfinder-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-viper-strike-poison-infiltrator-1-0.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_treepob.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
       ]
      ]
     }
@@ -12652,6 +12745,20 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "6.3",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "New guide: Bloodcyclone Master at Arms (PoE 2 Duelist, bleed, self-found)."
+    },
+    {
+     "kind": "Added",
+     "text": "PoE 2 passives that differ per class: `poe2_class_nodes.json`, `tree_ref2.Tree(cls=...)` and `tree.class_nodes`. Tree map, tooltips and regression checks follow it. Guides without the setting are unchanged."
+    }
+   ]
+  },
   {
    "version": "6.2",
    "title": "",

@@ -200,7 +200,7 @@ def node_table(build):
     try:
         if game == "poe2":
             import tree_ref2
-            T = tree_ref2.Tree()
+            T = tree_ref2.for_build(build)
             pos = T.pos
         else:
             import tree_ref, treemap

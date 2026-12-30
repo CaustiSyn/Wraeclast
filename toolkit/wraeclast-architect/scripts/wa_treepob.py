@@ -166,7 +166,7 @@ def data(build, table):
         T, A = poe1_tree(), {}
     else:
         import tree_ref2
-        T = tree_ref2.Tree()
+        T = tree_ref2.for_build(build)
         art = json.load(open(os.path.join(HERE, "poe2_tree_art.json"), encoding="utf-8"))
         a = art["arcs"]
         A = {(a[i], a[i + 1]): a[i + 2] for i in range(0, len(a), 3)}

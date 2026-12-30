@@ -490,7 +490,7 @@ def check_tree2(ctx):
     if b.get("meta", {}).get("game") != "poe2":
         return out
     pd, t2, tips, filt, ar = _poe2()
-    T = t2.Tree()
+    T = t2.for_build(b)
     tr = b.get("tree", {})
     w = tr.get("walk")
     if not w:
@@ -630,7 +630,7 @@ def check_pob2(ctx):
         root = ET.fromstring(pob_export2.decode(code))
     except Exception as e:
         return ["pob_code does not decode to XML: %s" % e]
-    S, T = pd.load(), t2.Tree()
+    S, T = pd.load(), t2.for_build(b)
     if root.tag != "PathOfBuilding2":
         out.append("root element is %s, expected PathOfBuilding2" % root.tag)
     bd = root.find("Build")
