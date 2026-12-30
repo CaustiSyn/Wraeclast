@@ -2,8 +2,88 @@
  "mark": "wa-changelog",
  "generated": "2026-12-30",
  "repo": "caustisyn/wraeclast",
- "head": "250d4e381804857104562a9e34d26f8d9279e03e",
+ "head": "b83dd9987ebf3e3a2cf0d7ac88e0617bcbad8b6b",
  "releases": [
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "b83dd9987ebf3e3a2cf0d7ac88e0617bcbad8b6b",
+   "date": "2026-12-30",
+   "title": "Tree view: forget the screen position of passives that are not drawn",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "b83dd9987ebf3e3a2cf0d7ac88e0617bcbad8b6b",
+     "date": "2026-12-30",
+     "title": "Tree view: forget the screen position of passives that are not drawn",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_01Wrr8RKE2WxGvrxnf33u448",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_treepob.py"
+      ]
+     ]
+    }
+   ],
+   "release": 57
+  },
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "25ba0c7bc5a09dfe77fa7b17305259dcbc0348e7",
+   "date": "2026-12-30",
+   "title": "App: rebuilt with toolkit 6.4, Shield Wall Warbringer included",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "25ba0c7bc5a09dfe77fa7b17305259dcbc0348e7",
+     "date": "2026-12-30",
+     "title": "App: rebuilt with toolkit 6.4, Shield Wall Warbringer included",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_01Wrr8RKE2WxGvrxnf33u448",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe2-shield-wall-warbringer-theorycraft.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 56
+  },
   {
    "type": "pr",
    "pr": 0,
@@ -12172,6 +12252,10 @@
     {
      "kind": "Added",
      "text": "Passive Tree: the points to spend at your level glow green, on the map and in the list, for the Ascendancy too. Gold is what you already have; a later stop picked in the list is blue. The map now stays on a stop until its last level has passed."
+    },
+    {
+     "kind": "Fixed",
+     "text": "Fix: passives scrolled off the tree map kept their old position, so number badges could dodge passives that were not there."
     },
     {
      "kind": "Added",

@@ -1949,7 +1949,7 @@ function draw(){
   var ea=[],el=[],eh=[],en=[];EA.forEach(function(e){var p=e.a.root?e.b:e.b.root?e.a:e.a.pick&&e.b.pick?e.a:null,q=p&&p.pick&&(e.a.root||e.b.root||(e.a.pick&&e.b.pick));if(!q){el.push(e);return;}if(on(e.a)&&on(e.b))(focus(e.a)||focus(e.b)?en:ea).push(e);else if(nx.asc&&(e.a.pick||e.a.root)&&(e.b.pick||e.b.root)&&Math.max(e.a.lv||0,e.b.lv||0)===nx.lv)eh.push(e);else el.push(e);});
   lines(el,"#4d5a48",Math.max(1,13*s));lines(ea,"rgba(230,184,79,.24)",w*2.8);lines(ea,"#e6b84f",w);lines(eh,PICK,w,[8,5]);lines(en,"rgba(69,240,127,.34)",w*2.8);lines(en,GREEN,w*1.15);
   /* nodes, route on top */
-  var vis=[];N.concat(AN).forEach(function(n){if(!n||(!n.a&&(n.x-OF[0])*(n.x-OF[0])+(n.y-OF[1])*(n.y-OF[1])<D.ring*D.ring))return;var x=n.x*s+ox,y=n.y*s+oy;if(x<-60||y<-60||x>cw+60||y>ch+60)return;n.sx=x;n.sy=y;vis.push(n);});
+  var vis=[];N.concat(AN).forEach(function(n){if(n)n.sx=n.sy=undefined;/* not drawn: no old position left behind */if(!n||(!n.a&&(n.x-OF[0])*(n.x-OF[0])+(n.y-OF[1])*(n.y-OF[1])<D.ring*D.ring))return;var x=n.x*s+ox,y=n.y*s+oy;if(x<-60||y<-60||x>cw+60||y>ch+60)return;n.sx=x;n.sy=y;vis.push(n);});
   vis.forEach(function(n){if(!n.step&&!n.pick&&n!==start&&!n.root)node(n,n.sx,n.sy,s);});
   vis.forEach(function(n){if(n.step||n.pick||n===start||n.root)node(n,n.sx,n.sy,s);});
   /* fade at the sides, so nothing is cut off hard */
