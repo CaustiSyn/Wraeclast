@@ -378,6 +378,9 @@ def check_filter2(ctx):
         out.append("filter2: off_build_bases failed: %s" % e)
     if os.path.exists(os.path.join(ctx["dir"], "out.filter")):
         ft = open(os.path.join(ctx["dir"], "out.filter"), encoding="utf-8").read()
+        first = ft.find("\nHide ")
+        if filt.START_NOTE not in ft or (0 <= first < ft.find(filt.START_NOTE)):
+            out.append("filter2: gear is hidden in the first areas, so a new character may not see its starting weapon")
         bad = sorted(n for n in set(re.findall(r'"((?:Runeforged|Runemastered) [^"]+)"', ft)) if not filt.runic_ok(n))
         if bad:
             out.append("filter2: item names the game has not accepted (one unknown name stops the whole filter): " + ", ".join(bad[:5]))
@@ -432,6 +435,8 @@ def filter2_rules(text, b, filt):
             out.append("filter: no rule hides normal and magic gear of classes the build does not use")
         else:
             for bl in blocks[:hide_i]:
+                if bl[1] == filt.START_NOTE or bl[1].startswith(filt.EARLY_NOTE.split("(")[0]):   # the starting weapon must be visible (limited to the first areas)
+                    continue
                 cls = " ".join(bl[2].get("Class", []))
                 rar = " ".join(bl[2].get("Rarity", []))
                 if bl[0] == "Show" and any('"%s"' % c in cls for c in unused) and not re.fullmatch(r"(Rare|Unique)", rar.strip()):
@@ -890,6 +895,9 @@ def check_treepob(ctx):
                 out.append("%s: %s found %d times" % (label, t, page.count(t)))
     d = json.loads(m.group(0).split(">", 1)[1].rsplit("</script>", 1)[0])
     N = d["a"]["n"]
+    shown = {d["a"]["root"]} | {i for p in d["a"]["p"] for i in p["n"]}
+    if shown != set(range(len(N))):
+        out.append("the Ascendancy shows points this guide does not take: " + ", ".join(N[i][2] for i in set(range(len(N))) - shown)[:200])
     r = lambda n: 86 if n[4] else 52
     far = max(math.hypot(n[0], n[1]) + r(n) for n in N)
     if far > TP.RING:
@@ -1479,6 +1487,9 @@ def check_dmgfit(ctx):
     S = poe2_data.load()
     spell = {"meta": {"game": "poe2"}, "gems": {"setups": [{"skill": "Spark", "role": "Main skill", "from_level": 1}]},
              "gear": {"stages": [{"name": "s", "from_level": 1, "slots": {"ring1": {"prefixes": ["Adds lightning damage to Attacks"], "suffixes": ["Cast speed"]}}}]}}
+    one = {"meta": {"game": "poe2"}, "gems": {"setups": [{"name": "x", "skill": "Gladiator's Prowess"}]}, "gear": {"stages": [{"slots": {"weapon": {"base": "Montante"}}}]}}
+    if not dmg_fit.two_weapon_skills(one, S):
+        out.append("dmg_fit: a two-sword skill passes on a guide with one sword")
     e, _ = dmg_fit.audit(spell, S)
     if len(e) != 1 or "to Attacks" not in e[0]:
         out.append("dmgfit: a spell guide recommending added damage to attacks was not caught exactly once (%s)" % e)
