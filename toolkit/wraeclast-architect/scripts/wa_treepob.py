@@ -3,9 +3,9 @@
 
   python wa_treepob.py guide.html build.json
 
-PoE 2 guides (unless the build has tree.view == "legs") get this view in place of the leg-by-leg map (wa_extras.py, wa_treezoom.py):
+Guides with a route (unless the build has tree.view == "legs") get this view in place of the leg-by-leg map (wa_extras.py, wa_treezoom.py):
   * the full tree on a canvas (zoom, pan, pinch, keys), the route in gold up to the Character Level, dashed after it;
-  * the Ascendancy of the build in the empty centre, with its trials lit by level. Class and Ascendancy come from the build;
+  * the Ascendancy of the build in the centre (empty in PoE 2; in PoE 1 open_centre() moves the node groups outward to make room), with its trials lit by level. Class and Ascendancy come from the build;
   * numbered stops (trials get letters) that match the list beside the map (under it on phones). Names are only in tooltips;
   * nodes that sit too close together are moved apart (spread()), and the views keep a margin, so nothing touches an edge.
 
@@ -22,6 +22,7 @@ JS_START, JS_END = "/* %s:start */" % MARK, "/* %s:end */" % MARK
 DATA_RE = re.compile(r'<script id="tree-pob" type="application/json">.*?</script>\n?', re.S)
 CSS_RE = re.compile(r'\n?<style id="%s-css">.*?</style>\n?' % MARK, re.S)
 RING, ASC_R = 1330, 1165        # circle around the Ascendancy, and the radius its nodes stay inside
+OPEN = 1230                     # how far PoE 1 node groups move out to free the middle
 
 
 def spread(P, gap, fixed=(), rounds=60, keep=0.04, limit=None):
@@ -76,27 +77,102 @@ def curve(T, A, a, b, scale=1.0):
     if o:
         return (T._radii[abs(o)] if abs(o) < len(T._radii) else 0) * (1 if o > 0 else -1) * scale
     if na["group"] == nb["group"] and na.get("orbit") == nb.get("orbit") and na.get("orbit"):
-        g = T._groups[na["group"] - 1]
+        g = T.group(a) if hasattr(T, "group") else T._groups[na["group"] - 1]
         (x1, y1), (x2, y2) = T.pos(a), T.pos(b)
         cr = (x1 - g["x"]) * (y2 - g["y"]) - (y1 - g["y"]) * (x2 - g["x"])
         return T._radii[na["orbit"]] * (1 if cr > 0 else -1) * scale
     return 0
 
 
+def clean(t):
+    """[Id|Text] and [Text] marks in the tree export -> Text."""
+    return re.sub(r"\[(?:[^\]|]*\|)?([^\]]*)\]", r"\1", t)
+
+
 def kind(n):
     return "K" if n.get("isKeystone") else "N" if n.get("isNotable") else "J" if n.get("isJewelSocket") else ""
 
 
+def poe1_tree():
+    """The PoE 1 tree export with the few names this module needs (tree_ref2.py's for PoE 2)."""
+    import tree_ref, treemap
+    T = tree_ref.Tree()
+    T.pos = lambda i: treemap.pos(T, i)
+    T.group = lambda i: treemap._d["groups"][str(T.n[i]["group"])]
+    T._radii = treemap.RAD
+    for n in T.n.values():
+        if n.get("classStartIndex") is not None:
+            n["classesStart"] = [n["classStartIndex"]]
+    return T
+
+
+def open_centre(T, ids, starts):
+    """PoE 1 has nodes in the middle (the Scion's start): move every node group straight out, so the middle is free for the Ascendancy.
+    A group keeps its shape; a group around the very centre opens up node by node."""
+    out = {}
+    for i in ids:
+        (x, y), g = T.pos(i), T.group(i)
+        d = math.hypot(g["x"], g["y"])
+        if d < 200:
+            d, gx, gy = math.hypot(x, y), x, y
+        else:
+            gx, gy = g["x"], g["y"]
+        k = OPEN / d if d > 60 else 0
+        out[i] = (x + gx * k, y + gy * k)
+    return out
+
+
+def ascendancy_picks(T, build, N, root):
+    """[(pick, nodes)] in the guide's order. A Labyrinth gives two points, so when a pick needs only one, the other goes to the next
+    node on the way (options of a multiple-choice node are free)."""
+    inn = set(N)
+    picks = build["tree"].get("ascendancy", [])
+    cost = lambda i: 0 if T.n[i].get("isMultipleChoiceOption") else 1
+
+    def path(have, t):
+        prev, todo = {i: None for i in have}, sorted(have)
+        while todo and t not in prev:
+            c = todo.pop(0)
+            for j in sorted(T.adj[c]):
+                if j in inn and j not in prev:
+                    prev[j] = c
+                    todo.append(j)
+        out, c = [], t
+        while c is not None and c not in have:
+            out.insert(0, c)
+            c = prev.get(c)
+        return out
+    named = [next((i for i in N if T.n[i]["name"] == p["name"]), None) for p in picks]
+    have, out = {root}, []
+    for q, (p, t) in enumerate(zip(picks, named)):
+        if t is None and not p["name"].startswith("Passive Point"):
+            raise LookupError("Ascendancy pick %r is not on the tree" % p["name"])
+        got = path(have, t) if t is not None else []
+        ahead = next((x for x in named[q + 1:] if x is not None), None)
+        while ahead is not None and sum(map(cost, got)) < 2:
+            rest = path(have | set(got), ahead)
+            if len(rest) < 2 or not cost(rest[0]) or T.n[rest[0]].get("isNotable"):
+                break
+            got.append(rest[0])
+        have |= set(got)
+        out.append((p, got))
+    return out
+
+
 def data(build, table):
     """Everything the view needs beyond the node table, or (None, why)."""
-    import tree_ref2
-    T = tree_ref2.Tree()
-    art = json.load(open(os.path.join(HERE, "poe2_tree_art.json"), encoding="utf-8"))
-    a = art["arcs"]
-    A = {(a[i], a[i + 1]): a[i + 2] for i in range(0, len(a), 3)}
+    one = build["meta"].get("game") != "poe2"
+    if one:
+        T, A = poe1_tree(), {}
+    else:
+        import tree_ref2
+        T = tree_ref2.Tree()
+        art = json.load(open(os.path.join(HERE, "poe2_tree_art.json"), encoding="utf-8"))
+        a = art["arcs"]
+        A = {(a[i], a[i + 1]): a[i + 2] for i in range(0, len(a), 3)}
     W = build["tree"]["walk"]
     name = build["meta"].get("ascendancy")
-    if name not in art["asc"]:
+    if not any(n.get("ascendancyName") == name and n.get("isAscendancyStart") for n in T.n.values()) or not one and name not in art["asc"]:
         return None, "no Ascendancy centre for %r" % name
     at = {(table["p"][i], table["p"][i + 1]): i // 3 for i in range(0, len(table["p"]), 3)}
     idx, by = {}, {}
@@ -116,7 +192,7 @@ def data(build, table):
     starts = {i for i in idx if T.n[i].get("classesStart")}
     big = {"K": 72, "N": 56, "J": 52, "": 36}
     R = {i: 78 if i in starts else big[kind(T.n[i])] for i in idx}
-    P = {i: T.pos(i) for i in idx}
+    P = {i: T.pos(i) for i in idx} if not one else open_centre(T, idx, starts)
     Q = spread(P, lambda i, k: (R[i] + R[k]) * 1.3 + 22, fixed=starts)
     edges = []
     for i in idx:
@@ -128,13 +204,20 @@ def data(build, table):
         pos += [round(v) for v in Q[by[k]]] if k in by else [None, None]
     st = T.start[build["meta"]["class"].lower()]
     # the Ascendancy, moved to the middle of the tree and spread out inside its circle
-    cx, cy = art["asc"][name]
     N = [i for i, n in T.n.items() if n.get("ascendancyName") == name and "group" in n]
     root = next(i for i in N if T.n[i].get("isAscendancyStart"))
     sx, sy = P[st]
-    k = ASC_R / math.hypot(sx, sy)
-    base = {i: ((T.pos(i)[0] - cx) * 0.82, (T.pos(i)[1] - cy) * 0.82) for i in N}
-    base[root] = (sx * k, sy * k)
+    if one:
+        box = [f(T.pos(i)[q] for i in N) for q in (0, 1) for f in (min, max)]
+        cx, cy = (box[0] + box[1]) / 2, (box[2] + box[3]) / 2
+        z = ASC_R / max(math.hypot(T.pos(i)[0] - cx, T.pos(i)[1] - cy) for i in N)
+    else:
+        cx, cy = art["asc"][name]
+        z = 0.82
+    base = {i: ((T.pos(i)[0] - cx) * z, (T.pos(i)[1] - cy) * z) for i in N}
+    if math.hypot(sx, sy) > 100:
+        k = ASC_R / math.hypot(sx, sy)
+        base[root] = (sx * k, sy * k)
     rad = {i: 95 if i == root else 86 if kind(T.n[i]) else 52 for i in N}
     AQ = spread(base, lambda i, j: (rad[i] + rad[j]) * 1.45 + 105, fixed={root}, rounds=600, keep=0.006, limit=ASC_R)
     ai = {i: q for q, i in enumerate(N)}
@@ -142,29 +225,21 @@ def data(build, table):
     for i in N:
         for j in T.adj[i]:
             if i < j and j in ai:
-                aedge += [ai[i], ai[j], round(curve(T, A, i, j, 0.82))]
-    picks, have = [], {root}
-    for p in build["tree"].get("ascendancy", []):
-        t = next((i for i in N if T.n[i]["name"] == p["name"]), None)
-        if t is None:
-            return None, "Ascendancy pick %r is not on the tree" % p["name"]
-        prev, todo = {i: None for i in have}, sorted(have)
-        while todo and t not in prev:
-            c = todo.pop(0)
-            for j in sorted(T.adj[c]):
-                if j in ai and j not in prev:
-                    prev[j] = c
-                    todo.append(j)
-        path, c = [], t
-        while c is not None and c not in have:
-            path.insert(0, c)
-            c = prev.get(c)
-        have |= set(path)
+                aedge += [ai[i], ai[j], round(curve(T, A, i, j, z))]
+    picks = []
+    try:
+        got = ascendancy_picks(T, build, N, root)
+    except LookupError as e:
+        return None, str(e)
+    for p, path in got:
         lv = next((n.get("level", 1) for n in build["tree"].get("nodes", []) if n.get("kind") == "ascendancy" and n["name"] == p["name"]), 1)
         picks.append({"name": p["name"], "when": p.get("when", ""), "why": p.get("why", ""), "lv": lv, "n": [ai[i] for i in path]})
+        if one:        # the named node is not always the last one, and options of a multiple-choice node cost nothing
+            picks[-1]["t"] = ai[next((i for i in path if T.n[i]["name"] == p["name"]), path[-1])]
+            picks[-1]["c"] = sum(not T.n[i].get("isMultipleChoiceOption") for i in path)
     return {"q": pos, "e": edges, "st": idx[st], "cs": sorted(idx[i] for i in starts), "w": [idx[s["id"]] for s in W["steps"]], "ring": RING,
             "a": {"name": name, "root": ai[root], "e": aedge, "p": picks,
-                  "n": [[round(AQ[i][0]), round(AQ[i][1]), T.n[i].get("name", ""), T.n[i].get("stats", []), kind(T.n[i])] for i in N]}}, \
+                  "n": [[round(AQ[i][0]), round(AQ[i][1]), T.n[i].get("name", ""), [clean(x) for x in T.n[i].get("stats", [])], kind(T.n[i])] for i in N]}}, \
         "%d nodes, %s in the centre" % (len(idx), name)
 
 
@@ -210,12 +285,12 @@ var N=[],i;
 for(i=0;i<NN;i++){if(D.q[2*i]===null){N.push(null);continue;}var r=ND.s[ND.p[3*i+2]],c=cat(r[0],r[1]);N.push({i:i,x:D.q[2*i],y:D.q[2*i+1],name:r[0],stats:r[1],k:r[2]||"",g:c[0],c:c[1]});}
 D.cs.forEach(function(i){N[i].cs=1;});
 W.steps.forEach(function(s,q){var n=N[D.w[q]];n.step=s;s.pn=n;n.k=n.k||{notable:"N",keystone:"K",jewel:"J"}[s.kind]||"";});
-var start=N[D.st],A=D.a,AN=A.n.map(function(a,q){var c=cat(a[2],a[3]);return{a:1,i:q,x:a[0],y:a[1],name:a[2],stats:a[3],k:a[4],g:c[0],c:c[1]};});
+var start=N[D.st],A=D.a,OF=D.o||[0,0],AN=A.n.map(function(a,q){var c=cat(a[2],a[3]);return{a:1,i:q,x:a[0]+OF[0],y:a[1]+OF[1],name:a[2],stats:a[3],k:a[4],g:c[0],c:c[1]};});
 AN[A.root].root=1;
 A.p.forEach(function(p,q){p.n.forEach(function(i){AN[i].pick=p;AN[i].lv=p.lv;});});
 /* ---- stops: legs of the route and Ascendancy trials, in level order ---- */
 var ST=W.legs.map(function(l){var t=W.steps[l.steps[l.steps.length-1]-1];return{b:String(l.i),lv:l.lv[1],l0:l.lv[0],name:t.name,stats:t.stats||[],t:t.pn,leg:l};});
-A.p.forEach(function(p,q){var t=AN[p.n[p.n.length-1]];ST.push({b:"ABCDEFGH".charAt(q),lv:p.lv,l0:p.lv,name:p.name,stats:t.stats,t:t,asc:p});});
+A.p.forEach(function(p,q){var t=AN[p.t===undefined?p.n[p.n.length-1]:p.t];ST.push({b:"ABCDEFGH".charAt(q),lv:p.lv,l0:p.lv,name:p.name,stats:t.stats,t:t,asc:p});});
 ST.forEach(function(s,q){s.o=q;});ST.sort(function(a,b){return a.lv-b.lv||(a.asc?1:0)-(b.asc?1:0)||a.o-b.o;});
 ST.forEach(function(s){s.t.stop=s;});
 function nextStop(){for(var i=0;i<ST.length;i++)if(ST[i].lv>S.level)return i;return ST.length-1;}
@@ -237,12 +312,12 @@ function fit(pts,maxs,pad){
   var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;pts.forEach(function(p){var q=p.pad||0;x0=Math.min(x0,p.x-q);x1=Math.max(x1,p.x+q);y0=Math.min(y0,p.y-q);y1=Math.max(y1,p.y+q);});
   pad=pad||Math.min(64,cw*0.09);var s=Math.min((cw-2*pad)/Math.max(1,x1-x0),(ch-2*pad)/Math.max(1,y1-y0),maxs||0.34);return{x:(x0+x1)/2,y:(y0+y1)/2,s:s};
 }
-var RINGP={x:0,y:0,pad:D.ring};
+var RINGP={x:OF[0],y:OF[1],pad:D.ring},MID=Math.hypot(start.x-OF[0],start.y-OF[1])<D.ring;  /* MID: the class starts in the middle (Scion) */
 function target(){
-  if(TP.mode==="all")return fit(N.filter(Boolean),0.2,24);
+  if(TP.mode==="all")return fit(N.filter(Boolean).concat([RINGP]),0.2,24);
   if(TP.mode==="route")return fit(W.steps.map(function(s){return s.pn;}).concat([RINGP]));
   var s=ST[picked()];
-  if(s.asc)return fit([RINGP,start],0.3);
+  if(s.asc)return fit(MID||OF[0]||OF[1]||Math.hypot(start.x,start.y)>3000?[RINGP]:[RINGP,start],0.3);
   var l=s.leg,pts=l.steps.map(function(q){return W.steps[q-1].pn;});pts.push(l.from?W.steps[l.from-1].pn:start);return fit(pts,0.34,Math.min(110,cw*0.16));
 }
 function go(v,now){
@@ -298,14 +373,14 @@ function draw(){
   lines(done,"rgba(230,184,79,.24)",w*2.8);lines(done,"#e6b84f",w);
   lines(hot,"rgba(84,214,192,.22)",w*2.8);lines(hot,"#54d6c0",w,[8,5]);
   /* the centre */
-  cx.beginPath();cx.arc(ox,oy,D.ring*s,0,7);cx.fillStyle="#0f1a13";cx.fill();cx.strokeStyle="#6b5a36";cx.lineWidth=Math.max(1.2,16*s);cx.stroke();
-  cx.beginPath();cx.arc(ox,oy,(D.ring-42)*s,0,7);cx.strokeStyle="#2d2a1f";cx.lineWidth=Math.max(0.6,6*s);cx.stroke();
+  var rx=ox+OF[0]*s,ry=oy+OF[1]*s;cx.beginPath();cx.arc(rx,ry,D.ring*s,0,7);cx.fillStyle="#0f1a13";cx.fill();cx.strokeStyle="#6b5a36";cx.lineWidth=Math.max(1.2,16*s);cx.stroke();
+  cx.beginPath();cx.arc(rx,ry,(D.ring-42)*s,0,7);cx.strokeStyle="#2d2a1f";cx.lineWidth=Math.max(0.6,6*s);cx.stroke();
   var rt=AN[A.root],any=A.p.some(function(p){return p.lv<=S.level;});
-  lines([{a:rt,b:start,r:0}],any?"#e6b84f":"#6b5a36",w);
-  var ea=[],el=[],eh=[];EA.forEach(function(e){var p=e.a.root?e.b:e.b.root?e.a:e.a.pick&&e.b.pick?e.a:null,q=p&&p.pick&&(e.a.root||e.b.root||(e.a.pick&&e.b.pick));if(!q){el.push(e);return;}if(on(e.a)&&on(e.b))ea.push(e);else if(nx.asc&&(e.a.pick===nx.asc||e.b.pick===nx.asc))eh.push(e);else el.push(e);});
+  if(!MID)lines([{a:rt,b:start,r:0}],any?"#e6b84f":"#6b5a36",w);
+  var ea=[],el=[],eh=[];EA.forEach(function(e){var p=e.a.root?e.b:e.b.root?e.a:e.a.pick&&e.b.pick?e.a:null,q=p&&p.pick&&(e.a.root||e.b.root||(e.a.pick&&e.b.pick));if(!q){el.push(e);return;}if(on(e.a)&&on(e.b))ea.push(e);else if(nx.asc&&(e.a.pick||e.a.root)&&(e.b.pick||e.b.root)&&Math.max(e.a.lv||0,e.b.lv||0)===nx.lv)eh.push(e);else el.push(e);});
   lines(el,"#4d5a48",Math.max(1,13*s));lines(ea,"rgba(230,184,79,.24)",w*2.8);lines(ea,"#e6b84f",w);lines(eh,"#54d6c0",w,[8,5]);
   /* nodes, route on top */
-  var vis=[];N.concat(AN).forEach(function(n){if(!n)return;var x=n.x*s+ox,y=n.y*s+oy;if(x<-60||y<-60||x>cw+60||y>ch+60)return;n.sx=x;n.sy=y;vis.push(n);});
+  var vis=[];N.concat(AN).forEach(function(n){if(!n||(!n.a&&(n.x-OF[0])*(n.x-OF[0])+(n.y-OF[1])*(n.y-OF[1])<D.ring*D.ring))return;var x=n.x*s+ox,y=n.y*s+oy;if(x<-60||y<-60||x>cw+60||y>ch+60)return;n.sx=x;n.sy=y;vis.push(n);});
   vis.forEach(function(n){if(!n.step&&!n.pick&&n!==start&&!n.root)node(n,n.sx,n.sy,s);});
   vis.forEach(function(n){if(n.step||n.pick||n===start||n.root)node(n,n.sx,n.sy,s);});
   /* fade at the sides, so nothing is cut off hard */
@@ -330,9 +405,10 @@ function badges(s){
 /* ---- tooltip ---- */
 var tipEl=null;
 function hide(){TP.tip=null;TP.pin=false;if(tipEl)tipEl.hidden=true;}
+var LABT=isPoe2()?"Trial":"Lab";
 function where(n){
   if(n===start)return"Your starting point";if(n.root)return"Ascendancy starting point";
-  if(n.stop)return(n.a?"Trial ":"Stop ")+n.stop.b+": take it at about level "+n.stop.lv;
+  if(n.stop)return(n.a?LABT+" ":"Stop ")+n.stop.b+": take it at about level "+n.stop.lv;
   if(n.step){var l=W.legs[n.step.leg-1];return"On the way to stop "+l.i+", at about level "+n.step.level;}
   if(n.pick)return"On the way to "+n.pick.name+", at about level "+n.lv;return n.a?"Not used by this build":"Not on your route";
 }
@@ -351,16 +427,16 @@ function show(n,pin){
 }
 function near(x,y,touch){
   var best=null,bd=1e9,s=TP.v.s;(TP.bx||[]).forEach(function(b){if(Math.hypot(b[0]-x,b[1]-y)<=b[2]+2){best=b[3];bd=-1;}});if(best)return best;
-  N.concat(AN).forEach(function(n){if(!n||n.sx===undefined)return;var nx=n.x*s+cw/2-TP.v.x*s,ny=n.y*s+ch/2-TP.v.y*s,d=Math.hypot(nx-x,ny-y)-rad(n,s),l=(touch?14:6);if(!n.a&&Math.hypot(n.x,n.y)<D.ring)return;if(n.step||n.pick)d-=touch?6:3;if(d<l&&d<bd){bd=d;best=n;}});return best;
+  N.concat(AN).forEach(function(n){if(!n||n.sx===undefined)return;var nx=n.x*s+cw/2-TP.v.x*s,ny=n.y*s+ch/2-TP.v.y*s,d=Math.hypot(nx-x,ny-y)-rad(n,s),l=(touch?14:6);if(!n.a&&Math.hypot(n.x-OF[0],n.y-OF[1])<D.ring)return;if(n.step||n.pick)d-=touch?6:3;if(d<l&&d<bd){bd=d;best=n;}});return best;
 }
 /* ---- list ---- */
 function listHtml(){
   var nx=nextStop(),sel=picked();
   return ST.map(function(s,q){
-    var dn=s.lv<=S.level,h='<button type="button" class="tp-it'+(dn?" done":"")+(q===nx&&!dn?" next":"")+(q===sel?" sel":"")+'" data-tp="'+q+'" aria-expanded="'+(q===sel)+'"><span class="tp-n">'+s.b+"</span><span>"+esc(s.name)+'</span><span class="tp-lv">'+(s.asc?"Trial, ":"")+"Lv "+s.lv+"</span></button>";
+    var dn=s.lv<=S.level,h='<button type="button" class="tp-it'+(dn?" done":"")+(q===nx&&!dn?" next":"")+(q===sel?" sel":"")+'" data-tp="'+q+'" aria-expanded="'+(q===sel)+'"><span class="tp-n">'+s.b+"</span><span>"+esc(s.name)+'</span><span class="tp-lv">'+(s.asc?LABT+", ":"")+"Lv "+s.lv+"</span></button>";
     if(q!==sel)return h;
     h+='<div class="tp-d"><p>'+s.stats.map(function(x){return esc(x);}).join("<br>")+"</p>";
-    if(s.asc)h+="<p>"+esc(s.asc.when)+(/points? \d/i.test(s.asc.when)?".":": "+s.asc.n.length+(s.asc.n.length===1?" point.":" points."))+"</p><p>"+fmt(s.asc.why)+"</p>";
+    if(s.asc)h+="<p>"+esc(s.asc.when)+(/points? \d/i.test(s.asc.when)?".":": "+(s.asc.c||s.asc.n.length)+((s.asc.c||s.asc.n.length)===1?" point.":" points."))+"</p><p>"+fmt(s.asc.why)+"</p>";
     else if(s.leg.steps.length>1)h+="<p>"+s.leg.steps.length+" points, levels "+s.l0+" to "+s.lv+". Click in this order:</p><ol>"+s.leg.steps.map(function(k){var t=W.steps[k-1];return"<li>"+esc(t.name)+(t.pn===s.t?"":t.stats&&t.stats.length?': <span class="muted">'+esc(t.stats.join("; "))+"</span>":"")+"</li>";}).join("")+"</ol>";
     else h+="<p>1 point.</p>";
     if(!dn||q<nx-1)h+='<button type="button" class="btn" data-tp-lv="'+s.lv+'">Set level to '+s.lv+"</button>";
@@ -384,11 +460,11 @@ P.tree=function(){
   var T=B.tree,h="<h2>Passive Tree and Ascendancy</h2>";if(TP.lvl!==S.level){TP.sel=null;TP.lvl=S.level;}
   function named(a){return list((a||[]).map(function(k){return"{k:"+k.name+"}"+(k.why?": "+k.why:"");}));}
   h+=viewer();
-  h+=acc("how","How to follow the route",'<ol style="margin:0;padding-left:20px"><li>Set the <b>Character Level</b> at the top of the page to your level. Everything in gold is what you should have by now.</li><li>The numbers on the tree match the list. Pick a stop in the list and the tree moves to it.</li><li>In game, open the passive tree (<b>P</b>) and type the name of the stop into its search box. Click it, and check that the path it lights is the same as the one here.</li><li>Letters are your Ascendancy trials. They are in the centre of the tree, like in the game.</li><li>Levels are estimates: one point per level plus the quest points you have collected.</li></ol>');
+  h+=acc("how","How to follow the route",'<ol style="margin:0;padding-left:20px"><li>Set the <b>Character Level</b> at the top of the page to your level. Everything in gold is what you should have by now.</li><li>The numbers on the tree match the list. Pick a stop in the list and the tree moves to it.</li><li>In game, open the passive tree (<b>P</b>) and type the name of the stop into its search box. Click it, and check that the path it lights is the same as the one here.</li><li>'+(isPoe2()?"Letters are your Ascendancy trials. They are in the centre of the tree, like in the game.":"Letters are your Labyrinths. Your Ascendancy is in the middle here so you can see it all at once; in the game it opens on its own.")+'</li><li>Levels are estimates: one point per level plus the quest points you have collected.</li></ol>');
   var jm=named(T.jewels),mm=named(isPoe2()?T.weapon_sets:T.masteries);
   if(jm||mm)h+=acc("jm",isPoe2()?"Jewels and weapon sets":"Jewels and masteries",(jm?"<h4>Jewels</h4>"+jm:"")+(mm?"<h4>"+(isPoe2()?"Weapon set specialization":"Masteries")+"</h4>"+mm:""));
   var pc=pobText();
-  if(pc)h+=acc("pob","Import to Path of Building",'<ol style="margin:0;padding-left:20px"><li>Copy the code.</li><li>In Path of Building for Path of Exile 2 open <b>Import/Export Build</b>, paste it into <b>To import a build, enter URL or code here</b> and press <b>Import</b>.</li><li>Pick a stage in the tree dropdown. Add any gem that did not load by name.</li></ol><textarea class="lf pob" readonly spellcheck="false" style="min-height:70px">'+esc(pc)+'</textarea><p><button class="btn" data-copy-pob="1">Copy code</button> <span id="pob-msg" class="muted"></span></p>');
+  if(pc)h+=acc("pob","Import to Path of Building",'<ol style="margin:0;padding-left:20px"><li>Copy the code.</li><li>In Path of Building'+(isPoe2()?" for Path of Exile 2":"")+' open <b>Import/Export Build</b>, paste it into <b>To import a build, enter URL or code here</b> and press <b>Import</b>.</li><li>Pick a stage in the tree dropdown. Add any gem that did not load by name.</li></ol><textarea class="lf pob" readonly spellcheck="false" style="min-height:70px">'+esc(pc)+'</textarea><p><button class="btn" data-copy-pob="1">Copy code</button> <span id="pob-msg" class="muted"></span></p>');
   var about=(T.route_note?"<p>"+fmt(T.route_note)+"</p>":"")+list(T.notes);if(about)h+=acc("about","About this route",about);
   return h;
 };
@@ -463,9 +539,9 @@ def _add(page, blob):
 
 
 def wanted(build):
-    """Every PoE 2 guide with a route gets the view; tree.view "legs" keeps the old leg-by-leg map."""
+    """Every guide with a route gets the view; tree.view "legs" keeps the old leg-by-leg map."""
     t = build.get("tree") or {}
-    return (build.get("meta") or {}).get("game") == "poe2" and t.get("view") != "legs" and bool(t.get("walk"))
+    return t.get("view") != "legs" and bool(t.get("walk"))
 
 
 def patch_guide(page, build):
@@ -504,7 +580,7 @@ def main():
     except ValueError as e:
         sys.exit("ERROR " + str(e))
     open(sys.argv[1], "w", encoding="utf-8").write(page)
-    print(note if note and note.startswith("WARN") else "OK    " + (note or "leg-by-leg tree map kept (not a PoE 2 guide with a route, or tree.view is legs)"))
+    print(note if note and note.startswith("WARN") else "OK    " + (note or "leg-by-leg tree map kept (no route, or tree.view is legs)"))
 
 
 if __name__ == "__main__":

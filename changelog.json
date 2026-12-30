@@ -1,9 +1,141 @@
 {
  "mark": "wa-changelog",
- "generated": "2026-12-29",
+ "generated": "2026-12-30",
  "repo": "CaustiSyn/wraeclast",
- "head": "5ff96b3f0f775ccdfdcc1178355d98401efd9918",
+ "head": "7c0b9d37fc3daa34105cbd21c030032bfaf0adbf",
  "releases": [
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "7c0b9d37fc3daa34105cbd21c030032bfaf0adbf",
+   "date": "2026-12-30",
+   "title": "WIP: Passive Tree view for PoE 1 (Ascendancy in the opened centre); Shaman second trial at level 38 on the tree",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "7c0b9d37fc3daa34105cbd21c030032bfaf0adbf",
+     "date": "2026-12-30",
+     "title": "WIP: Passive Tree view for PoE 1 (Ascendancy in the opened centre); Shaman second trial at level 38 on the tree",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "guides/poe2-druid-shaman-totems.html"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_treepob.py"
+      ]
+     ]
+    }
+   ],
+   "release": 72
+  },
+  {
+   "type": "pr",
+   "pr": 65,
+   "sha": "4201d1521a6a462c16453ccceef8b28deecdba55",
+   "date": "2026-12-30",
+   "title": "Toolkit 6.1: new Passive Tree view on every PoE 2 guide",
+   "branch": "feature/pob-tree-poe2",
+   "kind": "Added",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "f20e9bdf60efa8c86eadb2511d3ef4c726f0a888",
+     "date": "2026-12-29",
+     "title": "Toolkit 6.1: new Passive Tree view on every PoE 2 guide",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe2-druid-shaman-totems.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-galvanic-stormblast-tactician.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-speedfarmer.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-poison-assassin-daggers-two-button.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-soulrend-effigy-lich-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormvenom-pathfinder-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-viper-strike-poison-infiltrator-1-0.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_treepob.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/browser_treepob.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    }
+   ],
+   "release": 71
+  },
   {
    "type": "pr",
    "pr": 64,
@@ -12520,6 +12652,28 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "6.2",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "The Path of Building style Passive Tree view now covers PoE 1 guides too. The PoE 1 tree has nodes in its middle, so node groups move outward to make room for the Ascendancy; every node and connection stays. Labyrinths are lettered A to D, and options of a multiple-choice Ascendancy node (Reliquarian) cost no point."
+    },
+    {
+     "kind": "Changed",
+     "text": "Updated: Storm Burst Hierophant, Pyroclast Mine Saboteur, Poison SRS Necromancer, Tornado Shot Reliquarian."
+    },
+    {
+     "kind": "Fixed",
+     "text": "Fix: Shaman Totems' second trial is at level 38 on the tree, as in the rest of the guide."
+    },
+    {
+     "kind": "Fixed",
+     "text": "Fix: picking a trial lit connections that belong to other trials."
+    }
+   ]
+  },
   {
    "version": "6.1",
    "title": "",
