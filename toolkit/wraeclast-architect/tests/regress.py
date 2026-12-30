@@ -378,6 +378,9 @@ def check_filter2(ctx):
         out.append("filter2: off_build_bases failed: %s" % e)
     if os.path.exists(os.path.join(ctx["dir"], "out.filter")):
         ft = open(os.path.join(ctx["dir"], "out.filter"), encoding="utf-8").read()
+        bad = sorted(n for n in set(re.findall(r'"((?:Runeforged|Runemastered) [^"]+)"', ft)) if not filt.runic_ok(n))
+        if bad:
+            out.append("filter2: item names the game has not accepted (one unknown name stops the whole filter): " + ", ".join(bad[:5]))
         if (b.get("loot_filter") or {}).get("campaign_weapon_bases", True) and filt.main_weapon_classes(b, pd.load()) and "fresh crafting bases for the main weapon" not in ft:
             out.append("filter2: no campaign rule showing white and magic bases of the main weapon class")
         if (b.get("loot_filter") or {}).get("maps_rares_need_quality", True) and "Quality < 1" not in ft:

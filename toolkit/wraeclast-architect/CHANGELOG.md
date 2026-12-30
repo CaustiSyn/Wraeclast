@@ -1,5 +1,8 @@
 # Wraeclast Architect toolkit - changelog
 
+## v6.4.1
+- Fix: the game refused the Bloodcyclone loot filter because of one item name that exists only in the Path of Building data (Runemastered Torment Jacket); the Shield Wall Warbringer filter had it too. PoE 2 filters now write Runeforged and Runemastered names only if the game has accepted them (`poe2_runic_checked.json`); the rest stay visible. A regression check covers it.
+
 ## v6.4
 - Leveling page in plain language, for players who do not know Path of Exile (`scripts/wa_plain.py`, every guide). It opens with one card, "Level N: do this now": quests and trials, skills, gear, the passive points of that level, every skill you should be using, what comes next, and an explanation of the game words used (can be hidden). The zone planner, checklist and full table come after it.
 - Fix: passive steps were listed only at the level where a leg ends, so a guide said "No passive change" for several levels and then "12 points" at once. The card now names the points of every level, from the route.
