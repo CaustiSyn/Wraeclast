@@ -114,6 +114,22 @@ def ailment_supports(b):
     return errs
 
 
+def two_weapon_skills(b, S):
+    """Skills that need a weapon in each hand ("Dual Swords") in a guide whose gear never has a second weapon: they cannot be used."""
+    bases, second = S["bases"], False
+    for st in (b.get("gear") or {}).get("stages", []) or []:
+        for k, it in (st.get("slots") or {}).items():
+            t = (bases.get((it or {}).get("base") or "") or {}).get("type") or "" if isinstance(it, dict) else ""
+            if k in ("offhand", "weapon2") and re.search(r"sword|dagger|claw|mace|axe|spear|flail", t, re.I):
+                second = True
+    out = []
+    for s in (b.get("gems") or {}).get("setups", []) or []:
+        need = [x.strip() for x in ((S["gems"].get(s.get("skill") or "") or {}).get("weapons") or "").split(",") if x.strip()]
+        if need and all(x.startswith("Dual ") for x in need) and not second:
+            out.append("setup '%s': %s needs %s, and no gear stage has a second weapon" % (s.get("name"), s.get("skill"), " or ".join(need)))
+    return out
+
+
 def audit(b, S=None):
     import poe2_data
     S = S or poe2_data.load()
@@ -121,6 +137,7 @@ def audit(b, S=None):
     if (b.get("meta") or {}).get("game") != "poe2":
         return errs, warns
     errs += ailment_supports(b)
+    errs += two_weapon_skills(b, S)
     p = profile(b, S)
     if not p:
         return errs, ["dmg_fit: no main skill found in gems.setups"]

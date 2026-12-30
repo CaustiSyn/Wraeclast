@@ -730,6 +730,13 @@ Show # build bases, white: the bases the guide names
 	SetTextColor 200 200 200 255
 	SetBorderColor 130 130 130 255
 	SetBackgroundColor 0 0 0 255
+Show # the first areas (area level 3 and below): all gear is shown, so the starting weapon can be picked up
+	AreaLevel <= 3
+	Class == "Amulets" "Belts" "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Rings" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+	SetFontSize 36
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 40 40 40 255
 Hide # armour with no defence type the build wears (for example Armour-only and Evasion-only pieces on an Energy Shield build): every rarity but unique, part 1
 	Rarity Normal Magic Rare
 	BaseType == "Adherent's Raiment" "Adorned Gloves" "Altar Robe" "Ancestral Tiara" "Arcane Raiment" "Avian Robe" "Avian Tiara" "Bangled Sandals" "Baroque Gloves" "Beaded Circlet" "Bone Raiment" "Bound Sandals" "Ceremonial Robe" "Chain Tiara" "Cursespeaker's Robe" "Desert Circlet" "Druidic Circlet" "Dunerunner Sandals" "Elaborate Sandals" "Elegant Slippers" "Elementalist Robe" "Embellished Gloves" "Embroidered Gloves" "Enlightened Robe" "Feathered Raiment" "Feathered Robe" "Feathered Sandals" "Feathered Tiara" "Flax Sandals" "Flowing Raiment" "Gold Circlet" "Gold Gloves" "Grim Gloves" "Havoc Raiment" "Hexer's Robe" "Imperial Robe" "Intricate Gloves" "Jade Tiara" "Jewelled Gloves" "Jungle Tiara" "Kamasan Tiara" "Keth Raiment" "Laced Sandals" "Lattice Sandals" "Luxurious Robe" "Luxurious Slippers" "Magus Tiara" "Mystic Raiment" "Noble Circlet" "Ominous Gloves" "Opulent Gloves" "Pauascale Gloves" "River Raiment" "Runeforged Adherent's Raiment" "Runeforged Adorned Gloves" "Runeforged Altar Robe" "Runeforged Ancestral Tiara" "Runeforged Arcane Raiment" "Runeforged Baroque Gloves" "Runeforged Beaded Circlet" "Runeforged Bone Raiment" "Runeforged Bound Sandals" "Runeforged Ceremonial Robe" "Runeforged Chain Tiara" "Runeforged Dunerunner Sandals" "Runeforged Elaborate Sandals" "Runeforged Elegant Slippers" "Runeforged Elementalist Robe" "Runeforged Embroidered Gloves" "Runeforged Enlightened Robe" "Runeforged Feathered Raiment" "Runeforged Feathered Robe" "Runeforged Feathered Sandals" "Runeforged Feathered Tiara" "Runeforged Flax Sandals" "Runeforged Flowing Raiment" "Runeforged Gold Circlet" "Runeforged Gold Gloves" "Runeforged Grim Gloves" "Runeforged Havoc Raiment"

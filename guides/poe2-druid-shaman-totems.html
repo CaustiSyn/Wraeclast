@@ -767,6 +767,13 @@ Show # rares of the classes the build uses
 	SetTextColor 255 255 119 255
 	SetBorderColor 255 255 119 255
 	SetBackgroundColor 0 0 0 255
+Show # the first areas (area level 3 and below): all gear is shown, so the starting weapon can be picked up
+	AreaLevel <= 3
+	Class == "Amulets" "Belts" "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Rings" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+	SetFontSize 36
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 40 40 40 255
 Hide # normal gear after area level 14 (the build's named bases were shown above)
 	AreaLevel >= 15
 	Rarity Normal

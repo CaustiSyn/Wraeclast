@@ -355,6 +355,13 @@ Show # build bases, white: the bases the guide names
 	SetTextColor 200 200 200 255
 	SetBorderColor 130 130 130 255
 	SetBackgroundColor 0 0 0 255
+Show # the first areas (area level 3 and below): all gear is shown, so the starting weapon can be picked up
+	AreaLevel <= 3
+	Class == "Amulets" "Belts" "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Rings" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+	SetFontSize 36
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 40 40 40 255
 Hide # armour with no defence type the build wears (for example Armour-only and Evasion-only pieces on an Energy Shield build): every rarity but unique, part 1
 	Rarity Normal Magic Rare
 	BaseType == "Abyssal Cuirass" "Adherent Cuffs" "Adherent Leggings" "Adherent's Raiment" "Adorned Gloves" "Aged Cuffs" "Altar Robe" "Ancestral Tiara" "Ancient Cuffs" "Ancient Leggings" "Ancient Mail" "Ancient Mitts" "Apostle Leggings" "Arcane Raiment" "Archon Crown" "Avian Robe" "Avian Tiara" "Bangled Sandals" "Barbarian Plate" "Baroque Gloves" "Beaded Circlet" "Bearskin Mantle" "Bolstered Mitts" "Bone Raiment" "Bound Cuffs" "Bound Leggings" "Bound Sandals" "Braided Cuffs" "Bronze Greaves" "Bulwark Greaves" "Carved Greaves" "Ceremonial Robe" "Chain Tiara" "Chain Vestments" "Champion Cuirass" "Chieftain Cuirass" "Cleric Vestments" "Colosseum Plate" "Commander Greathelm" "Conjurer Mantle" "Conqueror Plate" "Corroded Greathelm" "Corvus Mantle" "Cryptic Crown" "Cryptic Leggings" "Cultist Crown" "Cursespeaker's Robe" "Death Mantle" "Desert Circlet" "Destroyer Mitts" "Detailed Mitts" "Divine Crown" "Druidic Circlet" "Druidic Crown" "Dunerunner Sandals" "Elaborate Sandals" "Elegant Greathelm" "Elegant Greaves" "Elegant Mitts" "Elegant Plate" "Elegant Slippers" "Elementalist Robe" "Elite Greathelm" "Embellished Gloves" "Embroidered Gloves" "Enlightened Robe" "Faithful Leggings" "Feathered Mitts" "Feathered Raiment" "Feathered Robe" "Feathered Sandals" "Feathered Tiara" "Fierce Greathelm" "Flax Sandals" "Flowing Raiment" "Forest Crown" "Full Plate" "Fur Plate" "Gilded Vestments" "Gilt Leggings"

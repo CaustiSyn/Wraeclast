@@ -355,6 +355,13 @@ Show # build bases, white: the bases the guide names
 	SetTextColor 200 200 200 255
 	SetBorderColor 130 130 130 255
 	SetBackgroundColor 0 0 0 255
+Show # the first areas (area level 3 and below): all gear is shown, so the starting weapon can be picked up
+	AreaLevel <= 3
+	Class == "Amulets" "Belts" "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Rings" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+	SetFontSize 36
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 40 40 40 255
 Hide # armour with no defence type the build wears (for example Armour-only and Evasion-only pieces on an Energy Shield build): every rarity but unique, part 1
 	Rarity Normal Magic Rare
 	BaseType == "Adherent's Raiment" "Adorned Coat" "Adorned Gloves" "Adorned Wraps" "Altar Robe" "Ancestral Tiara" "Anchorite Garb" "Arcane Raiment" "Ascetic Garb" "Assassin Garb" "Austere Garb" "Avian Mask" "Avian Robe" "Avian Tiara" "Bandage Wraps" "Bandit Mask" "Bangled Sandals" "Barbed Bracers" "Baroque Gloves" "Beaded Circlet" "Belted Coat" "Bladed Shoes" "Bone Raiment" "Bound Boots" "Bound Bracers" "Bound Sandals" "Brigand Mask" "Buckled Wraps" "Cambric Wraps" "Cavalry Boots" "Ceremonial Robe" "Chain Tiara" "Charmed Shoes" "Cinched Boots" "Clandestine Jacket" "Corsair Cap" "Corsair Coat" "Corsair Vest" "Covert Hood" "Cursespeaker's Robe" "Daggerfoot Shoes" "Death Mask" "Deerstalker Hood" "Desert Cap" "Desert Circlet" "Dragonscale Boots" "Drakeskin Boots" "Druidic Circlet" "Dunerunner Sandals" "Elaborate Sandals" "Elegant Slippers" "Elegant Wraps" "Elementalist Robe" "Embellished Gloves" "Embossed Boots" "Embroidered Boots" "Embroidered Gloves" "Engraved Bracers" "Enlightened Robe" "Evangelist Garb" "Exquisite Vest" "Face Mask" "Falconer's Jacket" "Faridun Mask" "Feathered Raiment" "Feathered Robe" "Feathered Sandals" "Feathered Tiara" "Featherweight Boots" "Felt Cap" "Fine Bracers" "Firm Bracers" "Flared Boots" "Flax Sandals" "Flowing Raiment" "Frayed Shoes" "Freebooter Cap" "Furtive Wraps" "Gauze Wraps" "Gold Circlet"

@@ -73,6 +73,10 @@ def runic_ok(n):
     return not n.startswith(RUNIC) or n in RUNIC_OK
 
 
+START_AREA = 3     # The Riverbank, Clearfell, Mud Burrow
+START_NOTE = "the first areas (area level %d and below): all gear is shown, so the starting weapon can be picked up" % START_AREA
+
+
 def valid_names(S):
     v = set(VOCAB["all_basetypes"]) | set(S["bases"]) | set(S["gems"])
     for us in S["uniques"].values():
@@ -359,6 +363,9 @@ def build_filter(b, S=None):
         names = "BaseType == " + " ".join(q(n) for n in only(allbases))
         for label, conds, size, text, border, bg, sound, effect, icon in BASE_TIERS:
             O.append(block("Show", f"build bases, {label}: the bases the guide names", conds + [names], size, text, border, bg, sound, effect, icon))
+    # a new character has nothing: the starting weapon on the beach is often not the build's own type (a Duelist gets a
+    # Shortsword), so no gear is hidden in the first areas. Must stay above every Hide block.
+    O.append(block("Show", START_NOTE, ["AreaLevel <= %d" % START_AREA, "Class == " + " ".join(q(c) for c in GEAR)], 36, WHITE, WHITE, (40, 40, 40)))
     off_arm, off_jew = off_build_bases(b, S, warns)
     off_arm = [x for x in off_arm if x in vocab and x not in allbases]
     off_jew = [x for x in off_jew if x in vocab and x not in allbases]

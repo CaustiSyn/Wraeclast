@@ -1,5 +1,9 @@
 # Wraeclast Architect toolkit - changelog
 
+## v6.4.2
+- Fix: PoE 2 filters hid the starting weapon when it is not the build's own type (a Duelist starts with a Shortsword). All gear is now shown up to area level 3. All eleven PoE 2 filters updated.
+- Fix: Bloodcyclone recommended Gladiator's Prowess, which needs two swords, to a build with one. Bloodied Blade stays the opener. A new check stops guides from recommending a two-weapon skill without a second weapon.
+
 ## v6.4.1
 - Fix: the game refused the Bloodcyclone loot filter because of one item name that exists only in the Path of Building data (Runemastered Torment Jacket); the Shield Wall Warbringer filter had it too. PoE 2 filters now write Runeforged and Runemastered names only if the game has accepted them (`poe2_runic_checked.json`); the rest stay visible. A regression check covers it.
 
