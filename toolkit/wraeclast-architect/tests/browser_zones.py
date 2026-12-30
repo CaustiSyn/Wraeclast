@@ -61,7 +61,7 @@ with sync_playwright() as p:
         pg.click("[data-zp-all]"); pg.wait_for_timeout(200)
         chk(name + ": button opens every step and the roadmap", pg.locator("table.lg").count() == 1 and pg.locator("[data-zp-all][aria-expanded=true]").count() == 1)
         pg.click("[data-zp-all]"); pg.wait_for_timeout(150)
-        chk(name + ": milestone checklist still there", "Milestone checklist" in pg.inner_text("#page"))
+        chk(name + ": milestone checklist still there", "Checklist" in pg.inner_text("#page"))
         chk(name + ": no sideways scroll", pg.evaluate("document.documentElement.scrollWidth<=innerWidth+1"), pg.evaluate("document.documentElement.scrollWidth"))
         # tooltips on every gem or skill in the Do-now strip, at every step level
         bad = []; seen = 0

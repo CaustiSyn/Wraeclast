@@ -1,5 +1,13 @@
 # Wraeclast Architect toolkit - changelog
 
+## v6.4
+- Leveling page in plain language, for players who do not know Path of Exile (`scripts/wa_plain.py`, every guide). It opens with one card, "Level N: do this now": quests and trials, skills, gear, the passive points of that level, every skill you should be using, what comes next, and an explanation of the game words used (can be hidden). The zone planner, checklist and full table come after it.
+- Fix: passive steps were listed only at the level where a leg ends, so a guide said "No passive change" for several levels and then "12 points" at once. The card now names the points of every level, from the route.
+- Passive Tree: the points to spend at your level glow green, on the map and in the list, for the Ascendancy too. Gold is what you already have; a later stop picked in the list is blue. The map now stays on a stop until its last level has passed.
+- Overview starts with "How to use this guide".
+- SKILL.md: plain-language rule for every level step. Bloodcyclone Master at Arms rewritten with it as the model.
+- Regression check `plain` and `tests/browser_plain.py` (desktop and phone).
+
 ## v6.3
 - New guide: Bloodcyclone Master at Arms (PoE 2 Duelist, bleed, self-found).
 - PoE 2 passives that differ per class: `poe2_class_nodes.json`, `tree_ref2.Tree(cls=...)` and `tree.class_nodes`. Tree map, tooltips and regression checks follow it. Soulrend Effigy Lich and Viper Strike Infiltrator now show the right names and stats for five passives near the class start; other guides are unchanged.

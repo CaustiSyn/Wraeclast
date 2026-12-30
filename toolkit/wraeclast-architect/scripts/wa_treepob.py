@@ -4,7 +4,7 @@
   python wa_treepob.py guide.html build.json
 
 Guides with a route (unless the build has tree.view == "legs") get this view in place of the leg-by-leg map (wa_extras.py, wa_treezoom.py):
-  * the full tree on a canvas (zoom, pan, pinch, keys), the route in gold up to the Character Level, dashed after it;
+  * the full tree on a canvas (zoom, pan, pinch, keys), the route in gold up to the Character Level, the points to spend now glowing green, dashed after that;
   * the Ascendancy of the build in the centre (empty in PoE 2; in PoE 1 open_centre() moves the node groups outward to make room), with its trials lit by level. Class and Ascendancy come from the build;
   * numbered stops (trials get letters) that match the list beside the map (under it on phones). Names are only in tooltips;
   * nodes that sit too close together are moved apart (spread()), and the views keep a margin, so nothing touches an edge.
@@ -257,7 +257,9 @@ CSS = """<style id="wa-treepob-css">
 .tp-it:hover{background:var(--panel2)}.tp-it:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .tp-it.done{color:var(--dim)}.tp-it.sel{background:var(--panel2);box-shadow:inset 0 0 0 2px var(--accent)}
 .tp-n{display:grid;place-items:center;width:28px;height:28px;border-radius:14px;background:#4a4030;color:#f0e4c8;font-weight:700;font-size:.85rem}
-.tp-it.done .tp-n{background:#e6b84f;color:#15120d}.tp-it.next .tp-n{background:#54d6c0;color:#0b1513}
+.tp-it.done .tp-n{background:#e6b84f;color:#15120d}.tp-it.next .tp-n{background:#45f07f;color:#06170c;box-shadow:0 0 0 3px rgba(69,240,127,.35),0 0 12px rgba(69,240,127,.8)}
+.tp-key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 8px}.tp-key span{display:inline-flex;align-items:center;gap:7px}
+.tp-key i{width:14px;height:14px;border-radius:50%;background:#e6b84f;border:2px solid #15120d}.tp-key .f{background:#45f07f;box-shadow:0 0 0 2px rgba(69,240,127,.35),0 0 10px #45f07f}.tp-key .s{background:#8fb8ff}.tp-key .l{background:none;border:2px dashed #8a7440}
 .tp-lv{color:var(--dim);font-size:.9rem;white-space:nowrap}
 .tp-d{padding:8px 14px 12px 52px;border-bottom:1px solid var(--line);background:var(--panel2);font-size:.93rem}
 .tp-d p{margin:0 0 6px}.tp-d ol{margin:4px 0 8px;padding-left:20px}.tp-d li{margin:2px 0}
@@ -293,9 +295,13 @@ var ST=W.legs.map(function(l){var t=W.steps[l.steps[l.steps.length-1]-1];return{
 A.p.forEach(function(p,q){var t=AN[p.t===undefined?p.n[p.n.length-1]:p.t];ST.push({b:"ABCDEFGH".charAt(q),lv:p.lv,l0:p.lv,name:p.name,stats:t.stats,t:t,asc:p});});
 ST.forEach(function(s,q){s.o=q;});ST.sort(function(a,b){return a.lv-b.lv||(a.asc?1:0)-(b.asc?1:0)||a.o-b.o;});
 ST.forEach(function(s){s.t.stop=s;});
-function nextStop(){for(var i=0;i<ST.length;i++)if(ST[i].lv>S.level)return i;return ST.length-1;}
+/* the focus of a level: its stop is the first one not finished before this level; the points of this level and the rest of that stop glow green */
+function nextStop(){for(var i=0;i<ST.length;i++)if(ST[i].lv>=S.level)return i;return ST.length-1;}
+function legNow(){for(var i=0;i<W.legs.length;i++)if(W.legs[i].lv[1]>=S.level)return W.legs[i].i;return 0;}
+function focus(n){return !!(n.step?n.step.level===S.level||n.step.level>S.level&&n.step.leg===legNow():n.pick&&n.lv===S.level);}
 function picked(){return TP.sel===null?nextStop():TP.sel;}
 function on(n){return n===start||n.root||(n.step?n.step.level<=S.level:n.pick?n.lv<=S.level:false);}
+var GREEN="#45f07f",PICK="#8fb8ff";
 /* ---- edges ---- */
 var par={};W.steps.forEach(function(s){var f=s.from?W.steps[s.from-1].pn.i:start.i;par[Math.min(f,s.pn.i)+"|"+Math.max(f,s.pn.i)]=s;});
 var E=[],ER=[],EA=[];
@@ -346,9 +352,10 @@ function lines(list,col,wd,dash){
   cx.stroke();cx.setLineDash([]);
 }
 function node(n,x,y,s){
-  var r=rad(n,s),A1=on(n),nx=ST[picked()],hot=nx.asc?n.pick===nx.asc:!!(n.step&&n.step.leg===nx.leg.i&&!n.a),F=(n.step||n.pick)&&!A1;
-  var ring=A1?"#f2cb66":hot?"#54d6c0":F?"#b39a60":"#5d5140";
-  cx.globalAlpha=1;cx.fillStyle="#15120d";cx.strokeStyle=ring;cx.lineWidth=Math.max(1,r*0.16);
+  var r=rad(n,s),A1=on(n),nx=ST[picked()],hot=nx.asc?n.pick===nx.asc:!!(n.step&&n.step.leg===nx.leg.i&&!n.a),F=(n.step||n.pick)&&!A1,now=focus(n);
+  if(now){var R=Math.max(r*2.5,r+9),hg=cx.createRadialGradient(x,y,r*0.7,x,y,R);hg.addColorStop(0,"rgba(69,240,127,.85)");hg.addColorStop(0.45,"rgba(69,240,127,.38)");hg.addColorStop(1,"rgba(69,240,127,0)");cx.globalAlpha=1;cx.fillStyle=hg;cx.beginPath();cx.arc(x,y,R,0,7);cx.fill();}
+  var ring=now?GREEN:A1?"#f2cb66":hot?PICK:F?"#b39a60":"#5d5140";
+  cx.globalAlpha=1;cx.fillStyle="#15120d";cx.strokeStyle=ring;cx.lineWidth=now?Math.max(1.8,r*0.24):Math.max(1,r*0.16);
   if(r<2){cx.fillStyle=n.c;cx.globalAlpha=0.5;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();cx.globalAlpha=1;return;}
   cx.beginPath();
   if(n.k==="K"&&!n.a)for(var q=0;q<8;q++)cx.lineTo(x+r*Math.cos(Math.PI/8+q*Math.PI/4),y+r*Math.sin(Math.PI/8+q*Math.PI/4));
@@ -357,7 +364,7 @@ function node(n,x,y,s){
   cx.closePath();cx.fill();cx.stroke();
   if(n===start||n.root){cx.beginPath();cx.fillStyle="#2f6b3d";cx.arc(x,y,r*0.62,0,7);cx.fill();return;}
   if(n.cs)return;
-  cx.globalAlpha=A1?0.95:F||hot?0.7:0.36;cx.fillStyle=n.c;cx.beginPath();cx.arc(x,y,r*0.7,0,7);cx.fill();
+  cx.globalAlpha=A1||now?0.95:F||hot?0.7:0.36;cx.fillStyle=n.c;cx.beginPath();cx.arc(x,y,r*0.7,0,7);cx.fill();
   if(n.k==="N"&&!n.a&&r>7){cx.globalAlpha=1;cx.beginPath();for(q=0;q<4;q++){var c=[0,1,0,-1][q],d=[1,0,-1,0][q];cx.moveTo(x+c*r,y+d*r);cx.lineTo(x+c*r*1.28,y+d*r*1.28);}cx.stroke();}
   if(r>8&&GP[n.g]){cx.globalAlpha=A1||F||hot?0.95:0.6;cx.save();var z=r*1.02/24;cx.translate(x-12*z,y-12*z);cx.scale(z,z);cx.strokeStyle="#14110b";cx.lineWidth=2.6;cx.lineJoin=cx.lineCap="round";cx.stroke(GP[n.g]);cx.restore();}
   cx.globalAlpha=1;
@@ -367,18 +374,19 @@ function draw(){
   cx.setTransform(dpr,0,0,dpr,0,0);cx.lineCap="round";
   var g=cx.createRadialGradient(cw/2,ch*0.45,0,cw/2,ch*0.45,Math.max(cw,ch)*0.7);g.addColorStop(0,"#1b1711");g.addColorStop(1,"#0b0a08");cx.fillStyle=g;cx.fillRect(0,0,cw,ch);
   lines(E,"#3d3529",Math.max(0.7,13*s));
-  var done=ER.filter(function(e){return e.s.level<=S.level;}),lat=ER.filter(function(e){return e.s.level>S.level;}),nx=ST[picked()];
+  var now=ER.filter(function(e){return focus(e.s.pn);}),done=ER.filter(function(e){return e.s.level<S.level;}),lat=ER.filter(function(e){return e.s.level>S.level&&now.indexOf(e)<0;}),nx=ST[picked()];
   var hot=nx.leg?lat.filter(function(e){return e.s.leg===nx.leg.i;}):[],w=Math.max(2.2,20*s);
   lines(lat.filter(function(e){return hot.indexOf(e)<0;}),"#8a7440",Math.max(1.4,13*s),[5,5]);
   lines(done,"rgba(230,184,79,.24)",w*2.8);lines(done,"#e6b84f",w);
-  lines(hot,"rgba(84,214,192,.22)",w*2.8);lines(hot,"#54d6c0",w,[8,5]);
+  lines(hot,"rgba(143,184,255,.2)",w*2.8);lines(hot,PICK,w,[8,5]);
+  lines(now,"rgba(69,240,127,.16)",w*5);lines(now,"rgba(69,240,127,.34)",w*2.8);lines(now,GREEN,w*1.15);
   /* the centre */
   var rx=ox+OF[0]*s,ry=oy+OF[1]*s;cx.beginPath();cx.arc(rx,ry,D.ring*s,0,7);cx.fillStyle="#0f1a13";cx.fill();cx.strokeStyle="#6b5a36";cx.lineWidth=Math.max(1.2,16*s);cx.stroke();
   cx.beginPath();cx.arc(rx,ry,(D.ring-42)*s,0,7);cx.strokeStyle="#2d2a1f";cx.lineWidth=Math.max(0.6,6*s);cx.stroke();
   var rt=AN[A.root],any=A.p.some(function(p){return p.lv<=S.level;});
   if(!MID)lines([{a:rt,b:start,r:0}],any?"#e6b84f":"#6b5a36",w);
-  var ea=[],el=[],eh=[];EA.forEach(function(e){var p=e.a.root?e.b:e.b.root?e.a:e.a.pick&&e.b.pick?e.a:null,q=p&&p.pick&&(e.a.root||e.b.root||(e.a.pick&&e.b.pick));if(!q){el.push(e);return;}if(on(e.a)&&on(e.b))ea.push(e);else if(nx.asc&&(e.a.pick||e.a.root)&&(e.b.pick||e.b.root)&&Math.max(e.a.lv||0,e.b.lv||0)===nx.lv)eh.push(e);else el.push(e);});
-  lines(el,"#4d5a48",Math.max(1,13*s));lines(ea,"rgba(230,184,79,.24)",w*2.8);lines(ea,"#e6b84f",w);lines(eh,"#54d6c0",w,[8,5]);
+  var ea=[],el=[],eh=[],en=[];EA.forEach(function(e){var p=e.a.root?e.b:e.b.root?e.a:e.a.pick&&e.b.pick?e.a:null,q=p&&p.pick&&(e.a.root||e.b.root||(e.a.pick&&e.b.pick));if(!q){el.push(e);return;}if(on(e.a)&&on(e.b))(focus(e.a)||focus(e.b)?en:ea).push(e);else if(nx.asc&&(e.a.pick||e.a.root)&&(e.b.pick||e.b.root)&&Math.max(e.a.lv||0,e.b.lv||0)===nx.lv)eh.push(e);else el.push(e);});
+  lines(el,"#4d5a48",Math.max(1,13*s));lines(ea,"rgba(230,184,79,.24)",w*2.8);lines(ea,"#e6b84f",w);lines(eh,PICK,w,[8,5]);lines(en,"rgba(69,240,127,.34)",w*2.8);lines(en,GREEN,w*1.15);
   /* nodes, route on top */
   var vis=[];N.concat(AN).forEach(function(n){if(!n||(!n.a&&(n.x-OF[0])*(n.x-OF[0])+(n.y-OF[1])*(n.y-OF[1])<D.ring*D.ring))return;var x=n.x*s+ox,y=n.y*s+oy;if(x<-60||y<-60||x>cw+60||y>ch+60)return;n.sx=x;n.sy=y;vis.push(n);});
   vis.forEach(function(n){if(!n.step&&!n.pick&&n!==start&&!n.root)node(n,n.sx,n.sy,s);});
@@ -398,8 +406,8 @@ function badges(s){
     var r=rad(n,s)+br*0.75,best=null,bs=1e9;
     [-45,45,-135,135,0,-90,90,180].forEach(function(d,k){[1,1.9].forEach(function(m){var a=d*Math.PI/180,bx=x+Math.cos(a)*r*m,by=y+Math.sin(a)*r*m,c=k+(m>1?9:0);if(bx<br+2||by<br+2||bx>cw-br-2||by>ch-br-2)c+=60;used.forEach(function(u){if(u[3]===t)return;var o=u[2]+br+1-Math.hypot(u[0]-bx,u[1]-by);if(o>0)c+=20+o*4;});if(c<bs){bs=c;best=[bx,by];}});});
     used.push([best[0],best[1],br,null]);TP.bx.push([best[0],best[1],br,n]);
-    var dn=t.lv<=S.level,c=t===cur&&!dn;cx.beginPath();cx.arc(best[0],best[1],br,0,7);cx.fillStyle=dn?"#f2cb66":c?"#54d6c0":"#51462f";cx.fill();cx.strokeStyle="#0b0a08";cx.lineWidth=1.5;cx.stroke();
-    cx.fillStyle=dn||c?"#15120d":"#f0e4c8";cx.fillText(t.b,best[0],best[1]+0.5);
+    var dn=t.lv<=S.level,c=t===cur&&!dn,f=focus(t.t);cx.beginPath();cx.arc(best[0],best[1],br,0,7);cx.fillStyle=f?GREEN:dn?"#f2cb66":c?PICK:"#51462f";cx.fill();cx.strokeStyle="#0b0a08";cx.lineWidth=1.5;cx.stroke();
+    cx.fillStyle=f||dn||c?"#15120d":"#f0e4c8";cx.fillText(t.b,best[0],best[1]+0.5);
   });
 }
 /* ---- tooltip ---- */
@@ -433,7 +441,7 @@ function near(x,y,touch){
 function listHtml(){
   var nx=nextStop(),sel=picked();
   return ST.map(function(s,q){
-    var dn=s.lv<=S.level,h='<button type="button" class="tp-it'+(dn?" done":"")+(q===nx&&!dn?" next":"")+(q===sel?" sel":"")+'" data-tp="'+q+'" aria-expanded="'+(q===sel)+'"><span class="tp-n">'+s.b+"</span><span>"+esc(s.name)+'</span><span class="tp-lv">'+(s.asc?LABT+", ":"")+"Lv "+s.lv+"</span></button>";
+    var f=focus(s.t),dn=s.lv<=S.level,h='<button type="button" class="tp-it'+(dn&&!f?" done":"")+(f?" next":"")+(q===sel?" sel":"")+'" data-tp="'+q+'" aria-expanded="'+(q===sel)+'"><span class="tp-n">'+s.b+"</span><span>"+esc(s.name)+'</span><span class="tp-lv">'+(s.asc?LABT+", ":"")+"Lv "+s.lv+"</span></button>";
     if(q!==sel)return h;
     h+='<div class="tp-d"><p>'+s.stats.map(function(x){return esc(x);}).join("<br>")+"</p>";
     if(s.asc)h+="<p>"+esc(s.asc.when)+(/points? \d/i.test(s.asc.when)?".":": "+(s.asc.c||s.asc.n.length)+((s.asc.c||s.asc.n.length)===1?" point.":" points."))+"</p><p>"+fmt(s.asc.why)+"</p>";
@@ -452,15 +460,16 @@ function paintBar(){[].forEach.call(document.querySelectorAll("[data-tp-mode]"),
 /* ---- page ---- */
 function viewer(){
   var have=W.steps.filter(function(s){return s.level<=S.level;}).length;
-  return'<div class="tp-bar"><span>At level <b>'+S.level+"</b> you should have about <b>"+have+"</b> of "+W.steps.length+' points.</span><span class="sp"></span>'+[["next","Next step"],["route","My route"],["all","Whole tree"]].map(function(m){return'<button type="button" class="btn'+(TP.mode===m[0]?" on":"")+'" data-tp-mode="'+m[0]+'" aria-pressed="'+(TP.mode===m[0])+'">'+m[1]+"</button>";}).join("")+"</div>"+
+  return'<div class="tp-bar"><span>At level <b>'+S.level+"</b> you should have about <b>"+have+"</b> of "+W.steps.length+' points.</span><span class="sp"></span>'+[["next","Now"],["route","My route"],["all","Whole tree"]].map(function(m){return'<button type="button" class="btn'+(TP.mode===m[0]?" on":"")+'" data-tp-mode="'+m[0]+'" aria-pressed="'+(TP.mode===m[0])+'">'+m[1]+"</button>";}).join("")+"</div>"+
+  '<div class="tp-key" role="note"><span><i class="f"></i><b>Green: spend your points here now</b></span><span><i></i>Gold: you have these</span><span><i class="l"></i>Dashed: later</span><span><i class="s"></i>Blue: a later stop you picked in the list</span></div>'+
   '<div class="tp"><div class="tp-map"><canvas tabindex="0" role="img" aria-label="Passive tree with the route of this build and the '+esc(A.name)+' Ascendancy in the centre. The same steps are in the list next to it."></canvas><div class="tp-tip" hidden></div><div class="tp-z"><button type="button" class="btn" data-tp-z="1.45" aria-label="Zoom in">+</button><button type="button" class="btn" data-tp-z="0.69" aria-label="Zoom out">&minus;</button></div></div><div class="tp-list" aria-label="Steps of the route">'+listHtml()+"</div></div>"+
-  '<p class="muted">Gold: you have it. Teal: the step you are looking at. Dashed: later. '+(window.matchMedia&&matchMedia("(hover:none)").matches?"Tap a passive to see what it does, pinch to zoom, drag to move.":"Hover a passive to see what it does, scroll to zoom, drag to move.")+"</p>";
+  '<p class="muted">'+(window.matchMedia&&matchMedia("(hover:none)").matches?"Tap a passive to see what it does, pinch to zoom, drag to move.":"Hover a passive to see what it does, scroll to zoom, drag to move.")+"</p>";
 }
 P.tree=function(){
   var T=B.tree,h="<h2>Passive Tree and Ascendancy</h2>";if(TP.lvl!==S.level){TP.sel=null;TP.lvl=S.level;}
   function named(a){return list((a||[]).map(function(k){return"{k:"+k.name+"}"+(k.why?": "+k.why:"");}));}
   h+=viewer();
-  h+=acc("how","How to follow the route",'<ol style="margin:0;padding-left:20px"><li>Set the <b>Character Level</b> at the top of the page to your level. Everything in gold is what you should have by now.</li><li>The numbers on the tree match the list. Pick a stop in the list and the tree moves to it.</li><li>In game, open the passive tree (<b>P</b>) and type the name of the stop into its search box. Click it, and check that the path it lights is the same as the one here.</li><li>'+(isPoe2()?"Letters are your Ascendancy trials. They are in the centre of the tree, like in the game.":"Letters are your Labyrinths. Your Ascendancy is in the middle here so you can see it all at once; in the game it opens on its own.")+'</li><li>Levels are estimates: one point per level plus the quest points you have collected.</li></ol>');
+  h+=acc("how","How to follow the route",'<ol style="margin:0;padding-left:20px"><li>Set the <b>Character Level</b> at the top of the page to your level. Put your points into the part that <b>glows green</b>. Gold is what you should already have.</li><li>The numbers on the tree match the list. Pick a stop in the list and the tree moves to it.</li><li>In game, open the passive tree (<b>P</b>) and type the name of the stop into its search box. Click it, and check that the path it lights is the same as the one here.</li><li>'+(isPoe2()?"Letters are your Ascendancy trials. They are in the centre of the tree, like in the game.":"Letters are your Labyrinths. Your Ascendancy is in the middle here so you can see it all at once; in the game it opens on its own.")+'</li><li>Levels are estimates: one point per level plus the quest points you have collected.</li></ol>');
   var jm=named(T.jewels),mm=named(isPoe2()?T.weapon_sets:T.masteries);
   if(jm||mm)h+=acc("jm",isPoe2()?"Jewels and weapon sets":"Jewels and masteries",(jm?"<h4>Jewels</h4>"+jm:"")+(mm?"<h4>"+(isPoe2()?"Weapon set specialization":"Masteries")+"</h4>"+mm:""));
   var pc=pobText();
@@ -513,7 +522,7 @@ document.addEventListener("click",function(e){
 /* moving the level slider goes back to the view for that level */
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="lv-range")TP.free=false;},true);
 new MutationObserver(function(){if(document.querySelector(".tp-map canvas:not([data-on])"))mount();}).observe(document.getElementById("page"),{childList:true,subtree:true});
-window.__tp={st:TP,stops:ST,nodes:N,asc:AN,rad:rad,size:function(){return[cw,ch];}};
+window.__tp={st:TP,stops:ST,nodes:N,asc:AN,rad:rad,size:function(){return[cw,ch];},focus:focus};
 })();
 /* wa-treepob:end */
 """
