@@ -2,8 +2,84 @@
  "mark": "wa-changelog",
  "generated": "2026-12-29",
  "repo": "CaustiSyn/wraeclast",
- "head": "b41ddd7720d723e09822e74e97606d1df6f2e4f0",
+ "head": "7c4a9c30933913799294789ac4c4215dc6d41fec",
  "releases": [
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "7c4a9c30933913799294789ac4c4215dc6d41fec",
+   "date": "2026-12-29",
+   "title": "Passive Tree tab in the style of Path of Building (toolkit 5.38), first on Stormvenom Pathfinder",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "7c4a9c30933913799294789ac4c4215dc6d41fec",
+     "date": "2026-12-29",
+     "title": "Passive Tree tab in the style of Path of Building (toolkit 5.38), first on Stormvenom Pathfinder",
+     "body": "Closes nothing yet: other guides follow after playtesting (issue #55).",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormvenom-pathfinder-ssf.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/build_app.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/poe2_tree_art.json"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/run_pipeline.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/wa_treepob.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/tests/browser_treepob.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    }
+   ],
+   "release": 70
+  },
   {
    "type": "pr",
    "pr": 63,
@@ -12404,12 +12480,12 @@
  ],
  "toolkit": [
   {
-   "version": "5.38",
+   "version": "6.0",
    "title": "",
    "items": [
     {
      "kind": "Added",
-     "text": "New Passive Tree view for PoE 2 guides (`tree.view: \"full\"`, `scripts/wa_treepob.py`): the whole tree as in Path of Building, the guide's Ascendancy in the centre (automatic from class and Ascendancy, nodes spread out), the route in gold up to the Character Level, numbered stops and lettered trials matching a list beside the tree (under it on phones), names and stats as tooltips only. Symbols are our own."
+     "text": "MAJOR UPDATE: new Passive Tree view for PoE 2 guides (`tree.view: \"full\"`, `scripts/wa_treepob.py`): the whole tree as in Path of Building, the guide's Ascendancy in the centre (automatic from class and Ascendancy, nodes spread out), the route in gold up to the Character Level, numbered stops and lettered trials matching a list beside the tree (under it on phones), names and stats as tooltips only. Symbols are our own."
     },
     {
      "kind": "Added",
