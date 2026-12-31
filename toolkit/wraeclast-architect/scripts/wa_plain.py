@@ -7,6 +7,8 @@
     The points come from the route itself (tree.walk), so every level says where its point goes. The "Leg N" lines of the build data are
     written for the level at which a leg ENDS, so on their own they told the reader to spend 12 points at once and "no change" before that.
   * "Your skills at this level" lists every active skill with its supports, so a reader who joins at any level sees the whole setup.
+    A skill that has just arrived is marked New; one that has just left the build stays in the list for three levels, crossed out and marked
+    Remove (swaps(), worked out from gems.setups, so every guide has it).
   * "Words used here" explains the game words that appear in the card (WORDS below), and can be hidden.
   * After the card: the PoE 2 zone planner, the checklist, and the full table with the campaign roadmap behind one button (both games).
   * The full table no longer fills empty cells with "Keep what you have".
@@ -73,13 +75,17 @@ CSS = """<style id="wa-plain-css">
 .pl-pts{border-left:6px solid #2fae5c;padding-left:12px}
 .pl-sk{list-style:none;padding:0!important}.pl-sk li{padding:8px 0;border-top:2px solid var(--line);margin:0}
 .pl-sk .muted{display:block}
+.pl-tag{display:inline-block;font-size:.8rem;font-weight:700;line-height:1.4;padding:1px 8px;margin-right:8px;border:1px solid currentColor}
+.pl-tag.new{color:#4fc77d}.pl-tag.gone{color:#f08a7c}.pl-out s,.pl-out s *{color:var(--dim)}
+:root[data-theme="light"] .pl-tag.new{color:#17683a}:root[data-theme="light"] .pl-tag.gone{color:#a32d20}
 .pl-next{border-top:2px solid var(--line);padding-top:12px}
 .pl-words dl{margin:6px 0 0;display:grid;grid-template-columns:minmax(110px,190px) 1fr;gap:6px 14px}
 .pl-words dt{font-weight:700}.pl-words dd{margin:0}
 .pl-words{border-top:2px solid var(--line);padding-top:12px}
 .pl-how ol{margin:6px 0 0;padding-left:1.3em}.pl-how li{margin:5px 0}.pl-how{margin-bottom:18px}
 .pl-card .btn,.pl-all{min-height:44px;display:inline-flex;align-items:center}
-@media (max-width:560px){.pl-words dl{grid-template-columns:1fr;gap:2px}.pl-words dd{margin-bottom:8px}}
+#lv-stage{white-space:normal;min-width:0;overflow-wrap:anywhere}
+@media (max-width:560px){#lv-stage{flex-basis:100%}.pl-words dl{grid-template-columns:1fr;gap:2px}.pl-words dd{margin-bottom:8px}}
 </style>
 """
 
@@ -105,12 +111,23 @@ function points(){
   h+="<p>"+(got===leg.steps.length?"That completes stop "+leg.i+" on the tree.":"You are on the way to stop "+leg.i+" on the tree, "+fmt("{k:"+goal+"}")+". You will have "+got+" of its "+s_(leg.steps.length,"point")+", and reach it at about level "+leg.lv[1]+".")+"</p>";
   return h+'<p><a class="btn" href="#tree">Show me: the points glow green on the tree</a></p>';
 }
+/* which skills arrived and which left within the last three levels */
+function swaps(L){
+  var all=(B.gems||{}).setups||[],on=function(k,l){return all.some(function(s){return s.skill===k&&(s.from_level||1)<=l&&(s.to_level||MAX)>=l;});},seen={},r={fresh:{},gone:[]};
+  all.forEach(function(s){var k=s.skill,l;if(seen[k])return;seen[k]=1;
+    if(on(k,L)){for(l=L;l>1&&l>L-3;l--)if(!on(k,l-1)){r.fresh[k]=l;break;}}
+    else for(l=L;l>1&&l>L-3;l--)if(on(k,l-1)){r.gone.push([k,l]);break;}});
+  return r;
+}
 function skills(){
   var L=S.level,a=((B.gems||{}).setups||[]).filter(function(s){return(s.from_level||1)<=L&&(s.to_level||MAX)>=L;});
   if(!a.length)return"";
+  var sw=swaps(L),done={};
   return'<div><h3>Your skills at this level</h3><ul class="pl-sk">'+a.map(function(s){
     var sup=(s.supports||[]).filter(function(x){return!x.from_level||x.from_level<=L;}).map(function(x){return"{g:"+(x.name||x)+"}";});
-    return"<li><b>"+fmt("{g:"+s.skill+"}")+"</b>"+(sup.length?" supported by "+fmt(sup.join(", ")):"")+(s.note?'<span class="muted">'+fmt(s.note)+"</span>":"")+"</li>";}).join("")+"</ul></div>";
+    var nw=sw.fresh[s.skill]&&!done[s.skill];done[s.skill]=1;
+    return"<li>"+(nw?'<span class="pl-tag new">New</span>':"")+"<b>"+fmt("{g:"+s.skill+"}")+"</b>"+(sup.length?" supported by "+fmt(sup.join(", ")):"")+(s.note?'<span class="muted">'+fmt(s.note)+"</span>":"")+"</li>";}).join("")+
+    sw.gone.map(function(g){return'<li class="pl-out"><span class="pl-tag gone">Remove</span><s>'+fmt("{g:"+g[0]+"}")+'</s><span class="muted">Stop using it from level '+g[1]+". Its support gems can go into other skills.</span></li>";}).join("")+"</ul></div>";
 }
 function words(text){
   var g=isPoe2()?2:1,hit=WORDS.filter(function(w){return(!w[0]||w[0]===g)&&new RegExp(w[1]).test(text);}).slice(0,6);

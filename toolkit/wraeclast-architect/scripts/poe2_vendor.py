@@ -11,7 +11,7 @@ How the strings are built (as observed):
   * AND group -> one quoted string per fragment, joined by spaces:  "frag1" "frag2" "s: boo"
   * The game search is case-insensitive and the limit is 250 characters, quotes and spaces included.
   * Resistances, attributes and item classes merge into one alternation each: (re|ld|ng|os) res, o (all a|str|d|int), s: (am|ri).
-  * An item class is "s: " (the end of "Item Class: ") plus the shortest prefix, at least 2 letters, that no other class shares.
+  * An item class is "s: " (the end of "Item Class: ") plus the fragment in PREFIX.
 
 Usage:
   python poe2_vendor.py --list                      options and their status
@@ -27,6 +27,9 @@ import poe2_vendor_tiers as T  # noqa: E402
 
 # fragment per option. status: "confirmed" = seen in a poe2.re example, "inferred" = same rule, other word.
 DAMAGE = {  # flat "Adds # to # <Element> Damage" lines: digit, space, element prefix, "da"
+    # % and added physical damage; the "Physical Damage: 8-13" line every weapon has does not match (from the poe2.re source)
+    "physical_damage": (r"ysical damage($| to)", "confirmed"),
+    "spell_damage": (r"ell.*ge$", "confirmed"),
     "elemental_damage": (r"\d [cfl].+da", "confirmed"),
     "chaos_damage": (r"\d ch.+da", "confirmed"),
     "cold_damage": (r"\d co.+da", "inferred"),
@@ -59,11 +62,17 @@ MOVE["movement_speed_35"] = (r"35% i.+mov", "inferred")
 RES = {"fire_resistance": ("re", "inferred"), "cold_resistance": ("ld", "inferred"),
        "lightning_resistance": ("ng", "inferred"), "chaos_resistance": ("os", "inferred")}  # seen only all four together
 ATTR = {"strength": ("str", "confirmed"), "intelligence": ("int", "confirmed"), "dexterity": ("d", "confirmed")}
-# Item Class names as shown in the poe2.re list. The exact in-game class text is not verified for every name.
-CLASSES = ["Amulets", "Rings", "Belts", "Wands", "One Hand Maces", "Sceptres", "Bows", "Staves", "Two Hand Maces",
-           "Quarterstaves", "Spears", "Crossbows", "Talismans", "Gloves", "Boots", "Body Armours", "Helmets",
-           "Quivers", "Foci", "Shields", "Bucklers"]
-CLASS_CONFIRMED = {"Staves", "Amulets", "Rings", "Wands", "Helmets", "Boots"}
+# Item classes and the fragment poe2.re writes after "s: " (the end of "Item Class: "), copied from its source (veiset/poe.re,
+# poe2/src/pages/vendor/VendorResult.ts, 20 Dec 2026). Each one matches only its own class of the 1.0 game; ".{7}" is the "e Hand " of
+# "One Hand Maces". The game has no "Shields" class any more: that option finds Tower Shields, Targes and Crest Shields.
+PREFIX = {"Amulets": "am", "Rings": "ri", "Belts": "be", "Claws": "cl", "Daggers": "da", "Wands": "wan", "One Hand Maces": "on.{7}m",
+          "One Hand Swords": "on.{7}s", "One Hand Axes": "on.{7}a", "Flails": "fl", "Sceptres": "sc", "Bows": "bow", "Staves": "stav",
+          "Two Hand Maces": "tw.{7}m", "Two Hand Swords": "tw.{7}s", "Two Hand Axes": "tw.{7}a", "Quarterstaves": "qua", "Spears": "spe",
+          "Crossbows": "cro", "Talismans": "tali", "Gloves": "gl", "Boots": "boo", "Body Armours": "bod", "Helmets": "hel", "Quivers": "qui",
+          "Foci": "fo", "Shields": "(to|tar|cre)", "Bucklers": "bu", "Traps": "trap"}
+CLASSES = list(PREFIX)  # the site's list order
+CLASS_CONFIRMED = set(PREFIX)
+NOT_IN_GAME = {"Claws", "One Hand Axes", "Two Hand Axes", "Flails"}  # classes with no items to find yet: left out of the builder
 
 # the order terms appear in the site's output (consistent with all five examples)
 ORDER = ["quality", "sockets", "damage", "skills", "spirit", "increased_rarity", "attack_speed", "cast_speed",
@@ -71,25 +80,7 @@ ORDER = ["quality", "sockets", "damage", "skills", "spirit", "increased_rarity",
 
 LIMIT = 250
 # options the site has but that no example showed: refused instead of guessed
-UNKNOWN = {"physical_damage", "spell_damage", "rare", "magic", "normal", "item_level", "character_level"}
-
-
-def class_prefixes():
-    """Shortest prefix (min 2 letters) of each class that no other class shares."""
-    out = {}
-    low = {c: c.lower() for c in CLASSES}
-    for c, l in low.items():
-        for n in range(2, len(l) + 1):
-            p = l[:n]
-            if sum(1 for o in low.values() if o.startswith(p)) == 1:
-                out[c] = p
-                break
-        else:
-            out[c] = l
-    return out
-
-
-PREFIX = class_prefixes()
+UNKNOWN = {"rare", "magic", "normal", "item_level", "character_level"}
 
 
 def _alt(parts):

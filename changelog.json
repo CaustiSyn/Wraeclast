@@ -2,17 +2,265 @@
  "mark": "wa-changelog",
  "generated": "2026-12-30",
  "repo": "CaustiSyn/wraeclast",
- "head": "aeb5544c146d02af71e46ce5fbba62fd6b4195fb",
+ "head": "38bf6b50dda73682a7573aa8d47f17ae659ca4d0",
  "releases": [
   {
    "type": "push",
    "pr": 0,
-   "sha": "aeb5544c146d02af71e46ce5fbba62fd6b4195fb",
+   "sha": "38bf6b50dda73682a7573aa8d47f17ae659ca4d0",
    "date": "2026-12-30",
-   "title": "Show starting gear in all PoE 2 filters; Bloodcyclone keeps Bloodied Blade as opener (toolkit 6.4.2)",
+   "title": "Mark skill swaps, real passive routes, earlier orb advice (toolkit 6.6)",
    "branch": "",
    "kind": "Changed",
    "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "38bf6b50dda73682a7573aa8d47f17ae659ca4d0",
+     "date": "2026-12-30",
+     "title": "Mark skill swaps, real passive routes, earlier orb advice (toolkit 6.6)",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-tornado-shot-reliquarian-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-bloodcyclone-master-at-arms-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-druid-shaman-totems.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-galvanic-stormblast-tactician.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-speedfarmer.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-poison-assassin-daggers-two-button.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-shield-wall-warbringer-theorycraft.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-soulrend-effigy-lich-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormvenom-pathfinder-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-thunderblood-ritualist.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-viper-strike-poison-infiltrator-1-0.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/gem_avail2.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/tree_ref2.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_plain.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/browser_plain.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    }
+   ],
+   "release": 80
+  },
+  {
+   "type": "push",
+   "pr": 0,
+   "sha": "8844f9ddb61a786e5f98a3adb8a3032ab467e34c",
+   "date": "2026-12-30",
+   "title": "Vendor search: swords, daggers, traps, physical and spell damage; fix Shields (toolkit 6.5.1)",
+   "branch": "",
+   "kind": "Changed",
+   "merged_by": "Claude Code",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "8844f9ddb61a786e5f98a3adb8a3032ab467e34c",
+     "date": "2026-12-30",
+     "title": "Vendor search: swords, daggers, traps, physical and spell damage; fix Shields (toolkit 6.5.1)",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe2-bloodcyclone-master-at-arms-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-druid-shaman-totems.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-galvanic-stormblast-tactician.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-speedfarmer.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-poison-assassin-daggers-two-button.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-shield-wall-warbringer-theorycraft.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-soulrend-effigy-lich-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormvenom-pathfinder-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-thunderblood-ritualist.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-viper-strike-poison-infiltrator-1-0.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/build_app.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/poe2_vendor.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_vendor.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/fixtures/vendor_examples.json"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    }
+   ],
+   "release": 79
+  },
+  {
+   "type": "pr",
+   "pr": 72,
+   "sha": "082c97e6e10f274f63ffb3c1d18b173a65f3d851",
+   "date": "2026-12-30",
+   "title": "Only taken Ascendancy points on the tree; Bloodcyclone early game and starting gear (toolkit 6.5)",
+   "branch": "fix/filter-starting-items",
+   "kind": "Fixed",
+   "merged_by": "Kevin Webb (RealCaustic)",
    "source": "claude",
    "toolkit": "",
    "commits": [
@@ -146,6 +394,131 @@
       [
        "changed",
        "toolkit/wraeclast-architect/scripts/wa_filter2.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    },
+    {
+     "sha": "5a5e688ee9ec460a2530967ab8111e8c0fe6078a",
+     "date": "2026-12-30",
+     "title": "Show only the taken Ascendancy points in every guide; Bloodcyclone early game with Parry (toolkit 6.5)",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-bloodcyclone-master-at-arms-ssf.filter"
+      ],
+      [
+       "changed",
+       "guides/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-tornado-shot-reliquarian-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-bloodcyclone-master-at-arms-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-druid-shaman-totems.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-galvanic-stormblast-tactician.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-speedfarmer.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-poison-assassin-daggers-two-button.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-shield-wall-warbringer-theorycraft.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-soulrend-effigy-lich-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormvenom-pathfinder-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-thunderblood-ritualist.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-viper-strike-poison-infiltrator-1-0.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/dmg_fit.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_filter2.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_tabs.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_treepob.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/browser_equipment.py"
       ],
       [
        "changed",
@@ -13540,6 +13913,62 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "6.6",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "Leveling page, all guides: the skill list marks a skill that has just arrived as New, and one that has just left the build as Remove, crossed out for three levels. Worked out from the guide's skill list and checked in a browser."
+    },
+    {
+     "kind": "Added",
+     "text": "Bloodcyclone: Lesser Jeweller's Orb advice from Act 1 on, third supports at 16 and 22 instead of 25."
+    },
+    {
+     "kind": "Added",
+     "text": "Lesser Jeweller's Orbs count as available from level 12 (seen in play; the item data says 25)."
+    },
+    {
+     "kind": "Added",
+     "text": "Phones: a long stage name in the level bar wraps instead of making the page scroll sideways."
+    },
+    {
+     "kind": "Fixed",
+     "text": "Fix, PoE 2 passive tree: the planner treated the picture in the middle of a cluster (\"... Mastery\") as a point. It cannot be allocated, so it is no longer in the tree, and a check covers it. Six guides re-routed with the same stops: Bloodcyclone, Ancestral Totems Shaman, Galvanic Stormblast Tactician, both Ice Shot Deadeyes and Shield Wall Warbringer. Found in play."
+    },
+    {
+     "kind": "Added",
+     "text": "Galvanic Stormblast Tactician and Ice Shot Deadeye Speedfarmer: skills and supports only from the level at which they can be found."
+    },
+    {
+     "kind": "Added",
+     "text": "Weapon searches on the Vendor page explain what no results means."
+    }
+   ]
+  },
+  {
+   "version": "6.5.1",
+   "title": "",
+   "items": [
+    {
+     "kind": "Fixed",
+     "text": "Fix: the PoE 2 Vendor search had no item class for Daggers, One Hand Swords, Two Hand Swords or Traps. The terms now come from the poe2.re source, and each one is checked against the game's class list."
+    },
+    {
+     "kind": "Fixed",
+     "text": "Fix: the Shields term found nothing in 1.0; it now finds Tower Shields, Crest Shields and Targes."
+    },
+    {
+     "kind": "Added",
+     "text": "New vendor terms: Physical damage and Spell damage."
+    },
+    {
+     "kind": "Added",
+     "text": "Guides already in the app get the current vendor terms each time the app is built. Sword, dagger, bow, crossbow, spear and mace searches added to the guides that use them."
+    }
+   ]
+  },
   {
    "version": "6.5",
    "title": "",

@@ -10,6 +10,7 @@ the game: campaign, early, mid, end) and build["vendor_searches"] = [{label, slo
 is left alone. Prints one WARN per inferred fragment, and ERROR when a string is empty or over 250 characters.
 """
 import json
+import re
 import os
 import sys
 
@@ -157,7 +158,7 @@ document.addEventListener("input",function(e){
 """
 
 
-GROUPS = {"damage": "Added damage", "skills": "Spell skill levels", "res": "Resistances", "attr": "Attributes", "class": "Item class", "move": "Movement speed"}
+GROUPS = {"damage": "Damage", "skills": "Spell skill levels", "res": "Resistances", "attr": "Attributes", "class": "Item class", "move": "Movement speed"}
 
 
 def catalogue():
@@ -183,6 +184,8 @@ def catalogue():
     for k, o in enumerate(["strength", "dexterity", "intelligence"]):
         add(o, GROUPS["attr"], "attr", V.ORDER.index("attributes"), V.ATTR[o][0], V.ATTR[o][1], k)
     for k, c in enumerate(V.CLASSES):
+        if c in V.NOT_IN_GAME:
+            continue
         add("class:" + c, GROUPS["class"], "class", V.ORDER.index("classes"), V.PREFIX[c], "confirmed" if c in V.CLASS_CONFIRMED else "inferred", k)
     return out
 
@@ -313,6 +316,20 @@ def patch(html, searches):
     data = json.dumps(searches, ensure_ascii=True).replace("</", "<\\/")
     html = html.replace('<script id="build-data"', '<script id="vendor-data" type="application/json">' + data + '</script>\n<script id="build-data"', 1)
     return html
+
+
+DATA_RE = re.compile(r'(<script id="vendor-data" type="application/json">).*?(</script>)', re.S)
+
+
+def refresh(page, build):
+    """build_app.py's loop: the search terms and presets of a guide already in the app, rewritten with the current rules."""
+    if not build or not DATA_RE.search(page):
+        return page
+    searches, msgs = generate(build)
+    if any(lvl == "ERROR" for lvl, _ in msgs):
+        return page
+    data = json.dumps(searches, ensure_ascii=True).replace("</", "<\\/")
+    return DATA_RE.sub(lambda m: m.group(1) + data + m.group(2), page, count=1)
 
 
 def main():

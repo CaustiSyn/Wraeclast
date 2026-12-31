@@ -521,6 +521,8 @@ def check_tree2(ctx):
             for ql in ("Hunting Grounds", "Ogham Farmlands", "Keth", "Deshar", "Jungle Ruins", "Aggorat", "Isle of Kin", "Trial of the Ancestors", "Wolvenhold", "Khari Bazaar", "Howling Caves", "Kingsmarch"):
                 if ql in d and "passive point" in d and not any(q["quest"].startswith(ql) and q["level"] == e["level"] for q in qps):
                     out.append("level %s tells the player to take the %s passive points, but tree.quest_points does not count them at that level" % (e["level"], ql))
+    if any(n["name"].endswith("Mastery") and not n["stats"] and not n.get("ascendancyName") for n in T.n.values()):
+        out.append("the tree offers mastery pictures as points: they cannot be allocated in the game")
     for s in w["steps"]:
         n = T.n.get(s["id"])
         if not n or n["name"] != s["name"]:
@@ -564,6 +566,18 @@ def check_vendor(ctx):
         got = V.build(e["mode"], e["options"])[0]
         if got != [e["string"]]:
             out.append("vendor generator differs from poe2.re for %s: %r" % (e["name"], got))
+    # every item class term must find its own class and no other class of the game
+    game = json.load(open(os.path.join(os.path.dirname(HERE), "scripts", "poe2_filter_vocab.json"), encoding="utf-8"))["classes"]
+    for c in V.CLASSES:
+        if c in V.NOT_IN_GAME:
+            continue
+        hit = {g for g in game if V.matches(V.build("or", ["class:" + c])[0][0], "Item Class: %s\nRarity: Magic\nSample\nRequires: Level 11, 13 Str\n" % g)}
+        if hit != ({"Tower Shields", "Targes", "Crest Shields"} if c == "Shields" else {c}):
+            out.append("vendor item class %s finds %s" % (c, sorted(hit)))
+    gone = [g for g in ("Daggers", "One Hand Swords", "Two Hand Swords", "Traps") if g not in V.CLASSES]
+    phys = V.build("and", ["physical_damage"])[0][0]
+    if gone or V.matches(phys, "Physical Damage: 12-20\n") or not V.matches(phys, "45% increased Physical Damage\n"):
+        out.append("vendor search: missing classes %s, or the physical damage term is wrong" % gone)
     if b.get("vendor_searches") or b.get("vendor_phases"):
         data, msgs = wa_vendor.generate(b)
         out += [m for lvl, m in msgs if lvl == "ERROR"]
@@ -1395,7 +1409,7 @@ def check_gemtiers(ctx):
     out = []
     # the rule itself must hold whatever the fixture says
     t = {k: gem_avail2.first_zone(v)["act"] for k, v in gem_avail2.SUPPORT_DROP.items()}
-    if t[2] != "Act II" or t[3] != "Act III" or gem_avail2.JEWELLER_DROP != {3: 25, 4: 45, 5: 65}:
+    if t[2] != "Act II" or t[3] != "Act III" or gem_avail2.JEWELLER_DROP != {3: 12, 4: 45, 5: 65}:
         out.append("gem_avail2: support tier or Jeweller's Orb drop levels changed: %r %r" % (t, gem_avail2.JEWELLER_DROP))
     fake = {"meta": {"game": "poe2"}, "gems": {"setups": [{"name": "x", "skill": "Spark", "from_level": 8,
             "supports": [{"name": "Pierce I"}, {"name": "Mobility"}, {"name": "Arcane Surge"}]}]}, "level_guide": []}

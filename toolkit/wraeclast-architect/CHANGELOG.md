@@ -1,5 +1,20 @@
 # Wraeclast Architect toolkit - changelog
 
+## v6.6
+- Leveling page, all guides: the skill list marks a skill that has just arrived as New, and one that has just left the build as Remove, crossed out for three levels. Worked out from the guide's skill list and checked in a browser.
+- Bloodcyclone: Lesser Jeweller's Orb advice from Act 1 on, third supports at 16 and 22 instead of 25.
+- Lesser Jeweller's Orbs count as available from level 12 (seen in play; the item data says 25).
+- Phones: a long stage name in the level bar wraps instead of making the page scroll sideways.
+- Fix, PoE 2 passive tree: the planner treated the picture in the middle of a cluster ("... Mastery") as a point. It cannot be allocated, so it is no longer in the tree, and a check covers it. Six guides re-routed with the same stops: Bloodcyclone, Ancestral Totems Shaman, Galvanic Stormblast Tactician, both Ice Shot Deadeyes and Shield Wall Warbringer. Found in play.
+- Galvanic Stormblast Tactician and Ice Shot Deadeye Speedfarmer: skills and supports only from the level at which they can be found.
+- Weapon searches on the Vendor page explain what no results means.
+
+## v6.5.1
+- Fix: the PoE 2 Vendor search had no item class for Daggers, One Hand Swords, Two Hand Swords or Traps. The terms now come from the poe2.re source, and each one is checked against the game's class list.
+- Fix: the Shields term found nothing in 1.0; it now finds Tower Shields, Crest Shields and Targes.
+- New vendor terms: Physical damage and Spell damage.
+- Guides already in the app get the current vendor terms each time the app is built. Sword, dagger, bow, crossbow, spear and mace searches added to the guides that use them.
+
 ## v6.5
 - Passive Tree tab, all guides: the Ascendancy circle shows only the points the guide takes, with the chosen option of each choice (for example Weapon Mastery: Ruin). A regression check covers it.
 - Bloodcyclone: early plan with Parry and two one-handed swords, no Intelligence before level 40, attribute points by level, Redbeak tip.
