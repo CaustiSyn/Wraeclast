@@ -6,6 +6,7 @@
 - Lesser Jeweller's Orbs count as available from level 12 (seen in play; the item data says 25).
 - Phones: a long stage name in the level bar wraps instead of making the page scroll sideways.
 - Fix, PoE 2 passive tree: the planner treated the picture in the middle of a cluster ("... Mastery") as a point. It cannot be allocated, so it is no longer in the tree, and a check covers it. Six guides re-routed with the same stops: Bloodcyclone, Ancestral Totems Shaman, Galvanic Stormblast Tactician, both Ice Shot Deadeyes and Shield Wall Warbringer. Found in play.
+- Galvanic Stormblast Tactician and Ice Shot Deadeye Speedfarmer: skills and supports only from the level at which they can be found.
 - Weapon searches on the Vendor page explain what no results means.
 
 ## v6.5.1
