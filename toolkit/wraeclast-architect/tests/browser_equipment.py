@@ -26,7 +26,7 @@ with sync_playwright() as p:
         go("tips"); chk(name + ": #tips is in Play", cur() == ["Play"], cur())
         chk(name + ": Play has 3 section buttons", pg.locator(".wa-sub a").count() == 3, pg.locator(".wa-sub a").count())
         pg.click(".wa-sub a >> text=Playstyle"); pg.wait_for_timeout(250)
-        chk(name + ": section button changes page, tab stays Play", pg.evaluate("location.hash") == "#playstyle" and cur() == ["Play"] and "Playstyle" in pg.inner_text("#page h2"))
+        chk(name + ": section button changes page, tab stays Play", pg.evaluate("location.hash") == "#playstyle" and cur() == ["Play"] and any("Playstyle" in t for t in pg.locator("#page h2").all_inner_texts()))
         go("sources"); pg.click(".wa-sub a >> text=Credits"); pg.wait_for_timeout(250)
         chk(name + ": About has Sources and Credits", cur() == ["About"] and "Credits" in pg.inner_text("#page h2"))
         if poe2:

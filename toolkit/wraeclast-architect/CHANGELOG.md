@@ -1,5 +1,11 @@
 # Wraeclast Architect toolkit - changelog
 
+## v6.7
+- New: controller picture on the Playstyle page (`controller` field, `scripts/wa_pad.py`): a gamepad with each skill on its button, when to tap, hold and let go, and the order for groups and bosses. It follows the Character Level. The Leveling page links to it. Regression check `pad` and `tests/browser_pad.py` (desktop and phone).
+- SKILL.md: every new build is planned for a PlayStation controller.
+- Bloodcyclone: simpler levelling. Hold Perforate (with Crescendo I) and dash from 14, plus Cyclone from 22; Bloodied Blade is an optional boss opener until maps. Magnified Area I in Herald of Blood at 18. Two Intelligence points move from 41 and 42 to 18 and 19, one more at 65.
+- `pob_export2.make_code2`: `attribute` can be a dict, one choice per attribute node. The Bloodcyclone Path of Building code now carries its real attribute plan.
+
 ## v6.6
 - Leveling page, all guides: the skill list marks a skill that has just arrived as New, and one that has just left the build as Remove, crossed out for three levels. Worked out from the guide's skill list and checked in a browser.
 - Bloodcyclone: Lesser Jeweller's Orb advice from Act 1 on, third supports at 16 and 22 instead of 25.
