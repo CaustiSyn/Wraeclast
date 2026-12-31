@@ -1,9 +1,49 @@
 {
  "mark": "wa-changelog",
  "generated": "2026-12-31",
- "repo": "CaustiSyn/wraeclast",
- "head": "b0520db3c29b037e7237927a5e3430d568a38750",
+ "repo": "caustisyn/wraeclast",
+ "head": "73abfa0ea6355e8f4b628a16e499b3484949a787",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 75,
+   "sha": "73abfa0ea6355e8f4b628a16e499b3484949a787",
+   "date": "2026-12-31",
+   "title": "Bloodcyclone: Parry on Cross, shorter Act 1 opener",
+   "branch": "fix/parry-on-cross",
+   "kind": "Fixed",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "cd3199410816481beb4c9ff990918014eab29949",
+     "date": "2026-12-31",
+     "title": "Bloodcyclone: Parry on Cross, shorter Act 1 opener",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe2-bloodcyclone-master-at-arms-ssf.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 81
+  },
   {
    "type": "pr",
    "pr": 74,
