@@ -521,6 +521,8 @@ def check_tree2(ctx):
             for ql in ("Hunting Grounds", "Ogham Farmlands", "Keth", "Deshar", "Jungle Ruins", "Aggorat", "Isle of Kin", "Trial of the Ancestors", "Wolvenhold", "Khari Bazaar", "Howling Caves", "Kingsmarch"):
                 if ql in d and "passive point" in d and not any(q["quest"].startswith(ql) and q["level"] == e["level"] for q in qps):
                     out.append("level %s tells the player to take the %s passive points, but tree.quest_points does not count them at that level" % (e["level"], ql))
+    if any(n["name"].endswith("Mastery") and not n["stats"] and not n.get("ascendancyName") for n in T.n.values()):
+        out.append("the tree offers mastery pictures as points: they cannot be allocated in the game")
     for s in w["steps"]:
         n = T.n.get(s["id"])
         if not n or n["name"] != s["name"]:
@@ -1407,7 +1409,7 @@ def check_gemtiers(ctx):
     out = []
     # the rule itself must hold whatever the fixture says
     t = {k: gem_avail2.first_zone(v)["act"] for k, v in gem_avail2.SUPPORT_DROP.items()}
-    if t[2] != "Act II" or t[3] != "Act III" or gem_avail2.JEWELLER_DROP != {3: 25, 4: 45, 5: 65}:
+    if t[2] != "Act II" or t[3] != "Act III" or gem_avail2.JEWELLER_DROP != {3: 12, 4: 45, 5: 65}:
         out.append("gem_avail2: support tier or Jeweller's Orb drop levels changed: %r %r" % (t, gem_avail2.JEWELLER_DROP))
     fake = {"meta": {"game": "poe2"}, "gems": {"setups": [{"name": "x", "skill": "Spark", "from_level": 8,
             "supports": [{"name": "Pierce I"}, {"name": "Mobility"}, {"name": "Arcane Surge"}]}]}, "level_guide": []}

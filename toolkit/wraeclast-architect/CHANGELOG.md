@@ -1,5 +1,13 @@
 # Wraeclast Architect toolkit - changelog
 
+## v6.6
+- Leveling page, all guides: the skill list marks a skill that has just arrived as New, and one that has just left the build as Remove, crossed out for three levels. Worked out from the guide's skill list and checked in a browser.
+- Bloodcyclone: Lesser Jeweller's Orb advice from Act 1 on, third supports at 16 and 22 instead of 25.
+- Lesser Jeweller's Orbs count as available from level 12 (seen in play; the item data says 25).
+- Phones: a long stage name in the level bar wraps instead of making the page scroll sideways.
+- Fix, PoE 2 passive tree: the planner treated the picture in the middle of a cluster ("... Mastery") as a point. It cannot be allocated, so it is no longer in the tree, and a check covers it. Six guides re-routed with the same stops: Bloodcyclone, Ancestral Totems Shaman, Galvanic Stormblast Tactician, both Ice Shot Deadeyes and Shield Wall Warbringer. Found in play.
+- Weapon searches on the Vendor page explain what no results means.
+
 ## v6.5.1
 - Fix: the PoE 2 Vendor search had no item class for Daggers, One Hand Swords, Two Hand Swords or Traps. The terms now come from the poe2.re source, and each one is checked against the game's class list.
 - Fix: the Shields term found nothing in 1.0; it now finds Tower Shields, Crest Shields and Targes.

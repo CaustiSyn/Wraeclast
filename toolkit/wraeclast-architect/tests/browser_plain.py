@@ -22,6 +22,18 @@ with sync_playwright() as p:
         chk(name + ": the card works at every level from 1 to 100", not bad, bad[:8])
         chk(name + ": no raw markup or leg lines in the card", not raw, raw[:8])
         lvl(14)
+        # every skill that leaves the build is marked Remove at that level, every later arrival New, and the marks go away again
+        bad = []
+        for k, frm, out_ in pg.evaluate("""()=>{const g=((JSON.parse(document.getElementById('build-data').textContent).gems||{}).setups)||[],on=(k,l)=>g.some(s=>s.skill===k&&(s.from_level||1)<=l&&(s.to_level||100)>=l),r=[];
+            [...new Set(g.map(s=>s.skill))].forEach(k=>{for(let l=2;l<=100;l++){if(on(k,l)!==on(k,l-1))r.push([k,l,!on(k,l)]);}});return r;}"""):
+            lvl(frm)
+            got = pg.locator(".pl-out" if out_ else ".pl-sk li:has(.pl-tag.new)").all_inner_texts()
+            if not any(k in t for t in got):
+                bad.append((k, frm, "Remove" if out_ else "New"))
+        lvl(1)
+        if pg.locator(".pl-tag").count():
+            bad.append("marks at level 1")
+        chk(name + ": skills that arrive or leave are marked", not bad, bad[:4])
         chk(name + ": the card comes first", pg.evaluate("document.querySelector('#page').querySelector('h2').closest('.pl-card')!==null"))
         chk(name + ": one card, one checklist, no table yet", pg.locator(".pl-card").count() == 1 and pg.locator(".srow").count() > 5 and pg.locator("table.lg").count() == 0)
         pg.click("[data-pl=all]"); t = pg.inner_text("table.lg")

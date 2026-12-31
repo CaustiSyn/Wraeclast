@@ -28,6 +28,8 @@ class Tree(R1.Tree):
         for k, d in t["nodes"].items():
             if d.get("pl"):                      # planned ("oracle") nodes are not in the live tree: leave them out
                 continue
+            if not d["st"] and not any(d.get(x) for x in ("js", "at", "as", "asc", "cs", "no", "ks")):
+                continue                         # "... Mastery": the picture in the middle of a cluster. It cannot be allocated, so no route may use it
             n = {"name": d["n"], "stats": d["st"], "group": d["g"], "orbit": d["o"], "orbitIndex": d["oi"], "out": d["c"]}
             if d.get("no"): n["isNotable"] = True
             if d.get("ks"): n["isKeystone"] = True

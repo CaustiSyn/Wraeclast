@@ -1,6 +1,6 @@
 ---
 name: "wraeclast-architect"
-description: "Path of Exile 1 and Path of Exile 2 build architect (the only Wraeclast Architect skill; toolkit v6.5.1): three-question intake, research, then a Maxroll-style tabbed HTML guide with leveling and zone planner, passive tree route, Equipment tab, loot filter, vendor search builder, Tips & Tricks and Credits, plus the offline app. Use whenever the user mentions Path of Exile, PoE, PoE 2, Wraeclast, a PoE class or Ascendancy, or asks for a league starter, build guide, loot filter or help with a PoE character."
+description: "Path of Exile 1 and Path of Exile 2 build architect (the only Wraeclast Architect skill; toolkit v6.6): three-question intake, research, then a Maxroll-style tabbed HTML guide with leveling and zone planner, passive tree route, Equipment tab, loot filter, vendor search builder, Tips & Tricks and Credits, plus the offline app. Use whenever the user mentions Path of Exile, PoE, PoE 2, Wraeclast, a PoE class or Ascendancy, or asks for a league starter, build guide, loot filter or help with a PoE character."
 ---
 
 # Wraeclast Architect
@@ -177,6 +177,8 @@ Add these while writing the build JSON, from the same research as the rest.
 - Checklist titles (`progression[].title`) are actions too: "Put {g:Haemocrystals} in {g:Engage}", not "Haemocrystals in Engage".
 - Passive lines keep the exact form "Leg N: path P points to {k:Name} (stats)." at the level where the leg ends. The page turns them into per-level steps from `tree.walk`.
 - A game word that new players will not know belongs in `WORDS` in `scripts/wa_plain.py`, which explains it beside the step. The Bloodcyclone Master at Arms guide is the model for this wording.
+
+**Skill swaps.** Whenever a skill leaves the build, `level_guide[].gems[]` says so at that level in plain words ("Stop using {g:Charged Slash}"), and its setup's `to_level` ends the level before: the Leveling page then marks it Remove by itself, and marks the newcomers New.
 
 **Self-contained strategy rule (applies to every player-facing string).** The finished guide must stand on its own. Use Maxroll, Mobalytics, IcyVeins, poedb and similar sites only as research references and inspiration, then write the strategy yourself: say what to do, where, at which level and why. Never write "as the guide says", "per Maxroll", "see the planner" or any phrase that sends the player back to another guide. Name sources only in the Sources tab and in `confidence_notes`, never in instructions.
 

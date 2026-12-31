@@ -10,7 +10,8 @@ Rules (poe2db item data, 1.0):
   1, 16, 33, 45 and 55 for levels 1 to 5 (SUPPORT_DROP). The campaign zone where that area level is first reached is
   read from poe2_zones.json, and the character level is taken to be about the area level.
 - A skill gem starts with 2 support sockets. Lesser, Greater and Perfect Jeweller's Orbs set it to 3, 4 and 5 sockets
-  and first drop at drop level 25, 45 and 65 (JEWELLER_DROP).
+  and first drop at drop level 25, 45 and 65 in the item data; in play, several Lesser orbs dropped by level 12 (Kevin, 30 Dec 2026),
+  so JEWELLER_DROP uses 12 for them.
 - Since 0.3 the same support gem may be socketed in several skills at once, so sharing a support is not checked.
 
 Skill gems (not supports): a Tier N skill gem needs character level GEM_LEVEL_REQ[N]; a skill is in the player's
@@ -30,7 +31,7 @@ sys.path.insert(0, HERE)
 import poe2_data  # noqa: E402
 
 SUPPORT_DROP = {1: 1, 2: 16, 3: 33, 4: 45, 5: 55}
-JEWELLER_DROP = {3: 25, 4: 45, 5: 65}
+JEWELLER_DROP = {3: 12, 4: 45, 5: 65}
 JEWELLER_NAME = {3: "Lesser Jeweller's Orb", 4: "Greater Jeweller's Orb", 5: "Perfect Jeweller's Orb"}
 BASE_SOCKETS = 2
 # character level a skill gem of each level (= its tier when cut) needs; the same table for every PoE 2 skill gem
