@@ -1,21 +1,122 @@
 {
  "mark": "wa-changelog",
- "generated": "2026-12-30",
+ "generated": "2026-12-31",
  "repo": "CaustiSyn/wraeclast",
- "head": "38bf6b50dda73682a7573aa8d47f17ae659ca4d0",
+ "head": "e6debea5caeb0c8d418e8f226ae2015cff775d37",
  "releases": [
   {
-   "type": "push",
-   "pr": 0,
-   "sha": "38bf6b50dda73682a7573aa8d47f17ae659ca4d0",
+   "type": "pr",
+   "pr": 73,
+   "sha": "e6debea5caeb0c8d418e8f226ae2015cff775d37",
    "date": "2026-12-30",
-   "title": "Mark skill swaps, real passive routes, earlier orb advice (toolkit 6.6)",
-   "branch": "",
-   "kind": "Changed",
-   "merged_by": "Claude Code",
+   "title": "Real passive routes, skill swap marks and vendor search for swords and daggers (toolkit 6.6)",
+   "branch": "fix/vendor-item-classes",
+   "kind": "Fixed",
+   "merged_by": "Kevin Webb (RealCaustic)",
    "source": "claude",
    "toolkit": "",
    "commits": [
+    {
+     "sha": "8844f9ddb61a786e5f98a3adb8a3032ab467e34c",
+     "date": "2026-12-30",
+     "title": "Vendor search: swords, daggers, traps, physical and spell damage; fix Shields (toolkit 6.5.1)",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe2-bloodcyclone-master-at-arms-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-druid-shaman-totems.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-galvanic-stormblast-tactician.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-speedfarmer.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-poison-assassin-daggers-two-button.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-shield-wall-warbringer-theorycraft.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-soulrend-effigy-lich-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormvenom-pathfinder-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-thunderblood-ritualist.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-viper-strike-poison-infiltrator-1-0.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/build_app.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/poe2_vendor.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/wa_vendor.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/fixtures/vendor_examples.json"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    },
     {
      "sha": "38bf6b50dda73682a7573aa8d47f17ae659ca4d0",
      "date": "2026-12-30",
@@ -132,26 +233,11 @@
        "toolkit/wraeclast-architect/tests/regress.py"
       ]
      ]
-    }
-   ],
-   "release": 80
-  },
-  {
-   "type": "push",
-   "pr": 0,
-   "sha": "8844f9ddb61a786e5f98a3adb8a3032ab467e34c",
-   "date": "2026-12-30",
-   "title": "Vendor search: swords, daggers, traps, physical and spell damage; fix Shields (toolkit 6.5.1)",
-   "branch": "",
-   "kind": "Changed",
-   "merged_by": "Claude Code",
-   "source": "claude",
-   "toolkit": "",
-   "commits": [
+    },
     {
-     "sha": "8844f9ddb61a786e5f98a3adb8a3032ab467e34c",
+     "sha": "46e6341dd80a1c7ac28c1a4738601acd83237dd8",
      "date": "2026-12-30",
-     "title": "Vendor search: swords, daggers, traps, physical and spell damage; fix Shields (toolkit 6.5.1)",
+     "title": "Tactician and Deadeye Speedfarmer: gems only from the level they can be found (toolkit 6.6)",
      "body": "",
      "kind": "Changed",
      "author": "Claude Code",
@@ -165,47 +251,11 @@
       ],
       [
        "changed",
-       "guides/poe2-bloodcyclone-master-at-arms-ssf.html"
-      ],
-      [
-       "changed",
-       "guides/poe2-druid-shaman-totems.html"
-      ],
-      [
-       "changed",
        "guides/poe2-galvanic-stormblast-tactician.html"
       ],
       [
        "changed",
-       "guides/poe2-ice-shot-deadeye-league-starter.html"
-      ],
-      [
-       "changed",
        "guides/poe2-ice-shot-deadeye-speedfarmer.html"
-      ],
-      [
-       "changed",
-       "guides/poe2-poison-assassin-daggers-two-button.html"
-      ],
-      [
-       "changed",
-       "guides/poe2-shield-wall-warbringer-theorycraft.html"
-      ],
-      [
-       "changed",
-       "guides/poe2-soulrend-effigy-lich-ssf.html"
-      ],
-      [
-       "changed",
-       "guides/poe2-stormvenom-pathfinder-ssf.html"
-      ],
-      [
-       "changed",
-       "guides/poe2-thunderblood-ritualist.html"
-      ],
-      [
-       "changed",
-       "guides/poe2-viper-strike-poison-infiltrator-1-0.html"
       ],
       [
        "changed",
@@ -218,34 +268,6 @@
       [
        "changed",
        "toolkit/wraeclast-architect/CHANGELOG.md"
-      ],
-      [
-       "changed",
-       "toolkit/wraeclast-architect/SKILL.md"
-      ],
-      [
-       "changed",
-       "toolkit/wraeclast-architect/VERSION"
-      ],
-      [
-       "changed",
-       "toolkit/wraeclast-architect/scripts/build_app.py"
-      ],
-      [
-       "changed",
-       "toolkit/wraeclast-architect/scripts/poe2_vendor.py"
-      ],
-      [
-       "changed",
-       "toolkit/wraeclast-architect/scripts/wa_vendor.py"
-      ],
-      [
-       "changed",
-       "toolkit/wraeclast-architect/tests/fixtures/vendor_examples.json"
-      ],
-      [
-       "changed",
-       "toolkit/wraeclast-architect/tests/regress.py"
       ]
      ]
     }
@@ -13913,6 +13935,28 @@
   }
  ],
  "toolkit": [
+  {
+   "version": "6.7",
+   "title": "",
+   "items": [
+    {
+     "kind": "Added",
+     "text": "New: controller picture on the Playstyle page (`controller` field, `scripts/wa_pad.py`): a gamepad with each skill on its button, when to tap, hold and let go, and the order for groups and bosses. It follows the Character Level. The Leveling page links to it. Regression check `pad` and `tests/browser_pad.py` (desktop and phone)."
+    },
+    {
+     "kind": "Added",
+     "text": "SKILL.md: every new build is planned for a PlayStation controller."
+    },
+    {
+     "kind": "Added",
+     "text": "Bloodcyclone: simpler levelling. Hold Perforate (with Crescendo I) and dash from 14, plus Cyclone from 22; Bloodied Blade is an optional boss opener until maps. Magnified Area I in Herald of Blood at 18. Two Intelligence points move from 41 and 42 to 18 and 19, one more at 65."
+    },
+    {
+     "kind": "Added",
+     "text": "`pob_export2.make_code2`: `attribute` can be a dict, one choice per attribute node. The Bloodcyclone Path of Building code now carries its real attribute plan."
+    }
+   ]
+  },
   {
    "version": "6.6",
    "title": "",

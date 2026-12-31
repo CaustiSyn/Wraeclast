@@ -60,6 +60,15 @@ Edge: `["idA", "idB"]`. Connect nodes in the order they are pathed.
 `ascendancy[]`: `{name, when, why}` in pick order. `keystones[]`, `jewels[]`, `masteries[]`,
 `weapon_sets[]`: `{name, why}`.
 
+## controller
+
+`{layouts[] {from_level, to_level, buttons, packs[], bosses[], tip}, setup[]}`, drawn by `scripts/wa_pad.py` on the Playstyle page.
+- `buttons`: `{"r2": {"skill": "Perforate", "press": "Hold", "how": "until the drill has finished", "optional": false}}`. Ids: l1 l2 r1 r2 square triangle
+  circle cross left right up down. Use `action` instead of `skill` for something that is not a skill gem (Parry). `press` is Tap or Hold.
+- Dodge roll (circle), pick up (cross) and the flasks (left, right) are filled in when they are not named.
+- `packs[]`, `bosses[]`: the order to press, `{"button": "r2", "text": "hold until the drill has finished"}`.
+- Layouts cover every level without gaps, and every active skill of `gems.setups` has a button while the build uses it (regression check `pad`).
+
 ## gems.setups
 
 `{name, role, slot, from_level, to_level, skill, supports[] {name, note, from_level}, reservation, note}`

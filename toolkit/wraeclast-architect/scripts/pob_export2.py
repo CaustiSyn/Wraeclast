@@ -10,6 +10,7 @@ make_code2(T, S, class_name, ascendancy, route, asc_names, stages, gem_groups, .
   stages       [(title, max_level, how_many_asc_picks)] one Spec per stage
   gem_groups   [{"label", "main", "supports": [...], "level": 15}] gems are written by game id, skill id and name
   attribute    "Intelligence" | "Strength" | "Dexterity": what every "+5 to any Attribute" node on the route is set to
+               or a dict {node_id: attribute}: one choice per node (missing nodes count as Strength)
 Format follows Path of Building PoE 2 (root PathOfBuilding2, targetVersion 0_1, internal class ids, AttributeOverride).
 No Lua is available in the build shell, so the code is checked by decoding and validating against the tree, not by loading it in PoB.
 """
@@ -40,14 +41,16 @@ def make_code2(T, S, class_name, ascendancy, route, asc_names, stages, gem_group
     cls = next(c for c in S["tree"]["classes"] if c["name"].lower() == class_name.lower())
     asc_internal = cls["asc_internal"][cls["asc"].index(ascendancy)]      # e.g. Sorceress1 for Stormweaver
     st = T.start[class_name.lower()]
-    slot = {"Strength": "strNodes", "Dexterity": "dexNodes", "Intelligence": "intNodes"}[attribute]
+    slots = {"Strength": "strNodes", "Dexterity": "dexNodes", "Intelligence": "intNodes"}
+    pick = attribute.get if isinstance(attribute, dict) else (lambda i, d=None: attribute)
     specs = ""
     for title, top, na in stages:
         main = [st] + [i for i, lv in route if lv <= top]
         nodes = main + (_asc_path(T, ascendancy, asc_names[:na]) if na else [])
         attrs = [i for i in main if T.n[i].get("isAttribute")]
         ov = {"strNodes": "", "dexNodes": "", "intNodes": ""}
-        ov[slot] = ",".join(map(str, attrs))
+        for name, slot in slots.items():
+            ov[slot] = ",".join(str(i) for i in attrs if (pick(i) or "Strength") == name)
         specs += ('<Spec title=%s treeVersion="%s" classInternalId="%d" ascendancyInternalId=%s secondaryAscendClassId="0" '
                   'nodes="%s" masteryEffects=""><Sockets/><Overrides><AttributeOverride strNodes="%s" dexNodes="%s" intNodes="%s"/></Overrides></Spec>') % (
             quoteattr(title), T.version.replace(".", "_"), cls["id"], quoteattr(asc_internal), ",".join(map(str, nodes)),

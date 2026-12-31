@@ -1,6 +1,6 @@
 ---
 name: "wraeclast-architect"
-description: "Path of Exile 1 and Path of Exile 2 build architect (the only Wraeclast Architect skill; toolkit v6.6): three-question intake, research, then a Maxroll-style tabbed HTML guide with leveling and zone planner, passive tree route, Equipment tab, loot filter, vendor search builder, Tips & Tricks and Credits, plus the offline app. Use whenever the user mentions Path of Exile, PoE, PoE 2, Wraeclast, a PoE class or Ascendancy, or asks for a league starter, build guide, loot filter or help with a PoE character."
+description: "Path of Exile 1 and Path of Exile 2 build architect (the only Wraeclast Architect skill; toolkit v6.7): three-question intake, research, then a Maxroll-style tabbed HTML guide with leveling and zone planner, passive tree route, Equipment tab, loot filter, vendor search builder, Tips & Tricks and Credits, plus the offline app. Use whenever the user mentions Path of Exile, PoE, PoE 2, Wraeclast, a PoE class or Ascendancy, or asks for a league starter, build guide, loot filter or help with a PoE character."
 ---
 
 # Wraeclast Architect
@@ -179,6 +179,12 @@ Add these while writing the build JSON, from the same research as the rest.
 - A game word that new players will not know belongs in `WORDS` in `scripts/wa_plain.py`, which explains it beside the step. The Bloodcyclone Master at Arms guide is the model for this wording.
 
 **Skill swaps.** Whenever a skill leaves the build, `level_guide[].gems[]` says so at that level in plain words ("Stop using {g:Charged Slash}"), and its setup's `to_level` ends the level before: the Leveling page then marks it Remove by itself, and marks the newcomers New.
+
+**Controller (every new build).** The player uses a PlayStation 4 controller, so plan for it from the start: choose skills and supports that keep the levelling fight to two or three buttons, and prefer held skills over quick sequences. Fill the `controller` field (`references/build-schema.md`): one layout per stage, covering every level from 1 to the maximum. `scripts/wa_pad.py` draws it on the Playstyle page.
+- The skills pressed most go on R2 and R1, the movement skill on L1, situational skills on Square and Triangle. Circle (dodge roll), Cross (pick up) and D-pad left and right (flasks) stay as they are. Use L2 combinations only when the first set of buttons is full.
+- A skill keeps its button for as long as the build uses it, and a replacement takes the button of the skill it replaces.
+- `how` says when to press or let go, in 30 characters at most: "until the drill has finished", not "hold". Check in the game data whether a skill is channelled, what a held attack does and which skills interrupt others.
+- Skills that stay switched on get no button. A stronger but longer combination is offered as optional, with its cost in damage.
 
 **Self-contained strategy rule (applies to every player-facing string).** The finished guide must stand on its own. Use Maxroll, Mobalytics, IcyVeins, poedb and similar sites only as research references and inspiration, then write the strategy yourself: say what to do, where, at which level and why. Never write "as the guide says", "per Maxroll", "see the planner" or any phrase that sends the player back to another guide. Name sources only in the Sources tab and in `confidence_notes`, never in instructions.
 

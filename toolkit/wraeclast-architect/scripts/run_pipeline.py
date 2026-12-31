@@ -65,6 +65,8 @@ def run(build, out_dir, online=False):
         ok = step(["-I", os.path.join(HERE, "wa_treezoom.py"), g, b], log)
     if ok:           # Leveling page in plain language: "do this now" card first
         ok = step(["-I", os.path.join(HERE, "wa_plain.py"), g], log)
+    if ok:           # controller picture on the Playstyle page (builds with a `controller` field)
+        ok = step(["-I", os.path.join(HERE, "wa_pad.py"), g], log)
     if ok:           # tree.view "full": the whole tree with the Ascendancy in the centre and a step list, in place of the leg map
         ok = step(["-I", os.path.join(HERE, "wa_treepob.py"), g, b], log)
     return ok, "\n".join(log)
