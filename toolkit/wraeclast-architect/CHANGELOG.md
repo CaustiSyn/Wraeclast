@@ -1,5 +1,11 @@
 # Wraeclast Architect toolkit - changelog
 
+## v6.5.1
+- Fix: the PoE 2 Vendor search had no item class for Daggers, One Hand Swords, Two Hand Swords or Traps. The terms now come from the poe2.re source, and each one is checked against the game's class list.
+- Fix: the Shields term found nothing in 1.0; it now finds Tower Shields, Crest Shields and Targes.
+- New vendor terms: Physical damage and Spell damage.
+- Guides already in the app get the current vendor terms each time the app is built. Sword, dagger, bow, crossbow, spear and mace searches added to the guides that use them.
+
 ## v6.5
 - Passive Tree tab, all guides: the Ascendancy circle shows only the points the guide takes, with the chosen option of each choice (for example Weapon Mastery: Ruin). A regression check covers it.
 - Bloodcyclone: early plan with Parry and two one-handed swords, no Intelligence before level 40, attribute points by level, Redbeak tip.

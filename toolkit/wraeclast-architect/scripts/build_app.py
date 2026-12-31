@@ -23,7 +23,7 @@ import wa_auditlog
 import wa_classid
 import wa_library
 import wa_art
-import wa_treepob, wa_plain
+import wa_treepob, wa_plain, wa_vendor
 import wa_treezoom
 import wa_theme
 
@@ -152,7 +152,7 @@ def main(argv):
         if g.endswith(".html"):
             old = open(gp, encoding="utf-8").read()
             mid = wa_classid.patch_guide(wa_auditlog.strip_guide(wa_credits.patch_guide(old)))
-            mid = wa_plain.patch_guide(mid)
+            mid = wa_vendor.refresh(wa_plain.patch_guide(mid), wa_classid.page_build(mid))
             new = patch_swup(wa_theme.patch_page(wa_nav.patch_guide(wa_treepob.refresh(wa_treezoom.patch_guide(mid, wa_classid.page_build(mid))[0], wa_classid.page_build(mid)))))  # node table rebuilt from the guide's own build (picks up new icons)
             if new != old:
                 open(gp, "w", encoding="utf-8").write(new)

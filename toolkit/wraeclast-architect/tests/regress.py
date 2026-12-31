@@ -564,6 +564,18 @@ def check_vendor(ctx):
         got = V.build(e["mode"], e["options"])[0]
         if got != [e["string"]]:
             out.append("vendor generator differs from poe2.re for %s: %r" % (e["name"], got))
+    # every item class term must find its own class and no other class of the game
+    game = json.load(open(os.path.join(os.path.dirname(HERE), "scripts", "poe2_filter_vocab.json"), encoding="utf-8"))["classes"]
+    for c in V.CLASSES:
+        if c in V.NOT_IN_GAME:
+            continue
+        hit = {g for g in game if V.matches(V.build("or", ["class:" + c])[0][0], "Item Class: %s\nRarity: Magic\nSample\nRequires: Level 11, 13 Str\n" % g)}
+        if hit != ({"Tower Shields", "Targes", "Crest Shields"} if c == "Shields" else {c}):
+            out.append("vendor item class %s finds %s" % (c, sorted(hit)))
+    gone = [g for g in ("Daggers", "One Hand Swords", "Two Hand Swords", "Traps") if g not in V.CLASSES]
+    phys = V.build("and", ["physical_damage"])[0][0]
+    if gone or V.matches(phys, "Physical Damage: 12-20\n") or not V.matches(phys, "45% increased Physical Damage\n"):
+        out.append("vendor search: missing classes %s, or the physical damage term is wrong" % gone)
     if b.get("vendor_searches") or b.get("vendor_phases"):
         data, msgs = wa_vendor.generate(b)
         out += [m for lvl, m in msgs if lvl == "ERROR"]

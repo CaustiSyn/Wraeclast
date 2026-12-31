@@ -1,5 +1,5 @@
 {
- "source": "strings copied from poe2.re screenshots, 28 Nov 2026",
+ "source": "strings copied from poe2.re screenshots, 28 Nov 2026; item class terms as the site writes them since 20 Dec 2026 (its source, veiset/poe.re)",
  "examples": [
   {
    "name": "example 1: elemental damage, life, mana, all spell skills, wands, helmets (OR)",
@@ -12,7 +12,7 @@
     "class:Wands",
     "class:Helmets"
    ],
-   "string": "\"\\d [cfl].+da|^\\+.*all sp.*ls$|\\d.+m life|\\d.+mana|s: (wa|he)\""
+   "string": "\"\\d [cfl].+da|^\\+.*all sp.*ls$|\\d.+m life|\\d.+mana|s: (wan|hel)\""
   },
   {
    "name": "example 2: chaos damage, staves (OR)",
@@ -21,7 +21,7 @@
     "chaos_damage",
     "class:Staves"
    ],
-   "string": "\"\\d ch.+da|s: st\""
+   "string": "\"\\d ch.+da|s: stav\""
   },
   {
    "name": "example 3: four resistances, amulets, rings (OR)",
@@ -62,6 +62,32 @@
     "class:Boots"
    ],
    "string": "\"y: \\+\" \"ts: S\" \"\\d ch.+da\" \"o sp\" \"d rari\" \"ck spe\" \"st spe\" \"o (all a|str|d|int)\" \"s: boo\""
+  },
+  {
+   "name": "poe2.re's own test: daggers and swords",
+   "mode": "and",
+   "options": [
+    "class:Daggers",
+    "class:One Hand Swords",
+    "class:Two Hand Swords"
+   ],
+   "string": "\"s: (da|on.{7}s|tw.{7}s)\""
+  },
+  {
+   "name": "poe2.re's own test: physical damage",
+   "mode": "and",
+   "options": [
+    "physical_damage"
+   ],
+   "string": "\"ysical damage($| to)\""
+  },
+  {
+   "name": "poe2.re's own test: shields",
+   "mode": "and",
+   "options": [
+    "class:Shields"
+   ],
+   "string": "\"s: (to|tar|cre)\""
   }
  ]
 }
