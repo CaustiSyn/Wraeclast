@@ -22,7 +22,7 @@ its own version) and must match the top entry of the skill's `CHANGELOG.md` and 
    changes) builds the zip with `toolkit/package.py`, tags the merge commit `toolkit-vX.Y` and publishes a GitHub release with
    `wraeclast-architect-vX.Y.zip` attached, once per version. `package.py` refuses to build if the versions disagree or the
    Credits / copyright notice is missing, so a bad version never gets released. On a pull request the same workflow keeps the
-   zip as a 7-day build artifact for testing. To build one by hand: `python3 -I toolkit/package.py` writes
+   zip as a 1-day build artifact for testing. To build one by hand: `python3 -I toolkit/package.py` writes
    `toolkit/dist/wraeclast-architect-vX.Y.zip` (git ignores `toolkit/dist/`).
 4. **Update the installed skill.** The skill checks for a newer version at the start of every conversation
    (`scripts/wa_version.py`, reading `wraeclast-architect/VERSION` and `CHANGELOG.md` from `main`) and tells the user what changed.
