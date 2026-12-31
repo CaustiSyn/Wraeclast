@@ -2,8 +2,100 @@
  "mark": "wa-changelog",
  "generated": "2026-12-31",
  "repo": "CaustiSyn/wraeclast",
- "head": "e6debea5caeb0c8d418e8f226ae2015cff775d37",
+ "head": "b0520db3c29b037e7237927a5e3430d568a38750",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 74,
+   "sha": "b0520db3c29b037e7237927a5e3430d568a38750",
+   "date": "2026-12-31",
+   "title": "Controller picture and simpler Bloodcyclone levelling (toolkit 6.7)",
+   "branch": "feature/controller-picture",
+   "kind": "Added",
+   "merged_by": "Kevin Webb (RealCaustic)",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "2ef19f30c0b8e538ebca59f5a1131bdccfa98b8a",
+     "date": "2026-12-31",
+     "title": "Controller picture on the Playstyle page; simpler Bloodcyclone levelling (toolkit 6.7)",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "filters/poe2-bloodcyclone-master-at-arms-ssf.filter"
+      ],
+      [
+       "changed",
+       "guides/poe2-bloodcyclone-master-at-arms-ssf.html"
+      ],
+      [
+       "changed",
+       "library.json"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/CHANGELOG.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/SKILL.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/VERSION"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/references/build-schema.md"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/build_app.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/pob_export2.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/scripts/run_pipeline.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/scripts/wa_pad.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/browser_equipment.py"
+      ],
+      [
+       "added",
+       "toolkit/wraeclast-architect/tests/browser_pad.py"
+      ],
+      [
+       "changed",
+       "toolkit/wraeclast-architect/tests/regress.py"
+      ]
+     ]
+    }
+   ],
+   "release": 80
+  },
   {
    "type": "pr",
    "pr": 73,
