@@ -1,9 +1,137 @@
 {
  "mark": "wa-changelog",
- "generated": "2026-12-31",
- "repo": "caustisyn/wraeclast",
- "head": "73abfa0ea6355e8f4b628a16e499b3484949a787",
+ "generated": "2027-01-01",
+ "repo": "CaustiSyn/wraeclast",
+ "head": "e6ed8dd9af4e6f8c436d1416ee6f4ca2513dbc24",
  "releases": [
+  {
+   "type": "pr",
+   "pr": 77,
+   "sha": "e6ed8dd9af4e6f8c436d1416ee6f4ca2513dbc24",
+   "date": "2026-12-31",
+   "title": "Toolkit workflow: keep PR test zips for 1 day",
+   "branch": "claude/project-thread-xsz0ty",
+   "kind": "Changed",
+   "merged_by": "Sylvain Duval (Syncrosys)",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "92f0b954b76f2562af1543b6d4c25376554d2d41",
+     "date": "2026-12-31",
+     "title": "Toolkit workflow: keep PR test zips for 1 day",
+     "body": "",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_01Wrr8RMbBJdPJHrK3WToMXi",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       ".github/workflows/toolkit-release.yml"
+      ],
+      [
+       "changed",
+       "toolkit/README.md"
+      ]
+     ]
+    }
+   ],
+   "release": 83
+  },
+  {
+   "type": "pr",
+   "pr": 76,
+   "sha": "f5029a45be4743f23e959eb18652dca7f2a5d754",
+   "date": "2026-12-31",
+   "title": "Plain-language steps in the other 14 guides",
+   "branch": "claude/project-thread-gj6d67",
+   "kind": "Changed",
+   "merged_by": "Sylvain Duval (Syncrosys)",
+   "source": "claude",
+   "toolkit": "",
+   "commits": [
+    {
+     "sha": "885166f1f35de6afa7d94bacb8c7a10c4704b673",
+     "date": "2026-12-31",
+     "title": "Plain-language steps in the other 14 guides",
+     "body": "Every level step, checklist line and skill note now says what to do first, one action per line, without shorthand. Gems, gear, passives and quests are the same. Fixes: Necromancer no longer credits Commander of Darkness with a Totem bonus from another guide; the Druid skill list shows Spell Totem from level 22, as its steps say.",
+     "kind": "Changed",
+     "author": "Claude Code",
+     "source": "claude",
+     "session": "https://claude.ai/code/session_01Wrr8RKE2WxGvrxnf33u448",
+     "toolkit": "",
+     "files": [
+      [
+       "changed",
+       "changelog.json"
+      ],
+      [
+       "changed",
+       "guides/poe1-poison-summon-raging-spirits-necromancer-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-pyroclast-mine-saboteur-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-storm-burst-of-repulsion-totem-hierophant-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe1-tornado-shot-reliquarian-covens-of-umbra.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-druid-shaman-totems.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-galvanic-stormblast-tactician.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-league-starter.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-ice-shot-deadeye-speedfarmer.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-poison-assassin-daggers-two-button.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-shield-wall-warbringer-theorycraft.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-soulrend-effigy-lich-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-stormvenom-pathfinder-ssf.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-thunderblood-ritualist.html"
+      ],
+      [
+       "changed",
+       "guides/poe2-viper-strike-poison-infiltrator-1-0.html"
+      ],
+      [
+       "changed",
+       "sw.js"
+      ]
+     ]
+    }
+   ],
+   "release": 82
+  },
   {
    "type": "pr",
    "pr": 75,
